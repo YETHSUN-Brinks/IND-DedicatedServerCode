@@ -1,0 +1,30 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Table>
+    <smtpip>10.195.20.12</smtpip>
+    <fromaddress>ecalladmin@brinksarya.com</fromaddress>
+    <smtpuserid>admin</smtpuserid>
+    <smtpuserpass />
+    <subject>Cls Call Notification</subject>
+    <header>Cls Call Notification Alert</header>
+    <footer>Please arrange to dispatch the same immediately and update CSC / e-CALL Management System.</footer>
+    <emailnotication>1</emailnotication>
+    <toemailaddress>sam@brinksarya.com</toemailaddress>
+    <ccemailaddress>chetanvaghela@rediffmail.com</ccemailaddress>
+    <interfacetype>CLS</interfacetype>
+  </Table>
+  <Table>
+    <smtpip>10.195.20.250</smtpip>
+    <fromaddress>ecalladmin@brinksarya.com</fromaddress>
+    <smtpuserid>sa</smtpuserid>
+    <smtpuserpass>sa</smtpuserpass>
+    <subject>eRouting Call Notification</subject>
+    <header>eRouting Call Notification Alert</header>
+    <footer>Regards
+BAIPL CSC TEAM</footer>
+    <emailnotication>1</emailnotication>
+    <toemailaddress>sdm@brinksarya.com</toemailaddress>
+    <ccemailaddress>sdm@brinksarya.com</ccemailaddress>
+    <interfacetype>eRouting</interfacetype>
+  </Table>
+</NewDataSet>

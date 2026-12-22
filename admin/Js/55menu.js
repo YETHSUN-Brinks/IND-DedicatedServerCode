@@ -1,0 +1,82 @@
+var NoOffFirstLineMenus=2; 
+var LowBgColor='#eeeeee';
+var LowSubBgColor='#eeeeee';
+var HighBgColor='#8CAEE1';
+var HighSubBgColor='#8CAEE1';
+var FontLowColor='#000000';
+var FontSubLowColor='black';
+var FontHighColor='#000000';
+var FontSubHighColor='white';
+var BorderColor='';
+var BorderSubColor='#a5acb2';
+var BorderWidth=0;
+var BorderBtwnElmnts=1;
+var FontFamily = "verdana,arial,Tahoma,comic sans ms,technical";
+var FontSize=10;
+var FontBold=1;
+var FontItalic=0;
+var MenuTextCentered='left';
+var MenuCentered='left';
+var MenuVerticalCentered='top';
+var ChildOverlap=.2;
+var ChildVerticalOverlap=.2;
+var StartTop=90;
+var StartLeft=5;
+var VerCorrect=0;
+var HorCorrect=0;
+var LeftPaddng=0;
+var TopPaddng=0;
+var FirstLineHorizontal=0;
+var MenuFramesVertical=1;
+var DissapearDelay=300;
+var TakeOverBgColor=1;
+var FirstLineFrame='navig';
+var SecLineFrame='space';
+var DocTargetFrame='space';
+var TargetLoc='';
+var HideTop=0;
+var MenuWrap=1;
+var RightToLeft=0;
+var UnfoldsOnClick=0;
+var WebMasterCheck=0;
+var ShowArrow=1;
+var KeepHilite=1;
+var tri = url + "/images/tri.gif";
+var tridown = url +  "/images/trileft.gif";
+var trileft = url + "/images/trileft.gif";
+var Arrws=[ tri,5,10,tridown,10,5,trileft,5,10];
+
+ function BeforeStart(){return} 
+ function AfterBuild(){return} 
+ function BeforeFirstOpen(){return} 
+ function AfterCloseAll(){return} 
+
+Menu1=new Array("<img src=" + url+ "/images/db.gif border=0>e-Routing ","","",3,20,140); 
+  Menu1_1=new Array("<img src=" + url+ "/images/db.gif border=0>Master Run","# ","",1,20,250);
+      Menu1_1_1=new Array("<img src=" + url+ "/images/db.gif border=0>Master Run Report","http://"+servername+"/bass/Run/MR/report/MRReport.aspx ","",0,20,260);
+  Menu1_2=new Array("<img src=" + url+ "/images/db.gif border=0>Route Sheet","# ","",1,20,250);
+      Menu1_2_1=new Array("<img src=" + url+ "/images/db.gif border=0>Route Sheet Printout","http://"+servername+"/bass/run/rs/rpt/routesheet.aspx ","",0,20,260);
+  Menu1_3=new Array("<img src=" + url+ "/images/db.gif border=0>MIS","# ","",15,20,250);
+      Menu1_3_1=new Array("<img src=" + url+ "/images/db.gif border=0>Atm Bill Check","http://"+servername+"/bass/mis/billcheck/billcheckreport.aspx ","",0,20,260);
+      Menu1_3_2=new Array("<img src=" + url+ "/images/db.gif border=0>Service Wise Report","http://"+servername+"/bass/MIS/Servicewisereport/ServicewiseReport.aspx ","",0,20,260);
+      Menu1_3_3=new Array("<img src=" + url+ "/images/db.gif border=0>On Site Perf. Report","http://"+servername+"/bass/MIS/DaywiseSitereport/DaywiseOnsitetime.aspx ","",0,20,260);
+  Menu1_3_4=new Array("<img src=" + url+ "/images/db.gif border=0>Route Cash Reconciliation","# ","",2,20,250);
+      Menu1_3_4_1=new Array("<img src=" + url+ "/images/db.gif border=0>Detail","http://"+servername+"/bass/Report/Recon.aspx ","",0,20,260);
+      Menu1_3_4_2=new Array("<img src=" + url+ "/images/db.gif border=0>Summary","http://"+servername+"/bass/Report/RSDtlrpt.aspx ","",0,20,260);
+      Menu1_3_5=new Array("<img src=" + url+ "/images/db.gif border=0>In and Out Vehicle Register","http://"+servername+"/bass/Report/Dailyrun/RSreport.aspx ","",0,20,260);
+      Menu1_3_6=new Array("<img src=" + url+ "/images/db.gif border=0>Stops/Hour Analysis","http://"+servername+"/bass/Report/RSDAnalysis.aspx ","",0,20,260);
+  Menu1_3_7=new Array("<img src=" + url+ "/images/db.gif border=0>Route Header Analysis","# ","",2,20,250);
+      Menu1_3_7_1=new Array("<img src=" + url+ "/images/db.gif border=0>Daywise","http://"+servername+"/bass/MIS/RHADAYWISE/RHADreport.aspx ","",0,20,260);
+      Menu1_3_7_2=new Array("<img src=" + url+ "/images/db.gif border=0>Routewise","http://"+servername+"/bass/MIS/RHA/RHAreport.aspx ","",0,20,260);
+      Menu1_3_8=new Array("<img src=" + url+ "/images/db.gif border=0>DayWise Travel Time","http://"+servername+"/bass/MIS/dwtt.aspx ","",0,20,260);
+      Menu1_3_9=new Array("<img src=" + url+ "/images/db.gif border=0>Route Stop Analysis","http://"+servername+"/bass/MIS/ROUTEANALYSIS/RouteAnalysisReport.aspx ","",0,20,260);
+      Menu1_3_10=new Array("<img src=" + url+ "/images/db.gif border=0>Stops Attended Report","http://"+servername+"/bass/REPORT/RSStopsAttended.aspx ","",0,20,260);
+      Menu1_3_11=new Array("<img src=" + url+ "/images/db.gif border=0>Service Type Analysis","http://"+servername+"/bass/MIS/Servicewisereport/DayWiseServiceRpt.aspx ","",0,20,260);
+      Menu1_3_12=new Array("<img src=" + url+ "/images/db.gif border=0>General Report","http://"+servername+"/bass/report/frmdynamicsearchcriteria.aspx ","",0,20,260);
+      Menu1_3_13=new Array("<img src=" + url+ "/images/db.gif border=0>Employee Utilization","http://"+servername+"/bass/report/EmpwiseUtilization.aspx ","",0,20,260);
+      Menu1_3_14=new Array("<img src=" + url+ "/images/db.gif border=0>Attendance Report","http://"+servername+"/bass/MIS/AMPMDelayReport.aspx ","",0,20,260);
+      Menu1_3_15=new Array("<img src=" + url+ "/images/db.gif border=0>Fuel Report","http://"+servername+"/bass/MIS/FuelStopReport.aspx ","",0,20,260);
+Menu2=new Array("<img src=" + url+ "/images/db.gif border=0>e-CBR ","","",1,20,140); 
+  Menu2_1=new Array("<img src=" + url+ "/images/db.gif border=0>CBR Reports","# ","",1,20,250);
+      Menu2_1_1=new Array("<img src=" + url+ "/images/db.gif border=0>DLR Indent Report","http://"+servername+"/ecbr/Report/DLRIndentReport.aspx ","",0,20,260);
+

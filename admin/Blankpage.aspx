@@ -1,0 +1,50 @@
+<%@ Page Language="vb" AutoEventWireup="false" Inherits="Admin.Blankpage" CodeFile="Blankpage.aspx.vb"
+    MasterPageFile="~/MPAdminMain.master" %>
+<asp:Content ContentPlaceHolderID="CPH1" runat="server" ID="c1">
+    &nbsp;&nbsp;<img alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+        border="0"><font face="arial" size="1">&nbsp;<a href="../../../default.aspx" title="Home">Home</a></font>&nbsp;<img
+            alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+            border="0"><font face="arial" size="1">&nbsp;<a href="../../../default.aspx" title="eAdmin">EAdmin&nbsp;<img
+                alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+                border="0"><font face="arial" size="1">&nbsp;<font face="arial" size="1">&nbsp;<a
+                    href="../../../default.aspx" title="Information">Information</a></font>&nbsp;<img
+                        alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+                        border="0"><font face="arial" size="1">&nbsp;EAdmin</font></font></font>
+</asp:Content>
+<asp:Content ContentPlaceHolderID="CPH2" runat="server" ID="Content1">
+    <table cellspacing="0" cellpadding="1" width="100%" border="0">
+        <tr>
+            <td align="left" width="100%">
+                <table height="1" cellspacing="2" cellpadding="1" bgcolor="#ffffff" width="100%"
+                    align="left" border="0">
+                    <tr>
+                        <td class="tableHeaderText" align="left" bgcolor="#117fc0" colspan="2">
+                            <asp:Label ID="lbltitle" Text="Page Not Available" runat="server"></asp:Label></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2">
+                            &nbsp;</td>
+                    </tr>
+                    <tr>
+                        <td class="normalTextSmallerbold" width="35%">
+                            <center>
+                                <b>This Page Is Currently UnAvailable</b></center>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    </table>
+</asp:Content>
