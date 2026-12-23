@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="VB" Debug="true" Service="SharedResourcesServices" CodeBehind="~/App_Code/ServiceBll/SharedResourcesServices.vb" %>

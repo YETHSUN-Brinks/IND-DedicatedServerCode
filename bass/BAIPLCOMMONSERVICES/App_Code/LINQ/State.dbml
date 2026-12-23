@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="ebass" Class="StateDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=10.195.20.220;Initial Catalog=ebass;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="ebassConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.V_state" Member="V_states">
+    <Type Name="V_state">
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="zoneid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="statecode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(250)" CanBeNull="true" />
+      <Column Name="zonename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="countryid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="countrycode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="countryname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="addedon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+      <Column Name="modifiedon" Type="System.DateTime" DbType="DateTime" CanBeNull="true" />
+    </Type>
+  </Table>
+</Database>

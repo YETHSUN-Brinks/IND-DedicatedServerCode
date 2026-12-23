@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<routecalls>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10045" rundate="05/11/2010" routeno="1" problem="" servicetype="Additional Replenishment"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10046" rundate="05/11/2010" routeno="1" problem="" servicetype="Sunday Replenishment"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10047" rundate="05/11/2010" routeno="1" problem="" servicetype="Holiday Replenishment"  ></row>
+
+</routecalls>

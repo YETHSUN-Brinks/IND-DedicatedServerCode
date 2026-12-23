@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="VB" Debug="true" Service="MasterPageService" CodeBehind="~/App_Code/ServiceBll/MasterPageService.vb" %>

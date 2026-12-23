@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0d85e900-fc2a-4436-ac8b-64d7b2788d16" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.195.20.9/GADLoginService/GADLoginService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GADLoginService.wsdl" MetadataType="Wsdl" ID="3e0ed775-caa6-4bd2-a5da-b9d1b593d705" SourceId="1" SourceUrl="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GADLoginService.xsd" MetadataType="Schema" ID="b46948db-f30f-4341-8603-24d2a6b50409" SourceId="1" SourceUrl="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd1" />
+    <MetadataFile FileName="GADLoginService1.wsdl" MetadataType="Wsdl" ID="6f26a4b9-3621-4aa0-bcb9-e7e62e09d7bb" SourceId="1" SourceUrl="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?wsdl" />
+    <MetadataFile FileName="GADLoginService1.xsd" MetadataType="Schema" ID="09810709-74d7-4f9c-b31f-32b823e105ed" SourceId="1" SourceUrl="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd0" />
+    <MetadataFile FileName="GADLoginService.disco" MetadataType="Disco" ID="95f23ba6-f08e-4fa3-9081-76a404ac69b2" SourceId="1" SourceUrl="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

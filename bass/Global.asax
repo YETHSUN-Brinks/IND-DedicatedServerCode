@@ -1,0 +1,1 @@
+<%@ Application Inherits="BASS.Global" Language="VB" %>

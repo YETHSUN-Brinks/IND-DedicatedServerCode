@@ -1,0 +1,200 @@
+Imports System.Data
+Imports System.Data.SqlClient
+Imports System.Text
+Imports System.Web.UI.WebControls
+Imports BASS.BrinksArya.BusinessLogicLayer.Collections
+Namespace BASS
+    Partial Class Run_DR_AtmTransfer
+        Inherits System.Web.UI.Page
+        Private cntatm As Integer
+        Private cnt As Integer = 0
+
+        Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+            Try
+                If Not Page.IsPostBack = True Then
+                    'Dim did, daid As String
+                    'did = Request.QueryString("did")
+                    'daid = Request.QueryString("daid")
+                    lbltitle.Text = "Current Route Information"
+                    bindvalues()
+                    bindMrAtm(Request.QueryString("did"))
+                    lbsubmit.Attributes.Add("onclick", "return CheckATM();")
+                End If
+            Catch ex As Exception
+                Call TrapError(ex)
+            End Try
+        End Sub
+        Public Sub bindvalues()
+            Dim obj As New BASS.BrinksArya.BusinessLogicLayer.MasterRun
+            Dim itm As New MasterRunColloection
+            obj.WhereClause = " where masterrunid='" & Request.QueryString("did") & "'"
+            itm = obj.GetMasterRun(False)
+            If itm.Count > 0 Then
+
+                pnl.Visible = True
+                lblrtclose.Visible = False
+                lblrno.Text = itm(0).runno
+                lblbranch.Text = itm(0).branchname
+                'lblrdate.Text = itm(0).rundate
+                lbloff1.Text = itm(0).atmofficer1empname
+                lbloff2.Text = itm(0).atmofficer2empname
+                lblbranchid.Text = itm(0).branchid
+                lblrouteid.Text = itm(0).routeid
+                bindroute(itm(0).branchid)
+                bindrun(0, 0)
+            Else
+                pnl.Visible = False
+                lblrtclose.Visible = True
+                lblrtclose.Text = "Please Contact Administrator"
+            End If
+
+                obj.Dispose()
+                itm = Nothing
+        End Sub
+        Public Sub bindMrAtm(ByVal drrunid As String)
+            Dim objdr As New BASS.BrinksArya.BusinessLogicLayer.MasterRun
+            Try
+                
+                objdr.WhereClause = " where  masterrunid =" & drrunid
+                objdr.OrderBy = " order by atmnumber "
+                rptatmstop.DataSource = objdr.GetAtmStop()
+                rptatmstop.DataBind()
+                cntatm = rptatmstop.Items.Count
+            Catch ex As Exception
+                Call TrapError(ex)
+            Finally
+                objdr.Dispose()
+            End Try
+        End Sub
+        
+        Public Sub bindroute(ByVal branchid As Integer)
+            Dim Obj As New BASS.BrinksArya.BusinessLogicLayer.BranchRoute
+            Obj.WhereClause = "where branchid=" & branchid & " and routeid <> " & lblrouteid.Text
+            Obj.OrderBy = " order by routeno "
+            ddlrouteno.DataSource = Obj.Get_BranchRoute(True)
+            ddlrouteno.DataBind()
+            Obj.Dispose()
+        End Sub
+
+        Public Sub bindrun(ByVal branchid As Integer, ByVal routeid As Integer)
+            Dim objrslist As New BASS.BrinksArya.BusinessLogicLayer.MasterRun
+            Dim objcommon As New BASS.BrinksArya.BusinessLogicLayer.Common
+
+            objrslist.WhereClause = " where branchid =" & branchid & " and routeid = " & routeid
+            objrslist.OrderBy = " Order by runno"
+            rptrunno.DataSource = objrslist.GetRunNo()
+            rptrunno.DataBind()
+            objrslist.Dispose()
+            objcommon.Dispose()
+        End Sub
+        Private Sub Transfer()
+            Dim obj As New BASS.BrinksArya.BusinessLogicLayer.MasterRun
+            Dim retval As Integer
+            Dim chkrun, chkatm As CheckBox
+            Dim mrids As String = ""
+            Dim lblmrid, lblatmid, lblservicetypeid, lblartime, lblflg, lblatmno As Label
+            Dim sqlrd As SqlDataReader
+            Dim runno As String = ""
+            Try
+                obj.masterrunid = Request.QueryString("did")
+                obj.AddedBy = Session("UserId")
+                For Each itm As RepeaterItem In Me.rptrunno.Items
+
+                    chkrun = CType(itm.FindControl("chkrun"), CheckBox)
+                    lblmrid = CType(itm.FindControl("lblmrid"), Label)
+                    If chkrun.Checked = True Then
+                        mrids = mrids & IIf(mrids.Length > 0, ",", "") & lblmrid.Text
+                    End If
+                Next
+                If mrids.Length <= 0 Then
+                    lblmessage.Text = "Please select atleast one run"
+                Else
+
+                    obj.targetMRids = mrids
+
+                    For Each itm As RepeaterItem In Me.rptatmstop.Items
+
+                        chkatm = CType(itm.FindControl("chkatm"), CheckBox)
+                        lblatmid = CType(itm.FindControl("lblatmid"), Label)
+                        lblservicetypeid = CType(itm.FindControl("lblservicetypeid"), Label)
+                        lblartime = CType(itm.FindControl("lblartime"), Label)
+                        lblflg = CType(itm.FindControl("lblflg"), Label)
+                        lblatmno = CType(itm.FindControl("lblatmno"), Label)
+
+                        If chkatm.Checked = True Then
+                            cnt = cnt + 1
+                            obj.atmids = lblatmid.Text
+                            obj.arrivaltime = lblartime.Text
+                            obj.servicetypeid = lblservicetypeid.Text
+                            obj.stoptype = IIf(lblflg.Text = 1, "ATM", "STOP")
+
+                            retval = obj.TransferATMSTOP()
+                            If retval >= 0 Then
+                                lblmessage.Text = "Atms & stops are successfully transferred."
+                            ElseIf retval = -1 Then
+
+                                If lblflg.Text = 1 Then
+                                    obj.WhereClause = " where atmid = " & lblatmid.Text & " and servicetypeid = " & lblservicetypeid.Text & " and masterrunid in (" & mrids & ") and convert(datetime,arrivaltime) = '" & lblartime.Text & "'  "
+                                    sqlrd = obj.GetDuplicateAtm()
+                                Else
+                                    obj.WhereClause = " where stopid = " & lblatmid.Text & " and srvicetypeid = " & lblservicetypeid.Text & " and masterrunid in (" & mrids & ") and convert(datetime,arrivaltime) = '" & lblartime.Text & "'  "
+                                    sqlrd = obj.GetDuplicateStop()
+                                End If
+                                While sqlrd.Read
+                                    runno = runno & IIf(runno.Length > 0, ",", "") & sqlrd.Item(0).ToString()
+                                End While
+                                lblmessage.Text = lblatmno.Text & " has allready transferred to Run " & runno
+                                Exit For
+                                
+                            Else
+                                Exit For
+                                lblmessage.Text = "Atms & stops can not be transferred...Please contact administrator."
+                            End If
+                        End If
+                    Next
+                    If cnt = 0 Then
+                        lblmessage.Text = "Please select atleast one ATM/STOP"
+                    Else
+                        retval = obj.UpdateIncompleteFLAGMR()
+                        bindMrAtm(Request.QueryString("did"))
+                        If cntatm = 0 Then
+                            lbsubmit.Disabled = True
+                        Else
+                            lbsubmit.Disabled = False
+                        End If
+                    End If
+                End If
+            Catch ex As Exception
+                Call TrapError(ex)
+            Finally
+                obj.Dispose()
+            End Try
+        End Sub
+       
+        
+        Private Overloads Sub TrapError(ByVal ex As System.Exception)
+            Dim traperror As New BAIPL.BusinessLogic.ErrorHandler
+            'Dim traperror As New BrinksArya.BusinessLogicLayer.ErrorHandler
+            Session("Message") = traperror.TrapError(ex, Request.Path, PROEJCT_SOURCE)
+            Server.Transfer(ERROR_PAGE1)
+            traperror.Dispose()
+        End Sub
+        Private Overloads Sub TrapError(ByVal ex As String)
+            Dim traperror As New BAIPL.BusinessLogic.ErrorHandler
+            'Dim traperror As New BrinksArya.BusinessLogicLayer.ErrorHandler
+            Session("Message") = traperror.TrapError(ex)
+            Server.Transfer(ERROR_PAGE1)
+            traperror.Dispose()
+        End Sub
+        Public Function ConvertFormatTime(ByVal Dte As DateTime) As String
+            Return Format(Dte, "HH:mm")
+        End Function
+        Protected Sub lbsubmit_ServerClick(ByVal sender As Object, ByVal e As System.EventArgs) Handles lbsubmit.ServerClick
+            Transfer()
+        End Sub
+
+        Protected Sub ddlrouteno_SelectedIndexChanged(ByVal sender As Object, ByVal e As System.EventArgs) Handles ddlrouteno.SelectedIndexChanged
+            bindrun(lblbranchid.Text, ddlrouteno.SelectedItem.Value)
+        End Sub
+    End Class
+End Namespace

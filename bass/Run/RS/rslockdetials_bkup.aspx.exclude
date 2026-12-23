@@ -1,0 +1,249 @@
+<%@ Page Language="VB" AutoEventWireup="false" CodeFile="rslockdetials_bkup.aspx.vb" Inherits="BASS.Run_RS_rslockdetials_bkup" MasterPageFile="~/MPBASSMain.master" %>
+<%@ Register TagPrefix="BA" TagName="PagePosition" src="~/UserControls/pagecount.ascx" %>
+<asp:Content runat="server" ContentPlaceHolderID="CPH1" ID="c1">
+    <img alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+        border="0"><font face="arial" size="1">&nbsp;<a href="../../default.aspx" title="Home">Home</a></font>&nbsp;<img
+            alt="" hspace="0" src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif"
+            border="0"><font face="arial" size="1">&nbsp;E-Masters<img alt="" hspace="0"
+                src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif" border="0">&nbsp;Route Sheet<img alt="" hspace="0"
+                src="<%=Application("APPLICATION_PATH")%>/images/arrow1.gif" border="0">&nbsp;</font> 
+</asp:Content>
+<asp:Content runat="server" ContentPlaceHolderID="CPH2" ID="Content1">
+    <table cellspacing="0" cellpadding="0" border="0" width="100%" class="tan-border">
+        <tr>
+            <td height="1" bgcolor="#ffffff" colspan="2" valign="top">
+                <img src="../../images/0x0.gif" border="0" height="0"></td>
+        </tr>
+        <tr>
+            <td valign="top">
+                <table cellspacing="2" cellpadding="0" border="0" width="100%">
+                    <tr>
+                        <td class="smlheading" valign="top" width="20%">
+                            Run Date</td>
+                            <td class="smlheading" valign="top" width="20%">
+                            Atm Number</td>
+                            <td class="smlheading" valign="top" width="10%">
+                            Run No</td>
+                            <td class="smlheading" valign="top" width="8%">
+                            Day </td>
+                            <td class="smlheading" valign="top" width="8%">
+                            Route  </td>
+                            <td class="smlheading" valign="top" width="8%">
+                            Shift </td>
+                        <td class="smlheading" valign="top" width="10%">
+                            Branch</td>
+                        <td>
+                            <asp:Label ID="lblsearch" runat="server" Visible="False"></asp:Label>&nbsp;
+                        </td>
+                    </tr>
+                    <tr>
+                        <td valign="top">
+                            <asp:TextBox ID="rundate" Width="75%" runat="server" CssClass="fr2">
+                            </asp:TextBox>
+                            <asp:RegularExpressionValidator ID="revedt" runat="server" CssClass="normalTextSmaller"
+                                ControlToValidate="rundate" ValidationExpression="(((0[1-9]|[12][0-9]|3[01])([/])(0[13578]|10|12)([/])(\d{4}))|(([0][1-9]|[12][0-9]|30)([/])(0[469]|11)([/])(\d{4}))|((0[1-9]|1[0-9]|2[0-8])([/])(02)([/])(\d{4}))|((29)(\.|-|\/)(02)([/])([02468][048]00))|((29)([/])(02)([/])([13579][26]00))|((29)([/])(02)([/])([0-9][0-9][0][48]))|((29)([/])(02)([/])([0-9][0-9][2468][048]))|((29)([/])(02)([/])([0-9][0-9][13579][26])))"
+                                ErrorMessage=" Date Formate(DD/MM/YYYY)" Display="None">
+                            </asp:RegularExpressionValidator>
+                        </td>
+                        
+                          <td valign="top">
+                            <asp:TextBox ID="TxtAtmNo" Width="75%" runat="server" CssClass="fr2">
+                            </asp:TextBox>                          
+                           
+                        </td>
+                        
+                        <td valign="top">
+                            <asp:TextBox ID="txtrunno" Width="75%" runat="server" CssClass="fr2">
+                            </asp:TextBox></td>
+                            <td valign="top">
+                            <asp:TextBox ID="txtday" runat="server" CssClass="fr2" Width=40px ></asp:TextBox></td>
+                            <td valign="top">
+                            <asp:TextBox ID="txtroute" runat="server" CssClass="fr2" Width=40px></asp:TextBox></td>
+                            <td valign="top">
+                            <asp:TextBox ID="txtshift" runat="server" CssClass="fr2" Width=40px></asp:TextBox></td>
+                        <td valign="top">
+                            <asp:DropDownList ID="ddlbranch" runat="server" CssClass="fr2" DataTextField="branchname"
+                                DataValueField="branchid">
+                            </asp:DropDownList>
+                        </td>
+                        <td>
+                            <asp:ImageButton runat="server" ID="ibsearch" ImageUrl="../../images/search1.gif"
+                                AlternateText="Search" AccessKey="s"></asp:ImageButton>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+            <tr>
+                <td height="1" colspan="2" valign="top" bgcolor="#ffffff">
+                    <img src="../../images/0x0.gif" border="0" height="1"></td>
+            </tr>
+        <tr>
+            <td height="1" colspan="2" bgcolor="#000000" valign="top">
+                <img src="../../images/0x0.gif" border="0" height="1"></td>
+        </tr>
+        <tr>
+            <td align="left" height="300" valign="top" colspan="3" bgcolor="#ffffff" width="100%">
+            <%--<asp:DataGrid ID="dgatm" runat="server"></asp:DataGrid>--%>
+                <asp:DataGrid ID="dgatm" runat="server" Width="100%" HeaderStyle-BackColor="#eeeeee"
+                    EnableViewState="True" ShowFooter="true" AutoGenerateColumns="False" BorderStyle="None"  
+                    CellPadding="2" CellSpacing="0" Font-Names="verdana" BorderWidth="0 px" AllowSorting="True" BorderColor="#ffffff"
+                    AllowPaging="True" PageSize="25">
+                    <AlternatingItemStyle CssClass="grid-alternate-item"></AlternatingItemStyle>
+                    <HeaderStyle Font-Bold="True" CssClass="grid-header" BackColor="#EEEEEE"></HeaderStyle>
+                    <Columns>
+                       
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="15%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="15%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>    
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label1"  Font-Size="X-Small" runat="server" Text="Branch" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="LblBranch"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.branchname"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="12%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="12%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Run Date" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="Label1" CssClass="normalTextSmaller" runat="server" Text='<%# GetDate(DataBinder.Eval(Container, "DataItem.rundate"))%>'
+                                    Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="10%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="10%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Run No" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="LblRunNo"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.runno"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="13%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="13%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Atm No" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="LblAtmNo"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.atmnumber"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                         <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="18%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="18%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Atm Officer" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="AtmOff"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.atmOff"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="8%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="8%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Status" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="LblLock"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.lock"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                         <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="6%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="6%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Pin 1" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="Lblpin1"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.pin1"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="6%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="6%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Pin 2" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="Lblpin2"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.pin2"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="6%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="6%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Pin 3" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="Lblpin3"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.pin3"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                        
+                        <asp:TemplateColumn>
+                            <HeaderStyle HorizontalAlign="Left" Width="6%" CssClass="grid-header" VerticalAlign="Middle">
+                            </HeaderStyle>
+                            <ItemStyle HorizontalAlign="Left" Width="6%" CssClass="grid-first-item" VerticalAlign="Top">
+                            </ItemStyle>
+                            <HeaderTemplate>
+                                    <asp:Label ID="Label2"  Font-Size="X-Small" runat="server" Text="Pin 4" Visible="True" />
+                            </HeaderTemplate>
+                            <ItemTemplate>
+                                <asp:Label ID="Lblpin4"  CssClass="normalTextSmaller" runat="server" Text='<%# (DataBinder.Eval(Container, "DataItem.pin4"))%>' Visible="True" />
+                            </ItemTemplate>
+                        </asp:TemplateColumn>
+                                                
+                    </Columns>
+                </asp:DataGrid>
+            </td>
+        </tr>
+        <tr>
+            <td valign="top" colspan="2" width="100%">
+                <BA:PagePosition ID="PagePosition" Visible="True" runat="server" />
+            </td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <asp:ValidationSummary ID="vsmessage" CssClass="normalTextSmaller" runat="server"
+                    DisplayMode="BulletList" EnableClientScript="True" HeaderText="We have found following Errors."
+                    ShowSummary="True"></asp:ValidationSummary>
+            </td>
+        </tr>
+        <tr>
+            <td align="center" colspan="2" width="100%">
+                <!--#Include virtual="../../includes/hotkeylist.inc"-->
+            </td>
+        </tr>
+    </table>
+</asp:Content>

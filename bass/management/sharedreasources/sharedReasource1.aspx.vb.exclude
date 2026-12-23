@@ -1,0 +1,69 @@
+Imports System.Data
+Imports System.Text
+Imports System.Data.SqlClient
+Namespace BASS
+    Public Class sharedReasource1
+        Inherits System.Web.UI.Page
+        Private ViewFlag As Boolean
+
+#Region " Web Form Designer Generated Code "
+
+        'This call is required by the Web Form Designer.
+        <System.Diagnostics.DebuggerStepThrough()> Private Sub InitializeComponent()
+
+        End Sub
+        Protected WithEvents Requiredfieldvalidator6 As System.Web.UI.WebControls.RequiredFieldValidator
+        Protected WithEvents Requiredfieldvalidator7 As System.Web.UI.WebControls.RequiredFieldValidator
+        Protected WithEvents Requiredfieldvalidator8 As System.Web.UI.WebControls.RequiredFieldValidator
+        Protected WithEvents Requiredfieldvalidator1 As System.Web.UI.WebControls.RequiredFieldValidator
+        Protected WithEvents rgvgun As System.Web.UI.WebControls.RangeValidator
+        Protected WithEvents Button1 As System.Web.UI.HtmlControls.HtmlInputButton
+        Protected WithEvents lblsubup As System.Web.UI.HtmlControls.HtmlInputButton
+
+
+        Private Sub Page_Init(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Init
+            'CODEGEN: This method call is required by the Web Form Designer
+            'Do not modify it using the code editor.
+            InitializeComponent()
+        End Sub
+
+#End Region
+
+        Private Sub Page_Load(ByVal sender As System.Object, ByVal e As System.EventArgs) Handles MyBase.Load
+            Dim RetValue As Integer
+            Dim objcommon As New BrinksArya.BusinessLogicLayer.Common
+            Try
+                'lblsearch.Text = BRANCH_IDS & " and branchid = " & Session("branchid")
+                If Not Page.IsPostBack Then
+                    Master.Page.Title = "Shared Resources"
+                    Dim BassMst As MPBASSMain = Me.Master
+                    'RetValue = 10 'BassMst.GetPermission("RouteSheet.aspx")
+                    RetValue = BassMst.GetPermission("sharedReasource.aspx")
+
+                    If RetValue <= 0 Then
+                        ViewFlag = True
+                    Else
+                        If (RetValue And 1) / 1 Then
+                            Session("IsAddAllowed") = (RetValue And 2) / 2
+                            Session("IsEditAllowed") = (RetValue And 4) / 4
+                            'Session("IsDeleteAllowed") = (RetValue And 8) / 8
+                            'Me.rundate.Text = objcommon.getBritishFormatDate(Now())
+                            'Call bindbranch()
+                            'bindrun(Session("branchid"))
+                            Me.Silverlight1.InitParameters = "Page=sharedReasource,IsAddAllowed=" & Session("IsAddAllowed") & ",IsEditAllowed=" & Session("IsEditAllowed")
+                        Else
+                            ViewFlag = True
+                        End If
+                    End If
+                End If
+            Catch er As Exception
+                'Call TrapError(er)
+            Finally
+
+                'If ViewFlag Then Server.Transfer("../../../Blankpage.aspx")
+            End Try
+        End Sub
+
+    End Class
+    
+End Namespace

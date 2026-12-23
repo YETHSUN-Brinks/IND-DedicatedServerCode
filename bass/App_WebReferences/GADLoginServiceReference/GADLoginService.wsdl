@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" targetNamespace="" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="/Imports">
+      <xsd:import schemaLocation="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd0" />
+      <xsd:import schemaLocation="http://indmhors01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="GADLoginService_AuthenticateUser_InputMessage">
+    <wsdl:part name="parameters" element="AuthenticateUser" />
+  </wsdl:message>
+  <wsdl:message name="GADLoginService_AuthenticateUser_OutputMessage">
+    <wsdl:part name="parameters" element="AuthenticateUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="GADLoginService_isPasswordExpireddays_InputMessage">
+    <wsdl:part name="parameters" element="isPasswordExpireddays" />
+  </wsdl:message>
+  <wsdl:message name="GADLoginService_isPasswordExpireddays_OutputMessage">
+    <wsdl:part name="parameters" element="isPasswordExpireddaysResponse" />
+  </wsdl:message>
+  <wsdl:portType name="GADLoginService">
+    <wsdl:operation name="AuthenticateUser">
+      <wsdl:input wsaw:Action="urn:GADLoginService/AuthenticateUser" message="GADLoginService_AuthenticateUser_InputMessage" />
+      <wsdl:output wsaw:Action="urn:GADLoginService/AuthenticateUserResponse" message="GADLoginService_AuthenticateUser_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="isPasswordExpireddays">
+      <wsdl:input wsaw:Action="urn:GADLoginService/isPasswordExpireddays" message="GADLoginService_isPasswordExpireddays_InputMessage" />
+      <wsdl:output wsaw:Action="urn:GADLoginService/isPasswordExpireddaysResponse" message="GADLoginService_isPasswordExpireddays_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

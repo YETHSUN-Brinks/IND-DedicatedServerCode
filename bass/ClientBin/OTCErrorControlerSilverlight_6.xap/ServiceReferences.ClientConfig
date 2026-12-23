@@ -1,0 +1,32 @@
+﻿<configuration>
+    <system.serviceModel>
+        <bindings>
+            <customBinding>
+                <binding name="CustomBinding_OTCCommonService">
+                    <binaryMessageEncoding />
+                    <httpTransport maxReceivedMessageSize="2147483647" maxBufferSize="2147483647" />
+                </binding>
+                <binding name="CustomBinding_MHErrorLogService">
+                    <binaryMessageEncoding />
+                    <httpTransport maxReceivedMessageSize="2147483647" maxBufferSize="2147483647" />
+                </binding>
+                <binding name="CustomBinding_SNGErrorLogService">
+                    <binaryMessageEncoding />
+                    <httpTransport maxReceivedMessageSize="2147483647" maxBufferSize="2147483647" />
+                </binding>
+            </customBinding>
+        </bindings>
+        <client>
+            <endpoint address="http://10.195.20.20/OTCWCFServices/Services/OTCCommonService.svc"
+                binding="customBinding" bindingConfiguration="CustomBinding_OTCCommonService"
+                contract="OTCCommonServiceReference.OTCCommonService" name="CustomBinding_OTCCommonService" />
+            <endpoint address="http://10.195.20.20/OTCwcfservices/Services/MHErrorLogService.svc"
+                binding="customBinding" bindingConfiguration="CustomBinding_MHErrorLogService"
+                contract="MHErrorLogServiceReference.MHErrorLogService" name="CustomBinding_MHErrorLogService" />
+            <endpoint address="http://10.195.20.20/otcwcfservices/Services/SNGErrorLogService.svc"
+                binding="customBinding" bindingConfiguration="CustomBinding_SNGErrorLogService"
+                contract="SNGErrorLogServiceReference.SNGErrorLogService"
+                name="CustomBinding_SNGErrorLogService" />
+        </client>
+    </system.serviceModel>
+</configuration>

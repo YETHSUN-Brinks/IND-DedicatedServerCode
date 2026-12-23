@@ -1,0 +1,11 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<FileMenu>
+  <Menu ID="Kam" Value="Kam" IsCheckable="false">
+    <Menu ID="ViewATM" Value="View ATM" IsCheckable="false" />
+    <Menu ID="AddATM" Value="Add ATM" IsCheckable="false"/>
+    <Menu ID="UploadExcel" Value="Upload Excel" IsCheckable="false" />
+  </Menu>
+  <Menu ID="Branch" Value="Branch" IsCheckable="false"/>
+  <Menu ID="BSO" Value="BSO" IsCheckable="false"/>
+  <Menu ID="Exit" Value="Exit" IsCheckable="false"/>
+</FileMenu>

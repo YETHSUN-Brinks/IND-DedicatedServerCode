@@ -1,0 +1,142 @@
+﻿
+Partial Class management_cit_ClientCode_editClientCode
+    Inherits System.Web.UI.Page
+
+    Private strClientCodes As String = ""
+
+    Protected Sub Page_Load(sender As Object, e As System.EventArgs) Handles Me.Load
+        If Not Page.IsPostBack Then
+            BindBillingCust()
+            txtmodifiedon.Text = DateTime.Now()
+        End If
+    End Sub
+
+    Private Sub ClearScreen()
+        ddlBilltocustomer.SelectedIndex = 0
+        ddlBilltocustomer_SelectedIndexChanged(Nothing, Nothing)
+    End Sub
+
+    Private Sub BindBillingCust()
+        Dim objbillingcust As New BASS.BrinksArya.BusinessLogicLayer.BiilToCust
+        objbillingcust.OrderBy = " Order by billtocustomer"
+        ddlBilltocustomer.DataSource = objbillingcust.GetCitCustomer(True)
+        ddlBilltocustomer.DataBind()
+        objbillingcust.Dispose()
+        ddlCustomer.Items.Insert(0, New ListItem("--Select--", "0"))
+    End Sub
+
+    Private Sub BindCustomer(ByVal billtocustomerid As Integer)
+        Dim objcust As New BASS.BrinksArya.BusinessLogicLayer.BillToCustDt
+        objcust.OrderBy = " Order by ServiceCustomer"
+        objcust.WhereClause = " where billtocustomerid = " & billtocustomerid
+
+        ddlCustomer.DataSource = objcust.GetBillToCustomerDt()
+        ddlCustomer.DataTextField = "ServiceCustomer"
+        ddlCustomer.DataValueField = "servicecustomerid"
+        ddlCustomer.DataBind()
+        'objcust.Dispose()
+
+        If ddlCustomer.Items.Contains(item:=Items("--select--")) = False Then
+            ddlCustomer.Items.Insert(0, New ListItem("--Select--", "0"))
+        End If
+    End Sub
+
+    Private Sub SubmitValues()
+        Dim objClientCode As New ClientCode
+        objClientCode.BillToCustomerID = ddlBilltocustomer.SelectedValue
+        objClientCode.CustomerID = ddlCustomer.SelectedValue
+        objClientCode.AddedBy = Session("userid")
+        If ViewState("strClientCodes") IsNot Nothing Then
+            strClientCodes = ViewState("strClientCodes")
+        End If
+
+        objClientCode.ClientCode = strClientCodes
+
+        If objClientCode.UpdateClientCode() Then
+            lblmessage.Text = "Record successfully saved."
+            lblmessage.ForeColor = Color.Green
+        Else
+            lblmessage.Text = "Problem occured, Please contact administrator."
+            lblmessage.ForeColor = Color.Red
+        End If
+
+        'ClearScreen()
+    End Sub
+
+    Private Sub GetClientCodes()
+        Dim objClientCode As New ClientCode
+        objClientCode.BillToCustomerID = ddlBilltocustomer.SelectedValue
+        objClientCode.CustomerID = ddlCustomer.SelectedValue
+
+        Dim dt As DataTable = objClientCode.GetClientCodes().Tables(0)
+
+        lstcustomerid.DataSource = dt
+        lstcustomerid.DataTextField = "ClientCode"
+        lstcustomerid.DataValueField = "ClientCodeID"
+        lstcustomerid.DataBind()
+
+        For Each dr As DataRow In dt.Rows
+            If strClientCodes.Contains(dr("ClientCode")) = False Then
+                strClientCodes = strClientCodes & "," & dr("ClientCode")
+            End If
+        Next
+
+        ViewState("strClientCodes") = strClientCodes
+
+    End Sub
+
+    Protected Sub ddlBilltocustomer_SelectedIndexChanged(sender As Object, e As System.EventArgs) Handles ddlBilltocustomer.SelectedIndexChanged
+        If ddlBilltocustomer.SelectedIndex > 0 Then
+            BindCustomer(ddlBilltocustomer.SelectedValue)
+        End If
+    End Sub
+
+    Protected Sub btnSubmit_Click(sender As Object, e As System.EventArgs) Handles btnSubmit.Click
+        SubmitValues()
+    End Sub
+
+    Protected Sub btnAddClientCode_Click(sender As Object, e As System.EventArgs) Handles btnAddClientCode.Click
+        If ViewState("strClientCodes") IsNot Nothing Then
+            strClientCodes = ViewState("strClientCodes")
+        End If
+
+        If strClientCodes.Contains(txtClientCode.Text) = False Then
+            strClientCodes = strClientCodes & "," & txtClientCode.Text
+            lstcustomerid.Items.Add(txtClientCode.Text)
+        End If
+
+        ViewState("strClientCodes") = strClientCodes
+
+        txtClientCode.Text = ""
+
+        txtClientCode.Focus()
+    End Sub
+
+    Protected Sub btnRemoveClientCode_Click(sender As Object, e As System.EventArgs) Handles btnRemoveClientCode.Click
+        If ViewState("strClientCodes") IsNot Nothing Then
+            strClientCodes = ViewState("strClientCodes")
+        End If
+
+        If strClientCodes.Contains("," & lstcustomerid.SelectedItem.Text) = True Then
+            strClientCodes = strClientCodes.Replace("," & lstcustomerid.SelectedItem.Text, "")
+        ElseIf strClientCodes.Contains(lstcustomerid.SelectedItem.Text) = True And lstcustomerid.SelectedItem.Text.Length > 0 Then
+            strClientCodes = strClientCodes.Replace(lstcustomerid.SelectedItem.Text, "")
+        End If
+
+        If lstcustomerid.SelectedItem IsNot Nothing Then
+            lstcustomerid.Items.RemoveAt(lstcustomerid.SelectedIndex)
+        End If
+
+        ViewState("strClientCodes") = strClientCodes
+
+        txtClientCode.Focus()
+    End Sub
+
+    Protected Sub btnClose_Click(sender As Object, e As System.EventArgs) Handles btnClose.Click
+        Response.Redirect("~/default.aspx")
+    End Sub
+
+    Protected Sub ddlCustomer_SelectedIndexChanged(sender As Object, e As System.EventArgs) Handles ddlCustomer.SelectedIndexChanged
+        GetClientCodes()
+    End Sub
+End Class

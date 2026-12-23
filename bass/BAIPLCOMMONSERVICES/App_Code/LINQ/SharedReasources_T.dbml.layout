@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 8.5" name="SharedReasources_T">
+  <DataContextMoniker Name="/SharedReasources_TDataContext" />
+  <nestedChildShapes>
+    <classShape Id="abc53923-1b94-4699-a17f-60c1f6844345" absoluteBounds="6.875, 2, 2, 3.5016097005208326">
+      <DataClassMoniker Name="/SharedReasources_TDataContext/V_SharedResource" />
+      <nestedChildShapes>
+        <elementListCompartment Id="bf42e089-0f3e-407d-971d-fa5f6e0507df" absoluteBounds="6.89, 2.46, 1.9700000000000002, 2.941609700520833" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

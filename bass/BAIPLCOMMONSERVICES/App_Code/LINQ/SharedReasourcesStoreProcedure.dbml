@@ -1,0 +1,94 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="ebass" Class="SharedReasourcesStoreProcedureDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=10.195.20.220;Initial Catalog=ebass;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="ebassConnectionString" Provider="System.Data.SqlClient" />
+  <Function Name="dbo.SP_GetSharedResources" Method="SP_GetSharedResources">
+    <Parameter Name="branchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="stateid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_GetSharedResourcesResult">
+      <Column Name="branchid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="branchname" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_GetSharedResourcesAdd_Branchname" Method="SP_GetSharedResourcesAdd_Branchname">
+    <Parameter Name="branchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="statename" Type="System.String" DbType="VarChar(100)" />
+    <ElementType Name="SP_GetSharedResourcesAdd_BranchnameResult">
+      <Column Name="branchid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="timezoneid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="branchcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="branchname" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityname" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="address" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="pincode" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="telephone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="faxno" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="emailid" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="statecode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="zoneid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="zonename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="countryid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="countrycode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="countryname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="timezone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_GetV_SharedResources" Method="SP_GetV_SharedResources">
+    <Parameter Name="WhereClause" Parameter="whereClause" Type="System.String" DbType="VarChar(1000)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_GetUserRightsBranches" Method="SP_GetUserRightsBranches">
+    <Parameter Name="WhereClause" Parameter="whereClause" Type="System.String" DbType="VarChar(1000)" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_GetSharedResourcesAdd" Method="SP_GetSharedResourcesAdd">
+    <Parameter Name="branchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="stateid" Type="System.Int32" DbType="Int" />
+    <ElementType Name="SP_GetSharedResourcesAddResult">
+      <Column Name="branchid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="timezoneid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="branchcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="branchname" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityname" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="address" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="pincode" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="telephone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="faxno" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="emailid" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="statecode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="zoneid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="zonename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="countryid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="countrycode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="countryname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="timezone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </ElementType>
+  </Function>
+  <Function Name="dbo.SP_DeleteSharedResources" Method="SP_DeleteSharedResources">
+    <Parameter Name="branchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="sharedbranchid" Type="System.Int32" DbType="Int" />
+    <Return Type="System.Int32" />
+  </Function>
+  <Function Name="dbo.SP_InsertSharedResources" Method="SP_InsertSharedResources">
+    <Parameter Name="branchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="sharedbranchid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="sharedbranchstateid" Type="System.Int32" DbType="Int" />
+    <Parameter Name="isatmosharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="isgunmansharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="isdriversharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="isloadersharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="issecvehiclesharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="ishirvehiclesharing" Type="System.Boolean" DbType="Bit" />
+    <Parameter Name="ispubvehiclesharing" Type="System.Boolean" DbType="Bit" />
+    <Return Type="System.Int32" />
+  </Function>
+</Database>

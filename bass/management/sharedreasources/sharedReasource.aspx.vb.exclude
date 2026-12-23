@@ -1,0 +1,95 @@
+﻿Imports System.Data
+Imports System.Text
+Imports System.Data.SqlClient
+
+Namespace BASS
+
+    Partial Class sharedReasource
+        Inherits System.Web.UI.Page
+
+        Private ViewFlag As Boolean
+
+
+        Protected Sub Page_Load(ByVal sender As Object, ByVal e As System.EventArgs) Handles Me.Load
+            Dim RetValue As Integer
+            Dim objcommon As New BrinksArya.BusinessLogicLayer.Common
+            Try
+                If Not Page.IsPostBack Then
+                    Me.Title = "Shared Resources"
+                    RetValue = GetPermission("sharedReasource.aspx")
+
+                    If RetValue <= 0 Then
+                        ViewFlag = True
+                    Else
+                        If (RetValue And 1) / 1 Then
+                            CreateSessionInService(Session("UserId"))
+                            Session("IsAddAllowed") = (RetValue And 2) / 2
+                            Session("IsEditAllowed") = (RetValue And 4) / 4
+                            Me.Silverlight1.InitParameters = "Page=sharedReasource.aspx,UserId=" & Session("UserId") & ",GroupId=" & Session("GroupId") & ",IsAddAllowed=" & Session("IsAddAllowed") & ",IsEditAllowed=" & Session("IsEditAllowed")
+                        Else
+
+                            Me.Silverlight1.InitParameters = "Page=sharedReasource.aspx,IsAddAllowed=0" & ",IsEditAllowed=0"
+                            ViewFlag = True
+                        End If
+                    End If
+                End If
+            Catch er As Exception
+                'Call TrapError(er)
+            Finally
+
+                If ViewFlag Then Server.Transfer("../../blankpage.aspx")
+            End Try
+        End Sub
+
+        Public Function GetPermission(ByVal pagename As String) As Integer
+            Dim sqlParams(3) As SqlParameter
+            Dim RetValue As Integer
+            sqlParams(0) = New SqlParameter(("@PageName"), pagename)
+            sqlParams(1) = New SqlParameter(("@groupid"), Session("GroupId"))
+            sqlParams(2) = New SqlParameter("@RetValue", SqlDbType.Int, Nothing, ParameterDirection.ReturnValue, False, Nothing, Nothing, Nothing, DataRowVersion.Default, Nothing)
+            BAIPL.DataAccessLayer.SqlHelper.ExecuteScalar(ConfigurationManager.AppSettings("connectionString"), CommandType.StoredProcedure, "SP_Authorize", sqlParams)
+            RetValue = sqlParams(2).Value
+            Session("IsAddAllowed") = (RetValue And 2) / 2
+            Session("IsEditAllowed") = (RetValue And 4) / 4
+            Session("IsDeleteAllowed") = (RetValue And 8) / 8
+            Session("IsApproveAllowed") = (RetValue And 16) / 16
+            Session("IsRejectAllowed") = (RetValue And 32) / 32
+            Session("IsCopyAllowed") = (RetValue And 64) / 64
+            Session("IsAddAtmAllowed") = (RetValue And 128) / 128
+            Session("IsAddStopAllowed") = (RetValue And 256) / 256
+            Session("IsCompleteAllowed") = (RetValue And 512) / 512
+            Session("IsCloseRouteAllowed") = (RetValue And 1024) / 1024
+            Session("IsBreakDown") = (RetValue And 4096) / 4096
+            Session("IsCancelAtm") = (RetValue And 8192) / 8192
+            Session("IsAssignAtmOffAllowed") = (RetValue And 32768) / 32768
+            Session("IsAtmLockInformationAllowed") = (RetValue And 65536) / 65536
+            Session("IsAtmAccessoriesAllowed") = (RetValue And 131072) / 131072
+            Session("IsTransferTakeoverAllowed") = (RetValue And 262144) / 262144
+            Session("IsAddAdhocATMAllowed") = (RetValue And 524288) / 524288
+            Session("IsFinalizeAllow") = (RetValue And 1048576) / 1048576
+            Session("IsAtmTransfer") = (RetValue And 2097152) / 2097152
+            Session("IsReOpen") = (RetValue And 4194304) / 4194304
+            ''' New Changes Start
+            Session("IsCheckIn") = (RetValue And 536870912) / 536870912
+            Session("IsCheckOut") = (RetValue And 1073741824) / 1073741824
+            ''' New Changes End
+            sqlParams = Nothing
+            Return RetValue
+        End Function
+
+        Protected Sub BtnHome_Click(ByVal sender As Object, ByVal e As System.EventArgs) Handles BtnHome.Click
+            Response.Redirect("~/default.aspx")
+        End Sub
+
+        Public Function CreateSessionInService(ByVal userid As Integer) As String
+            Dim ds As New DataSet
+            Dim branchids As String = BAIPL.DataAccessLayer.SqlHelper.ExecuteScalar(ConfigurationManager.AppSettings("ConnectionString"), CommandType.Text, "select branchids from T_Usermst where userid = " & userid)
+            branchids = " where branchid in (" & branchids & ")"
+            Session("BRANCH_IDS") = branchids
+            Return branchids
+        End Function
+
+    End Class
+
+End Namespace
+

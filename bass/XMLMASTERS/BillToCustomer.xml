@@ -1,0 +1,5959 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Table>
+    <billtocustomerid>1</billtocustomerid>
+    <billtocustomer>NCR - India</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>2</billtocustomerid>
+    <billtocustomer>Euronet</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>3</billtocustomerid>
+    <billtocustomer>ICICI Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>4</billtocustomerid>
+    <billtocustomer>HDFC Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>5</billtocustomerid>
+    <billtocustomer>Bank Of Maharashtra</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>7</billtocustomerid>
+    <billtocustomer>Axis Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>8</billtocustomerid>
+    <billtocustomer>FIS (Efunds)</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>9</billtocustomerid>
+    <billtocustomer>Kotak Mahindra Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>10</billtocustomerid>
+    <billtocustomer>Karur Vyasa Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>11</billtocustomerid>
+    <billtocustomer>HSBC Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>12</billtocustomerid>
+    <billtocustomer>Oriental Bank Of Commerce</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>13</billtocustomerid>
+    <billtocustomer>Induslnd bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>14</billtocustomerid>
+    <billtocustomer>BRINKS INDIA (P) LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>15</billtocustomerid>
+    <billtocustomer>PEPSI FOODS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>16</billtocustomerid>
+    <billtocustomer>CITIBANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>17</billtocustomerid>
+    <billtocustomer>VEERSHAIVA CO-OP BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>18</billtocustomerid>
+    <billtocustomer>DEI Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>20</billtocustomerid>
+    <billtocustomer>SARASWAT BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>21</billtocustomerid>
+    <billtocustomer>Naval Dockyard</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>22</billtocustomerid>
+    <billtocustomer>Centurian BOP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>23</billtocustomerid>
+    <billtocustomer>YES BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>24</billtocustomerid>
+    <billtocustomer>Kalyan Janta Sahakari Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>25</billtocustomerid>
+    <billtocustomer>KRUNG THAI BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>26</billtocustomerid>
+    <billtocustomer>RBI OFFICER CO OP CREDIT SOCIETY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>27</billtocustomerid>
+    <billtocustomer>DIEBOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>28</billtocustomerid>
+    <billtocustomer>CANBANK COMPUTER SERVICES PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>29</billtocustomerid>
+    <billtocustomer>RELIANCE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>30</billtocustomerid>
+    <billtocustomer>DCB</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>31</billtocustomerid>
+    <billtocustomer>SCH DUNCAN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>32</billtocustomerid>
+    <billtocustomer>S.T.C. COCHIN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>33</billtocustomerid>
+    <billtocustomer>SBI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>34</billtocustomerid>
+    <billtocustomer>MANN FILLING STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>35</billtocustomerid>
+    <billtocustomer>MMTC SALEM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>36</billtocustomerid>
+    <billtocustomer>Renganathasamy Temple</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>37</billtocustomerid>
+    <billtocustomer>CORPORATION BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>38</billtocustomerid>
+    <billtocustomer>PUNJAB NATIONAL BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>39</billtocustomerid>
+    <billtocustomer>ABN AMRO BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>40</billtocustomerid>
+    <billtocustomer>Lumbini Beverages</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>41</billtocustomerid>
+    <billtocustomer>CIMB-SING</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>42</billtocustomerid>
+    <billtocustomer>test</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>43</billtocustomerid>
+    <billtocustomer>STC LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>44</billtocustomerid>
+    <billtocustomer>ADANI ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>45</billtocustomerid>
+    <billtocustomer>MMTC LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>46</billtocustomerid>
+    <billtocustomer>HHEC LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>47</billtocustomerid>
+    <billtocustomer>NCDEX AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>48</billtocustomerid>
+    <billtocustomer>ZAVERI &amp; CO.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>49</billtocustomerid>
+    <billtocustomer>HARI DHARSHAN JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>50</billtocustomerid>
+    <billtocustomer>EDELWEISS COMMODITIES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>51</billtocustomerid>
+    <billtocustomer>PEC LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>52</billtocustomerid>
+    <billtocustomer>NSEL AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>53</billtocustomerid>
+    <billtocustomer>BANK OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>54</billtocustomerid>
+    <billtocustomer>UNITED BANK OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>55</billtocustomerid>
+    <billtocustomer>ALLAHABAD BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>56</billtocustomerid>
+    <billtocustomer>The Bank of Nova Scotia</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>57</billtocustomerid>
+    <billtocustomer>Indian Overseas Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>58</billtocustomerid>
+    <billtocustomer>National Spot Exchange Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>59</billtocustomerid>
+    <billtocustomer>East India Commodities</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>60</billtocustomerid>
+    <billtocustomer>UNION BANK OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>61</billtocustomerid>
+    <billtocustomer>DUA MOTORS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>62</billtocustomerid>
+    <billtocustomer>SK&amp;SF RAHEMAN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>63</billtocustomerid>
+    <billtocustomer>RAJDHANI SERVICE STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>64</billtocustomerid>
+    <billtocustomer>KD &amp; SONS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>65</billtocustomerid>
+    <billtocustomer>JOY AUTO CENTER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>66</billtocustomerid>
+    <billtocustomer>CHINTAMANISWAR FILLING STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>67</billtocustomerid>
+    <billtocustomer>EPARI SADASHIVA &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>68</billtocustomerid>
+    <billtocustomer>BHARATI AIRTEL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>69</billtocustomerid>
+    <billtocustomer>M S WINES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>70</billtocustomerid>
+    <billtocustomer>BANK OF AMERICA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>71</billtocustomerid>
+    <billtocustomer>NKGSB</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>72</billtocustomerid>
+    <billtocustomer>WORLD WINDOWS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>73</billtocustomerid>
+    <billtocustomer>Karnataka Bank </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>74</billtocustomerid>
+    <billtocustomer>BARCLAYS BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>75</billtocustomerid>
+    <billtocustomer>DBS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>76</billtocustomerid>
+    <billtocustomer>Bank of Baroda</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>77</billtocustomerid>
+    <billtocustomer>RBI STAFF CO OP CREDIT SOCIETY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>78</billtocustomerid>
+    <billtocustomer>FSS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>79</billtocustomerid>
+    <billtocustomer>The Hardcastle Restaurants Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>80</billtocustomerid>
+    <billtocustomer>ADITYA BIRLA RETAIL LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>81</billtocustomerid>
+    <billtocustomer>HPCL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>82</billtocustomerid>
+    <billtocustomer>HPCD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>83</billtocustomerid>
+    <billtocustomer>M D Overseas</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>84</billtocustomerid>
+    <billtocustomer>CAN BANK COMPUTER SERVICE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>85</billtocustomerid>
+    <billtocustomer>Abhinandan Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>86</billtocustomerid>
+    <billtocustomer>Nakoda India Refinery Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>87</billtocustomerid>
+    <billtocustomer>Navrathna Jewellers Pvt Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>88</billtocustomerid>
+    <billtocustomer>VKC FOREX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>89</billtocustomerid>
+    <billtocustomer>WALL STREET FINANCE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>90</billtocustomerid>
+    <billtocustomer>MICRO INTERNATIONALS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>91</billtocustomerid>
+    <billtocustomer>SURAJ DIAMONDS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>92</billtocustomerid>
+    <billtocustomer>MCT CARDS &amp; TECHNOLOGY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>93</billtocustomerid>
+    <billtocustomer>WEIZMANN FOREX LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>94</billtocustomerid>
+    <billtocustomer>TITAN INDUSTRIES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>95</billtocustomerid>
+    <billtocustomer>GANJAM NAGAPPA &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>96</billtocustomerid>
+    <billtocustomer>GRT JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>97</billtocustomerid>
+    <billtocustomer>PRINCE JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>98</billtocustomerid>
+    <billtocustomer>KHAZANA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>99</billtocustomerid>
+    <billtocustomer>CHANDA PARAMESHWAR ANJAIAH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>100</billtocustomerid>
+    <billtocustomer>VONAMALA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>101</billtocustomerid>
+    <billtocustomer>DINESH GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>102</billtocustomerid>
+    <billtocustomer>RIDHI SIDHI BULLIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>103</billtocustomerid>
+    <billtocustomer>SRI KRISHNA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>104</billtocustomerid>
+    <billtocustomer>JOY ALLUKAS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>105</billtocustomerid>
+    <billtocustomer>SRI ASHOKA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>106</billtocustomerid>
+    <billtocustomer>MBS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>107</billtocustomerid>
+    <billtocustomer>MEENA JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>108</billtocustomerid>
+    <billtocustomer>MANOKAMNA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>109</billtocustomerid>
+    <billtocustomer>SURESH JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>110</billtocustomerid>
+    <billtocustomer>LAKSHMI JEWELLERIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>111</billtocustomerid>
+    <billtocustomer>KEWAL BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>112</billtocustomerid>
+    <billtocustomer>KEERTHI LAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>113</billtocustomerid>
+    <billtocustomer>JMG AUTOMOBILES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>114</billtocustomerid>
+    <billtocustomer>BHIMA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>115</billtocustomerid>
+    <billtocustomer>PRIYANKA BULLIONS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>116</billtocustomerid>
+    <billtocustomer>WORLD WIDE DIAMONDS MFG </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>117</billtocustomerid>
+    <billtocustomer>S.M.CONSULTANT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>118</billtocustomerid>
+    <billtocustomer>Swadhar Finserve Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>119</billtocustomerid>
+    <billtocustomer>IDBI BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>120</billtocustomerid>
+    <billtocustomer>AGS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>121</billtocustomerid>
+    <billtocustomer>M/S MUNNALAL KADEL &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>122</billtocustomerid>
+    <billtocustomer>JINDAL DYECHEM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>123</billtocustomerid>
+    <billtocustomer>MINERAL &amp; METAL TRADING CORP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>124</billtocustomerid>
+    <billtocustomer>SUMATHI CHAND GAUTI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>125</billtocustomerid>
+    <billtocustomer>RLG RETAILS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>126</billtocustomerid>
+    <billtocustomer>PANNA HANDICRAFTS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>127</billtocustomerid>
+    <billtocustomer>MOSERBEAR INDIA LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>128</billtocustomerid>
+    <billtocustomer>BALAJI EXPORTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>129</billtocustomerid>
+    <billtocustomer>P C JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>130</billtocustomerid>
+    <billtocustomer>KANAK EXPORTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>131</billtocustomerid>
+    <billtocustomer>BALMER LOWREI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>132</billtocustomerid>
+    <billtocustomer>MITSUI KINZOKU</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>134</billtocustomerid>
+    <billtocustomer>ARORA MATTHEY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>135</billtocustomerid>
+    <billtocustomer>AYUSH HOSPITAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>136</billtocustomerid>
+    <billtocustomer>MANU BAHI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>137</billtocustomerid>
+    <billtocustomer>THOMAS COOK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>138</billtocustomerid>
+    <billtocustomer>COLORLINE CLOTHING PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>139</billtocustomerid>
+    <billtocustomer>KBC BONDAD WIREHOUSE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>140</billtocustomerid>
+    <billtocustomer>QUANT COMMODITIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>141</billtocustomerid>
+    <billtocustomer>MS THANGAMALIGAI PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>142</billtocustomerid>
+    <billtocustomer>THANGA MAYIL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>143</billtocustomerid>
+    <billtocustomer>RMPDA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>144</billtocustomerid>
+    <billtocustomer>RMPDJPL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>145</billtocustomerid>
+    <billtocustomer>Prizm Payments Services Pvt LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>146</billtocustomerid>
+    <billtocustomer>Kalyan Jewels</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>147</billtocustomerid>
+    <billtocustomer>TAJ HOTEL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>148</billtocustomerid>
+    <billtocustomer>PANNA LAL MEHESH CHANDRA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>149</billtocustomerid>
+    <billtocustomer>JP MORGAN CHASE BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>150</billtocustomerid>
+    <billtocustomer>Zenith International</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>151</billtocustomerid>
+    <billtocustomer>Lichen Metals</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>152</billtocustomerid>
+    <billtocustomer>Shree Ganesh Jewellery House</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>153</billtocustomerid>
+    <billtocustomer>Mizan &amp; Company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>154</billtocustomerid>
+    <billtocustomer>Jewel India</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>155</billtocustomerid>
+    <billtocustomer>Federal Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>156</billtocustomerid>
+    <billtocustomer>Tata Communications Payment Solutions Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>157</billtocustomerid>
+    <billtocustomer>DHANALAKSHMI BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>158</billtocustomerid>
+    <billtocustomer>FRR Forex </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>159</billtocustomerid>
+    <billtocustomer>POTHYS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>160</billtocustomerid>
+    <billtocustomer>JANLAXMI BANK </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>161</billtocustomerid>
+    <billtocustomer>FIRE STAR INTERNATIONAL PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>162</billtocustomerid>
+    <billtocustomer>RADHA MOHAN PURSHOTTAM DASS AGARWAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>163</billtocustomerid>
+    <billtocustomer>Prestige Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>164</billtocustomerid>
+    <billtocustomer>GIA INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>165</billtocustomerid>
+    <billtocustomer>SURANA CORPORATION LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>166</billtocustomerid>
+    <billtocustomer>SUREPURE METALS &amp; CHEMICALS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>167</billtocustomerid>
+    <billtocustomer>PUNJAB &amp; MAHARASTRA CO-OPERATIVE BANK LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>168</billtocustomerid>
+    <billtocustomer>SHREE SURYA REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>169</billtocustomerid>
+    <billtocustomer>kunjikannan jeweller house kerala</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>170</billtocustomerid>
+    <billtocustomer>Amrapali industries ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>171</billtocustomerid>
+    <billtocustomer>NAVARATAN JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>172</billtocustomerid>
+    <billtocustomer>TBZ</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>173</billtocustomerid>
+    <billtocustomer>Gia Domestic shipment </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>174</billtocustomerid>
+    <billtocustomer>NCR - MOF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>175</billtocustomerid>
+    <billtocustomer>TRIBHOVANDAS BHIMJI ZAVERI LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>176</billtocustomerid>
+    <billtocustomer>Patel Retail Private Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>177</billtocustomerid>
+    <billtocustomer>GODREJ BOYCE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>178</billtocustomerid>
+    <billtocustomer>Auto Grit </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>179</billtocustomerid>
+    <billtocustomer>Auto Rest </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>180</billtocustomerid>
+    <billtocustomer>Auto Yard</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>181</billtocustomerid>
+    <billtocustomer>MHAISKAR INFRASTRUCTURE PVT LTD. </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>182</billtocustomerid>
+    <billtocustomer>IRB SURAT DAHISAR TOLLWAY PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>183</billtocustomerid>
+    <billtocustomer>Ideal Road Builders                               </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>184</billtocustomerid>
+    <billtocustomer>RBL BANK Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>185</billtocustomerid>
+    <billtocustomer>The Shamrao Vithal Co-operative Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>187</billtocustomerid>
+    <billtocustomer>RIDDISIDDHI BULLIONS LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>188</billtocustomerid>
+    <billtocustomer>MANGALAM VENTURES RETAIL LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>190</billtocustomerid>
+    <billtocustomer>RAKSHA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>191</billtocustomerid>
+    <billtocustomer>ROBINSON CARGO LOGISTIC PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>192</billtocustomerid>
+    <billtocustomer>SUMATI CHAND GAUIT JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>193</billtocustomerid>
+    <billtocustomer>SOUTH INDIAN BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>195</billtocustomerid>
+    <billtocustomer>PENTA GOLD PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>196</billtocustomerid>
+    <billtocustomer>NARRONDASS MANORDASS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>197</billtocustomerid>
+    <billtocustomer>ASMI JEWELLERY INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>198</billtocustomerid>
+    <billtocustomer>PALAK JEWELLERS (P) LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>199</billtocustomerid>
+    <billtocustomer>KAMA SCHACHTER JEWELRY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>200</billtocustomerid>
+    <billtocustomer>M/s Sumeet Gems &amp; Jewellers Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>201</billtocustomerid>
+    <billtocustomer>BAPAHANA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>202</billtocustomerid>
+    <billtocustomer>RELIANCE GEMS &amp; JEWELS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>203</billtocustomerid>
+    <billtocustomer>PUSHPAK BULLIONS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>204</billtocustomerid>
+    <billtocustomer>UTSSAV CZ GOLD JEWELS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>205</billtocustomerid>
+    <billtocustomer>FINKURVE BULLIONS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>206</billtocustomerid>
+    <billtocustomer>GITANJALI GEMS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>207</billtocustomerid>
+    <billtocustomer>EDELWEISS COMMODITIES SERVICES LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>208</billtocustomerid>
+    <billtocustomer>LIQUIDZ INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>209</billtocustomerid>
+    <billtocustomer>JUPITER HOSPITAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>210</billtocustomerid>
+    <billtocustomer>NAVAL DOCARD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>211</billtocustomerid>
+    <billtocustomer>SAHAR CARGO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>212</billtocustomerid>
+    <billtocustomer>Scotia Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>213</billtocustomerid>
+    <billtocustomer>JET CARGO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>214</billtocustomerid>
+    <billtocustomer>JET AIRWAYS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>215</billtocustomerid>
+    <billtocustomer>APCO AUTOMOBILES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>216</billtocustomerid>
+    <billtocustomer>M-TECH INNOVATIONS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>217</billtocustomerid>
+    <billtocustomer>BRINKS ARYA AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>218</billtocustomerid>
+    <billtocustomer>FEDBANK FINANCIAL SERVICES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>219</billtocustomerid>
+    <billtocustomer>HINDUSTAN PLATINUM PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>220</billtocustomerid>
+    <billtocustomer>RELIANCE FRESH LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>221</billtocustomerid>
+    <billtocustomer>AIR CARGO AMD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>222</billtocustomerid>
+    <billtocustomer>G4S CASH SERVICES ( INDIA) PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>223</billtocustomerid>
+    <billtocustomer>PARKER MULTI COMMODITES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>224</billtocustomerid>
+    <billtocustomer>BRINKS BKC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>225</billtocustomerid>
+    <billtocustomer>LEMUIR SECURE  LOGISTICS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>226</billtocustomerid>
+    <billtocustomer>RADHA MOHAN PURSHOTTAM DAS JEWELS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>227</billtocustomerid>
+    <billtocustomer>RELIANCE JEWELS LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>228</billtocustomerid>
+    <billtocustomer>Bank of Nova Scotia</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>229</billtocustomerid>
+    <billtocustomer>KGK Entice</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>230</billtocustomerid>
+    <billtocustomer>WORLD GOLD COUNCIL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>231</billtocustomerid>
+    <billtocustomer>KHANDWALA ENT PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>232</billtocustomerid>
+    <billtocustomer>JOHNSON MATTHEY CHEM INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>233</billtocustomerid>
+    <billtocustomer>ICD KHODIYAR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>234</billtocustomerid>
+    <billtocustomer>POOJA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>235</billtocustomerid>
+    <billtocustomer>LAXMI DIA JEWEL PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>236</billtocustomerid>
+    <billtocustomer>H.V.JEWELS PVT.LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>237</billtocustomerid>
+    <billtocustomer>DESIGNER STUDIO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>238</billtocustomerid>
+    <billtocustomer>NAKODA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>239</billtocustomerid>
+    <billtocustomer>TITAN INDUSTIRES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>240</billtocustomerid>
+    <billtocustomer>S.VINODKUMAR DIAMONDS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>241</billtocustomerid>
+    <billtocustomer>GOLECHA'S JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>242</billtocustomerid>
+    <billtocustomer>FIRESTAR DIAMOND INTL PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>243</billtocustomerid>
+    <billtocustomer>KAMLA RETAIL LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>244</billtocustomerid>
+    <billtocustomer>TIME KEEPERS THE WATCH BOUTIQUE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>245</billtocustomerid>
+    <billtocustomer>THE RATNAKAR Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>246</billtocustomerid>
+    <billtocustomer>Cosmos bank </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>247</billtocustomerid>
+    <billtocustomer>FEDRAL BANK LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>248</billtocustomerid>
+    <billtocustomer>YOUBE JEWELLERY LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>249</billtocustomerid>
+    <billtocustomer>S.K.S Micro Finance </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>250</billtocustomerid>
+    <billtocustomer>OOFICINE PANERAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>251</billtocustomerid>
+    <billtocustomer>THE ROSE INTERNATIONAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>252</billtocustomerid>
+    <billtocustomer>INDIGO CARGO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>253</billtocustomerid>
+    <billtocustomer>Cancorde Motors </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>254</billtocustomerid>
+    <billtocustomer>M/S G.K.B Lens</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>255</billtocustomerid>
+    <billtocustomer>INAAYA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>256</billtocustomerid>
+    <billtocustomer>NISHAR EXPORTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>257</billtocustomerid>
+    <billtocustomer>M/S GEHNA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>258</billtocustomerid>
+    <billtocustomer>DILIP BHATIA STUDIO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>259</billtocustomerid>
+    <billtocustomer>BOMBAY MERCANTILE CO-OP BANK LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>260</billtocustomerid>
+    <billtocustomer>VALLABHJI MALSHI &amp; CO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>261</billtocustomerid>
+    <billtocustomer>POOJA VINAY CHABERIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>262</billtocustomerid>
+    <billtocustomer>BBH AD AGENCY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>263</billtocustomerid>
+    <billtocustomer>ENSEMBLE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>265</billtocustomerid>
+    <billtocustomer>MMTC PAMP INDIA PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>267</billtocustomerid>
+    <billtocustomer>JOHNSON WATCH CO.PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>268</billtocustomerid>
+    <billtocustomer>JOHNSON WATCH CONNAUGHT PLACE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>269</billtocustomerid>
+    <billtocustomer>HAZOORILAL &amp; SONS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>270</billtocustomerid>
+    <billtocustomer>KARATS &amp; CARATS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>271</billtocustomerid>
+    <billtocustomer>KAPOOR WATCH CO.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>272</billtocustomerid>
+    <billtocustomer>RLG RETAILS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>273</billtocustomerid>
+    <billtocustomer>LOUIS VUITTON INDIA RETAILS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>274</billtocustomerid>
+    <billtocustomer>DIA PRECIOUS METALS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>275</billtocustomerid>
+    <billtocustomer>THOMAS COOK INDIA LTD. - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>276</billtocustomerid>
+    <billtocustomer>HVK JEWELS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>277</billtocustomerid>
+    <billtocustomer>HVK JEWELS PVT.LTD. - AGRA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>278</billtocustomerid>
+    <billtocustomer>GIA INDIA - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>279</billtocustomerid>
+    <billtocustomer>INNAYA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>280</billtocustomerid>
+    <billtocustomer>LAXMI DIA JEWELS PVT.LTD. - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>281</billtocustomerid>
+    <billtocustomer>HOTEL ASHOKA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>282</billtocustomerid>
+    <billtocustomer>HOTEL SAMRAT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>283</billtocustomerid>
+    <billtocustomer>HOTEL THE GRAND</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>284</billtocustomerid>
+    <billtocustomer>HOTEL THE OBEROI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>285</billtocustomerid>
+    <billtocustomer>HOTEL THE TAJ</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>286</billtocustomerid>
+    <billtocustomer>HOTEL THE TAK VIVANTA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>287</billtocustomerid>
+    <billtocustomer>R C JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>288</billtocustomerid>
+    <billtocustomer>CORPORATION BANK DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>289</billtocustomerid>
+    <billtocustomer>INDIAN OVERSEAS BANK - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>290</billtocustomerid>
+    <billtocustomer>KUNDAN RICE MILLS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>291</billtocustomerid>
+    <billtocustomer>EXCALIBUR INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>292</billtocustomerid>
+    <billtocustomer>BE GOLD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>293</billtocustomerid>
+    <billtocustomer>SAHDEV JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>294</billtocustomerid>
+    <billtocustomer>MET TRADE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>295</billtocustomerid>
+    <billtocustomer>M D OVERSEAS LIMITED - NOIDA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>296</billtocustomerid>
+    <billtocustomer>BALAJI EXPORT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>297</billtocustomerid>
+    <billtocustomer>KISHANLAL JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>298</billtocustomerid>
+    <billtocustomer>SRS JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>299</billtocustomerid>
+    <billtocustomer>OBERTHUR TECHNOLOGIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>300</billtocustomerid>
+    <billtocustomer>MITSUI KINZOKU COMPONENTS INDIA PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>301</billtocustomerid>
+    <billtocustomer>ECOCAT INDIA PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>302</billtocustomerid>
+    <billtocustomer>BOMBAY MERCANTILE CO-OPERATIVE BANK - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>303</billtocustomerid>
+    <billtocustomer>COLORPLAST SYSTEMS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>304</billtocustomerid>
+    <billtocustomer>MEHTA EMPORIUM JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>305</billtocustomerid>
+    <billtocustomer>TIME AVENUE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>306</billtocustomerid>
+    <billtocustomer>ETHOS LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>307</billtocustomerid>
+    <billtocustomer>DIA PRECIOUS JEWELLERY PVT LTD - MUMBAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>308</billtocustomerid>
+    <billtocustomer>STATE BANK OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>309</billtocustomerid>
+    <billtocustomer>INDIGO JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>310</billtocustomerid>
+    <billtocustomer>ANMOL JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>311</billtocustomerid>
+    <billtocustomer>PERFECT JEWELS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>312</billtocustomerid>
+    <billtocustomer>MEHTA BROTHERS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>313</billtocustomerid>
+    <billtocustomer>M.D.OVERSEAS LTD - AMD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>314</billtocustomerid>
+    <billtocustomer>AIRPORT UDAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>315</billtocustomerid>
+    <billtocustomer>TRIBHOVANDAS BHIMJI ZAVERI - UDAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>316</billtocustomerid>
+    <billtocustomer>RSBL-MUMBAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>317</billtocustomerid>
+    <billtocustomer>RSBL GRAND HYATT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>318</billtocustomerid>
+    <billtocustomer>NEETA LULLA STORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>319</billtocustomerid>
+    <billtocustomer>LOUIS VUITTON - MUMBAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>320</billtocustomerid>
+    <billtocustomer>RONAK GEMS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>321</billtocustomerid>
+    <billtocustomer>RSBL-BORIVALI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>322</billtocustomerid>
+    <billtocustomer>BRINKS SEWREE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>323</billtocustomerid>
+    <billtocustomer>BRINKS - INDORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>324</billtocustomerid>
+    <billtocustomer>FIRESTAR DIAMOND - AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>325</billtocustomerid>
+    <billtocustomer>NEHA LULLA JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>326</billtocustomerid>
+    <billtocustomer>LUXURY TIME</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>327</billtocustomerid>
+    <billtocustomer>HINDUSTAN LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>328</billtocustomerid>
+    <billtocustomer>BRINKS - PUNE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>329</billtocustomerid>
+    <billtocustomer>NARRONDAS MANORDAS PRECIOUS METAL REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>330</billtocustomerid>
+    <billtocustomer>WAMAN HARI PETHE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>331</billtocustomerid>
+    <billtocustomer>INFINIUM PRECIOUS RESOURCES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>332</billtocustomerid>
+    <billtocustomer>NATIONAL REFINERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>333</billtocustomerid>
+    <billtocustomer>MACQUARIE FINANCE(INDIA) PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>334</billtocustomerid>
+    <billtocustomer>JAGANI TRADING</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>335</billtocustomerid>
+    <billtocustomer>ADM ORNAMENTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>336</billtocustomerid>
+    <billtocustomer>A ATUL KUMAR &amp; CO </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>337</billtocustomerid>
+    <billtocustomer>KRUPA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>338</billtocustomerid>
+    <billtocustomer>TBZ - AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>339</billtocustomerid>
+    <billtocustomer>LIFESTYLE TRADELINK INDIA PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>340</billtocustomerid>
+    <billtocustomer>ZEE ENTERTAINMENT - WORLI A/C SHIRPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>341</billtocustomerid>
+    <billtocustomer>INDIAN OVERSEAS BANK - SANTACRUZ</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>342</billtocustomerid>
+    <billtocustomer>MODERN IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>343</billtocustomerid>
+    <billtocustomer>PREMJI VALJI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>344</billtocustomerid>
+    <billtocustomer>MANUBHAI GEMS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>345</billtocustomerid>
+    <billtocustomer>UNI-DESIGN JEWELLERY (INDIA) PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>346</billtocustomerid>
+    <billtocustomer>AVYAAN ORNAMENTS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>347</billtocustomerid>
+    <billtocustomer>NIBR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>348</billtocustomerid>
+    <billtocustomer>EVANS CHEM INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>349</billtocustomerid>
+    <billtocustomer>DAR JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>350</billtocustomerid>
+    <billtocustomer>RS GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>351</billtocustomerid>
+    <billtocustomer>EMERALD JEWEL INDUSTRY INDIA LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>352</billtocustomerid>
+    <billtocustomer>RSBL-COIMBATORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>353</billtocustomerid>
+    <billtocustomer>SHIV SAHAI &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>354</billtocustomerid>
+    <billtocustomer>MUTHOOT PRECIOUS METALS CORPORATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>355</billtocustomerid>
+    <billtocustomer>GAJAANANDA JEWELLERY MAART PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>356</billtocustomerid>
+    <billtocustomer>JOY ALUKKAS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>357</billtocustomerid>
+    <billtocustomer>NAVARATINA MALIGAI PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>358</billtocustomerid>
+    <billtocustomer>KRITILAL KALIDAS JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>359</billtocustomerid>
+    <billtocustomer>KTM JEWELLERY LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>360</billtocustomerid>
+    <billtocustomer>TCS TEXTILES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>361</billtocustomerid>
+    <billtocustomer>GOLD &amp; SILVER TRADING CO INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>362</billtocustomerid>
+    <billtocustomer>KALYAN JEWELLERS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>363</billtocustomerid>
+    <billtocustomer>ANS GUPTA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>364</billtocustomerid>
+    <billtocustomer>ALAGAR JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>365</billtocustomerid>
+    <billtocustomer>SRI KUMARAN THANGA MALIGAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>366</billtocustomerid>
+    <billtocustomer>MULCHAND R SHAH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>367</billtocustomerid>
+    <billtocustomer>ADITYA BIRLA MONEY LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>368</billtocustomerid>
+    <billtocustomer>ANITA DONGRE STUDIO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>369</billtocustomerid>
+    <billtocustomer>INDIAN OVERSEAS BANK - MANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>370</billtocustomerid>
+    <billtocustomer>LOUIS VUITTON INDIA RETAIL INDIA PVT LTD - BANGALO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>371</billtocustomerid>
+    <billtocustomer>ZIMSON WATCHES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>372</billtocustomerid>
+    <billtocustomer>AURA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>373</billtocustomerid>
+    <billtocustomer>MAHALAXMI BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>374</billtocustomerid>
+    <billtocustomer>FED BANK FINANCIAL SERVICES LTD - BANGALORE	</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>375</billtocustomerid>
+    <billtocustomer>BONITAS JEWEL PVT LTD - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>376</billtocustomerid>
+    <billtocustomer>ABARAN TIMELESS JEWELLERY PVT LTD - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>377</billtocustomerid>
+    <billtocustomer>NIKHAR JEWELS PVT LTD - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>378</billtocustomerid>
+    <billtocustomer>NEELKANTH JEWELLERS - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>379</billtocustomerid>
+    <billtocustomer>MEHTA BULLION JEWELLERS - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>380</billtocustomerid>
+    <billtocustomer>MAHAVEER BULLIONS - BANGALORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>381</billtocustomerid>
+    <billtocustomer>FIRST RAND BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>382</billtocustomerid>
+    <billtocustomer>ROYAL REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>383</billtocustomerid>
+    <billtocustomer>MUTHOOT FINCORP LTD - MADURAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>384</billtocustomerid>
+    <billtocustomer>MABAR GOLD - MADURAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>385</billtocustomerid>
+    <billtocustomer>Rapid Metro</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>386</billtocustomerid>
+    <billtocustomer>RAJESH RAMESH ANGADIYA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>387</billtocustomerid>
+    <billtocustomer>PARAMOUNT SERVICES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>388</billtocustomerid>
+    <billtocustomer>PRIORITY </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>389</billtocustomerid>
+    <billtocustomer>S. CHAINS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>390</billtocustomerid>
+    <billtocustomer>S.CHAINS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>391</billtocustomerid>
+    <billtocustomer>RICHEMONT INDIA PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>392</billtocustomerid>
+    <billtocustomer>CENTRAL BANK OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>393</billtocustomerid>
+    <billtocustomer>MMTC LTD - SITAPURA - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>394</billtocustomerid>
+    <billtocustomer>GYAN TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>395</billtocustomerid>
+    <billtocustomer>RAIA JEWELS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>396</billtocustomerid>
+    <billtocustomer>ARYA GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>397</billtocustomerid>
+    <billtocustomer>GEHNA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>398</billtocustomerid>
+    <billtocustomer>AU FINJA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>399</billtocustomerid>
+    <billtocustomer>SHREEJI TRADING COMPANY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>400</billtocustomerid>
+    <billtocustomer>JALAN JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>401</billtocustomerid>
+    <billtocustomer>REGALIA JEWELLERY HOUSE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>402</billtocustomerid>
+    <billtocustomer>JURASSIC FINANCE &amp; CONSULTANTS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>403</billtocustomerid>
+    <billtocustomer>GEMS MART JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>404</billtocustomerid>
+    <billtocustomer>RSBL-DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>405</billtocustomerid>
+    <billtocustomer>RADHA MOHAN PURSHOTTAMDAS JEWELS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>406</billtocustomerid>
+    <billtocustomer>KUNDAN RICE MILLS LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>407</billtocustomerid>
+    <billtocustomer>KUNDAN CARE PRODUCTS LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>408</billtocustomerid>
+    <billtocustomer>RAVI BULLION &amp; JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>409</billtocustomerid>
+    <billtocustomer>PANNALAL MAHESH CHANDRA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>410</billtocustomerid>
+    <billtocustomer>SMC COMTRADE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>411</billtocustomerid>
+    <billtocustomer>KIRAN JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>412</billtocustomerid>
+    <billtocustomer>SHREE SHYAM JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>413</billtocustomerid>
+    <billtocustomer>PURSHOTTAM BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>414</billtocustomerid>
+    <billtocustomer>BHARAT BULLION BOURSE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>415</billtocustomerid>
+    <billtocustomer>M D OVERSEAS LIMITED - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>416</billtocustomerid>
+    <billtocustomer>S K IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>417</billtocustomerid>
+    <billtocustomer>SRI GURU JEWELS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>418</billtocustomerid>
+    <billtocustomer>KUNDAN CARE PRODUCTS LTD. - HARYANA/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>419</billtocustomerid>
+    <billtocustomer>LAWAT JEWELLERS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>420</billtocustomerid>
+    <billtocustomer>C DAMANI &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>421</billtocustomerid>
+    <billtocustomer>M D OVERSEAS LIMITED - KINARI/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>422</billtocustomerid>
+    <billtocustomer>S B ORNAMENTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>423</billtocustomerid>
+    <billtocustomer>O P CHAIN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>424</billtocustomerid>
+    <billtocustomer>PANNALAL MAHESH CHANDRA JEWELLERS - AGRA/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>425</billtocustomerid>
+    <billtocustomer>KUNDAN RICE MILLS LTD. - KINARI/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>426</billtocustomerid>
+    <billtocustomer>SHIVAM TRADERS - KINARI/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>427</billtocustomerid>
+    <billtocustomer>PADAMDEEP ANALYTICAL LAB. PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>428</billtocustomerid>
+    <billtocustomer>GYAN TRADERS - KINARI/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>429</billtocustomerid>
+    <billtocustomer>PRASHANT SILVER HANDICARFTS - KINARI/DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>430</billtocustomerid>
+    <billtocustomer>SRS LIMITED - DELHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>431</billtocustomerid>
+    <billtocustomer>RAM ABHOSHAN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>432</billtocustomerid>
+    <billtocustomer>KUNDAN CARE PRODUCTS LTD. - HARIDWAR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>433</billtocustomerid>
+    <billtocustomer>ZAVERI &amp; CO. - RUDRAPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>434</billtocustomerid>
+    <billtocustomer>G/S - WEST</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>435</billtocustomerid>
+    <billtocustomer>G/S - EAST</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>436</billtocustomerid>
+    <billtocustomer>G/S - NORTH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>437</billtocustomerid>
+    <billtocustomer>G/S - SOUTH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>438</billtocustomerid>
+    <billtocustomer>G/S - CENTRAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>439</billtocustomerid>
+    <billtocustomer>M/s Maa Anand Mai Service Station </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>440</billtocustomerid>
+    <billtocustomer>Globe Service Station </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>441</billtocustomerid>
+    <billtocustomer>WGC - WORLI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>442</billtocustomerid>
+    <billtocustomer>SHANTI GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>443</billtocustomerid>
+    <billtocustomer>ROYAL REFINERY - TURBHE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>444</billtocustomerid>
+    <billtocustomer>Ace Sea Foods</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>445</billtocustomerid>
+    <billtocustomer>ING VYSYA BANK - MAHIM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>446</billtocustomerid>
+    <billtocustomer>ROYAL CHAINS - SEWRI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>447</billtocustomerid>
+    <billtocustomer>DIAMOND INDIA LTD - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>448</billtocustomerid>
+    <billtocustomer>H F METAL ART</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>449</billtocustomerid>
+    <billtocustomer>TOSHIBA INDIA PVT LTD - GURGAON/JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>450</billtocustomerid>
+    <billtocustomer>JAIPUR AIRPORT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>451</billtocustomerid>
+    <billtocustomer>P.C.Chandra Jewellwer</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>452</billtocustomerid>
+    <billtocustomer>SreeKrishna Fuels</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>453</billtocustomerid>
+    <billtocustomer>SREE KRISHNA AUTO FUELS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>454</billtocustomerid>
+    <billtocustomer>ANTARA JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>455</billtocustomerid>
+    <billtocustomer>A U FINJA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>456</billtocustomerid>
+    <billtocustomer>SHREEJI TRADING CO - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>457</billtocustomerid>
+    <billtocustomer>JAGANI BROTHERS CORPORATION - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>458</billtocustomerid>
+    <billtocustomer>CHETAN ARTS - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>459</billtocustomerid>
+    <billtocustomer>ADINATH JEWELLERS - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>460</billtocustomerid>
+    <billtocustomer>PRITAM BULLION - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>461</billtocustomerid>
+    <billtocustomer>JET AIRWAYS - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>462</billtocustomerid>
+    <billtocustomer>CHAUDHARY CHARAN SINGH AIRPORT - LUCKNOW</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>463</billtocustomerid>
+    <billtocustomer>INDIAN AIRFORCE STATION - LUCKNOW</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>464</billtocustomerid>
+    <billtocustomer>KUNDAN RICE MILLS LTD - AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>465</billtocustomerid>
+    <billtocustomer>MUTHOOT EXCHANGE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>466</billtocustomerid>
+    <billtocustomer>D-BELL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>467</billtocustomerid>
+    <billtocustomer>RSBL-PANVEL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>468</billtocustomerid>
+    <billtocustomer>P.P.JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>469</billtocustomerid>
+    <billtocustomer>AMAR JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>470</billtocustomerid>
+    <billtocustomer>CIE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>471</billtocustomerid>
+    <billtocustomer>SHILVASA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>472</billtocustomerid>
+    <billtocustomer>DIAMOND INDIA LTD - MUMBAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>473</billtocustomerid>
+    <billtocustomer>GENESIS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>474</billtocustomerid>
+    <billtocustomer>Asian Chemist</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>475</billtocustomerid>
+    <billtocustomer>Noble Medicals</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>476</billtocustomerid>
+    <billtocustomer>Medicure Medicals</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>477</billtocustomerid>
+    <billtocustomer>STUDIO 10</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>478</billtocustomerid>
+    <billtocustomer>MUTHOOT EXIM PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>479</billtocustomerid>
+    <billtocustomer>KGK ENTICE INDIA PVT LTD - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>480</billtocustomerid>
+    <billtocustomer>JAIPUR GEM STONE EXCHANGE - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>481</billtocustomerid>
+    <billtocustomer>H.P.&amp; SONS - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>482</billtocustomerid>
+    <billtocustomer>RIDDI SIDDHI BULLION LTD - JAIPUR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>483</billtocustomerid>
+    <billtocustomer>BRITT WORLDWIDE INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>484</billtocustomerid>
+    <billtocustomer>SAGA DEPARTMENT STORES LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>485</billtocustomerid>
+    <billtocustomer>Ruchika Service Station</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>486</billtocustomerid>
+    <billtocustomer>GRAND HYATT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>487</billtocustomerid>
+    <billtocustomer>WEST IN HOTEL AND RESORTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>488</billtocustomerid>
+    <billtocustomer>BHARAT INDUSTRIAL ESTATE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>489</billtocustomerid>
+    <billtocustomer>INDIAN GOVT MINT - IGM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>490</billtocustomerid>
+    <billtocustomer>GRAND LIFESTYLE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>491</billtocustomerid>
+    <billtocustomer>ROBINSON CARGO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>492</billtocustomerid>
+    <billtocustomer>TATA - MOF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>493</billtocustomerid>
+    <billtocustomer>KGK DIAMOND INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>494</billtocustomerid>
+    <billtocustomer>J K SONS - RAJKOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>495</billtocustomerid>
+    <billtocustomer>SHREE GIRIRAJ TRADING - Rajkot</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>496</billtocustomerid>
+    <billtocustomer>BRINKS - HYDERABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>497</billtocustomerid>
+    <billtocustomer>FIS – MOF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>498</billtocustomerid>
+    <billtocustomer>MODISON METALS LIMITED - VAPI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>499</billtocustomerid>
+    <billtocustomer>TAMILNADU MERCANTILE BANK LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>500</billtocustomerid>
+    <billtocustomer>SHIRPUR GOLD REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>501</billtocustomerid>
+    <billtocustomer>TARUN TAHILIANI COUTURE STUDIO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>502</billtocustomerid>
+    <billtocustomer>HERMES INDIA RETAIL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>503</billtocustomerid>
+    <billtocustomer>MAHAVIR HALLMARKING CENTER PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>504</billtocustomerid>
+    <billtocustomer>SWARNA SHILP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>505</billtocustomerid>
+    <billtocustomer>Airport Authority of India                        </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>506</billtocustomerid>
+    <billtocustomer>BASF CATALYSTS INDIA PVT LTD                      </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>507</billtocustomerid>
+    <billtocustomer>Punjab and Maharashtra Co-op Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>508</billtocustomerid>
+    <billtocustomer>HINDUSTAN ZINC LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>509</billtocustomerid>
+    <billtocustomer>NORTH KARNATAKA GAUD SARWAT BANK CO-OP BANK LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>510</billtocustomerid>
+    <billtocustomer>Jai Shree Krishna Filling Station</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>511</billtocustomerid>
+    <billtocustomer>Vaibhav Filling Station</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>512</billtocustomerid>
+    <billtocustomer>Hasmi MOH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>513</billtocustomerid>
+    <billtocustomer>PRITHVI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>514</billtocustomerid>
+    <billtocustomer>M D Overseas ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>515</billtocustomerid>
+    <billtocustomer>Manubhai Gems Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>516</billtocustomerid>
+    <billtocustomer>Deepak Automobiles </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>517</billtocustomerid>
+    <billtocustomer>Uga Sain &amp; Sons</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>518</billtocustomerid>
+    <billtocustomer>Meru Cabs</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>519</billtocustomerid>
+    <billtocustomer>Hindalco Industries Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>520</billtocustomerid>
+    <billtocustomer>Citizen Credit Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>521</billtocustomerid>
+    <billtocustomer>Ugra Sain &amp; Sons</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>522</billtocustomerid>
+    <billtocustomer>Mindscape One Marketing Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>523</billtocustomerid>
+    <billtocustomer>IRB Talegaon Amravati Tollway Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>524</billtocustomerid>
+    <billtocustomer>Himgiri Automobiles</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>525</billtocustomerid>
+    <billtocustomer>Ashok Gas Service</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>526</billtocustomerid>
+    <billtocustomer>ATMARAM AMARNATH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>527</billtocustomerid>
+    <billtocustomer>BALMER LAWRIE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>528</billtocustomerid>
+    <billtocustomer>COTTAGE INDUSTRIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>529</billtocustomerid>
+    <billtocustomer>DENTAL PRODUCTS OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>530</billtocustomerid>
+    <billtocustomer>DIAMOND INDIA LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>531</billtocustomerid>
+    <billtocustomer>GOPAL JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>532</billtocustomerid>
+    <billtocustomer>LALSONS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>533</billtocustomerid>
+    <billtocustomer>MET TRADE INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>534</billtocustomerid>
+    <billtocustomer>METENERE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>535</billtocustomerid>
+    <billtocustomer>NATIVUS TRADING</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>536</billtocustomerid>
+    <billtocustomer>PANNALAL MAHESHCHAND</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>537</billtocustomerid>
+    <billtocustomer>RAVINDRA HERAEUS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>538</billtocustomerid>
+    <billtocustomer>RELIGARE BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>539</billtocustomerid>
+    <billtocustomer>RMPD AGGARWAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>540</billtocustomerid>
+    <billtocustomer>RMPD JEWELS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>541</billtocustomerid>
+    <billtocustomer>SHREE  SURYA REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>542</billtocustomerid>
+    <billtocustomer>STC LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>543</billtocustomerid>
+    <billtocustomer>SYSCOM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>544</billtocustomerid>
+    <billtocustomer>JOHNSON MATTHEY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>545</billtocustomerid>
+    <billtocustomer>SRS LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>546</billtocustomerid>
+    <billtocustomer>RELIANCE WWE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>547</billtocustomerid>
+    <billtocustomer>Reliance Otc</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>548</billtocustomerid>
+    <billtocustomer>Pescasfres (Ace Sea food Pvt. Ltd.)</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>549</billtocustomerid>
+    <billtocustomer>J J HOUSE PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>550</billtocustomerid>
+    <billtocustomer>J J GOLD HOUSE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>551</billtocustomerid>
+    <billtocustomer>MAGNA PROJECTS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>552</billtocustomerid>
+    <billtocustomer>DIVINE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>553</billtocustomerid>
+    <billtocustomer>JEWEL INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>554</billtocustomerid>
+    <billtocustomer>Shamrao Bank </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>555</billtocustomerid>
+    <billtocustomer>DAMARA GOLD PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>556</billtocustomerid>
+    <billtocustomer>KUNDAN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>557</billtocustomerid>
+    <billtocustomer>Abu Dhabi Commercial Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>558</billtocustomerid>
+    <billtocustomer>CNJ CREATIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>559</billtocustomerid>
+    <billtocustomer>BVC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>560</billtocustomerid>
+    <billtocustomer>DHINGRA SERVICE STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>565</billtocustomerid>
+    <billtocustomer>Shivam Traders</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>566</billtocustomerid>
+    <billtocustomer>Axis Bank Pen </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>567</billtocustomerid>
+    <billtocustomer>Axis bank Old Panvel </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>568</billtocustomerid>
+    <billtocustomer>Axis Bank Andheri</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>569</billtocustomerid>
+    <billtocustomer>MASTER CHAIN – KALACHOWKI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>570</billtocustomerid>
+    <billtocustomer>SWITZ FOODS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>571</billtocustomerid>
+    <billtocustomer>FOOD PLAZA a unit of SWITZ FOODS PVT. LTD         </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>572</billtocustomerid>
+    <billtocustomer>Axis bank Byculla</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>573</billtocustomerid>
+    <billtocustomer>ARUP MINT PVT LTD – BHANDUP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>574</billtocustomerid>
+    <billtocustomer>RITU KUMAR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>575</billtocustomerid>
+    <billtocustomer>SHREE SOMNATH TRADING CO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>576</billtocustomerid>
+    <billtocustomer>PAM EXPORTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>577</billtocustomerid>
+    <billtocustomer>SHYAMAL TRADING CO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>578</billtocustomerid>
+    <billtocustomer>VITRRAG TRADING </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>579</billtocustomerid>
+    <billtocustomer>Kotak Mahindra Bank - Retail</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>584</billtocustomerid>
+    <billtocustomer>SYNDICATE JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>585</billtocustomerid>
+    <billtocustomer>Syndicate Jewellers (P) Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>586</billtocustomerid>
+    <billtocustomer>BANK OF INDIA - ZAVERI BAZAR          </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>587</billtocustomerid>
+    <billtocustomer>MOMPL                               </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>588</billtocustomerid>
+    <billtocustomer>JAIPUR JEWELS GLOBAL LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>589</billtocustomerid>
+    <billtocustomer>AXIS BANK  Jijamata Rd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>590</billtocustomerid>
+    <billtocustomer>AXIS BANK Khar</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>591</billtocustomerid>
+    <billtocustomer>AXIS BANK Bhayander</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>592</billtocustomerid>
+    <billtocustomer>AXIS BANK Mira Rd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>593</billtocustomerid>
+    <billtocustomer>AXIS BANK Lokhandwala</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>594</billtocustomerid>
+    <billtocustomer>AXIS BANK Kandivali West</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>595</billtocustomerid>
+    <billtocustomer>SHUBHAM JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>596</billtocustomerid>
+    <billtocustomer>RELIANCE INDIA LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>597</billtocustomerid>
+    <billtocustomer>Hoe Wellness</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>598</billtocustomerid>
+    <billtocustomer>Dr.Pauls Engg College</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>599</billtocustomerid>
+    <billtocustomer>Dr.S.J.S Paul's Memorial College of Engg &amp; Tech</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>600</billtocustomerid>
+    <billtocustomer>Christ College of Engg. &amp; Tech</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>601</billtocustomerid>
+    <billtocustomer>SHREE RAM HARI RAM JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>602</billtocustomerid>
+    <billtocustomer>Accurate Institute of Management &amp; Technology</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>603</billtocustomerid>
+    <billtocustomer>CITADINES RICHMOND HOSPITALITY PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>604</billtocustomerid>
+    <billtocustomer>KHIMANI WORLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>605</billtocustomerid>
+    <billtocustomer>WELLS FARGO BANK - NAVI MUMBAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>606</billtocustomerid>
+    <billtocustomer>SHUBHAM MOTIWALA &amp; JEWELLERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>607</billtocustomerid>
+    <billtocustomer>GURU NANAK SERVICE STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>608</billtocustomerid>
+    <billtocustomer>Kotak Bank Ltd : Corporate </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>609</billtocustomerid>
+    <billtocustomer>BRIJWASI BULLIONS AND JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>611</billtocustomerid>
+    <billtocustomer>JK BULLIONS PVT LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>612</billtocustomerid>
+    <billtocustomer>Axis Bank Mulund</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>613</billtocustomerid>
+    <billtocustomer>STATE TRADING CORP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>614</billtocustomerid>
+    <billtocustomer>DIAMOND FOREVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>615</billtocustomerid>
+    <billtocustomer>Sri Sri Radha Govinda’s Pilgrim Relief Trust</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>616</billtocustomerid>
+    <billtocustomer>GIA -Transportation</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>617</billtocustomerid>
+    <billtocustomer>S.B Ornaments Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>618</billtocustomerid>
+    <billtocustomer>OM COMMODITY TRADING (INDIA) PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>619</billtocustomerid>
+    <billtocustomer>L S ENTERPRISES </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>620</billtocustomerid>
+    <billtocustomer>RIECO INDUSTRIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>621</billtocustomerid>
+    <billtocustomer>Kothari Gems</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>622</billtocustomerid>
+    <billtocustomer>Prashant Silver Handicraft</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>623</billtocustomerid>
+    <billtocustomer>Inter Gold Jewellery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>624</billtocustomerid>
+    <billtocustomer>DWARIKA JEWELLERES PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>625</billtocustomerid>
+    <billtocustomer>State Bank of Patiala</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>626</billtocustomerid>
+    <billtocustomer>Jana Seva Sahakari Bank (Borivli) Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>627</billtocustomerid>
+    <billtocustomer>The Malad Sahakari Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>628</billtocustomerid>
+    <billtocustomer>The Deccan Merchants co-op Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>629</billtocustomerid>
+    <billtocustomer>The Chembur Nagarik Sahakari Bank Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>630</billtocustomerid>
+    <billtocustomer>PRIZM - MOF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>632</billtocustomerid>
+    <billtocustomer>SENCO GOLD LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>633</billtocustomerid>
+    <billtocustomer>Ram Abhushan</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>634</billtocustomerid>
+    <billtocustomer>M.K.R. Enterprises</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>635</billtocustomerid>
+    <billtocustomer>M J Gold Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>636</billtocustomerid>
+    <billtocustomer>Auto Energy</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>637</billtocustomerid>
+    <billtocustomer>Vyom Premium Fuels </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>638</billtocustomerid>
+    <billtocustomer>IOCL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>639</billtocustomerid>
+    <billtocustomer>Vijay Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>640</billtocustomerid>
+    <billtocustomer>Sri Balaji Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>641</billtocustomerid>
+    <billtocustomer>Sri Balaji Silver</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>642</billtocustomerid>
+    <billtocustomer>B.Thulasiram &amp; Sons</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>643</billtocustomerid>
+    <billtocustomer>Kawad</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>644</billtocustomerid>
+    <billtocustomer>AVR Swarnamaligai</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>645</billtocustomerid>
+    <billtocustomer>ANS Jewellery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>646</billtocustomerid>
+    <billtocustomer>AVR Kumbakonam</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>647</billtocustomerid>
+    <billtocustomer>ANS Dhivyam</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>648</billtocustomerid>
+    <billtocustomer>ROBINSON</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>649</billtocustomerid>
+    <billtocustomer>SAI REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>650</billtocustomerid>
+    <billtocustomer>VECTOR INGOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>651</billtocustomerid>
+    <billtocustomer>SARU SILVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>652</billtocustomerid>
+    <billtocustomer>AMRAPALLI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>653</billtocustomerid>
+    <billtocustomer>NOVASCOTIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>654</billtocustomerid>
+    <billtocustomer>OM GEMS &amp; JEWELLERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>655</billtocustomerid>
+    <billtocustomer>RVJ OVERSEAS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>656</billtocustomerid>
+    <billtocustomer>SKI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>657</billtocustomerid>
+    <billtocustomer>RELIGARE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>658</billtocustomerid>
+    <billtocustomer>SK IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>659</billtocustomerid>
+    <billtocustomer>ROYAL CHEMICAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>660</billtocustomerid>
+    <billtocustomer>SEQUAL LOGISTICS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>661</billtocustomerid>
+    <billtocustomer>MULTI VISION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>662</billtocustomerid>
+    <billtocustomer>TALWAR JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>663</billtocustomerid>
+    <billtocustomer>SIPL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>664</billtocustomerid>
+    <billtocustomer>I Dreams Trade &amp; Events Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>665</billtocustomerid>
+    <billtocustomer>J.B. OVERSEAS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>666</billtocustomerid>
+    <billtocustomer>PC CHANDRA &amp; SONS (I) PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>667</billtocustomerid>
+    <billtocustomer>VENKATESA ENTERRPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>669</billtocustomerid>
+    <billtocustomer>ABIRA JEWELLERS LTD. </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>670</billtocustomerid>
+    <billtocustomer>Raj Diamonds</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>671</billtocustomerid>
+    <billtocustomer>BAYER CROPSCIENCE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>672</billtocustomerid>
+    <billtocustomer>REDEFINE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>673</billtocustomerid>
+    <billtocustomer>M M Traders</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>674</billtocustomerid>
+    <billtocustomer>Janta Filling Station</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>675</billtocustomerid>
+    <billtocustomer>RELIANCE INFRA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>676</billtocustomerid>
+    <billtocustomer>VAIBHAV EMPIRE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>677</billtocustomerid>
+    <billtocustomer>Introduction Trade Fair</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>678</billtocustomerid>
+    <billtocustomer>St.Pauls Trust</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>679</billtocustomerid>
+    <billtocustomer>CAPS GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>680</billtocustomerid>
+    <billtocustomer>GSI PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>681</billtocustomerid>
+    <billtocustomer>Positive Bioscience</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>682</billtocustomerid>
+    <billtocustomer>120/TA BATTALION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>683</billtocustomerid>
+    <billtocustomer>Parker Bullion Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>684</billtocustomerid>
+    <billtocustomer>HOTEL EXPRESS INN </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>686</billtocustomerid>
+    <billtocustomer>ING VYSYA BANK </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>687</billtocustomerid>
+    <billtocustomer>Vodafone</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>688</billtocustomerid>
+    <billtocustomer>AB JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>689</billtocustomerid>
+    <billtocustomer>DIMEXON DIAMONDS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>690</billtocustomerid>
+    <billtocustomer>HEMA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>691</billtocustomerid>
+    <billtocustomer>JOSCO JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>692</billtocustomerid>
+    <billtocustomer>MITULA BULLION </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>693</billtocustomerid>
+    <billtocustomer>MOHANLAL JEWELLERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>694</billtocustomerid>
+    <billtocustomer>NOVNATH BULLIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>695</billtocustomerid>
+    <billtocustomer>PRIORITY GOLD PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>696</billtocustomerid>
+    <billtocustomer>PALATHUMPATTU SKY JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>697</billtocustomerid>
+    <billtocustomer>REVA BULLION </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>698</billtocustomerid>
+    <billtocustomer>SENTHIL MURUGAN JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>699</billtocustomerid>
+    <billtocustomer>SRI VR JEWELLERY </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>700</billtocustomerid>
+    <billtocustomer>SRI VASAVI CHAINS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>701</billtocustomerid>
+    <billtocustomer>SWATHI TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>702</billtocustomerid>
+    <billtocustomer>SURABI BULLIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>703</billtocustomerid>
+    <billtocustomer>THANGAMAYIL JEWELLERS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>704</billtocustomerid>
+    <billtocustomer>P S TOLL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>705</billtocustomerid>
+    <billtocustomer>Shiv Sahjai &amp; sons (india) Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>706</billtocustomerid>
+    <billtocustomer>Volkswagen Finance</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>707</billtocustomerid>
+    <billtocustomer>KJS JEWELLERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>708</billtocustomerid>
+    <billtocustomer>SRI VEL JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>709</billtocustomerid>
+    <billtocustomer>BALAJI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>710</billtocustomerid>
+    <billtocustomer>BRETILING INDIA PVT LTD. </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>711</billtocustomerid>
+    <billtocustomer>RATTHA SOMERSET</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>712</billtocustomerid>
+    <billtocustomer>Mundra Pot </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>713</billtocustomerid>
+    <billtocustomer> MODISON METALS LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>714</billtocustomerid>
+    <billtocustomer>Syamal Treding</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>715</billtocustomerid>
+    <billtocustomer>Pankaj Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>716</billtocustomerid>
+    <billtocustomer>Lilam Enterprises</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>717</billtocustomerid>
+    <billtocustomer>Saheb Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>718</billtocustomerid>
+    <billtocustomer>Tulshi Enterprises</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>719</billtocustomerid>
+    <billtocustomer>SIDDHIVINAYAK IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>720</billtocustomerid>
+    <billtocustomer>SAHJANAN TREDING</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>721</billtocustomerid>
+    <billtocustomer>IDAA INFRA PVT. LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>722</billtocustomerid>
+    <billtocustomer>VIJAY EXPORT </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>723</billtocustomerid>
+    <billtocustomer>TARA JEWELS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>724</billtocustomerid>
+    <billtocustomer>GEOMOLOGICAL SCIENCE INTERNATIONAL </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>725</billtocustomerid>
+    <billtocustomer>BINNY'S</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>726</billtocustomerid>
+    <billtocustomer>GOVIND JWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>727</billtocustomerid>
+    <billtocustomer>Shiv Narayan Agrawal</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>728</billtocustomerid>
+    <billtocustomer>Shiv Narayan Agarwal</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>729</billtocustomerid>
+    <billtocustomer>M P JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>730</billtocustomerid>
+    <billtocustomer>City Union Bank Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>731</billtocustomerid>
+    <billtocustomer>ICICI Bank Bhubhaneshwar</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>732</billtocustomerid>
+    <billtocustomer>SHREE AGASHI JAIN DERASAR &amp; CHARITABLE TRUST</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>733</billtocustomerid>
+    <billtocustomer>AETAS RETAIL PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>734</billtocustomerid>
+    <billtocustomer>RSBL Spot Trading Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>735</billtocustomerid>
+    <billtocustomer>TRIKAMDAS MOTIRAM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>736</billtocustomerid>
+    <billtocustomer>LAKSHMI GOLD KHAZAANA PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>737</billtocustomerid>
+    <billtocustomer>Prince Jewellery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>738</billtocustomerid>
+    <billtocustomer>Deutsche Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>739</billtocustomerid>
+    <billtocustomer>D.B.DESIGN </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>740</billtocustomerid>
+    <billtocustomer>ART OF TIME </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>741</billtocustomerid>
+    <billtocustomer>NIRAV MODI </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>742</billtocustomerid>
+    <billtocustomer>IIJS  EXHIBITION </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>743</billtocustomerid>
+    <billtocustomer>Dia Precious jewellery Pvt. Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>744</billtocustomerid>
+    <billtocustomer>MP Swarnamahal</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>745</billtocustomerid>
+    <billtocustomer>MCS Trading Company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>746</billtocustomerid>
+    <billtocustomer>Development Credit Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>747</billtocustomerid>
+    <billtocustomer>Expoworld </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>748</billtocustomerid>
+    <billtocustomer>Axis Bank Corporate</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>749</billtocustomerid>
+    <billtocustomer>Shiv Entreprise </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>750</billtocustomerid>
+    <billtocustomer>Tulsi Gold </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>751</billtocustomerid>
+    <billtocustomer>Vraj Trading</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>752</billtocustomerid>
+    <billtocustomer>V N Entreprise </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>753</billtocustomerid>
+    <billtocustomer>ELEGANCE TRADELINKS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>754</billtocustomerid>
+    <billtocustomer>Bank of Bahrain and Kuwait</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>755</billtocustomerid>
+    <billtocustomer>COTTAGE INDUSTRIES EXPOSITION LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>756</billtocustomerid>
+    <billtocustomer>RELIGARE COMTRADE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>757</billtocustomerid>
+    <billtocustomer>A K ENTERPRISES </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>758</billtocustomerid>
+    <billtocustomer>Securitriance India Pvt Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>759</billtocustomerid>
+    <billtocustomer>ACPL Refinery </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>760</billtocustomerid>
+    <billtocustomer>All Nippon Airways Co Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>761</billtocustomerid>
+    <billtocustomer>MALABAR GOLD PVT LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>762</billtocustomerid>
+    <billtocustomer>KASHI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>763</billtocustomerid>
+    <billtocustomer>RASIKLAL S JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>764</billtocustomerid>
+    <billtocustomer>KAYS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>765</billtocustomerid>
+    <billtocustomer>AUGMONT ENTERPRISES PRIVATE LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>766</billtocustomerid>
+    <billtocustomer>MIZUHO BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>767</billtocustomerid>
+    <billtocustomer>B.C. SEN &amp; CO. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>768</billtocustomerid>
+    <billtocustomer>HAVELLS INDIA PVT.LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>769</billtocustomerid>
+    <billtocustomer>MADANJI MEGHRAJ JEWELLERS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>770</billtocustomerid>
+    <billtocustomer>FORESIGHT BULLION (I) PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>771</billtocustomerid>
+    <billtocustomer>SANGHAVI BULLION  PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>772</billtocustomerid>
+    <billtocustomer>KOTAK COMMODITIES LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>773</billtocustomerid>
+    <billtocustomer>BRINKS INDIA (P) LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>774</billtocustomerid>
+    <billtocustomer>AF FERRARI SECURE LOGITECH PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>775</billtocustomerid>
+    <billtocustomer>Capital First limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>776</billtocustomerid>
+    <billtocustomer>MONT BLANC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>777</billtocustomerid>
+    <billtocustomer>G. A. GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>778</billtocustomerid>
+    <billtocustomer>Shirpur  Zee Gold </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>779</billtocustomerid>
+    <billtocustomer>MODICON PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>780</billtocustomerid>
+    <billtocustomer>D P Jewelers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>781</billtocustomerid>
+    <billtocustomer>THE MUNICIPAL CO-OPERATIVE BANK LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>782</billtocustomerid>
+    <billtocustomer>P H JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>783</billtocustomerid>
+    <billtocustomer>Samir Bakeriwala </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>784</billtocustomerid>
+    <billtocustomer>JURASSIC REFINERS &amp; JEWELS LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>785</billtocustomerid>
+    <billtocustomer>SCMAD CARD PVT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>786</billtocustomerid>
+    <billtocustomer>G&amp;D SOFTWARE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>787</billtocustomerid>
+    <billtocustomer>RIDDHIMA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>788</billtocustomerid>
+    <billtocustomer>GANPATI BULLION PVT.LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>789</billtocustomerid>
+    <billtocustomer>PANCHKESARI BEDARA JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>790</billtocustomerid>
+    <billtocustomer>ANEE BULLION AND INDUSTRIES PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>791</billtocustomerid>
+    <billtocustomer>Rajendra Kumar Anuj Kumar Jewellers </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>792</billtocustomerid>
+    <billtocustomer>Bansal Bullion &amp; Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>793</billtocustomerid>
+    <billtocustomer>SRI SAI VISHWAS POLYMERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>794</billtocustomerid>
+    <billtocustomer>SHASHANK BULLION (P) LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>795</billtocustomerid>
+    <billtocustomer>R S Bullions Mathura</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>796</billtocustomerid>
+    <billtocustomer>Bandai Namco India Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>797</billtocustomerid>
+    <billtocustomer>BULLIONLINE LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>798</billtocustomerid>
+    <billtocustomer>DP GOLD PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>799</billtocustomerid>
+    <billtocustomer>LALITHAA JEWELLERY MART PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>800</billtocustomerid>
+    <billtocustomer>Saravanas stores</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>801</billtocustomerid>
+    <billtocustomer>MUTHOOT FINCORP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>802</billtocustomerid>
+    <billtocustomer>AMAZON LOGISTICS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>803</billtocustomerid>
+    <billtocustomer>P M TRADING PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>804</billtocustomerid>
+    <billtocustomer>STC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>805</billtocustomerid>
+    <billtocustomer>ORELIA REFINERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>806</billtocustomerid>
+    <billtocustomer>ACPL Jewels Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>807</billtocustomerid>
+    <billtocustomer>VIJAYA BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>808</billtocustomerid>
+    <billtocustomer>Ital Chains Machine &amp; Tools Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>809</billtocustomerid>
+    <billtocustomer>Gritty Foods LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>810</billtocustomerid>
+    <billtocustomer>SURYODAY BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>811</billtocustomerid>
+    <billtocustomer>STAR CEMENT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>812</billtocustomerid>
+    <billtocustomer>K C P L AGRA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>813</billtocustomerid>
+    <billtocustomer>UDAY EDIBLE PRODUCTS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>814</billtocustomerid>
+    <billtocustomer>RAIL COACH ENGINEERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>815</billtocustomerid>
+    <billtocustomer>P C Bullion Trading co.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>816</billtocustomerid>
+    <billtocustomer>AD SILVER </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>817</billtocustomerid>
+    <billtocustomer>Tablez Retail Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>818</billtocustomerid>
+    <billtocustomer>OMGL REFINERY LIMITED LIABILITY PARTERSHIP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>819</billtocustomerid>
+    <billtocustomer>MINT - FORT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>820</billtocustomerid>
+    <billtocustomer>ZAR JEWELS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>821</billtocustomerid>
+    <billtocustomer>KALP JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>822</billtocustomerid>
+    <billtocustomer>Sneh Communication</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>823</billtocustomerid>
+    <billtocustomer>One Step Up Kidzee</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>824</billtocustomerid>
+    <billtocustomer>KEIKAKU INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>825</billtocustomerid>
+    <billtocustomer>Guru Gobindsingh Big Bazar</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>826</billtocustomerid>
+    <billtocustomer>Jain associates </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>828</billtocustomerid>
+    <billtocustomer>FUTURE RETAIL LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>829</billtocustomerid>
+    <billtocustomer>Zaveri &amp; Co. Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>830</billtocustomerid>
+    <billtocustomer>Brijmohan Dablu &amp; Company </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>831</billtocustomerid>
+    <billtocustomer>PS TOLL ROAD PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>832</billtocustomerid>
+    <billtocustomer>SU TOLL ROAD PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>833</billtocustomerid>
+    <billtocustomer>TD TOLL ROAD PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>834</billtocustomerid>
+    <billtocustomer>DS TOLL ROAD PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>835</billtocustomerid>
+    <billtocustomer>TK TOLL ROAD PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>836</billtocustomerid>
+    <billtocustomer>AMBICCA SALES CORP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>837</billtocustomerid>
+    <billtocustomer>STATE TRADING COMPANY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>838</billtocustomerid>
+    <billtocustomer>INFINITY JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>839</billtocustomerid>
+    <billtocustomer>PRINCE GOLD AND DIAMOND INDIA PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>840</billtocustomerid>
+    <billtocustomer>LIC OF INDIA </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>841</billtocustomerid>
+    <billtocustomer>Dr. Anbu Paul Hotels Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>842</billtocustomerid>
+    <billtocustomer>AJ GOLD &amp; SILVER REFINERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>843</billtocustomerid>
+    <billtocustomer>INDIAN FARMERS FERTILIZERS COOPERATIVE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>844</billtocustomerid>
+    <billtocustomer>Tablez &amp; Toys </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>845</billtocustomerid>
+    <billtocustomer>Diamond Forever International </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>846</billtocustomerid>
+    <billtocustomer>Khandelwal Impex</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>847</billtocustomerid>
+    <billtocustomer>SONA KHAZANA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>848</billtocustomerid>
+    <billtocustomer>HAJI FRUIT COMPANY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>849</billtocustomerid>
+    <billtocustomer>MOHAMMED SAMIULLA &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>850</billtocustomerid>
+    <billtocustomer>PUSAD URBAN CO.OP.BANK LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>851</billtocustomerid>
+    <billtocustomer>PUSAD URBAN CO-OPERATIVE BANK LIMITED SHEGAON</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>852</billtocustomerid>
+    <billtocustomer>TG TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>853</billtocustomerid>
+    <billtocustomer>RAHUL JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>854</billtocustomerid>
+    <billtocustomer>Japan Airlines Co Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>855</billtocustomerid>
+    <billtocustomer>ABANS JEWELS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>856</billtocustomerid>
+    <billtocustomer>XION GEMS &amp; JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>857</billtocustomerid>
+    <billtocustomer>Transaction Solutions Intl. (India) Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>858</billtocustomerid>
+    <billtocustomer>IDFC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>859</billtocustomerid>
+    <billtocustomer>SUKH &amp; COMPANY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>860</billtocustomerid>
+    <billtocustomer>S.L .PAYAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>861</billtocustomerid>
+    <billtocustomer>UCO BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>862</billtocustomerid>
+    <billtocustomer>Introduction Trade Show</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>863</billtocustomerid>
+    <billtocustomer>GARGI OVERSEAS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>864</billtocustomerid>
+    <billtocustomer>BALAJI ORNAMENTS &amp; BULLIONS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>865</billtocustomerid>
+    <billtocustomer>EPS - MOF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>866</billtocustomerid>
+    <billtocustomer>VISTARAN COMMODITIES LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>867</billtocustomerid>
+    <billtocustomer>COMMISSIONER OF CUSTOMS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>868</billtocustomerid>
+    <billtocustomer>Naptune Gold</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>869</billtocustomerid>
+    <billtocustomer>Salucro</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>870</billtocustomerid>
+    <billtocustomer>BTI Payments PVT ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>871</billtocustomerid>
+    <billtocustomer>KALSI &amp; CO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>872</billtocustomerid>
+    <billtocustomer>Hajee trading company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>873</billtocustomerid>
+    <billtocustomer>MS bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>874</billtocustomerid>
+    <billtocustomer>Hari om jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>875</billtocustomerid>
+    <billtocustomer>Prestige Group</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>876</billtocustomerid>
+    <billtocustomer>Railway Employees Co-op Credit Socity Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>877</billtocustomerid>
+    <billtocustomer>Golden Creeper Enterprise</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>878</billtocustomerid>
+    <billtocustomer>Creation Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>879</billtocustomerid>
+    <billtocustomer>Aabusha Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>880</billtocustomerid>
+    <billtocustomer>Sri Ganesh Jewellery &amp; Diamonds</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>881</billtocustomerid>
+    <billtocustomer>Vitrag Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>882</billtocustomerid>
+    <billtocustomer>Srivari Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>884</billtocustomerid>
+    <billtocustomer>Shreeji ornaments P ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>885</billtocustomerid>
+    <billtocustomer>SUNANDA POLYMERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>886</billtocustomerid>
+    <billtocustomer>Subhadra Local Area Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>887</billtocustomerid>
+    <billtocustomer>AK patel </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>888</billtocustomerid>
+    <billtocustomer>Anjaiya Jewellery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>889</billtocustomerid>
+    <billtocustomer>Sequel Logistic Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>890</billtocustomerid>
+    <billtocustomer>Gujarat Gold Refinery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>891</billtocustomerid>
+    <billtocustomer>Jayanthi silvers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>892</billtocustomerid>
+    <billtocustomer>IndusInd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>893</billtocustomerid>
+    <billtocustomer>Brinks Singapore</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>894</billtocustomerid>
+    <billtocustomer>Sri Hari Om Jewellers </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>895</billtocustomerid>
+    <billtocustomer>G&amp;D Currency Technology</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>896</billtocustomerid>
+    <billtocustomer>SONA OVERSEAS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>897</billtocustomerid>
+    <billtocustomer>KRISHNA BANGLES PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>898</billtocustomerid>
+    <billtocustomer>MBMG DIAMONDS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>899</billtocustomerid>
+    <billtocustomer>SHREE BHOMIYA GEMS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>900</billtocustomerid>
+    <billtocustomer>FANCY BANGLES PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>901</billtocustomerid>
+    <billtocustomer>UNIQUE BANGLES PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>902</billtocustomerid>
+    <billtocustomer>FAB JEWELS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>903</billtocustomerid>
+    <billtocustomer>JEWELEX INDIA PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>904</billtocustomerid>
+    <billtocustomer>MANI JEWELS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>905</billtocustomerid>
+    <billtocustomer>DIATRENDS JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>906</billtocustomerid>
+    <billtocustomer>Brinks india PVT Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>907</billtocustomerid>
+    <billtocustomer>Industrial And Comemercial Bank of China</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>908</billtocustomerid>
+    <billtocustomer> NIRMAL MEDICAL STORE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>909</billtocustomerid>
+    <billtocustomer> RMZ FOODS HOSPITALITY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>910</billtocustomerid>
+    <billtocustomer>Systems india pvt ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>911</billtocustomerid>
+    <billtocustomer>Aakash institute</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>912</billtocustomerid>
+    <billtocustomer> S R S TRAVELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>913</billtocustomerid>
+    <billtocustomer>APPLE HOSPITAL </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>914</billtocustomerid>
+    <billtocustomer>THEOBROMA FOODS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>915</billtocustomerid>
+    <billtocustomer>CHAITANYA CHILDERNS HOSPITAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>916</billtocustomerid>
+    <billtocustomer>CHILIAD PROCONS PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>917</billtocustomerid>
+    <billtocustomer>KARIX MOBILE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>918</billtocustomerid>
+    <billtocustomer>WESTBURY TRADECOM LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>919</billtocustomerid>
+    <billtocustomer>SHRI KRISHAN TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>920</billtocustomerid>
+    <billtocustomer>INOX LEISURE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>921</billtocustomerid>
+    <billtocustomer>Ravi Wheels Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>922</billtocustomerid>
+    <billtocustomer>FUTURE SPECIALITY RETAIL LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>923</billtocustomerid>
+    <billtocustomer>KUMAR MEDICOSE </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>924</billtocustomerid>
+    <billtocustomer>M K ENTERPRISES </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>925</billtocustomerid>
+    <billtocustomer>SWASTHYA KALYAN SAMITI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>926</billtocustomerid>
+    <billtocustomer> ARUN VIHAR INSTITUTE CLUB SCTY </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>927</billtocustomerid>
+    <billtocustomer>ANY ITEM 99</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>928</billtocustomerid>
+    <billtocustomer> ADULT TRAINING CENTRE BLIND </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>929</billtocustomerid>
+    <billtocustomer>SANGEETHA MOBILES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>930</billtocustomerid>
+    <billtocustomer>Subham Agencies Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>931</billtocustomerid>
+    <billtocustomer>NEW BLUE PRINT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>934</billtocustomerid>
+    <billtocustomer>The Karnataka State Co-operative Apex Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>935</billtocustomerid>
+    <billtocustomer>Mangatram &amp; Sons Petrol Pump</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>936</billtocustomerid>
+    <billtocustomer>Khivraj Motors</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>938</billtocustomerid>
+    <billtocustomer>JUGAL KISHORE MUNDHRA </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>939</billtocustomerid>
+    <billtocustomer>ARHAM JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>940</billtocustomerid>
+    <billtocustomer>MOHIT JASUJA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>941</billtocustomerid>
+    <billtocustomer>BHAMBRA SERVICE CENTER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>942</billtocustomerid>
+    <billtocustomer> RAUNAK BROTHERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>943</billtocustomerid>
+    <billtocustomer>Nysaa Retail Pve Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>944</billtocustomerid>
+    <billtocustomer>SHRIRAM TRANSPORT FINANCE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>945</billtocustomerid>
+    <billtocustomer>BOMMINDALA ENTERPRISES PRIVATE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>946</billtocustomerid>
+    <billtocustomer>R S BROTHERS JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>947</billtocustomerid>
+    <billtocustomer>Gallifrey Solutions</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>948</billtocustomerid>
+    <billtocustomer>MILA STAR RETAIL PRIVATE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>949</billtocustomerid>
+    <billtocustomer>CS Creamery Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>950</billtocustomerid>
+    <billtocustomer>Q Stores</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>951</billtocustomerid>
+    <billtocustomer>ISS FACILITY SERVUCES INDIA PVT LTD-CATERING DIV</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>952</billtocustomerid>
+    <billtocustomer>THEA KITCHEN PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>953</billtocustomerid>
+    <billtocustomer>Aakash Educational Services Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>954</billtocustomerid>
+    <billtocustomer>DHYAAN JEWELLS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>955</billtocustomerid>
+    <billtocustomer>GUJJADI SWARNA JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>956</billtocustomerid>
+    <billtocustomer>ANMOL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>957</billtocustomerid>
+    <billtocustomer>SRI MAHALAKSHMI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>958</billtocustomerid>
+    <billtocustomer>MEHTA GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>959</billtocustomerid>
+    <billtocustomer>SANKALP JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>960</billtocustomerid>
+    <billtocustomer>BAFNA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>961</billtocustomerid>
+    <billtocustomer>ICICI Bank TASMAC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>962</billtocustomerid>
+    <billtocustomer>KHANNA JEWELLERS PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>963</billtocustomerid>
+    <billtocustomer>DaySo Global Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>964</billtocustomerid>
+    <billtocustomer>AB JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>966</billtocustomerid>
+    <billtocustomer>1 INDIA FAMILY MART</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>967</billtocustomerid>
+    <billtocustomer>ASHIMA KATIYAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>968</billtocustomerid>
+    <billtocustomer>SUDESH VENAIK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>969</billtocustomerid>
+    <billtocustomer>Paras Prithvi Jewels LLP Mysore</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>970</billtocustomerid>
+    <billtocustomer>Lalitha Jewellery Mart Mysore</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>971</billtocustomerid>
+    <billtocustomer>ALIGHT SERVICES INDIA PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>972</billtocustomerid>
+    <billtocustomer>SHR LIFESTYLES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>973</billtocustomerid>
+    <billtocustomer>Sovereign Metals Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>974</billtocustomerid>
+    <billtocustomer>CNI ETAIL SOLUTIONS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>975</billtocustomerid>
+    <billtocustomer>AVR Swarna mahal Jewellery Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>976</billtocustomerid>
+    <billtocustomer>CROSSLAY REMEDIES LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>978</billtocustomerid>
+    <billtocustomer>India Govt. Mint, Mumbai</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>979</billtocustomerid>
+    <billtocustomer>Amarapali industries limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>980</billtocustomerid>
+    <billtocustomer>WINE VAULT M S LIVING LIQUIDZ ALCOBEV</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>981</billtocustomerid>
+    <billtocustomer>The Catholic Syrian Bank Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>982</billtocustomerid>
+    <billtocustomer>Seshasai Business Form Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>984</billtocustomerid>
+    <billtocustomer>Cox &amp; Kings Financials Services Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>985</billtocustomerid>
+    <billtocustomer>KANPUR AIRPORT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>986</billtocustomerid>
+    <billtocustomer>Pavithra Jewels</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>987</billtocustomerid>
+    <billtocustomer>R And R Salons Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>988</billtocustomerid>
+    <billtocustomer>SPLITS AND CUTS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>989</billtocustomerid>
+    <billtocustomer>Hindustan Petroleum Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>990</billtocustomerid>
+    <billtocustomer>The Gallery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>991</billtocustomerid>
+    <billtocustomer>TSI Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>992</billtocustomerid>
+    <billtocustomer>SHREY CREATIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>993</billtocustomerid>
+    <billtocustomer>Caps Gold P Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>994</billtocustomerid>
+    <billtocustomer>SUMANGALI JEWELS PARAGON</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>995</billtocustomerid>
+    <billtocustomer>Robinson Cargo and Logistics</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>996</billtocustomerid>
+    <billtocustomer>Mahalaxmi Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>997</billtocustomerid>
+    <billtocustomer>SRI RAMACHANDRA SHETTY &amp; SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>998</billtocustomerid>
+    <billtocustomer>AMAZON</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>999</billtocustomerid>
+    <billtocustomer>L &amp; T FINANCE LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1000</billtocustomerid>
+    <billtocustomer>VISION SHOES COMPANY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1001</billtocustomerid>
+    <billtocustomer>Jai Garuda Service Station</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1002</billtocustomerid>
+    <billtocustomer>GOLDMINE COMMODITIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1003</billtocustomerid>
+    <billtocustomer>ARRYACOM ( INDIA ) LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1004</billtocustomerid>
+    <billtocustomer>MALCA AMIT JK LOGISTIC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1005</billtocustomerid>
+    <billtocustomer>DARPAN JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1006</billtocustomerid>
+    <billtocustomer>PARKER PRECIOUS METALS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1007</billtocustomerid>
+    <billtocustomer>P C Chandra Gems Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1008</billtocustomerid>
+    <billtocustomer>JBJ ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1009</billtocustomerid>
+    <billtocustomer>ANMOL SWARNA INDIA PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1010</billtocustomerid>
+    <billtocustomer>RM JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1011</billtocustomerid>
+    <billtocustomer>SRI RAJALAKSHMI GOLD PALACE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1012</billtocustomerid>
+    <billtocustomer>FUSION JEWELS OF SOUTH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1013</billtocustomerid>
+    <billtocustomer>MRK GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1014</billtocustomerid>
+    <billtocustomer>RAKSHIKA JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1015</billtocustomerid>
+    <billtocustomer>RK DIAMONDS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1016</billtocustomerid>
+    <billtocustomer>SK JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1018</billtocustomerid>
+    <billtocustomer>S B ORNAMENTS P LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1019</billtocustomerid>
+    <billtocustomer>Amulfed Dairy</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1020</billtocustomerid>
+    <billtocustomer>Burger King India Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1021</billtocustomerid>
+    <billtocustomer>HALDIRAM PRODUCTS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1022</billtocustomerid>
+    <billtocustomer> Nagpur Municipal Corporation </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1023</billtocustomerid>
+    <billtocustomer>BE WELL PHARMACY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1024</billtocustomerid>
+    <billtocustomer>M/s. Ritika Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1025</billtocustomerid>
+    <billtocustomer>MCS TRADING CO. P. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1026</billtocustomerid>
+    <billtocustomer>EA RARCOA COLLECTIBLES PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1027</billtocustomerid>
+    <billtocustomer>KALPNA TRIPATHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1028</billtocustomerid>
+    <billtocustomer>Standard Chartered Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1029</billtocustomerid>
+    <billtocustomer>K PANKAJ CHAIN AND JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1030</billtocustomerid>
+    <billtocustomer>SAFESONA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1031</billtocustomerid>
+    <billtocustomer>AMAR JEWELLERS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1032</billtocustomerid>
+    <billtocustomer>BASANT ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1033</billtocustomerid>
+    <billtocustomer>BASANT GLOBAL TRADE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1034</billtocustomerid>
+    <billtocustomer>COMMISSIONER OF CUSTOMS AHMEDABAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1035</billtocustomerid>
+    <billtocustomer>H K GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1036</billtocustomerid>
+    <billtocustomer>H P BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1037</billtocustomerid>
+    <billtocustomer>H. D. BROTHERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1038</billtocustomerid>
+    <billtocustomer>MINK TRADECOM PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1039</billtocustomerid>
+    <billtocustomer>STATE TRADING CORPORATION LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1040</billtocustomerid>
+    <billtocustomer>ABANS JEWELS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1041</billtocustomerid>
+    <billtocustomer>CULTURED CURIO JEWELS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1042</billtocustomerid>
+    <billtocustomer>FORESIGHT BULLION INDIA PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1043</billtocustomerid>
+    <billtocustomer>GOYAL TRADERS INDIA PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1044</billtocustomerid>
+    <billtocustomer>KHANDWALA FINSTOCK PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1045</billtocustomerid>
+    <billtocustomer>MULTI COMMODITY EXCHANGE CLEARING CORPORATION LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1046</billtocustomerid>
+    <billtocustomer>MULTI COMMODITY EXCHANGE OF INDIA LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1047</billtocustomerid>
+    <billtocustomer>PARSHWA PRISM GEMS AND JEWELLERS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1048</billtocustomerid>
+    <billtocustomer>RUPEEK CAPITAL PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1049</billtocustomerid>
+    <billtocustomer>SAFARI BULLIONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1050</billtocustomerid>
+    <billtocustomer>SHIRPUR GOLD REFINERY LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1051</billtocustomerid>
+    <billtocustomer>BANSI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1052</billtocustomerid>
+    <billtocustomer>BHINDI MANUFACTURERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1053</billtocustomerid>
+    <billtocustomer>D M ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1054</billtocustomerid>
+    <billtocustomer>J J GOLD BULLON</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1055</billtocustomerid>
+    <billtocustomer>PARMESHWARI SILVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1056</billtocustomerid>
+    <billtocustomer>PATEL SILVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1057</billtocustomerid>
+    <billtocustomer>PAYAL SILVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1058</billtocustomerid>
+    <billtocustomer>RADHIKA JEWELTECH LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1059</billtocustomerid>
+    <billtocustomer>SHREEJI ORNAMENTS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1060</billtocustomerid>
+    <billtocustomer>VITRAAG GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1061</billtocustomerid>
+    <billtocustomer>MODISON METALS LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1062</billtocustomerid>
+    <billtocustomer>MMTC PAMP INDIA PVT.LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1063</billtocustomerid>
+    <billtocustomer>R.K.BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1064</billtocustomerid>
+    <billtocustomer>S.B. ORNAMENTS PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1065</billtocustomerid>
+    <billtocustomer>Mcdonalds</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1066</billtocustomerid>
+    <billtocustomer>AMBIKA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1067</billtocustomerid>
+    <billtocustomer>CHAMPAKLAL MANEKCHAND &amp; CO</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1068</billtocustomerid>
+    <billtocustomer>GNS JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1069</billtocustomerid>
+    <billtocustomer>H D BROTHERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1070</billtocustomerid>
+    <billtocustomer>KAVERI BULLON SPOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1071</billtocustomerid>
+    <billtocustomer>MAHIMA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1072</billtocustomerid>
+    <billtocustomer>MOON STAR IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1073</billtocustomerid>
+    <billtocustomer>N. R. JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1074</billtocustomerid>
+    <billtocustomer>R. D. BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1075</billtocustomerid>
+    <billtocustomer>RUPALI GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1076</billtocustomerid>
+    <billtocustomer>RUSHABH BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1077</billtocustomerid>
+    <billtocustomer>S. V. JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1078</billtocustomerid>
+    <billtocustomer>SAPNA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1079</billtocustomerid>
+    <billtocustomer>SHREE GANESH SALES/ SPOT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1080</billtocustomerid>
+    <billtocustomer>SHREE GANGESHWARI SILVER</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1081</billtocustomerid>
+    <billtocustomer>TIRTH BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1082</billtocustomerid>
+    <billtocustomer>TWINKLE BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1083</billtocustomerid>
+    <billtocustomer>AASTHA COMMERCE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1085</billtocustomerid>
+    <billtocustomer>A KUMAR &amp; CO.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1086</billtocustomerid>
+    <billtocustomer>SHAH MAGANLAL GULABCHAND CHOKSI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1087</billtocustomerid>
+    <billtocustomer>HEM RAJAT BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1088</billtocustomerid>
+    <billtocustomer>MAHARSHI TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1089</billtocustomerid>
+    <billtocustomer>HARIKALA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1090</billtocustomerid>
+    <billtocustomer>VIDHI JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1091</billtocustomerid>
+    <billtocustomer>AMBICA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1092</billtocustomerid>
+    <billtocustomer>SHISH JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1093</billtocustomerid>
+    <billtocustomer>GURUKRUPA EXPORT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1094</billtocustomerid>
+    <billtocustomer>N.J. ENTERPRISE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1095</billtocustomerid>
+    <billtocustomer>JEWEL GOLDI INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1096</billtocustomerid>
+    <billtocustomer>VS BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1097</billtocustomerid>
+    <billtocustomer>H. K. JEWELLERS </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1098</billtocustomerid>
+    <billtocustomer>H PARSOTTAMDAS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1099</billtocustomerid>
+    <billtocustomer>HARIKRISHNA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1100</billtocustomerid>
+    <billtocustomer>K G BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1101</billtocustomerid>
+    <billtocustomer>V N JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1102</billtocustomerid>
+    <billtocustomer>AUM ASSOCIATES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1103</billtocustomerid>
+    <billtocustomer>DAMODARDAS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1104</billtocustomerid>
+    <billtocustomer>S K JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1105</billtocustomerid>
+    <billtocustomer>DS JEWELLERS - BARODA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1106</billtocustomerid>
+    <billtocustomer>BRINKS KANDLA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1107</billtocustomerid>
+    <billtocustomer>Bloomsburys The Food Co. Pvt.Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1108</billtocustomerid>
+    <billtocustomer>ARIHANT CHAINS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1109</billtocustomerid>
+    <billtocustomer>Deutsche Bank_Retail</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1110</billtocustomerid>
+    <billtocustomer>GURU HASTI JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1111</billtocustomerid>
+    <billtocustomer>WLA Consultants &amp; Logistics Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1112</billtocustomerid>
+    <billtocustomer>RADHAMOHAN PURSHOTTAMDAS JEWELS Pvt. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1113</billtocustomerid>
+    <billtocustomer>Bandhan Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1114</billtocustomerid>
+    <billtocustomer>AMAR JEWELLERS P LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1115</billtocustomerid>
+    <billtocustomer>V2 Retail Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1116</billtocustomerid>
+    <billtocustomer>KGK ENTICE (INDIA) PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1117</billtocustomerid>
+    <billtocustomer>MEHTA BROTHERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1119</billtocustomerid>
+    <billtocustomer>PADAM RETAIL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1120</billtocustomerid>
+    <billtocustomer>SNEHANJALI RETAIL PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1121</billtocustomerid>
+    <billtocustomer>DEEPAK SILVER EMPORIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1122</billtocustomerid>
+    <billtocustomer>Chandigarh Bottling Company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1123</billtocustomerid>
+    <billtocustomer>GFS FINANCIAL SOLUTION PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1124</billtocustomerid>
+    <billtocustomer>Amit infotech Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1125</billtocustomerid>
+    <billtocustomer>Katyal Enterprises Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1126</billtocustomerid>
+    <billtocustomer>SIRI JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1127</billtocustomerid>
+    <billtocustomer>SHIV SAHAI AND SONS INDIA PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1128</billtocustomerid>
+    <billtocustomer>AGNIS BULLION HOUSE LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1129</billtocustomerid>
+    <billtocustomer>PATHIK SALES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1130</billtocustomerid>
+    <billtocustomer>AUGMONT ENTERPRISES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1131</billtocustomerid>
+    <billtocustomer>SRI HARI OM JEWELLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1132</billtocustomerid>
+    <billtocustomer>SHREE AMBIKA BULLION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1133</billtocustomerid>
+    <billtocustomer>N D JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1134</billtocustomerid>
+    <billtocustomer>AKSHAAY IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1135</billtocustomerid>
+    <billtocustomer>ARIHANT MANGAL SILVERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1136</billtocustomerid>
+    <billtocustomer>D P GOLD PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1137</billtocustomerid>
+    <billtocustomer>LAXMI JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1138</billtocustomerid>
+    <billtocustomer>PRAKASH GOLD PALACE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1139</billtocustomerid>
+    <billtocustomer>KESAR GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1140</billtocustomerid>
+    <billtocustomer>OM GANESH JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1141</billtocustomerid>
+    <billtocustomer>RECCS LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1142</billtocustomerid>
+    <billtocustomer>LODHA IMPEX</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1143</billtocustomerid>
+    <billtocustomer>GIESECKE &amp; DEVRIENT MS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1145</billtocustomerid>
+    <billtocustomer>M/s Fiora Online Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1146</billtocustomerid>
+    <billtocustomer>DHFL Paramerica Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1147</billtocustomerid>
+    <billtocustomer>RED TAP RETAIL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1148</billtocustomerid>
+    <billtocustomer>M/S PRIMEMAZDA POLYMERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1149</billtocustomerid>
+    <billtocustomer>Connaught plaza Restaurants Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1150</billtocustomerid>
+    <billtocustomer>GO FASHION INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1151</billtocustomerid>
+    <billtocustomer>M/S RICHEMONT INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1152</billtocustomerid>
+    <billtocustomer>RICHMONT INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1153</billtocustomerid>
+    <billtocustomer>KUNDAN REFINERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1154</billtocustomerid>
+    <billtocustomer>VICKY JEWELLERY WORKS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1155</billtocustomerid>
+    <billtocustomer>PARKER PRECIOUS METALS LIP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1156</billtocustomerid>
+    <billtocustomer>SHETH BROTHERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1157</billtocustomerid>
+    <billtocustomer>MMTC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1158</billtocustomerid>
+    <billtocustomer>AMRAPALLI  INDUTRIES LIMITED - CHENNAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1159</billtocustomerid>
+    <billtocustomer>M/s RICHEMONT INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1160</billtocustomerid>
+    <billtocustomer>DIN DAYAL COMMODITIES PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1161</billtocustomerid>
+    <billtocustomer>SHRI PARAMANI JEWELS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1162</billtocustomerid>
+    <billtocustomer>AMARAPALLI INDUSTREIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1163</billtocustomerid>
+    <billtocustomer>VONAMALA JAGADESWERIAH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1164</billtocustomerid>
+    <billtocustomer>SRI KRISHNA JEWELLERY MART</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1165</billtocustomerid>
+    <billtocustomer>MANOKAMANA GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1166</billtocustomerid>
+    <billtocustomer>MEENAKSHI JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1167</billtocustomerid>
+    <billtocustomer>AUGMONT ENTERPRIZESES PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1168</billtocustomerid>
+    <billtocustomer>DRS JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1169</billtocustomerid>
+    <billtocustomer>PHOOL CHAND SURENDRA KUMAR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1170</billtocustomerid>
+    <billtocustomer>Agroya Bullion Corporation</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1171</billtocustomerid>
+    <billtocustomer>DELHI METRO RAIL CORPORATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1172</billtocustomerid>
+    <billtocustomer>IDEMIA SYSCOM</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1173</billtocustomerid>
+    <billtocustomer>SONIGARA JEWLLERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1174</billtocustomerid>
+    <billtocustomer>KAPOOR WATCH CO PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1175</billtocustomerid>
+    <billtocustomer>MMTC-PAMB PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1176</billtocustomerid>
+    <billtocustomer>CARAT LANE TRADING PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1177</billtocustomerid>
+    <billtocustomer>SLN BULLION PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1178</billtocustomerid>
+    <billtocustomer>LODHA JEWELLERY EXPORTS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1179</billtocustomerid>
+    <billtocustomer>JAI GULAB DEV JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1180</billtocustomerid>
+    <billtocustomer>bharat petroleum Corporation Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1181</billtocustomerid>
+    <billtocustomer>ETHOS SUMIT LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1182</billtocustomerid>
+    <billtocustomer>TAVORA VEGTURES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1183</billtocustomerid>
+    <billtocustomer>ARTI TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1184</billtocustomerid>
+    <billtocustomer>A A ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1185</billtocustomerid>
+    <billtocustomer>JAIN ORNAMENTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1186</billtocustomerid>
+    <billtocustomer>N G ENTERPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1187</billtocustomerid>
+    <billtocustomer>AUSPICIOUS ORNAMENTS PVT.LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1188</billtocustomerid>
+    <billtocustomer>K V N TRADING CO </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1189</billtocustomerid>
+    <billtocustomer>PADAM ORNAMENTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1190</billtocustomerid>
+    <billtocustomer>MAATANGI JEWELS PRIVATE LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1191</billtocustomerid>
+    <billtocustomer>HITACHI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1192</billtocustomerid>
+    <billtocustomer>PrinceALY KHAN Hospital</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1193</billtocustomerid>
+    <billtocustomer>RAVI TANGUDU</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1194</billtocustomerid>
+    <billtocustomer>PRESTIGE FASHION PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1195</billtocustomerid>
+    <billtocustomer>DIGITAL GOLD INDIA PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1196</billtocustomerid>
+    <billtocustomer>M/S QUESS CORP LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1197</billtocustomerid>
+    <billtocustomer>THE POONA BLIND MEN'S ASSOCIATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1198</billtocustomerid>
+    <billtocustomer>BHARAT SERVICE STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1199</billtocustomerid>
+    <billtocustomer>RAVIRAJ TRADERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1200</billtocustomerid>
+    <billtocustomer>GFDN Services Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1201</billtocustomerid>
+    <billtocustomer>INDIAN RAILWAY STATIONS DEVELOPMENT CORPORATION </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1202</billtocustomerid>
+    <billtocustomer>Ascend Bizcap Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1203</billtocustomerid>
+    <billtocustomer>M/S KALYAN JEWELLERS INDIA LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1204</billtocustomerid>
+    <billtocustomer>Sunshine Teahouse Pvr Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1205</billtocustomerid>
+    <billtocustomer>Indwell Retail Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1206</billtocustomerid>
+    <billtocustomer>CELIO FUTURE FASHION PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1207</billtocustomerid>
+    <billtocustomer>NORTH STAR DIAGNOSTICS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1208</billtocustomerid>
+    <billtocustomer>CADABAMS BRHAMBHATT HEALTH CARE LLP.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1209</billtocustomerid>
+    <billtocustomer>CASH1462W2</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1210</billtocustomerid>
+    <billtocustomer>HDB Financial Services Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1212</billtocustomerid>
+    <billtocustomer>M NIRMAL KUMAR PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1213</billtocustomerid>
+    <billtocustomer>M N GARMENTS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1214</billtocustomerid>
+    <billtocustomer>M R SHOPPING CENTRE A UNIT OF C F P LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1215</billtocustomerid>
+    <billtocustomer>M R AND COMPANY PROP M R TEX LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1216</billtocustomerid>
+    <billtocustomer>BAPS SANSTHA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1217</billtocustomerid>
+    <billtocustomer>The Karur Vysya Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1218</billtocustomerid>
+    <billtocustomer>PRAVIN SALES DIVISION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1219</billtocustomerid>
+    <billtocustomer>SB Ornaments Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1220</billtocustomerid>
+    <billtocustomer>Diamond India Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1221</billtocustomerid>
+    <billtocustomer>Thirumala</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1222</billtocustomerid>
+    <billtocustomer>Laxmi Gold Works</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1223</billtocustomerid>
+    <billtocustomer>Brandman retail private limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1224</billtocustomerid>
+    <billtocustomer>KFCH Restaurant</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1225</billtocustomerid>
+    <billtocustomer>Celio Future Fasion Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1226</billtocustomerid>
+    <billtocustomer>AAVIN</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1227</billtocustomerid>
+    <billtocustomer>THE TAMILNADU CO-OPERATIVE MILK PRODUCERS FEDERATI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1228</billtocustomerid>
+    <billtocustomer>DRUG HOUSE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1229</billtocustomerid>
+    <billtocustomer>Sancheti inst of Orthopaedics</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1230</billtocustomerid>
+    <billtocustomer> SECURITY PRINTING &amp; MINTING CORPORATION OF INDIA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1231</billtocustomerid>
+    <billtocustomer>D.A.R.JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1232</billtocustomerid>
+    <billtocustomer>Amar wines</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1233</billtocustomerid>
+    <billtocustomer>Babus laxmi Narayan Best chiwada </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1234</billtocustomerid>
+    <billtocustomer>Ranger Enterprises</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1235</billtocustomerid>
+    <billtocustomer>PASHUPATI LIFECARE PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1236</billtocustomerid>
+    <billtocustomer>JAIN MAITRI PARISHAD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1237</billtocustomerid>
+    <billtocustomer>Tata 1mg Healthcare Solutions Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1238</billtocustomerid>
+    <billtocustomer>Tata 1mg Healthcare Solutions Pvt.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1239</billtocustomerid>
+    <billtocustomer>Tata 1mg Healthcare Solutions Pvt. l</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1240</billtocustomerid>
+    <billtocustomer> SHREE BORIVALI GUJRATI SEVA MANDAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1241</billtocustomerid>
+    <billtocustomer>EP ELECTRONIC PARADISE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1242</billtocustomerid>
+    <billtocustomer>Holisol Logistics Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1243</billtocustomerid>
+    <billtocustomer>M/S SVASTI MICROFINANCE PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1244</billtocustomerid>
+    <billtocustomer>HATHWAY DIGITAL LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1245</billtocustomerid>
+    <billtocustomer>MATRIMONY COM LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1246</billtocustomerid>
+    <billtocustomer>Satvika Traders</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1247</billtocustomerid>
+    <billtocustomer>SHR LIFESTYLES PVTLTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1248</billtocustomerid>
+    <billtocustomer>DR. BATRAS POSITIVE HEALTH CLINIC PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1249</billtocustomerid>
+    <billtocustomer>DR. BATRAS POSITIVE HEALTH CLINIC PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1250</billtocustomerid>
+    <billtocustomer>lYNKS LOGISTIC LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1251</billtocustomerid>
+    <billtocustomer>Axis Cash Deposit</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1252</billtocustomerid>
+    <billtocustomer>SHRI HANUMANT GAS STATION </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1253</billtocustomerid>
+    <billtocustomer>Thane Municipal Corporation</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1254</billtocustomerid>
+    <billtocustomer>AMISH ENTERRPRISES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1255</billtocustomerid>
+    <billtocustomer>FRESENIUS KABI ONCOLOGY LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1256</billtocustomerid>
+    <billtocustomer>R K BAZAR </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1257</billtocustomerid>
+    <billtocustomer>RK Bazar</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1258</billtocustomerid>
+    <billtocustomer>STATE MEDICAL FACULTY OF WEST BENGAL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1259</billtocustomerid>
+    <billtocustomer>UNITY SMALL FINANCE BANK LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1260</billtocustomerid>
+    <billtocustomer>KALINDI TRADERS MATHURA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1261</billtocustomerid>
+    <billtocustomer>A K ENTERPRISES MATHURA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1262</billtocustomerid>
+    <billtocustomer>KHANDELWAL JEWELLERS MATHURA</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1263</billtocustomerid>
+    <billtocustomer>RAHUL JEWELLER GWALIOR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1264</billtocustomerid>
+    <billtocustomer>NAVEEN JEWELLERS GWALIOR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1265</billtocustomerid>
+    <billtocustomer>BPN COMMODITIES LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1266</billtocustomerid>
+    <billtocustomer>Brainbees Solutions Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1267</billtocustomerid>
+    <billtocustomer>Thiyagarajan Agro Products Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1268</billtocustomerid>
+    <billtocustomer>Burgundy Hospitality Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1269</billtocustomerid>
+    <billtocustomer>Adnyaa Foods &amp; Beverages P. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1270</billtocustomerid>
+    <billtocustomer>L.S.SALES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1271</billtocustomerid>
+    <billtocustomer>VU ASSOCIATES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1272</billtocustomerid>
+    <billtocustomer>RADISON FUELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1273</billtocustomerid>
+    <billtocustomer>Shri Bihariji Enterprises</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1274</billtocustomerid>
+    <billtocustomer>TCF CHOCOLATES AND GIFTS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1275</billtocustomerid>
+    <billtocustomer>Dr.Krishna's cancer healer center</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1276</billtocustomerid>
+    <billtocustomer>INDIE JEWEL  FASHIONS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1277</billtocustomerid>
+    <billtocustomer>BHOOTNATH TEXTILE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1278</billtocustomerid>
+    <billtocustomer>Dart Global Logistics Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1279</billtocustomerid>
+    <billtocustomer>K N MOTORS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1280</billtocustomerid>
+    <billtocustomer>Medica Hospital PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1281</billtocustomerid>
+    <billtocustomer>Advanced Diagnostic Centre </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1282</billtocustomerid>
+    <billtocustomer>India Retails &amp; Hospitality Private Limited.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1283</billtocustomerid>
+    <billtocustomer>GREEN GAS LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1284</billtocustomerid>
+    <billtocustomer>MANIPAL HOSPITALS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1285</billtocustomerid>
+    <billtocustomer>BRIGHT METAL REFINERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1286</billtocustomerid>
+    <billtocustomer>IDFC-CPC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1287</billtocustomerid>
+    <billtocustomer>Precious Metals Refiners Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1288</billtocustomerid>
+    <billtocustomer>MMTC PAMP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1289</billtocustomerid>
+    <billtocustomer>CARAT LANE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1290</billtocustomerid>
+    <billtocustomer>RAJESH JEWELLRS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1291</billtocustomerid>
+    <billtocustomer>ARIPERAK METALS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1292</billtocustomerid>
+    <billtocustomer>BHERUMAL SHAMANDAS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1293</billtocustomerid>
+    <billtocustomer>TANVIR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1294</billtocustomerid>
+    <billtocustomer>AMORE JEWELS PVT. LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1295</billtocustomerid>
+    <billtocustomer>ANGEL GOLD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1296</billtocustomerid>
+    <billtocustomer>TBZ (TRIBHUVAN DAS)</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1297</billtocustomerid>
+    <billtocustomer>Jaypee Dealers Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1298</billtocustomerid>
+    <billtocustomer>KGK Creations Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1299</billtocustomerid>
+    <billtocustomer>Kotak Mahindra Bank CPC</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1300</billtocustomerid>
+    <billtocustomer>Swarn Shree Chain</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1301</billtocustomerid>
+    <billtocustomer>Yug Jewelz</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1302</billtocustomerid>
+    <billtocustomer>DP GOLD PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1303</billtocustomerid>
+    <billtocustomer>AMORE JEWELS PVT.LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1304</billtocustomerid>
+    <billtocustomer>MOTIWALA AND SONS GOLD AND DIAMOND PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1305</billtocustomerid>
+    <billtocustomer>ARIPLUTUS METAL PRIVATE LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1306</billtocustomerid>
+    <billtocustomer>TRIBHOVANDAS BHIMJI ZAVERI LTD.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1307</billtocustomerid>
+    <billtocustomer>VERO STELLA JEWELS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1308</billtocustomerid>
+    <billtocustomer>NASIR GOLD JEWELLERS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1309</billtocustomerid>
+    <billtocustomer>KGK Creation Pvt. Ltd. </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1310</billtocustomerid>
+    <billtocustomer>ARIHA DIAMOND JEWELLERY PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1311</billtocustomerid>
+    <billtocustomer>ARIHA DIAMOND JEWELLERY  PVT.  LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1312</billtocustomerid>
+    <billtocustomer>MULCHAND R. SHAH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1313</billtocustomerid>
+    <billtocustomer>SUNDARAM CHAINS PVT. LTD. </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1314</billtocustomerid>
+    <billtocustomer>HEMA  GOLD JEWELLERY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1315</billtocustomerid>
+    <billtocustomer>SPN GOLD AND PRECIOUS METALS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1316</billtocustomerid>
+    <billtocustomer>KRIPA JEWELLERS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1317</billtocustomerid>
+    <billtocustomer>Lal Chand Jam &amp; Jeweller                     </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1318</billtocustomerid>
+    <billtocustomer>Travel News Services (India) Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1319</billtocustomerid>
+    <billtocustomer>Lal Chand Gem &amp; Jeweller                     </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1320</billtocustomerid>
+    <billtocustomer>IRB TOLL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1322</billtocustomerid>
+    <billtocustomer>SBM BANK INDIA LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1323</billtocustomerid>
+    <billtocustomer>JJ GOLD REFINERY PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1324</billtocustomerid>
+    <billtocustomer>K R MANGALAM UNIVERSITY</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1325</billtocustomerid>
+    <billtocustomer>Delicia Foods</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1326</billtocustomerid>
+    <billtocustomer>RAINBOW MEDINOYA DIAGNOSTIC SERVICED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1327</billtocustomerid>
+    <billtocustomer>Shashvat Jewels Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1328</billtocustomerid>
+    <billtocustomer>GOYAL TRADERS INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1329</billtocustomerid>
+    <billtocustomer>PJS COMMODITIES</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1330</billtocustomerid>
+    <billtocustomer>KALP JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1331</billtocustomerid>
+    <billtocustomer>SHASHVAT JEWELS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1332</billtocustomerid>
+    <billtocustomer>SPMCIL INDIA GOVT MINT</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1333</billtocustomerid>
+    <billtocustomer>Johns Umbrella Mart</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1334</billtocustomerid>
+    <billtocustomer>TRINITY JEWELLS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1335</billtocustomerid>
+    <billtocustomer>APOLLO PHARMACIES LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1336</billtocustomerid>
+    <billtocustomer>My Car (Pune) Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1337</billtocustomerid>
+    <billtocustomer>S Mahindra Kumar Devichand - Ahemdabad</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1338</billtocustomerid>
+    <billtocustomer>UNITY SMALL FINANCE BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1339</billtocustomerid>
+    <billtocustomer>Vasu Agencies  Drugs Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1340</billtocustomerid>
+    <billtocustomer>Vasu Pharma  Drugs Pvt Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1341</billtocustomerid>
+    <billtocustomer>MODERN ROAD MAKERS PRIVATE  LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1342</billtocustomerid>
+    <billtocustomer>Haldiram Marketing Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1343</billtocustomerid>
+    <billtocustomer>JAYADEV MEMORIAL RASHTROTTHANA HOSPITAL CENTRE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1344</billtocustomerid>
+    <billtocustomer>EDUSPARK INTERNATIONAL PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1345</billtocustomerid>
+    <billtocustomer>Nykaa On Trend</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1346</billtocustomerid>
+    <billtocustomer>CHOUDHARY FUEL STATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1347</billtocustomerid>
+    <billtocustomer>A N S Jewelry</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1348</billtocustomerid>
+    <billtocustomer>M/s Kashi Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1349</billtocustomerid>
+    <billtocustomer>JPC SHROFF SONS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1350</billtocustomerid>
+    <billtocustomer>VINIS RETAIL (INDIA) PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1351</billtocustomerid>
+    <billtocustomer>HIRAWAT FURNISHING &amp; INTERIORS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1352</billtocustomerid>
+    <billtocustomer>ULTRABEEP OPS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1353</billtocustomerid>
+    <billtocustomer>AP  SECURITAS PRIVATED LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1354</billtocustomerid>
+    <billtocustomer>SURABHI HEALTHCARE AND RESEARCH PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1355</billtocustomerid>
+    <billtocustomer>UFD DELIVERY SOLUTIONS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1356</billtocustomerid>
+    <billtocustomer>SONAK AUTOMOBILES PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1357</billtocustomerid>
+    <billtocustomer>Karur Vysya bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1358</billtocustomerid>
+    <billtocustomer>SHREE SAURASHTRA DASHA SHRIMALI SEVA SANGH</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1359</billtocustomerid>
+    <billtocustomer>SAM PAUL EDUCATIONAL TRUST</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1360</billtocustomerid>
+    <billtocustomer>SIVA VALLI VILAS JEWELLERS PRIVATE LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1361</billtocustomerid>
+    <billtocustomer>silver city</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1362</billtocustomerid>
+    <billtocustomer>ROYAL WINGS AUTO PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1363</billtocustomerid>
+    <billtocustomer>A G Ornaments</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1364</billtocustomerid>
+    <billtocustomer>Hira Trading Company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1365</billtocustomerid>
+    <billtocustomer>M/S Indira IVF Hospital Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1366</billtocustomerid>
+    <billtocustomer>Bharatiya Urban Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1367</billtocustomerid>
+    <billtocustomer>Electronic Payment &amp; Services Private Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1368</billtocustomerid>
+    <billtocustomer>Lalchnd Jewellers Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1369</billtocustomerid>
+    <billtocustomer>SVC CO OPERATIVE BANK LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1370</billtocustomerid>
+    <billtocustomer>Town Municipal Councial</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1371</billtocustomerid>
+    <billtocustomer>Vishesh Jupiter Hospital </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1372</billtocustomerid>
+    <billtocustomer>Fortune Corporation</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1373</billtocustomerid>
+    <billtocustomer>UPAJ  Stores</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1374</billtocustomerid>
+    <billtocustomer>UPAJ AI SOLUTIONS PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1375</billtocustomerid>
+    <billtocustomer>ENCALM HOSPITALITY PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1376</billtocustomerid>
+    <billtocustomer>India Retails and Hospitality Pvt Ltd”.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1377</billtocustomerid>
+    <billtocustomer>Escort services </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1378</billtocustomerid>
+    <billtocustomer>SDP PRE&#x2;PRIMARY SCHOOL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1379</billtocustomerid>
+    <billtocustomer>RESTAURANT BRANDS ASIA LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1380</billtocustomerid>
+    <billtocustomer>OLYMPIA SPORTZ AND EVENTS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1381</billtocustomerid>
+    <billtocustomer>EXPEDITORS INTERNATIONAL (INDIA) PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1382</billtocustomerid>
+    <billtocustomer>GEODIS INDIA PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1383</billtocustomerid>
+    <billtocustomer>KINTETSU WORLD EXPRESS INDIA PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1384</billtocustomerid>
+    <billtocustomer>DesignFirstHomesPvtLtd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1385</billtocustomerid>
+    <billtocustomer>SHREE NAMAN HOTELS PRIVATE  LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1386</billtocustomerid>
+    <billtocustomer>GGDB Trading Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1387</billtocustomerid>
+    <billtocustomer>Shri Padmavati Universal</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1388</billtocustomerid>
+    <billtocustomer>APOLLO HEALTH AND LIFE STYLE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1389</billtocustomerid>
+    <billtocustomer>MADHURAM COLLECTION-CITY MALL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1390</billtocustomerid>
+    <billtocustomer>Ramabors Exim LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1391</billtocustomerid>
+    <billtocustomer>SUSWANI JEWELLERS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1392</billtocustomerid>
+    <billtocustomer>IDFC BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1393</billtocustomerid>
+    <billtocustomer>Shree Raghav Bullion LLP Agra</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1394</billtocustomerid>
+    <billtocustomer>KOCHI METRO RAIL LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1395</billtocustomerid>
+    <billtocustomer>Kochi Water Metro Ltd, </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1396</billtocustomerid>
+    <billtocustomer>CANARA BANK</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1397</billtocustomerid>
+    <billtocustomer>SBM BANK INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1398</billtocustomerid>
+    <billtocustomer>ICICI BANK CHENNAI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1399</billtocustomerid>
+    <billtocustomer>Indian Railway Catering and Tourism Corporation (I</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1400</billtocustomerid>
+    <billtocustomer>Auric Bullion and Jewellers </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1401</billtocustomerid>
+    <billtocustomer>Amrapali Industries Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1402</billtocustomerid>
+    <billtocustomer>Arihant Bullions And Jewels LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1403</billtocustomerid>
+    <billtocustomer>Ashapuri Gold Ornament Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1404</billtocustomerid>
+    <billtocustomer>Swranrekha Jewel House Agra</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1405</billtocustomerid>
+    <billtocustomer>Ankur Traders Mathura</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1406</billtocustomerid>
+    <billtocustomer>VIBGYOR HIGH COIMBATORE A DIVISION OF K J FOUNDATI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1407</billtocustomerid>
+    <billtocustomer>Bansiwal Enterprises Agra</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1408</billtocustomerid>
+    <billtocustomer>DHL Express India Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1409</billtocustomerid>
+    <billtocustomer>IVisitaz Ecom Services Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1410</billtocustomerid>
+    <billtocustomer>Riddi siddhi Bullions Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1411</billtocustomerid>
+    <billtocustomer>Raidance Areo Hospitality Services Pvt. Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1412</billtocustomerid>
+    <billtocustomer>BIZCRUM INFOTECH PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1413</billtocustomerid>
+    <billtocustomer>KNYA ENTERPRISE PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1414</billtocustomerid>
+    <billtocustomer>DHL-BGS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1415</billtocustomerid>
+    <billtocustomer>JAR GOLD RETAIL PRIVATE LIMITED </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1416</billtocustomerid>
+    <billtocustomer>Orient Exchange &amp; Financial Services Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1417</billtocustomerid>
+    <billtocustomer>Utkarsh Small Finance Bank Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1418</billtocustomerid>
+    <billtocustomer>Equitas Small Finance Bank</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1419</billtocustomerid>
+    <billtocustomer>EVANS CHEM INDIA PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1420</billtocustomerid>
+    <billtocustomer>RHEA HEALTHCARE PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1421</billtocustomerid>
+    <billtocustomer>MYSTIQUE JEWELS</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1422</billtocustomerid>
+    <billtocustomer>Girdhar Associates</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1423</billtocustomerid>
+    <billtocustomer>Suashish Diamonds Ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1424</billtocustomerid>
+    <billtocustomer>Pooja Jewellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1425</billtocustomerid>
+    <billtocustomer>India Retails and Hospitality Pvt Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1426</billtocustomerid>
+    <billtocustomer>ARIHANT BULLION AND JEWELS LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1427</billtocustomerid>
+    <billtocustomer>EQUIDEM ENTERPRISE PVT LTD </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1428</billtocustomerid>
+    <billtocustomer>KIFS FINSTOCK LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1429</billtocustomerid>
+    <billtocustomer>JKS JEWELS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1430</billtocustomerid>
+    <billtocustomer>D MART</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1431</billtocustomerid>
+    <billtocustomer>ADITYA BIRLA SUN LIFE MUTUAL FUND. ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1432</billtocustomerid>
+    <billtocustomer>AXIS MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1433</billtocustomerid>
+    <billtocustomer>DSP MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1434</billtocustomerid>
+    <billtocustomer>KOTAK MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1435</billtocustomerid>
+    <billtocustomer>HDFC MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1436</billtocustomerid>
+    <billtocustomer>NIPPON MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1437</billtocustomerid>
+    <billtocustomer>QUANTUM MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1438</billtocustomerid>
+    <billtocustomer>BARODA BNP PARIBA MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1439</billtocustomerid>
+    <billtocustomer>INVESCO MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1440</billtocustomerid>
+    <billtocustomer>UTI MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1441</billtocustomerid>
+    <billtocustomer>ZERODHA MUTUAL FUND  ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1442</billtocustomerid>
+    <billtocustomer>TATA MUTUAL FUND  ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1443</billtocustomerid>
+    <billtocustomer>EDELWEISS MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1444</billtocustomerid>
+    <billtocustomer>360ONE MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1445</billtocustomerid>
+    <billtocustomer>SBI MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1446</billtocustomerid>
+    <billtocustomer>ICICI MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1447</billtocustomerid>
+    <billtocustomer>UNION MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1448</billtocustomerid>
+    <billtocustomer>MIRAE MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1449</billtocustomerid>
+    <billtocustomer>GROWW MUTUAL FUND ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1450</billtocustomerid>
+    <billtocustomer>MCXCCL ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1451</billtocustomerid>
+    <billtocustomer>SBI FUNDS MANAGEMENT LIMITED ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1452</billtocustomerid>
+    <billtocustomer>EAST INDIA SECURITY LIMITED ETF</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1453</billtocustomerid>
+    <billtocustomer>routing   DIGITAL GOLD INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1454</billtocustomerid>
+    <billtocustomer>DIGITAL GOLD INDIA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1455</billtocustomerid>
+    <billtocustomer>Digital Gold India Private LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1456</billtocustomerid>
+    <billtocustomer>AB Elegance</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1457</billtocustomerid>
+    <billtocustomer>Abhinandan Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1458</billtocustomerid>
+    <billtocustomer>Augmont Ent</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1459</billtocustomerid>
+    <billtocustomer>Champaklal Manekchand &amp; Co.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1460</billtocustomerid>
+    <billtocustomer>D S JEWELLERS PRIVATE LIMITED</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1461</billtocustomerid>
+    <billtocustomer>EON Jewellery</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1462</billtocustomerid>
+    <billtocustomer>HP Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1463</billtocustomerid>
+    <billtocustomer>Jain Jewels</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1464</billtocustomerid>
+    <billtocustomer>Jay Ambe Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1465</billtocustomerid>
+    <billtocustomer>Kaveri Bullion Spot</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1466</billtocustomerid>
+    <billtocustomer>Manibhadra Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1467</billtocustomerid>
+    <billtocustomer>Mayurasun Traders</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1468</billtocustomerid>
+    <billtocustomer>MOON STAR INC.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1469</billtocustomerid>
+    <billtocustomer>Rajaram Gold Center</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1470</billtocustomerid>
+    <billtocustomer>Sapna Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1471</billtocustomerid>
+    <billtocustomer>Sawariya Traders</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1472</billtocustomerid>
+    <billtocustomer>Yashoda Jewels</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1473</billtocustomerid>
+    <billtocustomer>JOHNSON MATTHEY CHEMICALS (I) PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1474</billtocustomerid>
+    <billtocustomer>A.Atulkumar &amp; Co</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1475</billtocustomerid>
+    <billtocustomer>Adinath trading</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1476</billtocustomerid>
+    <billtocustomer>Parekh brothers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1477</billtocustomerid>
+    <billtocustomer>Shree Giriraj Treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1478</billtocustomerid>
+    <billtocustomer>Parekh Bullion LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1479</billtocustomerid>
+    <billtocustomer>Vitrag Treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1480</billtocustomerid>
+    <billtocustomer>Vitrag Gold</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1481</billtocustomerid>
+    <billtocustomer>jagani brothers CORPORATION</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1482</billtocustomerid>
+    <billtocustomer>Lodhia Jwellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1483</billtocustomerid>
+    <billtocustomer>D.M. Jewells</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1484</billtocustomerid>
+    <billtocustomer>A B ELEGANCE</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1485</billtocustomerid>
+    <billtocustomer>Pritam Bullion pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1486</billtocustomerid>
+    <billtocustomer>Infinity finacial  house</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1487</billtocustomerid>
+    <billtocustomer>J.K. Sons Precious Metel  ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1488</billtocustomerid>
+    <billtocustomer>D.M. Enterprise</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1489</billtocustomerid>
+    <billtocustomer>Deep Treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1490</billtocustomerid>
+    <billtocustomer>Silver Vally Precious Meteal llp</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1491</billtocustomerid>
+    <billtocustomer>Bombay Bullion</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1492</billtocustomerid>
+    <billtocustomer>Vraj Treding company</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1493</billtocustomerid>
+    <billtocustomer>Shree Somnath Treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1494</billtocustomerid>
+    <billtocustomer>Shree sahjanand treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1495</billtocustomerid>
+    <billtocustomer>PR treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1496</billtocustomerid>
+    <billtocustomer>Pankaj Jwellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1497</billtocustomerid>
+    <billtocustomer>Banshree Bullions</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1498</billtocustomerid>
+    <billtocustomer>Shyamal Treding </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1499</billtocustomerid>
+    <billtocustomer>Samyak Lifestyle </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1500</billtocustomerid>
+    <billtocustomer>DMR</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1501</billtocustomerid>
+    <billtocustomer>Bhindi Manufacture </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1502</billtocustomerid>
+    <billtocustomer>Bharatkumar &amp; sons </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1503</billtocustomerid>
+    <billtocustomer>Bhaveshkumar &amp; Sons </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1504</billtocustomerid>
+    <billtocustomer>A.k. Patel Precious metals ltd </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1505</billtocustomerid>
+    <billtocustomer>Adhya Shakti Precious metals ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1506</billtocustomerid>
+    <billtocustomer>Dhanlaxmi Jwellers </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1507</billtocustomerid>
+    <billtocustomer>Silver Mount Tredlink LLP</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1508</billtocustomerid>
+    <billtocustomer>Ram Enterprise</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1509</billtocustomerid>
+    <billtocustomer>Radhika Jwellers</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1510</billtocustomerid>
+    <billtocustomer>Soverign Metals Ltd</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1511</billtocustomerid>
+    <billtocustomer>siddhivinayak enterprise</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1512</billtocustomerid>
+    <billtocustomer>N S V</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1513</billtocustomerid>
+    <billtocustomer>RAMA DAL AND RICE MILL</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1514</billtocustomerid>
+    <billtocustomer>VISHAL METALLURGICAL WORKS  </billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1515</billtocustomerid>
+    <billtocustomer>M/S AVENUE FOOD PLAZA PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1516</billtocustomerid>
+    <billtocustomer>Tavora Restaurants Private Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1517</billtocustomerid>
+    <billtocustomer>Golden Goose Trading Pvt. Ltd. (GGDB)</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1518</billtocustomerid>
+    <billtocustomer>Saral E Commerce Pvt. Ltd.</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1519</billtocustomerid>
+    <billtocustomer>MADRAS SECURITY PRINTERS PVT LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1520</billtocustomerid>
+    <billtocustomer>NAMAMI</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1521</billtocustomerid>
+    <billtocustomer>M/S Zudio –A unit of Trent Limited</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1522</billtocustomerid>
+    <billtocustomer>P. C. CHANDRA GLOBAL JEWELLERY PVT. LTD</billtocustomer>
+  </Table>
+  <Table>
+    <billtocustomerid>1523</billtocustomerid>
+    <billtocustomer>KALINGA JEWELLERY</billtocustomer>
+  </Table>
+</NewDataSet>

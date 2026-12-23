@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<ordesignerObjectsDiagram dslVersion="1.0.0.0" absoluteBounds="0, 0, 11, 9.75" name="Branch">
+  <DataContextMoniker Name="/BranchDataContext" />
+  <nestedChildShapes>
+    <classShape Id="ec4faa37-3e09-4d40-b547-d8ef77dac3e6" absoluteBounds="5.125, 4.625, 2, 4.8477197265625">
+      <DataClassMoniker Name="/BranchDataContext/V_Branch" />
+      <nestedChildShapes>
+        <elementListCompartment Id="ee3f80e2-2399-45f8-9918-b864ec4afc11" absoluteBounds="5.14, 5.085, 1.9700000000000002, 4.2877197265625" name="DataPropertiesCompartment" titleTextColor="Black" itemTextColor="Black" />
+      </nestedChildShapes>
+    </classShape>
+  </nestedChildShapes>
+</ordesignerObjectsDiagram>

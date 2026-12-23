@@ -1,0 +1,86 @@
+'*******************************************************************
+'Created By     : Shyam Saraf
+'Created On     : 07/12/2005
+'Modified By    : 
+'Modified On    : 10/01/2006
+'Path           :
+'Version        : 1.0
+'Description    : This is a source code file 
+'Copyright      : Binks Arya India Pvt. Ltd..
+'*******************************************************************
+
+'
+' This module contaion Transaaction Code Inforamtion
+'
+
+' Transaction Code
+'Module SNG_TRANS_TransactionCodes
+'    Friend Const OPEN_LOCK As Short = 1
+'    Friend Const RESET_TAMPER As Short = 2
+'    Friend Const RESET_USER_KEY As Short = 3
+'    Friend Const OPEN_ROUTE As Short = 4
+'    Friend Const GET_LAST_CODE As Short = 5
+'    Friend Const CLOSE_CODE As Short = 6
+'    Friend Const CLOSE_ROUTE As Short = 7
+'    Friend Const GET_LOCK_STATUS As Short = 8
+'    Friend Const GET_ATM_STATUS As Short = 9
+'    Friend Const GET_ATM_DESCRIPTION As Short = 10
+'    Friend Const CHANGE_ATM_DESCRIPTION As Short = 11
+'    Friend Const GET_ROUTE_DESCRIPTIION As Short = 12
+'    Friend Const GET_USER_STATUS As Short = 13
+'    Friend Const REASSIGN_CODE As Short = 14
+'    Friend Const OPEN_LOCK_NO_TOUCH_KEY As Short = 15
+'    Friend Const OPEN_ROUTE_NO_TOUCH_KEY As Short = 16
+'    Friend Const CLOSE_CODE_NO_TOUCH_KEY As Short = 17
+'    Friend Const REASSIGN_CODE_NO_TOUCH_KEY As Short = 18
+'    Friend Const OPEN_LOCK_NOW_2 As Short = 17
+'    Friend Const GET_USER_INFORMATION As Short = 20
+'    Friend Const GET_ATM_INFORMATION As Short = 21
+'    Friend Const GET_LAST_CODE_NO_TOUCH_KEY As Short = 22
+'    Friend Const OPEN_LOCK_NOW As Short = 23
+'    Friend Const RETURN_LAST_CODE_FOR_ATM As Short = 24
+'    Friend Const RETURN_OPEN_CODES_FOR_ATM As Short = 25
+'    Friend Const OPEN_LOCK_B As Short = 26
+'    Friend Const RESET_TAMPER_B As Short = 27
+'    Friend Const RESET_USER_TOUCH_KEY_B As Short = 28
+'    Friend Const GET_LAST_CODE_B As Short = 29
+'    Friend Const CLOSE_CODE_B As Short = 30
+'    Friend Const OPEN_LOCK_NO_TOUCH_KEY_B As Short = 31
+'    Friend Const GET_LAST_CODE_NO_TOUCH_KEY_B As Short = 32
+'    Friend Const OPEN_LOCK_NOW_B As Short = 33
+'    Friend Const OPEN_LOCK_NOW_2_B As Short = 34
+'    Friend Const RETURN_LAST_CODE_FOR_LOCK As Short = 35
+'    Friend Const RETURN_OPEN_CODES_FOR_LOCK As Short = 36
+'    Friend Const CLOSE_CODE_NO_TOUCH_KEY_B As Short = 37
+'End Module
+Module SNG_Trans_Common_Methods
+    Friend Overloads Function GetDate() As String
+        Dim TransactionDate As DateTime = Now()
+        Return GetTwoDigitNumber(TransactionDate.Day) & GetTwoDigitNumber(TransactionDate.Month) & TransactionDate.Year
+    End Function
+    Friend Overloads Function GetDate(ByVal TransactionDate As DateTime) As String
+        Return GetTwoDigitNumber(TransactionDate.Day) & GetTwoDigitNumber(TransactionDate.Month) & TransactionDate.Year
+    End Function
+    Friend Function GetTwoDigitNumber(ByVal Num As Integer) As String
+        If Num < 10 Then Return "0" + CStr(Num) Else Return CStr(Num)
+    End Function
+
+    Friend Function GetTimePosted(ByVal time As DateTime) As Integer
+        Dim OldDate As Date = #1/1/1970#
+        Dim NewDate As Date = time
+        Return CInt(DateDiff(DateInterval.Second, OldDate, NewDate))
+    End Function
+    Friend Overloads Function GetTime() As String
+        Dim TransactionTime As DateTime = Now()
+        Return GetTwoDigitNumber(TransactionTime.Hour)
+    End Function
+    Friend Overloads Function GetTime(ByVal TransactionTime As DateTime) As String
+        Return GetTwoDigitNumber(TransactionTime.Hour)
+    End Function
+    'Friend Overloads Function GetTime(ByVal TransactionTime As DateTime, ByVal HoursToSubtract As Integer) As String
+    '    Return GetTwoDigitNumber(TransactionTime.Hour - HoursToSubtract)
+    'End Function
+    Friend Function AppendSpace(ByVal value As String, ByVal size As Short) As String
+        Return value.PadRight(size, " ")
+    End Function
+End Module

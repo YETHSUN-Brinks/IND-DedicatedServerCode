@@ -1,0 +1,204 @@
+<%@ Page Language="vb" AutoEventWireup="false"  Inherits="BASS.branchroute" CodeFile="branchroute.aspx.vb"%>
+<!--#Include virtual="..\..\..\userco7ntrols.inc"-->
+
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<html>
+	<head>
+		<title>Branch Route</title>
+		<meta name="GENERATOR" content="Microsoft Visual Studio.NET 7.0">
+		<meta name="CODE_LANGUAGE" content="Visual Basic 7.0">
+		<meta name="vs_defaultClientScript" content="JavaScript">
+		<meta name="vs_targetSchema" content="http://schemas.microsoft.com/intellisense/ie5">
+		<LINK href="../../../css/styles.css" type="text/css" rel="stylesheet">
+		<script src="../../../Js/jsforall.js" type="text/javascript"></script>
+	</head>
+		<body  leftmargin="0" rightmargin="0" topmargin="0" bottommargin="0" onload = "GetFoc('txtrouteno');">
+		<!--#include File="../../../includes/menu.inc"-->
+		<form id="frmpart" method="post" runat="server">
+			<TABLE cellSpacing="0" cellPadding="0" width="100%" bgcolor="#ffffff" border="0">
+				<tr>
+					<td width="100%" colspan="2" align="left" valign="middle" background="<%=Application("APPLICATION_PATH")%>/images/top1bg.gif" height="58"><!--#include File="../../../includes/top.inc"--></td>
+				</tr>
+				<tr>
+					<td colspan="2" height="1" bgcolor="#0066cc"><img src="<%=Application("APPLICATION_PATH")%>/images/0x0.gif" border="0" height="1"></td>
+				</tr>
+				<tr>
+					<td width="100%" colspan="2" height="1" bgcolor="#8caee1" valign="top">
+						<table cellspacing="0" cellpadding="0" border="0" width="100%">
+							<tr>
+								<TD colSpan="2" valign="top"  width="30%">&nbsp;&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;<a href="../../../default.aspx" title="Home">Home</a></font>&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;Branch&nbsp;</font><IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;Branch Route</font></TD>
+								<td width="45%"><BA:approveatm id="approveatm1" visible=True runat=server /></td>
+								<td align="right" width="20%"><BA:date id="datecon" visible=True runat=server /></td>								
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td colspan="2" bgcolor="#0066cc" height="1"><img src="/images/0x0.gif" border="0" height="1"></td>
+				</tr>
+				<tr>
+					<td valign="top" width="20%" bgcolor="#eeeeee"><!--#include File="../../../includes/left.inc"--></td>
+					<TD width="80%" bgcolor="#ffffff" valign="top">
+						<table cellspacing="0" cellpadding="0" border="0" width="100%" class="tan-border">
+							<tr>
+								<td height="1" bgcolor="#ffffff" colspan="2" valign="top"><img src="<%=Application("APPLICATION_PATH")%>/images/0x0.gif" border="0" height="0"></td>
+							</tr>
+							<tr>
+								<td valign="top">
+									<table cellspacing="2" cellpadding="0" border="0" width="100%">
+										<tr>
+											<td class="smlheading" valign="top" width="20%">Branch</td>
+											<td class="smlheading" valign="top" width="18%">Route No</td>
+											<td><asp:Label ID="lblsearch" Runat="server"   Visible="False"></asp:Label>&nbsp;</td>
+										</tr>
+										<tr>
+										<td valign="top">
+											<asp:dropdownlist ID="ddlbranch" Runat="server"  CssClass="fr2" DataTextField="branchname" DataValueField="branchid">
+												
+												</asp:dropdownlist>
+											</td>
+											
+											<td valign="top">
+											<asp:TextBox ID="txtrouteno" Runat="server"  CssClass="fr2"></asp:TextBox>
+											</td>
+											<td>
+												<asp:ImageButton Runat=server ID="ibsearch" AccessKey="S" ImageUrl="../../../images/search1.gif" AlternateText="Search"></asp:ImageButton>
+											</td>
+										</tr>
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td height="1" colspan="2" valign="top" bgcolor="#ffffff"><img src="<%=Application("APPLICATION_PATH")%>/images/0x0.gif" border="0" height="1"></td>
+							</tr>
+							<tr>
+								<td height="1" colspan="2" bgcolor="#000000" valign="top"><img src="<%=Application("APPLICATION_PATH")%>/images/0x0.gif" border="0" height="1"></td>
+							</tr>
+							<tr>
+								<td height="300" valign="top" colspan="2" bgcolor="#ffffff">
+								<asp:DataList ID="dlbc" DataKeyField="routeid"   Runat="server" Width="100%" headerstyle-ForeColor="#ffffff" headerstyle-BackColor="#eeeeee" EnableViewState="True" ShowFooter="true"  BorderStyle="None" CellPadding="2" CellSpacing="0" Font-Names="verdana" BorderColor="#ffffff">
+							   	    <headerstyle font-bold="True" CssClass="grid-header"></headerstyle>
+									<AlternatingItemStyle BackColor=#eeeeee CssClass="grid-alternate-item" ></AlternatingItemStyle>
+ 						   	        <HeaderTemplate>
+							   	   		<table cellspacing="2" cellpadding="1" border="0" width="100%">
+									 		<tr>
+									 			<td width="10%" align="left">
+									 				<asp:HyperLink ID="hladd" AccessKey="A" Runat=server NavigateUrl='editbranchroute.aspx?flg=1' ImageUrl="../../../images/new.gif" text=Add></asp:HyperLink>
+									 			</td>
+												<td width="90%"  valign="top">
+													<asp:LinkButton ID="lbGAN" Runat=server text='Branch' CommandArgument="ibGAN" CommandName="BranchName" OnClick="SortMe"></asp:LinkButton>
+													<asp:ImageButton ID="ibGAN" Runat=server AlternateText="Sort" ImageUrl="../../../images/up.gif" Visible=false CommandArgument="ibGAN" CausesValidation=False CommandName="BranchName" OnClick="SortMe"></asp:ImageButton>
+												</td>												
+												
+											</tr>
+										</table>
+									</HeaderTemplate>
+									<ItemTemplate>
+										<table cellspacing="2" cellpadding="1" border="0" width="100%">
+											<tr>
+												<td valign="top" width="10%" align=left>
+											
+												</td>
+												<!--<td valign="top" width="30%">-->
+												<td valign="top" width="45%" align=left >
+													<asp:Label ID="lblgan" Runat=server Visible=False text='<%# DataBinder.Eval(Container,"DataItem.branchid")%>'>
+													</asp:Label>
+													<asp:LinkButton ID="lbgan" CssClass="normalTextSmaller" Runat=server text='<%#DataBinder.Eval(Container,"DataItem.branchname")%>' CommandName='select'>
+													</asp:LinkButton>
+												</td>												
+												<td valign="top" width="45%" align="left"><asp:Label ID="lblremarks1" Runat=server CssClass="normalTextSmaller" ></asp:Label></td>
+											</tr>
+										</table>
+									</ItemTemplate>
+									<SelectedItemTemplate>
+										<table cellspacing="2" cellpadding="1" border="0" width="100%">
+											<tr>
+												<td width="10%" valign=top align=left >
+													<asp:Label ID="lblgandtlid" Runat=server Visible=False text='<%# DataBinder.Eval(Container, "DataItem.branchid")%>'></asp:Label>												
+												</td>
+												<td valign="top" width="45%" class="normalTextSmaller">
+												    <asp:Label ID="Label1" Runat=server Visible=False text='<%# DataBinder.Eval(Container, "DataItem.branchname")%>'></asp:Label>
+												 </td>
+												<td valign="top" width="45%" class="normalTextSmaller">
+												    <asp:Label ID="Label2" Runat=server Visible=False text='<%# DataBinder.Eval(Container, "DataItem.remarks")%>'></asp:Label>
+												</td>
+											</tr>
+											<tr>
+												<td valign="top" colspan="6"> 
+													<table cellspacing="2" cellpadding="1" border="0" width="100%" bgcolor="#ffffff">
+														<tr>
+															<td width="10%">&nbsp;</td>
+															<td valign="top" width="90%" >
+																<asp:DataList ID="dlbc1" Runat="server"  GridLines="Both"  OnItemDataBound="dlbc1_ItemDataBound" DataSource='<%# BindBranchRoute(DataBinder.Eval(Container.DataItem,"branchid"))%>' Enableviewstate=True Width="100%" HeaderStyle-ForeColor="#ffffff" HeaderStyle-BackColor="#eeeeee"  BorderStyle="none" ShowFooter=True CellPadding=2 CellSpacing=0 Font-Names="Verdana"   BorderColor="#ffffff" >
+																     <headerstyle font-bold="True"  CssClass="grid-header"></headerstyle>
+									                                 <AlternatingItemStyle BackColor=#eeeeee CssClass="grid-alternate-item" ></AlternatingItemStyle>
+																    <HeaderTemplate>
+																		<table cellspacing="2" cellpadding="1" border="0" width="100%">
+																			<tr>																				
+																				<td valign="top" width="10%" class="normalTextSmaller"></td>	
+																				<td valign="top" width="45%" class="normalTextSmaller">Route No</td>																				
+																				<td valign="top" width="45%" class="normalTextSmaller">Remarks</td>
+																			
+																			</tr>
+																		</table>
+																	</HeaderTemplate>																	
+															        <ItemTemplate>
+																		<table cellspacing="2" cellpadding="1" border="0"  width="100%">
+																			<tr>
+																				<td align="center" width="10%">
+																					<asp:Label ID="lblganid1" CssClass="normalTextSmaller"  Runat=server Visible=False text='<%# DataBinder.Eval(Container,"DataItem.branchrouteid")%>'/>																				    
+																					<asp:imagebutton ImageUrl="../../../images/icon-delete.gif"  Runat=server AlternateText="Delete" CommandName='<%# DataBinder.Eval(Container.DataItem,"branchrouteid")%>'   OnClick="DeleteBranchRoute" CausesValidation="False" ID="ibdelete1"  Visible=True></asp:imagebutton>
+																					<img src="/images/0x0.gif" width="3" border="0">
+																				</td>
+																				<td valign="top" width="45%" align="Left">
+																					<asp:Label ID="lblran" CssClass="normalTextSmaller" Runat=server text='<%#DataBinder.Eval(Container.DataItem,"routeno")%>' />
+																				</td>																				
+																				
+																				<td valign="top" width="45%" align="Left">
+																					<asp:Label ID="lblremarks" CssClass="normalTextSmaller" Runat=server text='<%#DataBinder.Eval(Container.DataItem,"remarks")%>'/>																
+																				</td>
+																			</tr>
+																		</table>
+																	</ItemTemplate>
+																</asp:DataList>		
+															</td>
+														</tr>
+													</table>
+												</td>
+											</tr>	
+										</table>
+									 </SelectedItemTemplate>
+									</asp:DataList>
+								</td>
+							</tr>
+							<tr>
+								<td colspan="2">
+									<table cellspacing="0" cellpadding="0" border="0" width="100%">
+										<tr>
+											<td width="10%" colspan="5">&nbsp;</td>
+											<td width="60%">
+												<asp:Label ID="lblpagecount" Runat="server" CSSClass="normalTextSmaller"></asp:Label>
+											</td>
+											<td width="40%" align="right">
+											<asp:HyperLink id="lbprev" runat="server" CssClass="normalTextSmaller" text='&lt' ></asp:HyperLink>
+											<asp:HyperLink id="lbnext" runat="server" CssClass="normalTextSmaller" text='&gt' ></asp:HyperLink>
+																						</td>
+										</tr>
+										
+									</table>
+								</td>
+							</tr>
+							<tr>
+								<td  vAlign="top" colSpan="2" align="center"><!--#Include virtual="../../../includes/hotkeylist.inc"--></td>
+							</tr>			
+						</table>
+					</TD>
+				</tr>
+				
+				<tr>
+					<td align="center" colspan="2" width="100%"><!--#include File="../../../includes/footer.inc"--></td>
+				</tr>
+			</table>		
+		</form>
+	</body>
+</html>

@@ -1,0 +1,10 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<routecalls>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10045" rundate="01/11/2010" routeno="01/11/01" problem="Wrong service selected. This is an Additional Replenishment." servicetype="Replenishment with eod"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10001" rundate="01/11/2010" routeno="01/12/01" problem="" servicetype="Replenishment with eod"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10002" rundate="01/11/2010" routeno="01/10/01" problem="" servicetype="Replenishment with eod"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10046" rundate="01/11/2010" routeno="01/12/02" problem="Wrong service selected. This is an Sunday Replenishment." servicetype="Replenishment with eod"   ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10047" rundate="01/11/2010" routeno="01/13/01" problem="Wrong service selected. This is an Holiday Replenishment." servicetype="Replenishment with eod"  ></row>
+  <row branchname="Mumbai Andheri" customername="ICICI" atmnumber="ICICI10048" rundate="01/11/2010" routeno="01/12/01" problem="Non billable service selected. Please select billable service." servicetype="ATM Bulk Cash Exchange Pickup"  ></row>
+
+</routecalls>

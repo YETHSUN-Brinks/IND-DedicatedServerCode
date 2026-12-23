@@ -1,0 +1,13 @@
+SCC = This is a Source Code Control file
+
+[BASS.sln]
+SCC_Aux_Path = "C:\Program Files\Microsoft Visual Studio\VSS"
+SCC_Project_Name = "$/BASS", CWMBAAAA
+
+[BASS.vbproj]
+SCC_Aux_Path = "C:\Program Files\Microsoft Visual Studio\VSS"
+SCC_Project_Name = "$/BASS", QUFAAAAA
+
+[BASScsc.sln]
+SCC_Aux_Path = "D:\vss"
+SCC_Project_Name = "$/BASSCSC", YPFGAAAA

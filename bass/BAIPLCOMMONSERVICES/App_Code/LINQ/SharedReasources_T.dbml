@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="ebass" Class="SharedReasources_TDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=10.195.20.220;Initial Catalog=ebass;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="ebassConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.V_SharedResources" Member="V_SharedResources">
+    <Type Name="V_SharedResource">
+      <Column Name="branchid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="sharedbranchid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="sharedbranchstateid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="isatmosharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="isgunmansharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="isdriversharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="isloadersharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ishirvehiclesharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="issecvehiclesharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="ispubvehiclesharing" Type="System.Boolean" DbType="Bit" CanBeNull="true" />
+      <Column Name="BranchShared" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="branchname" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>

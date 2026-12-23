@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ConsumableMenu>
+  <Menu ID="Transaction" Value="Transaction" IsCheckable="false"/>      
+  <Menu ID="Withdrawal" Value="Withdrawal" IsCheckable="false"/>
+  <Menu ID="MonthClose" Value="Month End" IsCheckable="false"/>
+  <Menu ID="MonthOpen" Value="Month Open" IsCheckable="false"/>
+  <Menu ID="Type" Value="Type" IsCheckable="false"/>
+  <Menu ID="Exit" Value="Exit" IsCheckable="false"/>
+</ConsumableMenu>

@@ -1,0 +1,1213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner" xmlns="http://schemas.microsoft.com/sqlserver/reporting/2008/01/reportdefinition">
+  <DataSources>
+    <DataSource Name="DataSource1">
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString>Data Source=10.195.20.249;Initial Catalog=ebass</ConnectString>
+      </ConnectionProperties>
+      <rd:DataSourceID>5599b452-27ab-422b-a671-b9726a4d2b39</rd:DataSourceID>
+      <rd:SecurityType>DataBase</rd:SecurityType>
+    </DataSource>
+  </DataSources>
+  <DataSets>
+    <DataSet Name="V_GetMasterRunReport">
+      <Fields>
+        <Field Name="masterrunid">
+          <DataField>masterrunid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="branchid">
+          <DataField>branchid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="branchname">
+          <DataField>branchname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="dayno">
+          <DataField>dayno</DataField>
+          <rd:TypeName>System.Byte</rd:TypeName>
+        </Field>
+        <Field Name="runno">
+          <DataField>runno</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="shiftid">
+          <DataField>shiftid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="shiftname">
+          <DataField>shiftname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="starttime">
+          <DataField>starttime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="endtime">
+          <DataField>endtime</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="vehicleid">
+          <DataField>vehicleid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="atmofficer1empid">
+          <DataField>atmofficer1empid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="atmofficer2empid">
+          <DataField>atmofficer2empid</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="routeno">
+          <DataField>routeno</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="iscomplete">
+          <DataField>iscomplete</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="branchcode">
+          <DataField>branchcode</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="cellnumber">
+          <DataField>cellnumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Expr1">
+          <DataField>Expr1</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="cellnumber2">
+          <DataField>cellnumber2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atmofficer1empname">
+          <DataField>atmofficer1empname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atmofficer2empname">
+          <DataField>atmofficer2empname</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="vehicleno">
+          <DataField>vehicleno</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atmnumber">
+          <DataField>atmnumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="custatmnumber">
+          <DataField>custatmnumber</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="atmsite">
+          <DataField>atmsite</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AtmOfficerEmpCode1">
+          <DataField>AtmOfficerEmpCode1</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AtmOfficerEmpCode2">
+          <DataField>AtmOfficerEmpCode2</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DataSource1</DataSourceName>
+        <CommandText>select top 100 * from V_GetMasterRunReport</CommandText>
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+    </DataSet>
+  </DataSets>
+  <Body>
+    <ReportItems>
+      <Tablix Name="Tablix1">
+        <TablixBody>
+          <TablixColumns>
+            <TablixColumn>
+              <Width>0.82292in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.17708in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.29167in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.67708in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.16667in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.375in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.64583in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>2.10417in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.36458in</Width>
+            </TablixColumn>
+            <TablixColumn>
+              <Width>1.66667in</Width>
+            </TablixColumn>
+          </TablixColumns>
+          <TablixRows>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Route No.</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox3">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Day</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox3</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox5">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Shift</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox5</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox25">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>BAIPL ATM ID</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox25</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox21">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Customer ATM ID</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox21</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox27">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>Site Name</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox27</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox7">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 1 Employee Code</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox7</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox9">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 1</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox9</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox11">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 1 Mobile</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox11</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox13">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 2 Employee Code</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox13</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox15">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 2</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox15</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="Textbox17">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>ATM Officer 2 Mobile</Value>
+                              <Style>
+                                <FontWeight>Bold</FontWeight>
+                              </Style>
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>Textbox17</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <BackgroundColor>Silver</BackgroundColor>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+            <TablixRow>
+              <Height>0.25in</Height>
+              <TablixCells>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="routeno">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!routeno.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>routeno</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="dayno">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=WeekdayName(Fields!dayno.Value+1,True,0)</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>dayno</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="shiftname">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!shiftname.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>shiftname</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="atmnumber">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!atmnumber.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>atmnumber</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="custatmnumber">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!custatmnumber.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>custatmnumber</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="atmsite">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!atmsite.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>atmsite</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="AtmOfficerEmpCode1">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!AtmOfficerEmpCode1.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>AtmOfficerEmpCode1</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="atmofficer1empname">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!atmofficer1empname.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>atmofficer1empname</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="cellnumber">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!cellnumber.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>cellnumber</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="AtmOfficerEmpCode2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!AtmOfficerEmpCode2.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>AtmOfficerEmpCode2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="atmofficer2empname">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!atmofficer2empname.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>atmofficer2empname</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+                <TablixCell>
+                  <CellContents>
+                    <Textbox Name="cellnumber2">
+                      <CanGrow>true</CanGrow>
+                      <KeepTogether>true</KeepTogether>
+                      <Paragraphs>
+                        <Paragraph>
+                          <TextRuns>
+                            <TextRun>
+                              <Value>=Fields!cellnumber2.Value</Value>
+                              <Style />
+                            </TextRun>
+                          </TextRuns>
+                          <Style />
+                        </Paragraph>
+                      </Paragraphs>
+                      <rd:DefaultName>cellnumber2</rd:DefaultName>
+                      <Style>
+                        <Border>
+                          <Color>LightGrey</Color>
+                          <Style>Solid</Style>
+                        </Border>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                    </Textbox>
+                  </CellContents>
+                </TablixCell>
+              </TablixCells>
+            </TablixRow>
+          </TablixRows>
+        </TablixBody>
+        <TablixColumnHierarchy>
+          <TablixMembers>
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+            <TablixMember />
+          </TablixMembers>
+        </TablixColumnHierarchy>
+        <TablixRowHierarchy>
+          <TablixMembers>
+            <TablixMember>
+              <KeepWithGroup>After</KeepWithGroup>
+            </TablixMember>
+            <TablixMember>
+              <Group Name="Details" />
+            </TablixMember>
+          </TablixMembers>
+        </TablixRowHierarchy>
+        <DataSetName>V_GetMasterRunReport</DataSetName>
+        <Top>1.6in</Top>
+        <Height>0.5in</Height>
+        <Width>18.29167in</Width>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Tablix>
+      <Image Name="logo">
+        <Source>Embedded</Source>
+        <Value>logo</Value>
+        <Sizing>FitProportional</Sizing>
+        <Top>0.19271in</Top>
+        <Height>0.28125in</Height>
+        <Width>1.82292in</Width>
+        <ZIndex>1</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+        </Style>
+      </Image>
+      <Textbox Name="Textbox42">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Brinks India Pvt. Ltd.</Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>Underline</TextDecoration>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox42</rd:DefaultName>
+        <Top>0.19271in</Top>
+        <Left>3in</Left>
+        <Height>0.28125in</Height>
+        <Width>2.29167in</Width>
+        <ZIndex>2</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox20">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Branch : </Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+              <TextRun>
+                <Value>=Fields!branchname.Value</Value>
+                <Style>
+                  <FontWeight>Bold</FontWeight>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style />
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox20</rd:DefaultName>
+        <Top>1.15556in</Top>
+        <Height>0.25in</Height>
+        <Width>4in</Width>
+        <ZIndex>3</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+      <Textbox Name="Textbox1">
+        <CanGrow>true</CanGrow>
+        <KeepTogether>true</KeepTogether>
+        <Paragraphs>
+          <Paragraph>
+            <TextRuns>
+              <TextRun>
+                <Value>Master Run Repot </Value>
+                <Style>
+                  <FontSize>12pt</FontSize>
+                  <FontWeight>Bold</FontWeight>
+                  <TextDecoration>Underline</TextDecoration>
+                </Style>
+              </TextRun>
+            </TextRuns>
+            <Style>
+              <TextAlign>Center</TextAlign>
+            </Style>
+          </Paragraph>
+        </Paragraphs>
+        <rd:DefaultName>Textbox1</rd:DefaultName>
+        <Top>0.5434in</Top>
+        <Left>3in</Left>
+        <Height>0.25in</Height>
+        <Width>2.29167in</Width>
+        <ZIndex>4</ZIndex>
+        <Style>
+          <Border>
+            <Style>None</Style>
+          </Border>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+      </Textbox>
+    </ReportItems>
+    <Height>2.30208in</Height>
+    <Style>
+      <Border>
+        <Style>None</Style>
+      </Border>
+    </Style>
+  </Body>
+  <Width>19.29167in</Width>
+  <Page>
+    <PageFooter>
+      <Height>0.46542in</Height>
+      <PrintOnFirstPage>true</PrintOnFirstPage>
+      <PrintOnLastPage>true</PrintOnLastPage>
+      <ReportItems>
+        <Textbox Name="Textbox29">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>=CDate(Now())</Value>
+                  <Style>
+                    <FontWeight>Bold</FontWeight>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox29</rd:DefaultName>
+          <Top>0.05556in</Top>
+          <Left>1.82292in</Left>
+          <Height>0.25in</Height>
+          <Width>2.17708in</Width>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+        <Textbox Name="Textbox30">
+          <CanGrow>true</CanGrow>
+          <KeepTogether>true</KeepTogether>
+          <Paragraphs>
+            <Paragraph>
+              <TextRuns>
+                <TextRun>
+                  <Value>Printed Date :</Value>
+                  <Style>
+                    <FontWeight>Bold</FontWeight>
+                  </Style>
+                </TextRun>
+              </TextRuns>
+              <Style />
+            </Paragraph>
+          </Paragraphs>
+          <rd:DefaultName>Textbox30</rd:DefaultName>
+          <Top>0.05556in</Top>
+          <Left>0.82292in</Left>
+          <Height>0.25in</Height>
+          <Width>1in</Width>
+          <ZIndex>1</ZIndex>
+          <Style>
+            <Border>
+              <Style>None</Style>
+            </Border>
+            <PaddingLeft>2pt</PaddingLeft>
+            <PaddingRight>2pt</PaddingRight>
+            <PaddingTop>2pt</PaddingTop>
+            <PaddingBottom>2pt</PaddingBottom>
+          </Style>
+        </Textbox>
+      </ReportItems>
+      <Style>
+        <Border>
+          <Style>None</Style>
+        </Border>
+      </Style>
+    </PageFooter>
+    <LeftMargin>1in</LeftMargin>
+    <RightMargin>1in</RightMargin>
+    <TopMargin>1in</TopMargin>
+    <BottomMargin>1in</BottomMargin>
+    <Style />
+  </Page>
+  <EmbeddedImages>
+    <EmbeddedImage Name="logo">
+      <MIMEType>image/gif</MIMEType>
+      <ImageData>Qk0KLwAAAAAAADYAAAAoAAAAkwAAABsAAAABABgAAAAAANQuAAAAAAAAAAAAAAAAAAAAAAAA6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLYAAAA6uLY6uLY6uLY6+HX6NzS7OXb6uLY6uLY6+PZ59rP6+LY6uLY7OTb6N3S6NzR6+PZ6uLY6uDW59rO59rP6uDW7OXb6d7T59rP6NzS59rP6uDW7OTb6d7T59rP6NzS6NzS6NzS6NzS6NzS6NzS6NzR6N3S6+HX6+LY6+HX7eXc6uLY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6N3S6NzR6NzS6NzS6NzS6NzS6NzR6+LY6uLY6uLY6uLY6uLY6uLY6uLY6uLY6NzR6NzR6NzS6NzS6NzS59vQ6NzR6d/V6NzR6NzR6NzS6NzS6NzR59vQ6+HX6uLY6+LY59vQ6NzR
+6NzS6NzS6NzR59rP6+LY6uLY6uLY6uLY6uLY6uLY6uLY6uDW59vQ6NzS6NzS6NzS6NzS59rP6d/V6uLY6+HX6NzR6NzS6NzS6NzS6NzS6NzR6N3S7eXc6uLY6uLY6uLY6uLY6uLY6uLY6+HX59rP6NzS6NzS6NzS6NzS6NzS6NzR59rO6NzS6uLY6uLY7OXb49LF3Ma32L2s1bim1bem17uq3MS149LF7OXb6uLY6uLY6uLY6uLY6uLY6uLYAAAA6uLZ6uLZ6uLZ0rKguoNo5NXJ6uLZ6uLZ2b+vtntf07Sh6uLZ49LFvIhut31h17yr6uLZzaiUtXpdtXpez62Z5tjMw5R8tntft31htXpdzamU49LFxJeAtntft31ht31ht31ht31ht31ht31ht31ht35ju4ZsvIdtvIdsv4xzx52H07Oh3sm77OTb6uLZ6uLZ6uLZ6+PZu4Zst31ht31ht31ht31ht31huIBk1bin6uLZ6uLZ6uLZ6uLZ6uLZ7eXc3ca3tnxgt31ht31ht31ht31htntfx52H07Shtnxgt31ht31ht31ht31htnxf0bCd6uLZ07Sitnxft31ht31ht31ht31htXpd1bem6uLZ6uLZ6uLZ6uLZ6uLZ59rPwZB4tnxft31ht31ht31ht31htntfx52H7OPa07SiuH9jt31ht31ht31ht31ht31hu4Vq6N3S6uLZ6uLZ6uLZ6uLZ6uLZ59rOvIdstntft31ht31ht31ht31ht31htntfuoRp38y+6+PZ1Lalv451rm1No1c0nEkjl0AZl0AYm0cholUyrm1Nv4101LWj6NzS6uLZ6uLZ6uLZ6uLZAAAA6+PZ6+PZ6+PZvYlvkjYN3ci56+PZ6+PZyaCLkjYNvotx6+PZ2sGylj4XkjYNxZmC6+PZs3ZZkjYNkjYNt31h38u9oVMvkjYNkjYNkjYNtHha2sKzpFk3kjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYN
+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
+kjYNv4107ebdw5V9kjYNkjYNkjYNkjYNkjYNkjYNkjYNpFk23si67ujg7ebd7ebd7ebdqmRDkjYNkjYNkjYNkjYNkjYNkjYNr21O6+LYw5V9lTwUkjYNkjYNkjYNkjYNkjYNm0gi5dfL7ebd7ebd7uff7OPawZF5kjYNkjYNkjYNkjYNkjYNkjYNkjYNoVQw3si638u9n1ArkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNq2ZG4tDD7ebd7ujgAAAA7uff7uff7uffv451lj4X3sm77uff7uffy6SQkjYNwJB37uff28O0m0gikzcPyJ6H7ufftnxgkjYNkjYNuoNo4My/plw6kjYNkjYNkjYNt35i3MS1qGFAkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNwJB36d/V7uff6uDWmUMckjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNmUQdwpN75tjM7uff7OXbwZF5kjYNkjYNkjYNkjYNkjYNkjYNvYpw7uffwZF5kjYNkjYNkjYNkjYNkjYNkjYNkjYNyJ6I7OPa7uff7uff7uff7uffpl07kjYNkjYNkjYNkjYNkjYNkjYNrWpK6+HXwZJ5lDkRkjYNkjYNkjYNkjYNkjYNmEIb5dbK7uff7uff7uff7uff5NXJqGFAkjYNkjYNkjYNkjYNkjYNkjYNkjYNq2dH6d/V3MS1q2dHkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNkjYNsXJU38u97uff7uff7uffAAAA7uff7uff7uffwZJ5mEIc38q87uff7uffzaeTkjYNw5V97uff3Ma3nk0plDsTyqKN7uffuYFlkjYNkjYNvIdt4c/BqGA/kjYNlDsTkjYNuYFm3ca3q2ZFkjYNlDoSlDoS
+lDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlTwUmkUfo1Yztnxg1bem6d7U7uff7uff6uDWnUsmlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSlDoSmUQdolUysHBSxpqD3Ma36d/V7uff7uff7OXbw5V9kjYNlDoSlDoSlDoSlDkRkjYNwI517uffxJZ+kjYNkzkQlDoSlDoSlDoSkjYNr25P49PG7uff7uff7uff7uff7uffqmVEkzcPlDoSlDoSlDoSlDoSkjYNsG9R6+HXxJd/lj4XlDoSlDoSlDoSlDoSlDoSnEol5dfL7uff7uff7uff7uff7uff2b+vmkUfkjcOlDoSlDoSlDoSlDoSkzkQlTwUwI927uff5NTIzKeSrWpKlj4WkjYNkjYNkjYNkjYNkjYNkjYNlTwUrGlJzqmV5tjM7uff7uff7uff7uffAAAA7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff
+7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uff7uffAAAA</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
+  <rd:ReportID>984a5970-b133-4bbe-b3ff-06d8066d85ee</rd:ReportID>
+  <rd:ReportUnitType>Inch</rd:ReportUnitType>
+</Report>

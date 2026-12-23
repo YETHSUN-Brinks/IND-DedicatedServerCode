@@ -1,0 +1,29 @@
+<%@ Page Language="vb" AutoEventWireup="false" Inherits="BASS.sharedReasource1" CodeFile="sharedReasource1.aspx.vb"   MasterPageFile="~/MPBASSMain.master"%>
+
+<%@ Register Assembly="System.Web.Silverlight" Namespace="System.Web.UI.SilverlightControls"
+    TagPrefix="asp" %>
+
+<asp:Content runat="server" ContentPlaceHolderID="CPH1" ID="c1">
+     &nbsp;&nbsp;<img alt="" hspace="0" src="../../images/arrow1.gif" border="0"><font
+        face="arial" size="1">&nbsp;<a title="Home" href="../../default.aspx">Home</a></font>&nbsp;<img
+            alt="" hspace="0" src="../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;RouteSheet&nbsp;</font>
+</asp:Content>
+
+<asp:Content runat="server" ContentPlaceHolderID="CPH2" ID="Content1">
+
+        <table class="tan-border" cellspacing="1" cellpadding="1" width="100%" border="0">
+        <tr>
+            <td class="tableHeaderText" align="left" bgcolor="#117fc0" colspan="2">
+                <asp:Label ID="lbltitle" runat="server">Shared Reasources</asp:Label></td>
+        </tr>
+        <tr>
+            <td colspan="2" align="left" valign="top">
+                
+                <asp:Silverlight ID="Silverlight1" runat="server" 
+                Source="~/ClientBin/BassSilverlightApplication.xap" Width="1100px" height="600px"  InitParameters = "programmer=Jesse Liberty,title=silverlight geek">                
+                </asp:Silverlight>
+                <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>        
+            </td>
+        </tr>
+    </table>
+</asp:Content>

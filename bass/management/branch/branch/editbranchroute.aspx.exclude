@@ -1,0 +1,123 @@
+<%@Page Language="vb" AutoEventWireup="false" Inherits="BASS.editbranchroute" Codefile="editbranchroute.aspx.vb"%>
+<HTML>
+	<HEAD>
+		<title>Edit Branch Route</title> 
+		<%@ Register TagPrefix="BA" TagName="PagePosition" src="~/UserControls/pagecount.ascx" %><%@ Register TagPrefix="BA" TagName="approveatm" src="~/UserControls/approvalstatus.ascx" %><%@ Register TagPrefix="BA" TagName="date" src="~/UserControls/datecontrol.ascx" %><%@ Register TagPrefix="BA" TagName="dateCalenderControl" src="~/UserControls/dateCalendercontrol.ascx" %><%@ Register TagPrefix="BA" TagName="AccessType" src="~/UserControls/AccessType.ascx" %>
+		<meta content="Microsoft Visual Studio .NET 7.1" name="GENERATOR">
+		<meta content="Visual Basic .NET 7.1" name="CODE_LANGUAGE">
+		<meta content="JavaScript" name="vs_defaultClientScript">
+		<meta content="http://schemas.microsoft.com/intellisense/ie5" name="vs_targetSchema">
+		<LINK href="../../../css/styles.css" type="text/css" rel="stylesheet">
+		<script src="../../../Js/jsforall.js" type="text/javascript"></script>
+	</HEAD>
+	<body bottomMargin="0" leftMargin="0" topMargin="0" onload="GetFoc('ddlbranch');" rightMargin="0"
+		>
+		<!--#include File="../../../includes/menu.inc"-->
+		<form id="Form1" method="post" runat="server">
+			<TABLE cellSpacing="0" cellPadding="0" width="100%" bgColor="#ffffff" border="0">
+				<tr>
+					<td valign="middle" align="left" width="100%" background="../../../../Images/top1bg.gif"
+						colSpan="2" height="58"><!--#include File="../../../includes/top.inc"--></td>
+				</tr>
+				<tr>
+					<td bgColor="#0066cc" colSpan="2" height="1"><IMG height="1" src="../../../images/0x0.gif" border="0"></td>
+				</tr>
+				<tr>
+					<td vAlign="top" width="100%" bgColor="#8caee1" colSpan="2" height="1">
+						<table cellSpacing="0" cellPadding="0" width="100%" border="0">
+							<tr>
+								<TD colSpan="2" valign="top" width="30%">&nbsp;&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;<A title="Home" href="../../../default.aspx">Home</A></font>&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;Management&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;Branch&nbsp;<IMG alt="" hspace="0" src="../../../images/arrow1.gif" border="0"><font face="arial" size="1">&nbsp;Add 
+												Branch Route</font> </font></font>
+								</TD>
+								<td width="45%"><BA:approveatm id="approveatm1" visible="True" runat="server" /></td>
+								<td align="right" width="20%"><BA:date id="datecon" visible="True" runat="server" /></td>
+							</tr>
+						</table>
+					</td>
+				</tr>
+				<tr>
+					<td bgColor="#0066cc" colSpan="2" height="1"><IMG height="1" src="../../../images/0x0.gif" border="0"></td>
+				</tr>
+				<tr>
+					<td vAlign="top" width="20%" bgColor="#eeeeee"><!--#include File="../../../includes/left.inc"--></td>
+					<TD vAlign="top" width="80%">
+						<table class="tan-border" cellSpacing="1" cellPadding="1" width="100%" border="0">
+							<TBODY>
+								<tr>
+									<td class="tableHeaderText" align="left" bgColor="#117fc0" colSpan="2"><asp:label id="lbltitle" Runat="server"></asp:label></td>
+								</tr>
+								<tr>
+									<td vAlign="top" align="left" width="25%"><span class="normalTextSmallerBold">Branch <font color="red">
+												<b>*</b></font></span></td>
+									<td vAlign="top"><asp:dropdownlist id="ddlbranch" Runat="server" AutoPostBack="True" DataValueField="branchid" DataTextField="branchname"
+											CssClass="fr2"></asp:dropdownlist>&nbsp;<A href="javascript:GetUrl('../branch/editbranch.aspx?flg=3&amp;su=')"><IMG alt="Add New Branch" src="../../../images/new.gif" border="0"></A>
+										<asp:rangevalidator id="Rngddlbranch" Runat="server" CssClass="normalTextSmaller" Type="integer" MaximumValue="999999"
+											MinimumValue="1" ControlToValidate="ddlbranch" ErrorMessage="Please select branch " Display="Dynamic"></asp:rangevalidator></td>
+								</tr>
+								<tr>
+									<td vAlign="top" align="left" width="25%"><span class="normalTextSmallerBold">Route</span></td>
+									<td vAlign="top" bgColor="#eeeeee"><asp:checkboxlist id="cblcustomer" Runat="server" RepeatColumns="10" DataValueField="routeid" DataTextField="routeno"
+											CssClass="normalTextSmallerbold"></asp:checkboxlist>
+									</td>
+								</tr>
+								<tr>
+									<td vAlign="top" align="left" width="25%"><span class="normalTextSmallerBold">Remarks</span></td>
+									<td vAlign="top"><asp:textbox id="txtremarks" Runat="server" CssClass="fr2" Rows="4" TextMode="MultiLine" Width="320px"
+											MaxLength="500"></asp:textbox></td>
+								</tr>
+								<tr>
+									<td vAlign="top" align="left" width="25%"><span class="normalTextSmallerbold"><asp:label id="lblmodifiedby" Runat="server">Modified By</asp:label>&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+									<td vAlign="top"><asp:textbox id="txtmodifiedby" runat="server" CssClass="fr2" MaxLength="40" Enabled="False"></asp:textbox></td>
+								</tr>
+								<tr>
+									<td vAlign="top" align="left" width="25%"><span class="normalTextSmallerbold"><asp:label id="lblmodifiedon" Runat="server">Modified On</asp:label>&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+									<td vAlign="top" bgColor="#eeeeee"><asp:textbox id="txtmodifiedon" runat="server" CssClass="fr2" MaxLength="40" Enabled="False"></asp:textbox></td>
+								</tr>
+								<tr>
+									<td colSpan="2"><asp:validationsummary id="vsholdcode" Runat="server" CssClass="normalTextSmaller" DisplayMode="BulletList"
+											HeaderText="We have found following Errors" ShowSummary="True" EnableClientScript="True"></asp:validationsummary></td>
+								</tr>
+								<tr>
+									<td colSpan="2"><font color="red"><asp:label id="lblErrMsgVendor" runat="server" CssClass="normalTextSmaller" Visible="False"
+												text="Please select Vendor Name"></asp:label></font></td>
+								</tr>
+								<tr>
+									<td colSpan="2"><font color="red"><asp:label id="lblErrMsgProduct" runat="server" CssClass="normalTextSmaller" Visible="False"
+												text="Please select Product Name"></asp:label></font></td>
+								</tr>
+								<tr>
+									<td width="100%" colSpan="2">
+										<table cellSpacing="2" cellPadding="3" width="100%" border="0">
+											<tr>
+												<td width="25%">&nbsp;</td>
+												<td vAlign="top" align="left" width="8%"><input id="lbsubmit" accessKey="s" type="submit" value="Submit" name="lbsubmit" runat="server"></td>
+												<td vAlign="top" align="left" width="15%"><input id="lbSave" accessKey="e" type="submit" value="Submit &amp; Exit" name="lbSave"
+														runat="server"></td>
+												<td vAlign="top" align="left" width="10%"><input accessKey="c" id="btnclose" runat="server" type="button" value="Cancel"></td>
+												<td width="42%"></td>
+											</tr>
+										</table>
+									</td>
+								</tr>
+								<tr>
+									<td class="normalTextSmaller" align="center" colSpan="2"><asp:label id="lblmessage" Runat="server" EnableViewState="False"></asp:label></td>
+								</tr>
+								<tr>
+									<td vAlign="top" colSpan="2"><span class="normalTextSmaller"><font color="red"><b>*</b></font>
+											are required fields</span>&nbsp;</td>
+								</tr>
+								<tr>
+									<td vAlign="top" colSpan="2" align="center"><!--#Include virtual="../../../includes/hotkeyedit.inc"--></td>
+								</tr>
+								
+								</TBODY>
+								</table>
+								</TD>
+				</tr>
+				<tr>
+					<td align="center" width="100%" colSpan="2"><!--#include File="../../../includes/footer.inc"--></td>
+				</tr>
+			</TABLE>
+		</form>		
+	</body>
+</HTML>

@@ -1,0 +1,29 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Database Name="ebass" Class="BranchDataContext" xmlns="http://schemas.microsoft.com/linqtosql/dbml/2007">
+  <Connection Mode="WebSettings" ConnectionString="Data Source=10.195.20.220;Initial Catalog=ebass;Persist Security Info=True;User ID=sa" SettingsObjectName="System.Configuration.ConfigurationManager.ConnectionStrings" SettingsPropertyName="ebassConnectionString" Provider="System.Data.SqlClient" />
+  <Table Name="dbo.V_Branch" Member="V_Branches">
+    <Type Name="V_Branch">
+      <Column Name="branchid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="timezoneid" Type="System.Int32" DbType="Int" CanBeNull="true" />
+      <Column Name="branchcode" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="branchname" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="remarks" Type="System.String" DbType="VarChar(100) NOT NULL" CanBeNull="false" />
+      <Column Name="cityname" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="address" Type="System.String" DbType="VarChar(250) NOT NULL" CanBeNull="false" />
+      <Column Name="pincode" Type="System.String" DbType="VarChar(6) NOT NULL" CanBeNull="false" />
+      <Column Name="telephone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="faxno" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="emailid" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+      <Column Name="stateid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="statecode" Type="System.String" DbType="VarChar(10)" CanBeNull="true" />
+      <Column Name="statename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="zoneid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="zonename" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="countryid" Type="System.Int32" DbType="Int NOT NULL" CanBeNull="false" />
+      <Column Name="countrycode" Type="System.String" DbType="VarChar(5)" CanBeNull="true" />
+      <Column Name="countryname" Type="System.String" DbType="VarChar(50)" CanBeNull="true" />
+      <Column Name="timezone" Type="System.String" DbType="VarChar(50) NOT NULL" CanBeNull="false" />
+    </Type>
+  </Table>
+</Database>
