@@ -1,0 +1,118 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Table>
+    <servicetypeid>18</servicetypeid>
+    <servicegroupid>1</servicegroupid>
+    <servicetype>CIT Consolidated Deposit</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>17</servicetypeid>
+    <servicegroupid>1</servicegroupid>
+    <servicetype>CIT Consolidated Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>16</servicetypeid>
+    <servicegroupid>1</servicegroupid>
+    <servicetype>CIT Delivery</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>29</servicetypeid>
+    <servicegroupid>1</servicegroupid>
+    <servicetype>CIT Non Cash Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>14</servicetypeid>
+    <servicegroupid>1</servicegroupid>
+    <servicetype>CIT Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>13</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Bulk Cash Deposit</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>12</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Bulk Cash Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>5</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>EOD Without Replenishment</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>1</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>FLM Services</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>9</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Holiday Replenishment</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>11</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Night Replenishment</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>6</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Scheduled Replenishment with EOD</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>7</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>SLM Services</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>10</servicetypeid>
+    <servicegroupid>5</servicegroupid>
+    <servicetype>Sunday Replenishment</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>23</servicetypeid>
+    <servicegroupid>10</servicegroupid>
+    <servicetype>FLM Services</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>24</servicetypeid>
+    <servicegroupid>10</servicegroupid>
+    <servicetype>SLM Services</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>8</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Additional Replenishment</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>25</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Cash Deposit</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>26</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Cash Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>28</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Envelope Deposit</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>27</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Envelope Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>30</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Indent Pickup</servicetype>
+  </Table>
+  <Table>
+    <servicetypeid>31</servicetypeid>
+    <servicegroupid>11</servicegroupid>
+    <servicetype>Branch Security Transfer</servicetype>
+  </Table>
+</NewDataSet>

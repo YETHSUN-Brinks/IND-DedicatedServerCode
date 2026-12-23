@@ -1,0 +1,52 @@
+<?xml version="1.0" standalone="yes"?>
+<NewDataSet>
+  <Table>
+    <qty>1</qty>
+    <branchid>1</branchid>
+    <branchname>HO</branchname>
+    <statusid>3</statusid>
+    <statusname>Taken Over</statusname>
+  </Table>
+  <Table>
+    <qty>1</qty>
+    <branchid>1</branchid>
+    <branchname>HO</branchname>
+    <statusid>9</statusid>
+    <statusname>Rejected</statusname>
+  </Table>
+  <Table>
+    <qty>1</qty>
+    <branchid>6</branchid>
+    <branchname>APEEJAY</branchname>
+    <statusid>5</statusid>
+    <statusname>Transfer</statusname>
+  </Table>
+  <Table>
+    <qty>1</qty>
+    <branchid>43</branchid>
+    <branchname>ANDHERI</branchname>
+    <statusid>6</statusid>
+    <statusname>On Hold</statusname>
+  </Table>
+  <Table>
+    <qty>1</qty>
+    <branchid>43</branchid>
+    <branchname>ANDHERI</branchname>
+    <statusid>7</statusid>
+    <statusname>Resume</statusname>
+  </Table>
+  <Table>
+    <qty>1</qty>
+    <branchid>43</branchid>
+    <branchname>ANDHERI</branchname>
+    <statusid>9</statusid>
+    <statusname>Rejected</statusname>
+  </Table>
+  <Table>
+    <qty>2</qty>
+    <branchid>43</branchid>
+    <branchname>ANDHERI</branchname>
+    <statusid>3</statusid>
+    <statusname>Taken Over</statusname>
+  </Table>
+</NewDataSet>

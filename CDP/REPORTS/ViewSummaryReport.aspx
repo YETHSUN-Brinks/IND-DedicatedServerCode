@@ -1,0 +1,26 @@
+﻿<%@ Page Title="" Language="VB" AutoEventWireup="false" CodeFile="ViewSummaryReport.aspx.vb"
+    Inherits="REPORTS_ViewSummaryReport" %>
+
+<%@ Register Assembly="Microsoft.ReportViewer.WebForms, Version=9.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a"
+    Namespace="Microsoft.Reporting.WebForms" TagPrefix="rsweb" %>
+
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title></title>
+</head>
+<body>
+    <form id="form1" runat="server">
+    <table class="tan-border" cellspacing="1" cellpadding="1" style = "height:100%" width="100%" border="1" >
+        <tr>
+            <td width="100%">
+                <rsweb:ReportViewer ID="ReportViewer1" runat="server" Height="800" Width="100%" ProcessingMode="Remote"
+                    ZoomMode="Percent">
+                </rsweb:ReportViewer>
+            </td>
+        </tr>
+    </table>
+    </form>
+</body>
+</html>

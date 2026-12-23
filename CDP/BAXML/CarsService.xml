@@ -1,0 +1,21 @@
+<?xml version="1.0" standalone="yes"?>
+<CarsService>
+  <servicegroupid name="1">
+    <servicetype name="CIT Consolidated Deposit"></servicetype>
+    <servicetype name="CIT Consolidated Pickup"></servicetype>
+    <servicetype name="CIT Delivery"></servicetype>
+    <servicetype name="CIT Non Cash Pickup"></servicetype>
+    <servicetype name="CIT Pickup"></servicetype>
+  </servicegroupid>
+  <servicegroupid name="5">
+    <servicetype name="Bulk Cash Deposit"></servicetype>
+    <servicetype name="Bulk Cash Pickup"></servicetype>
+    <servicetype name="EOD Without Replenishment"></servicetype>
+    <servicetype name="FLM Services"></servicetype>
+    <servicetype name="Holiday Replenishment"></servicetype>
+    <servicetype name="Night Replenishment"></servicetype>
+    <servicetype name="Scheduled Replenishment with EOD"></servicetype>
+    <servicetype name="SLM Services"></servicetype>
+    <servicetype name="Sunday Replenishment"></servicetype>
+  </servicegroupid>
+</CarsService>
