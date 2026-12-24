@@ -1,0 +1,252 @@
+﻿@model ShipmentModel.Finance.RuleDetails
+@{
+    ViewBag.Title = "Revenue Rules";
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <style>        
+    </style>
+</head>
+<body>
+    <form>
+        <h6></h6>
+        <div class="row">
+            @(Html.Kendo().PanelBar()
+                        .Name("panelbar")
+                        .TemplateId("panelbar-template")
+                        .Items(panelbar =>
+                        {
+                            panelbar.Add().Text("REVENUE RULES - Search Details")
+                            .Expanded(false)
+                            .Content(@<div>
+                                <div class="row col-sm-12">
+                                    <br />
+                                    <div class="form-group">
+                                        <div class="col-sm-3 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Find :</label>
+                                        </div>
+                                        <div class="col-sm-3 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Show Only Rules for :</label>
+                                        </div>
+                                        <div class="col-sm-3 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Show Customer Rule :</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-3 form-group">
+                                        @(Html.Kendo().DropDownList()
+                                            .Name("ddlstatus")
+                                            .OptionLabel("--Select Rules--")
+                                            .DataTextField("statusname")
+                                            .DataValueField("statusid")
+                                            //.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc;width: 18.4em;" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                                })
+                                                .ServerFiltering(false);
+                                            })
+                                        )
+                                    </div>
+                                    <div class="col-sm-3 form-group">
+                                        @(Html.Kendo().DropDownList()
+                                            .Name("ddlShowOnlyRulesfor")
+                                            .OptionLabel("--Select Show Only Rules for--")
+                                            .DataTextField("statusname")
+                                            .DataValueField("statusid")
+                                            //.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc;width: 18.4em;" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                                })
+                                                .ServerFiltering(false);
+                                            })
+                                        )
+                                    </div>
+                                    <div class="col-sm-3 form-group">
+                                        <input id="chkRule" type="checkbox" class="form-inline" />
+                                    </div>
+                                    <div class="col-sm-1 form-group">
+                                        <button type="button" class="btn btn-primary" id="btnsearch">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+                            </div>
+                        );
+                        })
+            )
+        </div>
+        <br />
+        <div class="row">
+            @(Html.Kendo().Grid<ShipmentModel.Finance.RuleDetails>()
+                        .Name("grdRule")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(p => p.RULE_ID).Visible(false).Filterable(false);
+                        //columns.Bound(p => p.RULE_NO).Title("RULE #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        columns.Bound(p => p.mawbno).Title("RULE #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.RULE_NAME).Title("RULE NAME").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.LEVEL).Title("LEVEL").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.TYPE).Title("TYPE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.CLASS_CODE).Title("CLASS CODE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        })
+                        .ToolBar(toolbar =>
+                        {
+                            toolbar.Template(@<text>
+                                <div class="refreshBtnContainer">
+                                    <a href="\\#" class="k-pager-view k-link k-button" title="New Details" id="btNewRuleModel">
+                                        New Details
+                                    </a>
+                                    <a href="\\#" class="k-pager-view k-link k-button" title="Open Details" id="btOpenRuleModel">
+                                        Open Details
+                                    </a>
+                                </div>
+                            </text>);
+                        })
+                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                        .Sortable()
+                        .Scrollable()
+                        .Selectable(selectable => selectable
+                        .Mode(GridSelectionMode.Single))
+                        .PersistSelection(true)
+                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                        .HtmlAttributes(new { style = "height:500px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .ServerOperation(false)
+                        .PageSize(10)
+                        .Read(read => read.Action("SearchShipmet_Status", "Shipment"))
+                        )
+                        //.Events(events =>
+                        //{
+                        ////events.DataBound("grid_dataBound");
+                        ////events.DetailExpand("onGroupExpand");
+                        //})
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+        <div id="myRuleModal" class="modal fade" role="dialog">
+            <div class="modal-dialog" style="width:auto">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="btnRuleClose" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title"></h4>
+                    </div>
+                    <div id="myRuleModalBody" class="modal-body">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <div id="BasisEditWindow" style="display:none;">
+        @Html.Partial("_basisEdit")
+    </div>
+    <script>
+
+        function showPageLoadingSpinner1() {
+
+            $('#ajaxLoaderDiv2').show();
+
+        }
+        function hidePageLoadingSpinner1(i) {
+            debugger;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 500);
+            }
+        }
+
+        $("#btOpenRuleModel").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                //var entityGrid = $("#grdRevenueShipment").data("kendoGr*/id");
+                //var selectedItem = entityGrid.dataItem(entityGrid.select());
+                //if (selectedItem != null) {
+                    //var id = selectedItem.shipmentid;
+                    var route = '@Url.Action("RulesCreation", "Finance")';
+                    $('#myRuleModalBody').load(route);
+                    $("#myRuleModal").modal('show');
+                    var modal = $("#myRuleModal");
+                  modal.find('.modal-title').text("Rule Details - New Request")
+                //}
+                //else {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+                //    });
+                //    return false;
+                //}
+            }
+        });
+        $("#btNewRuleModel").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                //var entityGrid = $("#grdRevenueShipment").data("kendoGr*/id");
+                //var selectedItem = entityGrid.dataItem(entityGrid.select());
+                //if (selectedItem != null) {
+                    //var id = selectedItem.shipmentid;
+                    var route = '@Url.Action("RulesCreation", "Finance")';
+                    $('#myRuleModalBody').load(route);
+                    $("#myRuleModal").modal('show');
+                    var modal = $("#myRuleModal");
+                   modal.find('.modal-title').text("Rule Details - New Request")
+                //}
+                //else {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+                //    });
+                //    return false;
+                //}
+            }
+        });
+
+    </script>
+
+    <script type="text/javascript">
+        
+            var myBasisEditWindow = $("#BasisEditWindow");
+            function OngrdBasisRowSelect() {
+                debugger;
+                var myBasisEditWindow = $("#BasisEditWindow");
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myBasisEditWindow.data("kendoWindow").center().open();
+                }
+            }
+
+
+            myBasisEditWindow.kendoWindow({
+                modal: true,
+                height: "90%",
+                width: "90%",
+                title: "Basis Edit",
+                visible: false,
+                actions: [
+                    //"Minimize",
+                    //"Maximize",
+                    "Close"
+                ],
+                // close: onClose
+            });
+       
+    </script>
+</body>
+</html>

@@ -1,0 +1,1438 @@
+﻿@{
+    Layout = null;
+}
+<br />
+<script type="text/javascript">
+    function onSelect(e) {
+        var file = e.files[0];
+
+        if (file) {
+            var errors = [];
+
+            var extension = file.extension.toLowerCase();
+            if (extension !== '.xlsx' && extension !== '.xls') {
+                errors.push("Please upload an Excel file (.xlsx or .xls)");
+            }
+
+            var commodity = $("#ddlCommodity").val();
+            var isSilver = (commodity === "eb613e3c-1c90-4bba-8a11-0dbabf9104ea");
+
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+
+                if (!workbook.SheetNames.includes('Sheet1')) {
+                    errors.push("The Excel file must contain a sheet named 'Sheet1'");
+                }
+
+                if (workbook.SheetNames.includes('Sheet1')) {
+
+                    var sheet = workbook.Sheets['Sheet1'];
+
+                    if (!sheet['A1']) {
+                        errors.push("Data must start from column A");
+                    }
+
+                    // Define headers based on commodity
+                    var headers = isSilver
+                        ? ['srno', 'purity', 'brand', 'barno', 'weightinkg', 'mawbno', 'invoiceno']
+                        : ['srno', 'barno', 'weightinkg', 'purity', 'brand', 'mawbno', 'invoiceno'];
+
+                    // Validate headers
+                    for (var i = 0; i < headers.length; i++) {
+                        var cell = sheet[XLSX.utils.encode_cell({ r: 0, c: i })];
+
+                        if (!cell || cell.v.toString().trim().toLowerCase() !== headers[i].toLowerCase()) {
+                            errors.push(
+                                "Column header mismatch: Expected '" +
+                                headers[i] +
+                                "' in column " +
+                                String.fromCharCode(65 + i)
+                            );
+                        }
+                    }
+
+                    var barNumberTracker = {};
+                    var range = XLSX.utils.decode_range(sheet['!ref']);
+
+                    for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+
+                        // Skip completely empty rows
+                        var hasData = false;
+
+                        for (var C = range.s.c; C <= range.e.c; ++C) {
+                            var testCell = sheet[XLSX.utils.encode_cell({ c: C, r: R })];
+
+                            if (testCell &&
+                                testCell.v !== undefined &&
+                                testCell.v !== null &&
+                                testCell.v !== "") {
+                                hasData = true;
+                                break;
+                            }
+                        }
+
+                        if (!hasData) {
+                            continue;
+                        }
+
+                        for (var C = 0; C < headers.length; C++) {
+
+                            var columnName = headers[C].toLowerCase();
+
+                            var cellAddress = { c: C, r: R };
+                            var cellRef = XLSX.utils.encode_cell(cellAddress);
+                            var cell = sheet[cellRef];
+
+                            // Mandatory fields
+                            if (
+                                (columnName === "barno" || columnName === "weightinkg") &&
+                                (!cell ||
+                                    cell.v === undefined ||
+                                    cell.v === null ||
+                                    cell.v === "")
+                            ) {
+                                errors.push(
+                                    "Missing " +
+                                    columnName +
+                                    " at row " +
+                                    (R + 1) +
+                                    ". This field is mandatory."
+                                );
+                                continue;
+                            }
+
+                            if (!cell || cell.v === undefined || cell.v === null || cell.v === "") {
+                                continue;
+                            }
+
+                            var value = cell.v.toString().trim();
+
+                            switch (columnName) {
+
+                                case "srno":
+                                    if (!/^[a-z0-9]+$/i.test(value)) {
+                                        errors.push(
+                                            "Invalid srno at row " +
+                                            (R + 1) +
+                                            ". Must be alphanumeric only."
+                                        );
+                                    }
+                                    break;
+
+                                case "barno":
+
+                                    if (isSilver) {
+
+                                        // Silver: allow alphanumeric + - / _ . space
+                                        if (!/^[a-z0-9\-\/_.\s]+$/i.test(value)) {
+                                            errors.push(
+                                                "Invalid SILVER barno at row " +
+                                                (R + 1) +
+                                                ". Allowed characters: letters, numbers, hyphen (-), slash (/), underscore (_), dot (.), space."
+                                            );
+                                        }
+
+                                    } else {
+
+                                        // Gold: only alphanumeric
+                                        if (!/^[a-z0-9]+$/i.test(value)) {
+                                            errors.push(
+                                                "Invalid GOLD barno at row " +
+                                                (R + 1) +
+                                                ". Must be alphanumeric only."
+                                            );
+                                        } else {
+
+                                            var barValue = value.toLowerCase();
+
+                                            if (barNumberTracker[barValue]) {
+                                                errors.push(
+                                                    "Duplicate bar number '" +
+                                                    value +
+                                                    "' found at row " +
+                                                    (R + 1) +
+                                                    ". Previously found at row " +
+                                                    barNumberTracker[barValue] +
+                                                    "."
+                                                );
+                                            } else {
+                                                barNumberTracker[barValue] = R + 1;
+                                            }
+                                        }
+                                    }
+
+                                    break;
+
+                                case "weightinkg":
+
+                                    if (isNaN(value) || !isFinite(Number(value))) {
+                                        errors.push(
+                                            "Invalid data in 'weightinkg' column at row " +
+                                            (R + 1) +
+                                            ". Must be a number."
+                                        );
+                                    }
+
+                                    break;
+
+                                case "purity":
+
+                                    if (!/^[a-z0-9\s\-_.]+$/i.test(value)) {
+                                        errors.push(
+                                            "Invalid data in 'purity' column at row " +
+                                            (R + 1) +
+                                            ". Must contain only letters, numbers, spaces, hyphens, dots, or underscores."
+                                        );
+                                    }
+
+                                    break;
+
+                                case "brand":
+                                    // No validation
+                                    break;
+
+                                case "mawbno":
+
+                                    if (!/^[a-z0-9\s\-_.]+$/i.test(value)) {
+                                        errors.push(
+                                            "Invalid data in 'mawbno' column at row " +
+                                            (R + 1) +
+                                            ". Must contain only letters, numbers, spaces, hyphens, dots, or underscores."
+                                        );
+                                    }
+
+                                    break;
+
+                                case "invoiceno":
+
+                                    if (!/^[a-z0-9]+$/i.test(value)) {
+                                        errors.push(
+                                            "Invalid data in 'invoiceno' column at row " +
+                                            (R + 1) +
+                                            ". Must be alphanumeric."
+                                        );
+                                    }
+
+                                    break;
+
+                                //case "groupno":
+
+                                //    if (!isSilver &&
+                                //        (!Number.isInteger(Number(value)) || Number(value) <= 0)) {
+
+                                //        errors.push(
+                                //            "Invalid data in 'groupno' column at row " +
+                                //            (R + 1) +
+                                //            ". Must be a positive integer."
+                                //        );
+                                //    }
+
+                                //    break;
+                            }
+                        }
+                    }
+                }
+
+                if (errors.length > 0) {
+                    alert("The following errors were found:\n\n" + errors.join("\n"));
+                    $("#btnExcelDealInETF").hide();
+                } else {
+                    $("#btnExcelDealInETF").show();
+                }
+            };
+
+            reader.readAsArrayBuffer(file.rawFile);
+        }
+    }
+//  function onSelect(e) {
+//    var file = e.files[0];
+
+//    if (file) {
+//        var errors = [];  // Array to collect all errors
+
+//        // Check file extension
+//        var extension = file.extension.toLowerCase();
+//        if (extension !== '.xlsx' && extension !== '.xls') {
+//            errors.push("Please upload an Excel file (.xlsx or .xls)");
+//        }
+
+//        // Read the Excel file
+//        var reader = new FileReader();
+//        reader.onload = function (e) {
+//            var data = new Uint8Array(e.target.result);
+//            var workbook = XLSX.read(data, { type: 'array' });
+
+//            // Check if Sheet1 exists
+//            if (!workbook.SheetNames.includes('Sheet1')) {
+//                errors.push("The Excel file must contain a sheet named 'Sheet1'");
+//            }
+
+//            if (workbook.SheetNames.includes('Sheet1')) {
+//                var sheet = workbook.Sheets['Sheet1'];
+
+//                // Check if data starts from column A
+//                if (!sheet['A1']) {
+//                    errors.push("Data must start from column A");
+//                }
+
+//                // Check column headers
+//                var headers = ['srno', 'barno', 'weightinkg', 'purity', 'brand', 'mawbno', 'invoiceno'];
+//                for (var i = 0; i < headers.length; i++) {
+//                    var cell = sheet[XLSX.utils.encode_cell({ r: 0, c: i })];
+//                    if (!cell || cell.v.toLowerCase() !== headers[i].toLowerCase()) {
+//                        errors.push(`Column header mismatch: Expected '${headers[i]}' in column ${String.fromCharCode(65 + i)}`);
+//                    }
+//                }
+
+//                // Track duplicates
+//                var barNumberTracker = {};
+//                var srNoTracker = {};
+
+//                var range = XLSX.utils.decode_range(sheet['!ref']);
+
+//                for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+
+//                    var hasData = false;
+//                    for (var C = range.s.c; C <= range.e.c; ++C) {
+//                        var testCell = sheet[XLSX.utils.encode_cell({ c: C, r: R })];
+//                        if (testCell && testCell.v !== undefined && testCell.v !== null && testCell.v !== "") {
+//                            hasData = true;
+//                            break;
+//                        }
+//                    }
+
+//                    if (!hasData) continue;
+
+//                    for (var C = range.s.c; C <= range.e.c; ++C) {
+//                        var cell_ref = XLSX.utils.encode_cell({ c: C, r: R });
+//                        var cell = sheet[cell_ref];
+
+//                        if (C === 1 || C === 2) {
+//                            if (!cell || cell.v === "" || cell.v === null) {
+//                                errors.push(`Missing ${headers[C]} at row ${R + 1}. This field is mandatory.`);
+//                                continue;
+//                            }
+//                        }
+
+//                        if (C > 1 && (!cell || cell.v === "" || cell.v === null)) continue;
+
+//                        if (cell && cell.v !== "" && cell.v !== null) {
+//                            var value = cell.v;
+
+//                            switch (C) {
+
+//                                case 0: // srno
+//                                    if (!/^[a-z0-9]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'srno' column at row ${R + 1}. Must be alphanumeric.`);
+//                                    }
+//                                    else if (value.toString() === "0") {
+//                                        errors.push(`Invalid srno '0' at row ${R + 1}. Srno cannot be zero.`);
+//                                    }
+//                                    else {
+//                                        var srValue = value.toString().toLowerCase();
+//                                        if (srNoTracker[srValue]) {
+//                                            errors.push(`Duplicate srno '${value}' found at row ${R + 1}. Previously found at row ${srNoTracker[srValue]}.`);
+//                                        } else {
+//                                            srNoTracker[srValue] = R + 1;
+//                                        }
+//                                    }
+//                                    break;
+
+//                                case 1: // barno
+//                                    if (!/^[a-z0-9]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'barno' column at row ${R + 1}. Must be alphanumeric.`);
+//                                    } else {
+//                                        var barValue = value.toString().toLowerCase();
+//                                        if (barNumberTracker[barValue]) {
+//                                            errors.push(`Duplicate bar number '${value}' found at row ${R + 1}. Previously found at row ${barNumberTracker[barValue]}.`);
+//                                        } else {
+//                                            barNumberTracker[barValue] = R + 1;
+//                                        }
+//                                    }
+//                                    break;
+
+//                                case 2: // weightinkg
+//                                    if (isNaN(value) || !isFinite(value)) {
+//                                        errors.push(`Invalid data in 'weightinkg' column at row ${R + 1}. Must be a number.`);
+//                                    }
+//                                    break;
+
+//                                case 3: // purity
+//                                    if (!/^[a-z0-9\s\-_.]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'purity' column at row ${R + 1}.`);
+//                                    }
+//                                    break;
+
+//                                case 4: // brand
+//                                    if (!/^[a-z0-9\s\-_.]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'brand' column at row ${R + 1}.`);
+//                                    }
+//                                    break;
+
+//                                case 5: // mawbno
+//                                    if (!/^[a-z0-9\s\-_.]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'mawbno' column at row ${R + 1}.`);
+//                                    }
+//                                    break;
+
+//                                case 6: // invoiceno
+//                                    if (!/^[a-z0-9]+$/i.test(value)) {
+//                                        errors.push(`Invalid data in 'invoiceno' column at row ${R + 1}.`);
+//                                    }
+//                                    break;
+                             
+//                            }
+//                        }
+//                    }
+//                }
+//            }
+
+//            if (errors.length > 0) {
+//                alert("The following errors were found:\n\n" + errors.join("\n"));
+//                $("#btnExcelDealInETF").hide();
+//            } else {
+//                $("#btnExcelDealInETF").show();
+//            }
+//        };
+//        reader.readAsArrayBuffer(file.rawFile);
+//    }
+//}
+
+
+
+</script>
+<style>
+    .zind {
+        z-index: 100000 !important;
+        width: 500px !important;
+    }
+</style>
+
+<div class="row">
+    @Html.Hidden("ErrorMsg", (string)(ViewBag.LblErrormsg))
+    @if (ViewBag.LblErrormsg != null)
+    {
+
+        <span class="alert alert-warning"> @ViewBag.LblErrormsg</span>
+    }
+    <div id='ajaxLoaderDiv3' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Packing File :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<input type="file" id="filesPacking" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />*@
+            @(Html.Kendo().Upload()
+                        .Name("filesPackingLisTETFDealIn")
+                        .HtmlAttributes(new { aria_label = "files" })
+                        .Async(a => a
+                        .AutoUpload(true)
+                        )
+                        .Events(events => events
+                        .Select("onSelect")
+                        )
+                        .Multiple(false)
+                        .Validation(validation => validation.AllowedExtensions(new string[] { ".xls", ".xlsx", ".csv" })
+                        )
+            )
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExcelDealInETF" style="display:none;">Upload</button>
+        @*<button type="button" class="btn btn-primary" id="btnbardownload" onclick="ViewBarnumbersupload()">View Bar</button>*@
+    </div>
+</div>
+<br />
+<span id="TotalCount"></span>
+<br />
+<span id="NonProblematicCount"></span>
+<br />
+<span id="ProblematicCount"></span>
+<br />
+<br />
+<button id="exportIB" style="display:none;">Export to Excel</button>
+<br />
+<br />
+
+@*<div class="row" id="DivProblamatic" style="display:none">
+        <div class="col-md-12">
+            @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.ImportShipmentPackingListExcelData>()
+                .Name("grdpackinglistExcel")
+                .Columns(columns =>
+                {
+                    columns.Bound(p => p.packinglistid_Guid).Visible(false);
+                    columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                    columns.Bound(p => p.hawbid_Guid).Visible(false);
+                    columns.Bound(p => p.bar_type_Guid).Visible(false);
+                    columns.Bound(p => p.weight_Unit).Visible(false);
+                    columns.Bound(p => p.invoice);
+                    columns.Bound(p => p.commoditytype);
+                    columns.Bound(p => p.mawbNo);
+                    columns.Bound(p => p.barno);
+                    columns.Bound(p => p.containerno);
+                    columns.Bound(p => p.weight);
+                    columns.Bound(p => p.weighttype);
+                    columns.Bound(p => p.brand);
+                    columns.Bound(p => p.boxmark);
+                    columns.Bound(p => p.fineness);
+                    columns.Bound(p => p.BarType).Title("bartype");
+                    columns.Bound(p => p.InKgs);
+                    columns.Bound(p => p.InOz);
+                    columns.Bound(p => p.problem);
+                })
+                .Pageable(p =>
+                p.PageSizes(new List<object> { 5, 10, 20, 100 })
+                )
+                //.Pageable()
+                .Sortable()
+                .Scrollable()
+                //.Groupable()
+                //.Selectable(selectable => selectable
+                //.Mode(GridSelectionMode.Single))
+                .PersistSelection(false)
+                .Filterable(f => f.Mode(GridFilterMode.Row))
+                .HtmlAttributes(new { style = "height:400px;" })
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(20)
+                //.Events(e => e.RequestEnd("onRequestEnd"))
+                .ServerOperation(false)
+                .Model(model =>
+                {
+
+                    model.Id(p => p.packinglistid_Guid);
+                })
+                // .Read(read => read.Action("MyPackinglist_Read", "Shipment", new { shipmentId = Model.shipmentid != null ? Model.shipmentid : "" }))
+                )
+                .ColumnMenu()
+                .Resizable(resize => resize.Columns(true))
+                .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+    </div>*@
+
+<script type="text/javascript">
+
+    function showPageLoadingSpinner2() {
+        $('#ajaxLoaderDiv3').css("display", "");
+    }
+
+    function hidePageLoadingSpinner2(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv3').css("display", "none");
+            }, 1500);
+        }
+    }
+
+    var problematicMessage = "";
+
+    @*$("#btnExcelDealInETF").on('click', function () {
+        console.log("Excel Upload Button Click");
+    debugger;
+    var formData = new FormData();
+    if (dealId != "") {
+        formData.append("add_edit", "EDIT");
+    } else {
+        formData.append("add_edit", dealMode);
+    }
+    formData.append("dealinid", DealInNext_ButtonId);
+        formData.append("ETFShipmentId", $("#ddlSubCommodity").val());
+        var fileUpload = $("#filesPackingLisTETFDealIn").data("kendoUpload");
+    var files = fileUpload.getFiles();
+    if (files.length > 0) {
+        formData.append("fileUpload1", files[0].rawFile);
+    } else {
+        alert("Please select a file to upload.");
+        return;
+    }
+    $.ajax({
+        url: "@Url.Action("ValidateETFBarDealInToImportExcel", "QRCodeGeneration")",
+        type: 'POST',
+        dataType: "json",
+        processData: false,
+        contentType: false,
+        data: formData,
+        success: function (response) {
+            debugger
+            if (response.ReturnStatus == "Exception") {
+                alert(response.result);
+                return false;
+            }
+            else {
+                console.log("Raw response:", response);
+                debugger
+                var gridData = [];
+                try {
+                    var parsedData = JSON.parse(response.Result);
+                    console.log("Parsed data:", parsedData);
+
+                    // Ensure parsedData is an array
+                    if (Array.isArray(parsedData)) {
+                        gridData = parsedData;
+                    } else if (typeof parsedData === 'object') {
+                        gridData = [parsedData];
+                    } else {
+                        console.error("Unexpected data format");
+                        return;
+                    }
+                } catch (e) {
+                    console.log("Parsing error:", e);
+                    // If parsing fails, assume it's already an object or array
+                    gridData = Array.isArray(response.Result) ? response.Result : [response.Result];
+                }
+
+                console.log("Grid data:", gridData);
+
+                // Check if gridData is empty
+                if (gridData.length === 0) {
+                    console.error("No data to display");
+                    alert("No data available to display in the grid.");
+                    return;
+                }
+
+                var grdpackinglistExcel = $("#grdDealPackinglist").data("kendoGrid");
+                grdpackinglistExcel.dataSource.data(gridData);
+                grdpackinglistExcel.refresh();
+                if (response.IsProlematic === "1") {
+                    problematicMessage = response.ProblematicDispMessage;
+                    alert(response.ProblematicDispMessage);
+                } else {
+                    alert("Packing List Uploaded Successfully...");
+                }
+
+                // Log the current data in the grid
+                // console.log("Grid current data:", grdpackinglistExcel.dataSource.data());
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log("XHR:", xhr);
+            console.log("Status:", status);
+            console.log("Error:", error);
+            var errorMessage = "An error occurred while processing the file. ";
+            if (xhr.responseJSON && xhr.responseJSON.Error) {
+                errorMessage += "Details: " + xhr.responseJSON.Error;
+            }
+            alert(errorMessage);
+        }
+    });
+});*@
+
+    async function validateExcelScientificNotation(file) {
+
+        return new Promise(function (resolve, reject) {
+
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                try {
+
+                    // =================================================
+                    // Read original Excel file
+                    // =================================================
+
+                    var data =
+                        new Uint8Array(
+                            e.target.result
+                        );
+
+                    var workbook =
+                        XLSX.read(
+                            data,
+                            {
+                                type: "array",
+                                cellText: true,
+                                cellNF: true
+                            }
+                        );
+
+                    // =================================================
+                    // Get Sheet1
+                    // =================================================
+
+                    var sheetName =
+                        workbook.SheetNames[0];
+
+                    if (!sheetName) {
+
+                        resolve({
+                            isProblematic: false
+                        });
+
+                        return;
+                    }
+
+                    var worksheet =
+                        workbook.Sheets[sheetName];
+
+                    // =================================================
+                    // Get range
+                    // =================================================
+
+                    var range =
+                        XLSX.utils.decode_range(
+                            worksheet["!ref"]
+                        );
+
+                    // =================================================
+                    // Find header row
+                    // =================================================
+
+                    var headerMap = {};
+
+                    var headerRow =
+                        range.s.r;
+
+                    for (
+                        var col = range.s.c;
+                        col <= range.e.c;
+                        col++
+                    ) {
+
+                        var headerAddress =
+                            XLSX.utils.encode_cell({
+                                r: headerRow,
+                                c: col
+                            });
+
+                        var headerCell =
+                            worksheet[headerAddress];
+
+                        if (
+                            !headerCell ||
+                            headerCell.v === undefined
+                        ) {
+                            continue;
+                        }
+
+                        var header =
+                            String(
+                                headerCell.v
+                            )
+                                .trim()
+                                .toLowerCase();
+
+                        headerMap[header] = col;
+                    }
+
+                    console.log(
+                        "Excel headers:",
+                        headerMap
+                    );
+
+                    // =================================================
+                    // Find Bar No / MAWB No columns
+                    // =================================================
+
+                    var columnsToCheck = [
+                        {
+                            key: "barno",
+                            displayName: "Bar No"
+                        },
+                        {
+                            key: "mawbno",
+                            displayName: "MAWB No"
+                        }
+                    ];
+
+                    // =================================================
+                    // Loop Bar No and MAWB No
+                    // =================================================
+
+                    for (
+                        var c = 0;
+                        c < columnsToCheck.length;
+                        c++
+                    ) {
+
+                        var columnInfo =
+                            columnsToCheck[c];
+
+                        var columnIndex =
+                            headerMap[
+                            columnInfo.key
+                            ];
+
+                        if (
+                            columnIndex === undefined
+                        ) {
+                            continue;
+                        }
+
+                        // =============================================
+                        // Start from row after header
+                        // =============================================
+
+                        for (
+                            var row = headerRow + 1;
+                            row <= range.e.r;
+                            row++
+                        ) {
+
+                            var cellAddress =
+                                XLSX.utils.encode_cell({
+                                    r: row,
+                                    c: columnIndex
+                                });
+
+                            var cell =
+                                worksheet[cellAddress];
+
+                            if (!cell) {
+                                continue;
+                            }
+
+                            // =============================================
+                            // Excel formatted/display value
+                            //
+                            // cell.w = formatted value shown by Excel
+                            // cell.v = underlying value
+                            // =============================================
+
+                            var displayValue =
+                                cell.w !== undefined
+                                    ? String(cell.w).trim()
+                                    : "";
+
+                            var rawValue =
+                                cell.v !== undefined
+                                    ? String(cell.v).trim()
+                                    : "";
+
+                            console.log(
+                                columnInfo.displayName +
+                                " | Excel Row: " +
+                                (row + 1) +
+                                " | Raw: " +
+                                rawValue +
+                                " | Display: " +
+                                displayValue +
+                                " | Type: " +
+                                cell.t
+                            );
+
+                            if (
+                                displayValue === "" &&
+                                rawValue === ""
+                            ) {
+                                continue;
+                            }
+
+                            // =============================================
+                            // Check DISPLAYED Excel value
+                            // =============================================
+
+                            var scientificRegex =
+                                /^[+-]?\d+(\.\d+)?[eE][+-]?\d+$/;
+
+                            var isScientific =
+                                scientificRegex.test(
+                                    displayValue
+                                );
+
+                            // =============================================
+                            // Also check raw value if it is a string
+                            // =============================================
+
+                            if (
+                                !isScientific &&
+                                typeof cell.v === "string"
+                            ) {
+
+                                isScientific =
+                                    scientificRegex.test(
+                                        rawValue
+                                    );
+                            }
+
+                            // =============================================
+                            // Scientific notation found
+                            // =============================================
+
+                            if (isScientific) {
+
+                                resolve({
+
+                                    isProblematic: true,
+
+                                    columnName:
+                                        columnInfo.displayName,
+
+                                    rowNumber:
+                                        row + 1,
+
+                                    value:
+                                        displayValue ||
+                                        rawValue
+                                });
+
+                                return;
+                            }
+                        }
+                    }
+
+                    // =================================================
+                    // Nothing found
+                    // =================================================
+
+                    resolve({
+                        isProblematic: false
+                    });
+
+                }
+                catch (error) {
+
+                    console.error(
+                        "Excel validation error:",
+                        error
+                    );
+
+                    reject(error);
+                }
+            };
+
+            reader.onerror = function () {
+
+                reject(
+                    new Error(
+                        "Unable to read Excel file."
+                    )
+                );
+            };
+
+            // =========================================================
+            // Read original file as ArrayBuffer
+            // =========================================================
+
+            reader.readAsArrayBuffer(file);
+        });
+    }
+
+    $("#btnExcelDealInETF").on("click", async function () {
+
+        console.log("Excel Upload Button Click");
+        var silverCommodityId = $("#ddlCommodity").val(); // Silver GUID
+        var selectedCommodityId = silverCommodityId; // You can update this to get from dropdown if needed
+
+    var formData = new FormData();
+
+    // =========================================================
+    // Get Kendo Upload
+    // =========================================================
+    var fileUpload =
+        $("#filesPackingLisTETFDealIn").data("kendoUpload");
+
+    var files = fileUpload.getFiles();
+
+    if (files.length === 0) {
+        alert("Please select a file to upload.");
+        return false;
+    }
+
+    var file = files[0].rawFile;
+
+    if (!file) {
+        alert("Unable to read selected file.");
+        return false;
+    }
+
+    // =========================================================
+    // CHECK EXCEL BEFORE AJAX
+    // =========================================================
+    try {
+
+        var scientificResult =
+            await validateExcelScientificNotation(file);
+
+        console.log(
+            "Excel validation result:",
+            scientificResult
+        );
+
+        // =====================================================
+        // SCIENTIFIC NOTATION FOUND
+        // =====================================================
+        if (scientificResult.isProblematic) {
+
+            alert(
+                "Scientific notation found in " +
+                scientificResult.columnName +
+                " at Excel row " +
+                scientificResult.rowNumber +
+                ".\n\n" +
+                "Value: " +
+                scientificResult.value +
+                "\n\n" +
+                "Please format the " +
+                scientificResult.columnName +
+                " column as Text in Excel and upload the file again."
+            );
+
+            // DO NOT CALL AJAX
+            return false;
+        }
+
+    }
+    catch (error) {
+
+        console.error(
+            "Excel validation error:",
+            error
+        );
+
+        alert(
+            "Unable to validate the Excel file."
+        );
+
+        return false;
+    }
+
+    // =========================================================
+    // NO SCIENTIFIC NOTATION
+    // CONTINUE NORMAL AJAX UPLOAD
+    // =========================================================
+
+    if (dealId != "") {
+        formData.append("add_edit", "EDIT");
+    }
+    else {
+        formData.append("add_edit", dealMode);
+    }
+
+    formData.append(
+        "dealinid",
+        DealInNext_ButtonId
+    );
+
+   formData.append("commodityName", selectedCommodityId);
+
+    formData.append(
+        "ETFShipmentId",
+        $("#ddlSubCommodity").val()
+    );
+
+    formData.append(
+        "fileUpload1",
+        file
+    );
+
+
+    $.ajax({
+
+        url: "@Url.Action("ValidateETFBarDealInToImportExcel", "QRCodeGeneration")",
+
+        type: "POST",
+
+        dataType: "json",
+
+        processData: false,
+
+        contentType: false,
+
+        data: formData,
+
+        success: function (response) {
+
+            console.log("Raw response:", response);
+
+            // =========================================================
+            // 1. SERVER EXCEPTION
+            // =========================================================
+
+            if (response.ReturnStatus === "Exception") {
+
+                alert(
+                    response.Error ||
+                    response.ReturnMessage ||
+                    "An error occurred while processing the file."
+                );
+
+                return false;
+            }
+
+            // =========================================================
+            // 2. SERVER VALIDATION ERROR
+            // =========================================================
+
+            if (response.ReturnStatus === "Error") {
+
+                alert(
+                    response.ProblematicDispMessage ||
+                    response.ReturnMessage ||
+                    response.Error ||
+                    "Validation failed."
+                );
+
+                return false;
+            }
+
+            // =========================================================
+            // 3. CHECK RESULT
+            // =========================================================
+
+            if (
+                response.Result === null ||
+                response.Result === undefined ||
+                response.Result === ""
+            ) {
+
+                alert("No data available to display.");
+
+                return false;
+            }
+
+            // =========================================================
+            // 4. PARSE RESULT
+            // =========================================================
+
+            var gridData = [];
+
+            try {
+
+                var parsedData =
+                    JSON.parse(response.Result);
+
+                console.log(
+                    "Parsed data:",
+                    parsedData
+                );
+
+                if (Array.isArray(parsedData)) {
+
+                    gridData = parsedData;
+
+                }
+                else if (
+                    parsedData !== null &&
+                    typeof parsedData === "object"
+                ) {
+
+                    gridData = [parsedData];
+
+                }
+                else {
+
+                    alert("Invalid data returned from server.");
+
+                    return false;
+                }
+
+            }
+            catch (e) {
+
+                console.error(
+                    "JSON parsing error:",
+                    e
+                );
+
+                console.error(
+                    "Response.Result:",
+                    response.Result
+                );
+
+                alert(
+                    "Unable to process the uploaded Excel data."
+                );
+
+                return false;
+            }
+
+            // =========================================================
+            // 5. CHECK GRID DATA
+            // =========================================================
+
+            if (gridData.length === 0) {
+
+                alert(
+                    "No data available to display in the grid."
+                );
+
+                return false;
+            }
+
+            // =========================================================
+            // 6. GET KENDO GRID
+            // =========================================================
+
+            var grdpackinglistExcel =
+                $("#grdDealPackinglist").data("kendoGrid");
+
+            if (!grdpackinglistExcel) {
+
+                alert("Kendo Grid was not found.");
+
+                return false;
+            }
+
+
+            grdpackinglistExcel
+                .dataSource
+                .data(gridData);
+
+            grdpackinglistExcel.refresh();
+
+            var scientificRegex =
+                /^[+-]?\d+(\.\d+)?[eE][+-]?\d+$/;
+
+            var problematicColumn = "";
+            var problematicValue = "";
+            var problematicRow = 0;
+
+
+            var barNoColumnIndex = -1;
+            var mawbNoColumnIndex = -1;
+
+            for (
+                var columnIndex = 0;
+                columnIndex < grdpackinglistExcel.columns.length;
+                columnIndex++
+            ) {
+
+                var column =
+                    grdpackinglistExcel.columns[columnIndex];
+
+                if (!column) {
+                    continue;
+                }
+
+                var field =
+                    column.field
+                        ? String(column.field).toLowerCase()
+                        : "";
+
+                var title =
+                    column.title
+                        ? String(column.title).toLowerCase()
+                        : "";
+
+                // -----------------------------------------------------
+                // Bar No
+                // -----------------------------------------------------
+
+                if (
+                    field === "barno" ||
+                    field === "bar_no" ||
+                    field === "bar no" ||
+                    title === "bar no" ||
+                    title === "barno"
+                ) {
+
+                    barNoColumnIndex = columnIndex;
+                }
+
+                // -----------------------------------------------------
+                // MAWB No
+                // -----------------------------------------------------
+
+                if (
+                    field === "mawbno" ||
+                    field === "mawb_no" ||
+                    field === "mawb no" ||
+                    title === "mawb no" ||
+                    title === "mawbno"
+                ) {
+
+                    mawbNoColumnIndex = columnIndex;
+                }
+            }
+
+            console.log(
+                "Bar No column index:",
+                barNoColumnIndex
+            );
+
+            console.log(
+                "MAWB No column index:",
+                mawbNoColumnIndex
+            );
+
+            // =========================================================
+            // 9. CHECK ACTUAL GRID CELLS
+            // =========================================================
+
+            var gridRows =
+                grdpackinglistExcel.tbody
+                    .find("tr");
+
+            for (
+                var rowIndex = 0;
+                rowIndex < gridRows.length;
+                rowIndex++
+            ) {
+
+                var currentRow =
+                    $(gridRows[rowIndex]);
+
+                var excelRowNumber =
+                    rowIndex + 2;
+
+                // -----------------------------------------------------
+                // Check Bar No
+                // -----------------------------------------------------
+
+                if (
+                    barNoColumnIndex >= 0
+                ) {
+
+                    var barNoCell =
+                        currentRow.find("td")
+                            .eq(barNoColumnIndex);
+
+                    var barNoDisplayedValue =
+                        $.trim(
+                            barNoCell.text()
+                        );
+
+                    console.log(
+                        "Bar No row " +
+                        excelRowNumber +
+                        ": [" +
+                        barNoDisplayedValue +
+                        "]"
+                    );
+
+                    if (
+                        scientificRegex.test(
+                            barNoDisplayedValue
+                        )
+                    ) {
+
+                        problematicColumn =
+                            "Bar No";
+
+                        problematicValue =
+                            barNoDisplayedValue;
+
+                        problematicRow =
+                            excelRowNumber;
+
+                        break;
+                    }
+                }
+
+                // -----------------------------------------------------
+                // Check MAWB No
+                // -----------------------------------------------------
+
+                if (
+                    mawbNoColumnIndex >= 0
+                ) {
+
+                    var mawbNoCell =
+                        currentRow.find("td")
+                            .eq(mawbNoColumnIndex);
+
+                    var mawbNoDisplayedValue =
+                        $.trim(
+                            mawbNoCell.text()
+                        );
+
+                    console.log(
+                        "MAWB No row " +
+                        excelRowNumber +
+                        ": [" +
+                        mawbNoDisplayedValue +
+                        "]"
+                    );
+
+                    if (
+                        scientificRegex.test(
+                            mawbNoDisplayedValue
+                        )
+                    ) {
+
+                        problematicColumn =
+                            "MAWB No";
+
+                        problematicValue =
+                            mawbNoDisplayedValue;
+
+                        problematicRow =
+                            excelRowNumber;
+
+                        break;
+                    }
+                }
+            }
+
+            // =========================================================
+            // 10. SCIENTIFIC NOTATION FOUND
+            // =========================================================
+
+            if (
+                problematicColumn !== ""
+            ) {
+
+                alert(
+                    "Scientific notation found in " +
+                    problematicColumn +
+                    " at Excel row " +
+                    problematicRow +
+                    ".\n\n" +
+
+                    "Value: " +
+                    problematicValue +
+                    "\n\n" +
+
+                    "Please format the " +
+                    problematicColumn +
+                    " column as Text in Excel and upload the file again."
+                );
+
+                // -----------------------------------------------------
+                // IMPORTANT:
+                // Do NOT show success message.
+                // -----------------------------------------------------
+
+                return false;
+            }
+
+            // =========================================================
+            // 11. NO SCIENTIFIC NOTATION
+            // =========================================================
+
+            alert(
+                "Packing List Uploaded Successfully..."
+            );
+        },
+
+        error: function (
+            xhr,
+            status,
+            error
+        ) {
+
+            console.log("XHR:", xhr);
+            console.log("Status:", status);
+            console.log("Error:", error);
+
+            var errorMessage =
+                "An error occurred while processing the file.";
+
+            if (
+                xhr.responseJSON &&
+                xhr.responseJSON.Error
+            ) {
+
+                errorMessage +=
+                    "\nDetails: " +
+                    xhr.responseJSON.Error;
+            }
+
+            alert(errorMessage);
+        }
+    });
+});
+    //$("#exportIB").click(function (e) {
+    //    var grid = $("#grdpackinglistExcel").data("kendoGrid");
+    //    grid.setOptions({
+    //        excel: {
+    //            allPages: true
+    //        }
+    //    });
+    //    grid.saveAsExcel({ allPages: true });
+    //});
+</script>

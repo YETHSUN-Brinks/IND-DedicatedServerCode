@@ -1,0 +1,566 @@
+﻿@{
+    Layout = null;
+    var CountryId = "IND";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+@*<script src="~/Scripts/processTracker/Owership.js"></script>*@
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+    function gridMovementDetail_dataBound(e) {
+        //var entityGrid1 = $("#gridMovementDetail").data("kendoGrid");
+        //var entityGrid2 = $("#gridDOT_Details").data("kendoGrid");
+        //var rows = entityGrid2.items();
+        //console.log(entityGrid1, entityGrid2);
+        //showPageLoadingSpinner();
+        //$(rows).each(function (e) {
+        //    var row = this;
+        //    var dataItem2 = entityGrid2.dataItem(row);
+        //    var allrows = entityGrid1.items();
+        //    $(allrows).each(function (e) {
+        //        var row1 = this;
+        //        var dataItem1 = entityGrid1.dataItem(row1);
+        //        console.log(dataItem1, dataItem2);
+        //        if (dataItem1 == dataItem2) {
+        //            setTimeout(function myfunction() {
+        //                entityGrid1.select(row1);
+        //            }, 2000);
+        //        }
+
+        //    });
+        //});
+        //hidePageLoadingSpinner();
+    }
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1000);
+        }
+    }
+</script>
+<div class="container">
+    <div id="searchDiv">
+        <div class="row col-sm-12">
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Branch :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Shipper Name :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> Movement Date From<span style="color:red">*</span> :</label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> To<span style="color:red">*</span> :</label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row col-sm-12">
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlBranch")
+                                        .OptionLabel("--Select Branch--")
+                                        .DataTextField("branchname")
+                                        .DataValueField("branchid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+
+
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetBranch", "Transfer");
+
+                                            })
+                                            .ServerFiltering(false);
+                                        })
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    @(
+                                            Html.Kendo().DropDownList()
+                                            .Name("ddlShipper")
+                                            .OptionLabel("--Select Shipper--")
+                                            .DataTextField("Name")
+                                            .DataValueField("Guid")
+                                            .HtmlAttributes(new { style = "width:100%;" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                                })
+                                            .ServerFiltering(false);
+                                            })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(
+                                            Html.Kendo().DropDownList()
+                                            .Name("ddlConsigneeSearch")
+                                            .OptionLabel("--Select Consignee--")
+                                            .DataTextField("Name")
+                                            .DataValueField("Guid")
+                                            .HtmlAttributes(new { style = "width:100%;" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                                })
+                                            .ServerFiltering(false);
+                                            })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DatePicker().Name("txtDOTMovementFrom").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%" })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DatePicker().Name("txtDOTMovementTo").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%" })
+                    )
+                </div>
+            </div>
+        </div>
+        <div class="row col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+            </div>
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block;width: 180px;text-align:left"> Invoice No :</label>
+            </div>
+        </div>
+        <div class="row col-sm-12">
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <input id="txtDOTmwab" type="text" class="form-control" style="height:20px">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtDOTinvoiceno" type="text" class="form-control" style="height:20px">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <button type="button" class="btn btn-primary" id="btnsearch_pendingDOT">Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @Html.Hidden("AddEditMode")
+        @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.PendingMovementForDOT_Model>()
+                    .Name("gridMovementDetail")
+                    .Columns(columns =>
+                    {
+
+
+                        columns.Bound(p => p.shipmentid).Filterable(false).Width(120).Visible(false);
+                        columns.Bound(p => p.Consignee_Guid).Filterable(false).Width(120).Visible(false);
+                        columns.Bound(p => p.branchid).Filterable(false).Width(120).Visible(false);
+                        columns.Select().Width(100);
+                        columns.Bound(p => p.Shipper).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Shipper Name");
+                        columns.Bound(p => p.Consignee).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(200).Title("Consignee Name");
+                        columns.Bound(p => p.mawbno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("MawbNo").Width(180);
+                        columns.Bound(p => p.invoiceno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Invoice No").Width(180);
+                        columns.Bound(p => p.invoicevalue).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Invoice Value").Width(180);
+                        columns.Bound(p => p.AWBNO).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Airway bill No").Width(180);
+                        columns.Bound(p => p.VehicleNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Vehicle No").Width(180);
+                        columns.Bound(p => p.FromBranch).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("From Branch");
+                        columns.Bound(p => p.ToBranch).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("ToBranch");
+                        columns.Bound(p => p.contentqty).Width(120).Title("Quantity");
+                        columns.Bound(p => p.netweight).Width(120).Title("Weight");
+                        columns.Bound(p => p.Commodity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Commodity").Width(180);
+                        columns.Bound(p => p.movementdate).Format("{0:dd-MM-yyyy}").Width(120).Title("Movement Date");
+                        columns.Bound(p => p.transferdate).Format("{0:dd-MM-yyyy}").Width(120).Title("Transfer Date");
+                        columns.Bound(p => p.vaultindate).Format("{0:dd-MM-yyyy}").Width(120).Title("Vaultin Date");
+                        columns.Bound(p => p.MovementType).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Movement Type").Width(120);
+                        columns.Bound(p => p.ReferenceNo).Title("Reference No").Width(180);
+                    })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                            .Sortable()
+                            .Scrollable()
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:350px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(5)
+                            //.Read(read => read.Action("ShipmentDetails_Read", "Transfer"))
+                            .ServerOperation(false)
+                            )
+                            .PersistSelection(true)
+                            .AutoBind(false)
+                            .Events(events => events.DataBound("gridMovementDetail_dataBound"))
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+
+        )
+    </div>
+    <div class="row col-sm-12 form-group text-end pb-5" style="text-align:right; padding-top: 5px">
+        <button type="button" class="btn btn-primary" id="btnSelect">Ok</button>
+        <button type="button" class="btn btn-primary" id="btnSearchDOTClose">Close</button>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var id = "@ViewBag.response";
+        var SelectedMovement = [];
+        console.log(id);
+        showPageLoadingSpinner();
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $("#txtDOTMovementFrom").val($("#hdnMovementDateFrom").val());
+            $("#txtDOTMovementTo").val($("#hdnMovementDateTo").val());
+            $("#txtDOTinvoiceno").val($("#hdnInvoiceNo").val());
+            $("#txtDOTmwab").val($("#hdnMawbno").val());
+            $("#ddlBranch").data('kendoDropDownList').value($("#hdnBranch").val());
+            $("#ddlShipper").data('kendoDropDownList').value($("#hdnShipperGuid").val());
+            $("#ddlConsigneeSearch").data('kendoDropDownList').value($("#hdnConsigneeGuid").val());
+            var mawbsearch = $("#hdnMawbno").val();
+            var Shippersearch = $("#hdnShipperGuid").val();
+            var Consigneesearch = $("#hdnConsigneeGuid").val();
+            var movementdatefromsearch = $("#hdnMovementDateFrom").val();
+            var movementdatetosearch = $("#hdnMovementDateTo").val();
+            var invoicenosearch = $("#hdnInvoiceNo").val();
+            var Branchsearch = $("#hdnBranch").val();
+
+            var Details = {
+                ShipperGuidstr: Shippersearch,
+                ConsigneeGuidstr: Consigneesearch,
+                Mawbno: mawbsearch,
+                MovementDateFrom: movementdatefromsearch,
+                MovementDateTo: movementdatetosearch,
+                InvoiceNo: invoicenosearch,
+                BranchIdstr: Branchsearch
+            }
+            var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+            var SelectedDOTDetail = [];
+            if (entityGrid.dataSource.data().length != 0) {
+                for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+                    var obj = {
+                        shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                        movementtype: entityGrid.dataSource.data()[i].MovementType
+                    }
+                    SelectedDOTDetail.push(obj);
+                }
+            }
+            console.log('SearchPendingDOTDetails', Details);
+            if (movementdatefromsearch == "" || movementdatetosearch == "" || Consigneesearch == "") {
+            }
+            else {
+                showPageLoadingSpinner();
+                $.ajax({
+                    url: "./SearchPendingDOTDetails",
+                    type: "POST",
+                    data: { obj: Details, SelectedMovement: JSON.stringify(SelectedDOTDetail) },
+                    dataType: "json",
+                    success: function (response) {
+                        hidePageLoadingSpinner();
+
+                        var entityGrid = $("#gridMovementDetail").data("kendoGrid");
+                        console.log(response);
+                        var dataList = [];
+                        if (response.length != 0) {
+                            for (var i = 0; i < response.length; i++) {
+                                var d = response[i];
+                                try {
+                                d.movementdate = new Date(response[i].movementdate.match(/\d+/)[0] * 1);
+                                    d.transferdate = new Date(response[i].transferdate.match(/\d+/)[0] * 1);
+                                    d.vaultindate = new Date(response[i].vaultindate.match(/\d+/)[0] * 1);
+
+                                } catch (err) {
+
+                                }
+
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            //dataList.push(response);
+                        }
+                        entityGrid.dataSource.data(dataList);
+                        var entityGrid1 = $("#gridMovementDetail").data("kendoGrid");
+                        var entityGrid2 = $("#gridDOT_Details").data("kendoGrid");
+                        var rows = entityGrid2.items();
+                        showPageLoadingSpinner();
+                        $(rows).each(function (e) {
+                            var row = this;
+                            var dataItem2 = entityGrid2.dataItem(row);
+                            var allrows = entityGrid1.items();
+                            $(allrows).each(function (e) {
+                                var row1 = this;
+                                var dataItem1 = entityGrid1.dataItem(row1);
+                                if (dataItem1 == dataItem2) {
+                                    setTimeout(function myfunction() {
+                                        entityGrid1.select(row1);
+                                    }, 2000);
+                                }
+
+                            });
+                        });
+                        hidePageLoadingSpinner();
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner();
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+
+                    },
+                });
+            }
+        }
+        if (id != "") {
+            SelectedMovement = id;
+        } else {
+
+        }
+        /* Search Pending DOT Details */
+        $("#btnsearch_pendingDOT").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger
+                var mawbsearch = $("#txtDOTmwab").val();
+                var Shippersearch = $("#ddlShipper").val();
+                var Consigneesearch = $("#ddlConsigneeSearch").val();
+                var movementdatefromsearch = $("#txtDOTMovementFrom").val();
+                var movementdatetosearch = $("#txtDOTMovementTo").val();
+                var invoicenosearch = $("#txtDOTinvoiceno").val();
+                var Branchsearch = $("#ddlBranch").val();
+
+                var Details = {
+                    ShipperGuidstr: Shippersearch,
+                    ConsigneeGuidstr: Consigneesearch,
+                    Mawbno: mawbsearch,
+                    MovementDateFrom: movementdatefromsearch,
+                    MovementDateTo: movementdatetosearch,
+                    InvoiceNo: invoicenosearch,
+                    BranchIdstr: Branchsearch
+                }
+                var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                var SelectedDOTDetail = [];
+                if (entityGrid.dataSource.data().length != 0) {
+                    for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+                        var obj = {
+                            shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                            movementtype: entityGrid.dataSource.data()[i].MovementType
+                        }
+                        SelectedDOTDetail.push(obj);
+                    }
+                }
+                console.log('SearchPendingDOTDetails', Details);
+                if (movementdatefromsearch == "" || movementdatetosearch == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the mandatory fields. </small>",
+                        //end
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: "./SearchPendingDOTDetails",
+                        type: "POST",
+                        data: { obj: Details, SelectedMovement: JSON.stringify(SelectedDOTDetail) },
+                        dataType: "json",
+                        success: function (response) {
+                            hidePageLoadingSpinner();
+
+                            var entityGrid = $("#gridMovementDetail").data("kendoGrid");
+                            console.log(response);
+                            var dataList = [];
+                            if (response.length != 0) {
+                                for (var i = 0; i < response.length; i++) {
+                                    var d = response[i];
+                                    try {
+                                        if (d.movementdate) {
+                                            d.movementdate = new Date(parseInt(d.movementdate.replace(/\/Date\((\d+)\)\//, '$1')));
+                                        }
+                                        if (d.transferdate) {
+                                            d.transferdate = new Date(parseInt(d.transferdate.replace(/\/Date\((\d+)\)\//, '$1')));
+                                        }
+                                        if (d.vaultindate) {
+                                            d.vaultindate = new Date(parseInt(d.vaultindate.replace(/\/Date\((\d+)\)\//, '$1')));
+                                        }
+
+                                    } catch (err) {
+
+                                    }
+
+                                    dataList.push(d);
+                                }
+                            }
+                            else {
+                                //dataList.push(response);
+                            }
+                            entityGrid.dataSource.data(dataList);
+
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        },
+                    });
+                }
+            }
+        });
+        $("#btnSelect").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+
+                var SelectedPeningDOTDetails = [];
+                var gridDOT = $("#gridDOT_Details").data("kendoGrid");
+                if (gridDOT.dataSource.data().length != 0) {
+                    for (var i = 0; i <= gridDOT.dataSource.data().length - 1; i++) {
+                        SelectedPeningDOTDetails.push(gridDOT.dataSource.data()[i]);
+                    }
+                }
+                debugger
+                var entityGrid = $("#gridMovementDetail").data("kendoGrid");
+                var rows = entityGrid.select();
+                //var total = 0;
+
+                //rows.each(function () {
+                //    var dataItem = entityGrid.dataItem(this);
+
+                //    total += parseFloat(dataItem.invoicevalue || 0);
+                //});
+
+                //$("#txtTIV").val(total.toFixed(2));
+
+                var SelectedDOTDetail = [];
+                var selectedItem;
+                if (rows.length == 0) {
+                    //swal({
+                    //    title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                    //    customClass: 'swal-wide',
+                    //    html: true
+                    //});
+                    alert('Please select any one record!');
+                    return false;
+                }
+
+                var SelectedDOTDetail = [];
+                var selectedItem;
+                if (rows.length == 0) {
+                    //swal({
+                    //    title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                    //    customClass: 'swal-wide',
+                    //    html: true
+                    //});
+                    alert('Please select any one record!');
+                    return false;
+                }
+                var consigneeGuids = [];
+                var selectedItems = [];
+
+                rows.each(function (index, row) {
+                    selectedItem = entityGrid.dataItem(row);
+                    selectedItems.push(selectedItem);
+
+                    // Collect all Consignee_Guid values
+                    if (selectedItem.Consignee_Guid) {
+                        consigneeGuids.push(selectedItem.Consignee_Guid);
+                    }
+                });
+
+                // Check if all Consignee_Guid values are the same
+                if (consigneeGuids.length > 0) {
+                    var firstConsigneeGuid = consigneeGuids[0];
+                    var allSameConsignee = consigneeGuids.every(function (guid) {
+                        return guid === firstConsigneeGuid;
+                    });
+
+                    if (!allSameConsignee) {
+                        alert('Please select records with the same consignee name only!');
+                        return false;
+                    }
+                }
+
+                var gridDOT = $("#gridDOT_Details").data("kendoGrid");
+                if (gridDOT.dataSource.data().length != 0) {
+                    for (var i = 0; i <= gridDOT.dataSource.data().length - 1; i++) {
+                        SelectedDOTDetail.push(gridDOT.dataSource.data()[i]);
+                    }
+                }
+
+                rows.each(function (index, row) {
+                    selectedItem = entityGrid.dataItem(row);
+                    //selectedItem.movementdate = new Date(selectedItem.movementdate.match(/\d+/)[0] * 1);
+                    //selectedItem.transferdate = new Date(selectedItem.transferdate.match(/\d+/)[0] * 1);
+                    //selectedItem.vaultindate = new Date(selectedItem.vaultindate.match(/\d+/)[0] * 1);
+                    //SelectedDOTDetail.push(selectedItem);
+                    var count = 0;
+                    for (var i = 0; i <= SelectedPeningDOTDetails.length - 1; i++) {
+                        var dotrow = SelectedPeningDOTDetails[i];
+                        console.log(selectedItem, dotrow);
+                        if (dotrow == selectedItem) {
+                            count = count + 1;
+                        }
+                    }
+                    if (count == 0) {
+                        SelectedPeningDOTDetails.push(selectedItem);
+                    } else {
+
+                    }
+                });
+                var entityGrid2 = $("#gridDOT_Details").data("kendoGrid");
+                console.log(SelectedPeningDOTDetails);
+
+                entityGrid2.dataSource.data(SelectedPeningDOTDetails);
+                $("#hdnShipperGuid").val($("#ddlShipper").val());
+                $("#hdnConsigneeGuid").val($("#ddlConsigneeSearch").val());
+                $("#hdnMovementDateFrom").val($("#txtDOTMovementFrom").val());
+                $("#hdnMovementDateTo").val($("#txtDOTMovementTo").val());
+                $("#hdnInvoiceNo").val($("#txtDOTinvoiceno").val());
+                $("#hdnMawbno").val($("#txtDOTmwab").val());
+                $("#hdnBranch").val($("#ddlBranch").val());
+                try {
+                    $("#SearchMovementWindow").data("kendoWindow").close();
+                }
+                catch (err) {
+                }
+            }
+        });
+        $("#btnSearchDOTClose").click(function () {
+            try {
+                $("#SearchMovementWindow").data("kendoWindow").close();
+            }
+            catch (err) {
+            }
+        });
+        hidePageLoadingSpinner();
+    });
+</script>

@@ -1,0 +1,32 @@
+ERROR 2026-08-12 11:15:30 Error : String was not recognized as a valid DateTime.
+ERROR 2026-08-12 11:53:43 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-12 12:06:01 Error : The source contains no DataRows.
+ERROR 2026-08-12 12:34:39 Error : The source contains no DataRows.
+ERROR 2026-08-12 12:51:47 Error : Value cannot be null.
+Parameter name: value
+ERROR 2026-08-12 12:56:55 Error : The source contains no DataRows.
+ERROR 2026-08-12 01:02:21 Error : The source contains no DataRows.
+ERROR 2026-08-12 01:41:08 Error : The source contains no DataRows.
+ERROR 2026-08-12 01:44:40 Error : The source contains no DataRows.
+ERROR 2026-08-12 01:53:44 Error : The source contains no DataRows.
+ERROR 2026-08-12 02:22:35 Error : The source contains no DataRows.
+ERROR 2026-08-12 02:41:29 Error : The source contains no DataRows.
+ERROR 2026-08-12 02:42:48 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:25:54 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:35:53 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:36:10 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:36:17 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:36:27 Error : The source contains no DataRows.
+ERROR 2026-08-12 03:36:33 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:16:11 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:18:37 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:20:14 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:26:24 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:26:41 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:53:43 Error : The source contains no DataRows.
+ERROR 2026-08-12 04:55:35 Error : The source contains no DataRows.
+ERROR 2026-08-12 05:24:21 Error : The source contains no DataRows.
+ERROR 2026-08-12 05:45:01 Error : Procedure or function 'usp_InsertDeliveryOrderHeader' expects parameter '@doreferenceno', which was not supplied.
+ERROR 2026-08-12 05:55:30 Error : Value cannot be null.
+Parameter name: value
+ERROR 2026-08-12 06:30:34 Error : Error converting data type nvarchar to uniqueidentifier.

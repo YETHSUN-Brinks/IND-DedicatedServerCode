@@ -1,0 +1,196 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    <style>
+        .height {
+            height: 20px;
+        }
+
+        .labelWidth {
+            width: 160px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="top-content">
+        <div class="container">
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Header Comment :</label>
+                </div>
+                <div class="col-sm-8 form-group">
+                    <input id="txtHeaderComment" type="text" class="form-control height" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Footer Comment :</label>
+                </div>
+                <div class="col-sm-8 form-group">
+                    <input id="txtFooterComment" type="text" class="form-control height" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Invoice To <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+                                 .Name("ddlInvoiceTo")
+                                 .OptionLabel("--Select Invoice To--")
+                                 .DataTextField("branchname")
+                                 .DataValueField("branchid")
+                                 .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                                 .Filter("contains")
+                                 .DataSource(source =>
+                                 {
+                                     source.Read(read =>
+                                     {
+                                         read.Action("GetBranch", "Transfer");
+                                     })
+                                     .ServerFiltering(false);
+                                 })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Related Invoice # :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input id="txtRelatedInvoiceNo" style="width: 90%;" type="text" class="form-control height" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Branch <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+                                         .Name("ddlGIBranch")
+                                         .OptionLabel("--Select Branch--")
+                                         .DataTextField("branchname")
+                                         .DataValueField("branchid")
+                                         .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                                         .Filter("contains")
+                                         .DataSource(source =>
+                                         {
+                                             source.Read(read =>
+                                             {
+                                                 read.Action("GetBranch", "Transfer");
+                                             })
+                                             .ServerFiltering(false);
+                                         })
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Credit Print Date :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DatePicker().Name("dtCreditPrintDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width : 100%", onkeydown = "return false;" }))
+                </div>
+
+
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Place Of Supply <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+                                .Name("ddlPlaceOfSupply")
+                                .OptionLabel("--Select Place Of Supply--")
+                                .DataTextField("branchname")
+                                .DataValueField("branchid")
+                                .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetBranch", "Transfer");
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Payment Method :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+                                    .Name("ddlPaymentMethod")
+                                    .OptionLabel("--Select Payment Method--")
+                                    .DataTextField("branchname")
+                                    .DataValueField("branchid")
+                                    .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("GetBranch", "Transfer");
+                                        })
+                                        .ServerFiltering(false);
+                                    })
+                    )
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Print Invoice Date :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DatePicker().Name("dtPrintInvoiceDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width : 100%", onkeydown = "return false;" }))
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label labelWidth">Exchange Date :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DatePicker().Name("dtExchangeDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width : 100%", onkeydown = "return false;" }))
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <div class="input-group">
+                        <label class="control-label labelWidth">Prepaid :</label>
+                        <span class="input-group-addon" style="background-color:#eee0;  border-color:#ccc0">
+                            <input id="chkPrepaid" type="checkbox" class="form-inline" />
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-3 form-group">
+
+                </div>
+                <div class="col-sm-2 form-group">
+                    <div class="input-group">
+                        <label class="control-label labelWidth">Use Shipment Exchange Date :</label>
+                        <span class="input-group-addon" style="background-color:#eee0;  border-color:#ccc0">
+                            <input id="chkShipmentExchange" type="checkbox" class="form-inline" />
+                        </span>
+                    </div>
+                </div>
+                <div class="col-sm-3 form-group">
+
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row col-sm-12">
+            <button type="button" id="btn_Add" class="btn btn-primary">Ok</button>
+            <button type="button" class="btn btn-primary" id="btn_Close">Close</button>
+        </div>
+    </div>
+</body>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#btn_Close").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $("#GenInvWindow").data("kendoWindow").close();
+            }
+        });
+    });
+</script>

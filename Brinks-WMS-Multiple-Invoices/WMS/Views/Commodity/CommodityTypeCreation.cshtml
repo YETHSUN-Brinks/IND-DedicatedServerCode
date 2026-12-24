@@ -1,0 +1,241 @@
+﻿
+
+@{
+    ViewBag.Title = "Commodity Type Creation";
+    Layout = null;
+}
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCode1" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtName1" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Description<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtDescription1" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Commodity Group<span style="color:red">*</span> </label>
+                </div>
+
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlCommodityGroup")
+.OptionLabel("--Select Commodity Group--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                            {
+                        read.Action("GetCommodityGrouplist", "Commodity");
+
+                    })
+                            .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+                <div>
+                    <label id="Guid" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuid" />
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_Save" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+        $("#btn_Close").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridCommodityType').data('kendoGrid').dataSource.read();
+                $('#gridCommodityType').data('kendoGrid').refresh();
+                $("#myCommodityGroupModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_Save").click(function () {
+            debugger;
+            var count = 0;
+
+            var checkSession = funCheckSession();
+            //if (checkSession == 'false') {
+            //    if (check) {
+            //        swal("Please insert Commodity Type  details.")
+            //        return false;
+            //    }
+            //}
+
+            if (($("#txtCode1").val() == "")) {
+                // $("#txtmawabno").attr.css("border-color", "red");
+                document.getElementById("txtCode1").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCode1").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtName1").val() == "")) {
+                // $("#txtmawabno").attr.css("border-color", "red");
+                document.getElementById("txtName1").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtName1").style.border = "1px solid #cccccc";
+            }
+
+            if ($("#ddlCommodityGroup").val() == "") {
+                $('#ddlCommodityGroup').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCommodityGroup').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                Code: $("#txtCode1").val(),
+                Name: $("#txtName1").val(),
+                Description: $("#txtDescription1").val(),
+                CommodityGroup_Guid: $("#ddlCommodityGroup").val(),
+                guid: $("#hdnGuid").val(),
+
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCommodityTypeData", "Commodity")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getCommodityTypeDetails", "Commodity")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+
+                    //var CommodityTypepDetails = JSON.parse(response;
+
+                    $("#hdnGuid").val(response[0].guid);
+                    $("#txtCode1").val(response[0].code);
+                    $("#txtName1").val(response[0].name);
+                    $("#txtDescription1").val(response[0].description);
+
+                   // $("#ddlCommodityGroup").val(response[0].CommodityGroup_Guid);
+                    $("#ddlCommodityGroup").data('kendoDropDownList').value(response[0].CommodityGroup_Guid);
+                    //$("#ddlcommoditygrp").data('kendoDropDownList').value(shipmentHeader[0].commoditygroup_Guid);
+                    debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+
+
+    });
+        //alert("Contact To Admin");
+
+</script>
+

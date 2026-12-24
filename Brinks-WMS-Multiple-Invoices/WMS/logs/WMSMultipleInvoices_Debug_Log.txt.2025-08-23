@@ -1,0 +1,21 @@
+ERROR 2025-08-23 08:54:01 Error : The source contains no DataRows.
+ERROR 2025-08-23 03:45:41 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-08-23 03:45:41 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-08-23 03:45:48 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-08-23 03:45:48 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-08-23 04:04:41 Error : The source contains no DataRows.
+ERROR 2025-08-23 04:04:41 Error : The source contains no DataRows.
+ERROR 2025-08-23 04:07:08 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-08-23 04:07:08 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-08-23 04:08:33 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-08-23 04:08:33 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-08-23 04:08:44 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-08-23 04:08:44 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-08-23 05:23:31 Error : The source contains no DataRows.
+ERROR 2025-08-23 05:23:49 Error : The source contains no DataRows.
+ERROR 2025-08-23 05:23:53 Error : The source contains no DataRows.

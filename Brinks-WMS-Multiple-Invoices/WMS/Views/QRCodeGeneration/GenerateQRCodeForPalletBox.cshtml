@@ -1,0 +1,150 @@
+﻿@{
+    Layout = null;
+}
+@using Newtonsoft.Json
+@using Newtonsoft.Json.Linq
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    .qr-page {
+        width: 50%;
+        height: 11.69in;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: flex-start;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .qr-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3mm;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .qr-item {
+        text-align: center;
+        width: 2in;
+        height: 2in;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+        .qr-item .qr-code {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: auto;
+            margin-bottom: 0.1in;
+        }
+
+        .qr-item .qr-text {
+            height: 0.4in;
+            margin-top: 0;
+            font-size: 20px;
+            line-height: 1.2;
+            font-weight: bold;
+        }
+
+            .qr-item .qr-text.rack-text {
+                font-size: 22px;
+                margin-top: 2px;
+                font-weight: bold;
+            }
+</style>
+
+<body>
+    @{
+        Layout = null;
+        int qrSize = (int)(1.6 * 96); // QR code size in pixels (1.6 inches converted to pixels)
+        var encryptedQRValueList = ViewBag.EncryptedQRValueList as List<string>;
+        var originalQRRackList = ViewBag.OriginalQRRackList as List<string>;
+        int selectedQrCount = encryptedQRValueList.Count;
+        int totalQrCodes = selectedQrCount * 2;
+    }
+
+    <div id="pageContent" class="qr-page">
+        <div id="divQRCode" class="qr-container">
+            @for (int i = 0; i < selectedQrCount; i++)
+            {
+                var encryptedString = encryptedQRValueList[i];
+                var originalParts = originalQRRackList[i].Split('/');
+                var uniqueId = i + "_" + Guid.NewGuid();
+
+                <div class="qr-item">
+                    @(Html.Kendo().QRCode()
+                 .Name("qrUrl" + uniqueId)
+                 .Value(encryptedString)
+                 .ErrorCorrection(QRErrorCorrectionLevel.M)
+                 .Size(qrSize)
+                 )
+                    <div class="qr-text">@originalParts[3]/@originalParts[4]</div>
+                    <div class="qr-text">@originalParts[5]/@originalParts[6]</div>
+                </div>
+
+                <div class="qr-item">
+                    @(Html.Kendo().QRCode()
+                 .Name("qrUrl" + uniqueId + "duplicate")
+                 .Value(encryptedString)
+                 .ErrorCorrection(QRErrorCorrectionLevel.M)
+                 .Size(qrSize)
+                 )
+                    <div class="qr-text">@originalParts[3]/@originalParts[4]</div>
+                    <div class="qr-text">@originalParts[5]/@originalParts[6]</div>
+                </div>
+            }
+        </div>
+    </div>
+    <div class="row col-sm-12 form-group text-end pb-5" style="text-align: right; padding-top: 5px">
+        <button type="button" class="btn btn-primary" onclick="printQRCode()">Print</button>
+    </div>
+
+    <script>
+        function printQRCode() {
+
+            var pageContent = document.getElementById("pageContent").innerHTML;
+            var printWindow = window.open('', '', 'height=1000,width=1000');
+            printWindow.document.write('<html><head><title>Print</title><style>');
+            printWindow.document.write('body { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }');
+            printWindow.document.write('.qr-page { width: 8.27in; height: 11.67in; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; padding: 0.2in; box-sizing: border-box; }');
+            printWindow.document.write('.qr-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3mm; width: 50%; box-sizing: border-box; }');
+            printWindow.document.write('.qr-item { text-align: center; width: 2in; height: 2in; display: flex; flex-direction: column; justify-content: space-between; align-items: center; box-sizing: border-box; }');
+            printWindow.document.write('.qr-item .qr-code { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%;  height: auto;  margin-bottom: 0.1in;}');
+            printWindow.document.write('.qr-item .qr-text { height: 0.4in; margin-top: 0; font-size: 20px; line-height: 1.2; font-weight: bold; }');
+            printWindow.document.write('.qr-item .qr-text.rack-text { font-size: 22px; margin-top: 2px; font-weight: bold; }');
+            printWindow.document.write('</style></head><body>');
+            printWindow.document.write(pageContent);
+            printWindow.document.write('</body></html>');
+
+            printWindow.document.close();
+
+            printWindow.onload = function () {
+
+                printWindow.focus();
+
+                printWindow.print();
+
+                printWindow.close();
+
+            };
+
+        }
+
+    </script>
+</body>

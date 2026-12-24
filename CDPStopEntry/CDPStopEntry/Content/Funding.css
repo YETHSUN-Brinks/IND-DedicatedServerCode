@@ -1,0 +1,196 @@
+﻿
+
+.custom-label {
+    margin-bottom: 30px;
+}
+
+.k-toolbar .k-split-button, span.k-colorpicker, span.k-combobox, span.k-datepicker, span.k-datetimepicker, span.k-dropdown, span.k-numerictextbox, span.k-timepicker {
+    margin-right: 25px;
+}
+
+.k-menu .k-item, .k-menu.k-header, .k-widget.k-menu-horizontal > .k-item {
+    background: white;
+}
+
+.k-popup .k-item:hover {
+    background-color: darkgray;
+}
+
+.k-autocomplete.k-state-default, .k-dropdown-wrap.k-state-default, .k-numeric-wrap.k-state-default, .k-picker-wrap.k-state-default {
+    border-radius: 5px;
+}
+
+.k-datepicker .k-input, .k-timepicker .k-input {
+    border-radius: 5px;
+}
+
+
+.k-dropdown .k-state-default {
+    border-radius: 5px;
+}
+
+.k-autocomplete .k-input, .k-multiselect-wrap, .k-textbox > input {
+    border-radius: 1px;
+    border: 1px groove;
+}
+
+.k-filter-row th {
+    padding: 4px;
+    height: 40px;
+    border: 1px solid #ccc;
+}
+
+
+.k-grid-header th.k-header > .k-link {
+    color: white;
+}
+
+.k-header {
+    background: linear-gradient(to bottom, #0099ff, #463b3b);
+}
+
+.k-grid {
+    border: 1px solid #ccc;
+}
+
+
+.k-grid-header {
+    border-bottom: 1px solid #ccc;
+}
+
+
+  .k-grid-header th {
+        border: 1px solid #ccc;
+    }
+
+
+.k-grid-content tr {
+    border-top: 1px solid #ccc;
+}
+
+
+.k-detail-row .k-grid {
+    border: 1px solid #ccc;
+}
+
+
+    .k-detail-row .k-grid .k-grid-header th {
+        border: 1px solid #ccc;
+    }
+
+
+    .k-detail-row .k-grid .k-grid-content td {
+        border: 1px solid #ccc;
+    }
+
+
+
+.overlayBlur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 1000;
+    filter: blur(5px);
+    display: none;
+    pointer-events: none;
+}
+
+.k-dropdown {
+    border-radius: 5px;
+}
+
+
+.k-list-container {
+    border-radius: 5px;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+
+.btn-danger:hover {
+    background-color: black;
+    color: white;
+}
+
+
+.btn-danger {
+    background-color: #41c1f4;
+    color: white;
+    border-radius: 5px;
+}
+
+.btn-danger:active,
+.btn-danger:focus {
+    background-color: #41c1f4;
+    color: white;
+    border-color: #41c1f4;
+}
+
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+.main-content {
+    padding: 20px;
+}
+
+.loading-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    z-index: 99999;
+}
+
+.loading-spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin: 20% auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.tblexpand {
+    margin-right: -30px;
+    margin-left: -30px;
+    
+}
+
+.k-button.k-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    border-color: #3f51b5;
+    color: #fff;
+    background-color: #3f51b5;
+}
+
+
+.k-filter-row th, .k-grid-header th.k-header {
+    text-align:center;
+}
+
+
+

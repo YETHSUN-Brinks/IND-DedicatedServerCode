@@ -1,0 +1,366 @@
+﻿@model ShipmentModel.Shipemtaddrackpallet
+@{
+    ViewBag.Title = "Shipment - DealIn Creation";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+
+
+    function addRackParameter() {
+        return {
+            ETFShipId: $("#ddlSubCommodity").val()
+        };
+    }
+
+
+    function addPalletParameter() {
+        return {
+            ETFShipId: $("#ddlSubCommodity").val()
+        };
+    }
+
+    $(document).ready(function () {
+        //$("#btnClosepalletRackWindowETF").click(function () {
+        //    try {
+        //        $("#AddPalletRackWindow").data("kendoWindow").close();
+        //    }
+        //    catch (err) {
+        //    }
+        //});
+        $("#exportToExcelRack").click(function (e) {
+            var grid = $("#grdRackDetails").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+        $("#exportToExcelPallet").click(function (e) {
+            var grid = $("#grdpalletBoxDetails").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+        $("#btnPalletBox").click(function () {
+            $("#ViewPalletWindowETF").kendoWindow({
+                              modal: true,
+                              width: "1000px",
+                              scrollable: true,
+                              title: "View Pallet",
+                              visible: false,
+                              content: {
+                                  url: "@Url.Action("ViewpalletETF", "QRCodeGeneration")",
+                                  data: {}
+                              },
+                              actions: [
+                                  "Close"
+                              ],
+                              //close: OnCloseSelectDODetails_Window
+                          });
+            $("#ViewPalletWindowETF").data("kendoWindow").center().open();
+            $("#ViewPalletWindowETF").data("kendoWindow").title("View Pallet");
+        });
+
+        $("#btnRack").click(function () {
+            $("#txtNewRackNumber, #txtNewBinShelf, #txtMaxCapacity, #txtBoxMaxCapacity").val("");
+
+            // Reset radio buttons
+            $("input[name='rackType']").prop("checked", false);
+
+                  $("#ViewRackWindowETF").kendoWindow({
+                                   modal: true,
+                                   width: "1200px",
+                                   scrollable: true,
+                                   title: "View Pallet",
+                                   visible: false,
+                                   content: {
+                                       url: "@Url.Action("ViewRackETF_DealIn", "QRCodeGeneration")",
+                                       data: {}
+                                   },
+                                   actions: [
+                                       "Close"
+                                   ],
+                                   //close: OnCloseSelectDODetails_Window
+                               });
+                  $("#ViewRackWindowETF").data("kendoWindow").center().open();
+                  $("#ViewRackWindowETF").data("kendoWindow").title("View Rack");
+        });
+
+            //$("#divaddbox").hide();
+            //$("#lblexistinglable").hide();
+
+            //$("#rdbaddpallet").click(function () {
+            //    $("#divaddbox").hide();
+            //});
+
+            //$("#rdbaddrack").click(function () {
+            //    $("#divaddbox").show();
+
+            //});
+            //$("#rdbaddnewbox").click(function () {
+            //    $("#lblexistinglable").hide();
+
+            //});
+
+            //$("#rdbaddexisting").click(function () {
+            //    $("#lblexistinglable").show();
+            //});
+
+            @*$("#btnaddpalletbox").click(function () {
+                var packingListGrid = $("#grdShipmentDealInBoxpallet").data("kendoGrid");
+
+                var ExsingRadioButton = document.getElementById('rdbaddexisting');
+                if (ExsingRadioButton.checked) {
+                    $.ajax({
+                        url: "@Url.Action("GetAddShipmentBoxPalletCount", "Shipment")",
+                        type: "POST",
+                        dataType: "json",
+                        beforeSend: function () {
+                            $('#ajaxLoaderDiv2').show();
+                        },
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            $('#ajaxLoaderDiv2').hide();
+
+                            if (response && response.length > 0) {
+                                // Add each received item to the grid
+                                for (var i = 0; i < response.length; i++) {
+                                    packingListGrid.dataSource.add(response[i]);
+                                }
+                            } else {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">No data returned from server.</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            $('#ajaxLoaderDiv2').hide();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error occurred. Please try again later. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            console.error("Error:", error);
+                        }
+                    });
+
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("GetAddNewBoxPalletCount", "Shipment")",
+                        type: "POST",
+                        dataType: "json",
+                        beforeSend: function () {
+                            $('#ajaxLoaderDiv2').show();
+                        },
+                        contentType: false,
+                        processData: false,
+                        success: function (response) {
+                            $('#ajaxLoaderDiv2').hide();
+
+                            if (response && response.length > 0) {
+                                // Add each received item to the grid
+                                for (var i = 0; i < response.length; i++) {
+                                    packingListGrid.dataSource.add(response[i]);
+                                }
+                            } else {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">No data returned from server.</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            }
+                        },
+                        error: function (xhr, status, error) {
+                            $('#ajaxLoaderDiv2').hide();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error occurred. Please try again later. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            console.error("Error:", error);
+                        }
+                    });
+
+                }
+            });*@
+
+
+
+       });
+
+</script>
+<script>
+
+</script>
+<div class="row col-sm-12">
+    <br />
+    <div class="form-group">
+        <div class="row">
+            <div class="col-sm-4 form-group" style="left:2%">
+                @*<input type="radio" name="palletrack" value="1" id="rdbaddpallet"> <label>Pallet/Box</label>*@
+                <button type="button" class="btn btn-primary" id="btnRack">Add Rack</button>
+
+
+            </div>
+            <div class="col-sm-4 form-group" style="right:-14%">
+                @*<input type="radio" name="palletrack" value="0" id="rdbaddrack"> <label>Rack</label>*@
+                <button type="button" class="btn btn-primary" id="btnPalletBox">Add Pallet/Box</button>
+            </div>
+            <!--<div class="col-sm-2">
+            <button type="button" class="btn btn-info"-->
+            @*id="btnaddpalletbox*@
+            <!--">Add</button>
+            </div>-->
+        </div>
+        @*<div class="row" id="divaddbox">
+                <div class="col-sm-4 form-group">
+                    <input type="radio" name="box" value="1" id="rdbaddexisting"> <label>Add Box In Existing Rack</label>
+
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input type="radio" name="box" value="0" id="rdbaddnewbox"> <label>New Rack</label>
+                </div>
+
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <label id="lblexistinglable">In Rack A1 2 box are Empty</label>
+                </div>
+            </div>*@
+        <br />
+        <div class="row col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-9%">
+                <label class="control-label"> Rack Detail</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-3%">
+                <button type="button" id="exportToExcelRack" class="btn btn-primary animateErrorIcon" style="transform: translateY(-8px);">
+                    Export To Excel
+                </button>
+            </div>
+            <div class="col-sm-2 form-group" style="left:-6%">
+                <label class="control-label"> Pallet Detail</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:2%">
+                <button type="button" id="exportToExcelPallet" class="btn btn-primary animateErrorIcon" style="transform: translateY(-8px);">
+                    Export To Excel
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-5">
+                    @(
+                                    Html.Kendo().Grid<ShipmentModel.RackBoxDetails>()
+                                    .Name("grdRackDetails")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(p => p.rackNo).Width(100).Title("Rack No.");
+                                        columns.Bound(p => p.RackStatus).Width(100).Title("Rack Status");
+                                        columns.Bound(p => p.NoOfPallets).Width(100).Title("Number Of pallets");
+                                        columns.Bound(p => p.NoOfBars).Width(120).Title("Number Of Bars");
+                                        columns.Bound(p => p.RemainingPallet).Width(120).Title("Remaining Pallets");
+                                        columns.Bound(p => p.Weight).Width(120).Title("Weight");
+                                        columns.Bound(p => p.RackAddedOn).Title("Rack Added On").Width(120).Format("{0:dd-MM-yyyy}");
+
+                                    })
+                                     .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                      .NoRecords()
+                                      .Sortable()
+                                      .Scrollable()
+                                      .Selectable(selectable => selectable
+                                      .Mode(GridSelectionMode.Single))
+                                      .PersistSelection(true)
+                                      .Filterable(f => f.Mode(GridFilterMode.Row))
+                                      .HtmlAttributes(new { style = "height:400px;" })
+                                      .DataSource(dataSource => dataSource
+                                      .Ajax()
+                                      .ServerOperation(false)
+                                      .PageSize(10)
+                                      .Read(read => read.Action("RackGridDetail", "QRCodeGeneration")
+                                      .Data("addRackParameter"))
+                                      ))
+                </div>
+
+                <div class="col-sm-5" style="right:-5%">
+                    @(
+                                        Html.Kendo().Grid<ShipmentModel.PalletBoxDetails>()
+                                        .Name("grdpalletBoxDetails")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(p => p.rackNo).Width(100).Title("Rack No.");
+                                            columns.Bound(p => p.BoxNo).Width(100).Title("Box No");
+                                            columns.Bound(p => p.BoxStatus).Width(100).Title("Box Status");
+                                            columns.Bound(p => p.NoOfBars).Width(120).Title("Number Of Bars");
+                                            columns.Bound(p => p.RemainingBars).Width(120).Title("Remaining Bars");
+                                            columns.Bound(p => p.Weight).Width(120).Title("Weight");
+                                            columns.Bound(p => p.BoxAddedOn).Title("Box Added On").Width(120).Format("{0:dd-MM-yyyy}");
+                                        })
+                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                         .NoRecords()
+                                         .Sortable()
+                                         .Scrollable()
+                                         .Selectable(selectable => selectable
+                                         .Mode(GridSelectionMode.Single))
+                                         .PersistSelection(true)
+                                         .Filterable(f => f.Mode(GridFilterMode.Row))
+                                         .HtmlAttributes(new { style = "height:400px;" })
+                                         .DataSource(dataSource => dataSource
+                                         .Ajax()
+                                         .ServerOperation(false)
+                                         .PageSize(10)
+                                         .Read(read => read.Action("PalletGridDetail", "QRCodeGeneration")
+                                         .Data("addPalletParameter"))
+                                         )
+                                        )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@*<div class="row">
+        <div class="f1-buttons">
+            <div class="col-md-12 text-right">
+                <button type="submit" id="btnClosepalletRackWindowETF" class="btn btn-primary">Close</button>
+            </div>
+        </div>
+    </div>*@
+<div id="ViewPalletWindowETF" style="display:none">
+</div>
+<div id="ViewRackWindowETF" style="display:none">
+</div>

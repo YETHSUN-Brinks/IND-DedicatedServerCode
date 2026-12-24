@@ -1,0 +1,110 @@
+﻿
+@{
+    Layout = null;
+}
+
+<style>
+    .zind {
+        z-index: 100000 !important;
+        width: 500px !important;
+    }
+</style>
+
+<script type="text/javascript">
+
+    function onSelect(e) {
+        if (e.files && e.files.length > 0) {
+            $("#btnExcelInvoiceUpload").show();
+        }
+    }
+
+    function onUploadSuccess(e) {
+        if (!e.response || !e.response.success) {
+            alert(e.response ? e.response.message : "Upload failed");
+            return;
+        }
+
+        $("#TotalCount1").text("Total Records: " + e.response.totalCount);
+        $("#NonProblematicCount1").text("Non-Problematic: " + e.response.nonProblematicCount);
+        $("#ProblematicCount1").text("Problematic: " + e.response.problematicCount);
+
+        if ($("#gridInvoiceData").data("kendoGrid")) {
+            $("#gridInvoiceData").data("kendoGrid").destroy();
+            $("#gridInvoiceData").empty();
+        }
+
+        debugger;
+
+        $("#gridInvoiceData").kendoGrid({
+            dataSource: {
+                data: e.response.gridData,
+                pageSize: 10
+            },
+            height: 400,
+            sortable: true,
+            pageable: true,
+            filterable: true,
+            columns: [
+                { field: "InvoiceNo", title: "Invoice#" },
+                { field: "InvoiceValue", title: "Invoice Value" },
+                { field: "Commodity", title: "Commodity" },
+                { field: "NetWeight", title: "Net Weight" },
+                { field: "Quantity", title: "Quantity" },
+                { field: "Brand", title: "Brand" },
+                { field: "NameOfConsignee", title: "Consignee" },
+                { field: "TypeOfDelivery", title: "Type Of Delivery" },
+                { field: "ModeOfTransport", title: "Mode Of Transport" },
+                {
+                    field: "ErrorMessage",
+                    title: "Error",
+                    attributes: { style: "color:red;" }
+                }
+            ]
+        });
+    }
+
+    $(document).ready(function () {
+        debugger;
+        $("#btnExcelInvoiceUpload").hide();
+
+        $("#btnExcelInvoiceUpload").click(function () {
+            var upload = $("#filesInvoiceUpload").data("kendoUpload");
+            upload.upload();
+        });
+    });
+
+</script>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Invoice File :</label>
+        </div>
+
+        <div class="col-sm-4 form-group">
+            @(Html.Kendo().Upload()
+                .Name("filesInvoiceUpload")
+                .Async(a => a
+                    .Save("UploadInvoiceExcel", "RichemontShipment")
+                    .AutoUpload(false)
+                )
+                .Events(e => e
+                    .Select("onSelect")
+                    .Success("onUploadSuccess")
+                )
+                .Multiple(false)
+                .Validation(v => v.AllowedExtensions(new[] { ".xls", ".xlsx", ".csv" }))
+            )
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<span id="TotalCount1"></span>
+<br />
+<span id="NonProblematicCount1"></span>
+<br />
+<span id="ProblematicCount1"></span>
+
+<div id="gridInvoiceData"></div>

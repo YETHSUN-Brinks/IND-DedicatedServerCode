@@ -1,0 +1,2548 @@
+﻿@{
+
+    ViewBag.Title = "Adhoc Entry";
+    string cdpSiteURL = @System.Configuration.ConfigurationManager.AppSettings["cdpSiteURL"].ToString();
+}
+
+
+<title>ADD Adhoc Entry</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="~/Content/bootstrap.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-3.4.1.min.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>
+<link href="~/Content/Depositstyle.css" rel="stylesheet" />
+<link href="~/Content/AddDeposit.css" rel="stylesheet" />
+<link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 20px;
+        background-color: #f4f6f8;
+    }
+
+    .label-container {
+        display: flex;
+        flex-wrap: wrap;
+        margin-bottom: 20px;
+        background: #fff;
+        padding: 15px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .label-group {
+        flex: 1 1 200px;
+        margin-bottom: 10px;
+        font-size: 14px;
+    }
+
+    .card-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .card {
+        flex: 1;
+        min-width: 300px;
+        background-color: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+        margin-bottom: 20px;
+    }
+
+        .card h4 {
+            margin-top: 0;
+            font-size: 16px;
+            color: #333;
+            background-color: #e2eaff;
+            padding: 10px;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 5px;
+        text-align: center;
+    }
+
+    input[type="text"] {
+        width: 60px;
+        padding: 4px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    .centered-input {
+        text-align: center;
+        width: 80px;
+        margin: 0 auto;
+    }
+
+    td {
+        text-align: center;
+    }
+</style>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #fff;
+        margin: 20px;
+    }
+
+    .card {
+        background-color: #fff;
+        padding: 15px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        overflow-x: auto;
+    }
+
+    h4 {
+        font-size: 16px;
+        margin-bottom: 12px;
+        color: #333;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 100%;
+        min-width: 700px;
+    }
+
+    th, td {
+        border: 1px solid #ccc;
+        padding: 6px 8px;
+        text-align: center;
+        font-size: 13px;
+    }
+
+    th {
+        background-color: #f0f0f0;
+    }
+
+    input[type="number"] {
+        width: 60px;
+        padding: 3px;
+        font-size: 12px;
+    }
+
+    .heading-notes {
+        background-color: #d9f3ff;
+        font-weight: bold;
+        text-align: left;
+    }
+
+    .subheading {
+        text-align: center;
+        font-weight: bold;
+        font-size: 13px;
+        background-color: #eaf7ff;
+    }
+
+    .btn-container {
+        text-align: center;
+        margin-top: 20px;
+    }
+
+    td input[type="number"].form-control {
+        text-align: center; /* centers the numbers inside the box */
+        margin: 0 auto; /* centers the input inside the <td> */
+    }
+</style>
+
+
+
+<body>
+
+    <div class="modelHeader">
+        <h5><span>Adhoc Entry</span></h5>
+        <a class="close btnModelClose"><i class="fa-close fa" style="color:black;"></i></a>
+    </div>
+
+    <div class="card">
+        <div class="label-container">
+            <div class="label-group"><strong>Stop ID:</strong> <span class="label-stopid"></span></div>
+            <div class="label-group"><strong>Branch:</strong> <span class="label-branch"></span></div>
+            <div class="label-group"><strong>Bank:</strong> <span class="label-bank"></span></div>
+            <div class="label-group"><strong>Sol Id.:</strong> <span>@ViewBag.SolId</span></div>
+            <div class="label-group"><strong>Transit Date:</strong> <span class="label-transitdate"></span></div>
+            <div class="label-group"><strong>SR No.:</strong> <span>@ViewBag.adhoc_requestno</span></div>
+            @*<div class="label-group"><strong>From:</strong> <span class="label-fromloc"></span></div>
+                <div class="label-group"><strong>To:</strong> <span class="label-toloc"></span></div>*@
+        </div>
+    </div>
+    <div class="card-row">
+        <div class="card">
+            <h4>Denomination</h4>
+            <table class="charge-table" id="chargeTable">
+                <thead>
+                    <tr>
+                        <th>2000</th>
+                        <th>500</th>
+                        <th>200</th>
+                        <th>100</th>
+                        <th>50</th>
+                        <th>20</th>
+                        <th>10</th>
+                        <th>5</th>
+                        <th>2</th>
+                        <th>10</th>
+                        <th>5</th>
+                        <th>2</th>
+                        <th>1</th>
+                        <th>Pickup Amount (Rs.)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow row in ViewBag.PickupData.Rows)
+                    {
+                        <tr>
+                            <td>@row["dsn1000"]</td>
+                            <td>@row["dsn500"]</td>
+                            <td>@row["dsn200"]</td>
+                            <td>@row["dsn100"]</td>
+                            <td>@row["dsn50"]</td>
+                            <td>@row["dsn20"]</td>
+                            <td>@row["dsn10"]</td>
+                            <td>@row["dsn5"]</td>
+                            <td>@row["dsc20_rupee"]</td>
+                            <td>@row["dsc10"]</td>
+                            <td>@row["dsc5"]</td>
+                            <td>@row["dsc2"]</td>
+                            <td>@row["dsc1"]</td>
+                            <td>@row["Total"]</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+    <div id="divcpc">
+        <div class="card-row">
+            <!-- Transit Charge -->
+            <div class="card">
+                <h4>Transit Charge - <span id="lbltransit"></span></h4>
+                <table>
+                    <tr>
+                        <th>Amount (Rs)</th>
+                        <td><input type="number" id="txttransit" value="0" class="form-control" oninput="updateTransitLabel(); handleNumberInput(this);" /></td>
+                    </tr>
+                </table>
+            </div>
+
+            <!-- Burial Charge -->
+            <div class="card" style="padding: 15px;">
+                <h4>Burial Charge - <span id="lblburial"></span></h4>
+                <table class="table table-bordered" style="width: 100%; text-align: center;">
+                    <thead>
+                        <tr>
+                            <th>Denomination</th>
+                            <th></th>
+                            <th>500</th>
+                            <th>200</th>
+                            <th>100</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (System.Data.DataRow row in ViewBag.PickupData.Rows)
+                        {
+                            <tr>
+                                <th>Pcs</th>
+                                <td></td>
+                                <td id="pcs500">@row["dsn500"]</td>
+                                <td id="pcs200">@row["dsn200"]</td>
+                                <td id="pcs100">@row["dsn100"]</td>
+                            </tr>
+                        }
+
+                        <tr>
+                            <th>Pickup Amount</th>
+                            <td></td>
+                            <td id="pickup500"></td>
+                            <td id="pickup200"></td>
+                            <td id="pickup100"></td>
+                        </tr>
+                        <tr>
+                            <th>Issuable Amount</th>
+                            <td></td>
+                            <td><input type="number" id="issB500" class="form-control" style="width: 80px; margin: auto;" value="0" readonly oninput="handleNumberInput(this); updateTotalBurialCharge(); calculateIssuablePcs(500);" /></td>
+                            <td><input type="number" id="issB200" class="form-control" style="width: 80px; margin: auto; " value="0" readonly oninput="handleNumberInput(this); updateTotalBurialCharge(); calculateIssuablePcs(200);" /></td>
+                            <td><input type="number" id="issB100" class="form-control" style="width: 80px; margin: auto;" value="0" readonly oninput="handleNumberInput(this); updateTotalBurialCharge(); calculateIssuablePcs(100);" /></td>
+                        </tr>
+                        <tr>
+                            <th>Issuable Pcs</th>
+                            <td></td>
+                            <td><input type="number" id="issBpcs500" class="form-control" style="width: 80px; margin: auto;" value="0" oninput="calculateIssuableAmount(500); updateTotalBurialCharge();" /></td>
+                            <td><input type="number" id="issBpcs200" class="form-control" style="width: 80px; margin: auto; " value="0" oninput="calculateIssuableAmount(200); updateTotalBurialCharge();" /></td>
+                            <td><input type="number" id="issBpcs100" class="form-control" style="width: 80px; margin: auto;" value="0" oninput="calculateIssuableAmount(100); updateTotalBurialCharge();" /></td>
+                        </tr>
+                        <tr>
+                            <th>Rate Per 1000</th>
+                            <td style="max-width: 70px; white-space: nowrap;">
+                                <div style="display: flex; align-items: center; gap: 6px;">
+                                    <input type="number" id="commonRateB" class="form-control" placeholder="Rate"
+                                           style="width: 50px; padding: 2px 6px;" />
+                                    <input type="checkbox" id="applyToAllB" onchange="applyRateToAllBurial()" style="margin: 0;" />
+                                    <label for="applyToAllB" style="margin: 0; font-size: 13px;">Apply</label>
+                                </div>
+                            </td>
+                            <td><input type="number" id="rateB500" class="form-control rateInputB" style="width: 80px; margin: auto;" value="0" oninput="restrictTwoDecimals(this); calculateBurialCharges(); updateTotalBurialCharge(); handleNumberInput(this);" /></td>
+                            <td><input type="number" id="rateB200" class="form-control rateInputB" style="width: 80px; margin: auto;" value="0" oninput="restrictTwoDecimals(this); calculateBurialCharges(); updateTotalBurialCharge(); handleNumberInput(this);" /></td>
+                            <td><input type="number" id="rateB100" class="form-control rateInputB" style="width: 80px; margin: auto;" value="0" oninput="restrictTwoDecimals(this); calculateBurialCharges(); updateTotalBurialCharge(); handleNumberInput(this);" /></td>
+                        </tr>
+                        <tr>
+                            <th>Total Charges</th>
+                            <td></td>
+                            <td id="totalB500"></td>
+                            <td id="totalB200"></td>
+                            <td id="totalB100"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+        <div class="card">
+            <h4>Conversion Charge  (Issuable) - <span id="lblConversionICharge"></span></h4>
+
+            <table>
+                <tr>
+                    <th rowspan="2">Denomination</th>
+                    <th colspan="7" class="subheading">Notes</th>
+                    <th colspan="5" class="subheading">Coins</th>
+                </tr>
+                <tr>
+                    <th></th>
+                    <th>100</th>
+                    <th>50</th>
+                    <th>20</th>
+                    <th>10</th>
+                    <th>5</th>
+                    <th>2</th>
+                    <th>20</th>
+                    <th>10</th>
+                    <th>5</th>
+                    <th>2</th>
+                    <th>1</th>
+                </tr>
+
+                @foreach (System.Data.DataRow row in ViewBag.PickupData.Rows)
+                {
+                    <tr>
+                        <th>Pcs</th>
+                        <td></td>
+                        <td id="pcsI100">@row["dsn100"]</td>
+                        <td id="pcsI50">@row["dsn50"]</td>
+                        <td id="pcsI20">@row["dsn20"]</td>
+                        <td id="pcsI10">@row["dsn10"]</td>
+                        <td id="pcsI5">@row["dsn5"]</td>
+                        <td id="pcsI2">@row["dsn2"]</td>
+                        <td id="pcsIC20">@row["dsc20_rupee"]</td>
+                        <td id="pcsIC10">@row["dsc10"]</td>
+                        <td id="pcsIC5">@row["dsc5"]</td>
+                        <td id="pcsIC2">@row["dsc2"]</td>
+                        <td id="pcsIC1">@row["dsc1"]</td>
+                    </tr>
+                }
+                <!-- AMOUNT Row -->
+                <tr>
+                    <th>Amount</th>
+                    <td></td>
+                    <td id="amtI100"></td>
+                    <td id="amtI50"></td>
+                    <td id="amtI20"></td>
+                    <td id="amtI10"></td>
+                    <td id="amtI5"></td>
+                    <td id="amtI2"></td>
+                    <td id="amtIC20"></td>
+                    <td id="amtIC10"></td>
+                    <td id="amtIC5"></td>
+                    <td id="amtIC2"></td>
+                    <td id="amtIC1"></td>
+                </tr>
+                <tr>
+                    <th>Issuable Amount</th>
+                    <td style="max-width: 50px; white-space: nowrap;">
+                    </td>
+                    <td><input type="number" id="I100AMT" class="form-control" value="0" readonly data-denomination="100" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateNI(100); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I50AMT" class="form-control" value="0" readonly data-denomination="50" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateNI(50); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I20AMT" class="form-control" value="0" readonly data-denomination="20" oninput="restrictTwoDecimals(this); handleNumberInput(this); calculateNI(20); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I10AMT" class="form-control" value="0" readonly data-denomination="10" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateNI(10); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I5AMT" class="form-control" value="0" readonly data-denomination="5" oninput="restrictTwoDecimals(this);  handleNumberInput(this);  calculateNI(5); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I2AMT" class="form-control" value="0" readonly data-denomination="2" oninput="restrictTwoDecimals(this);  handleNumberInput(this);  calculateNI(2); calculatePCSIssuable(this);" /></td>
+                    <td><input type="number" id="I20COIN" class="form-control" value="0" readonly oninput="restrictTwoDecimals(this);  handleNumberInput(this);" /></td>
+                    <td><input type="number" id="I10COIN" class="form-control" value="0" readonly oninput="restrictTwoDecimals(this);  handleNumberInput(this);" /></td>
+                    <td><input type="number" id="I5COIN" class="form-control" value="0" readonly oninput="restrictTwoDecimals(this);  handleNumberInput(this);" /></td>
+                    <td><input type="number" id="I2COIN" class="form-control" value="0" readonly oninput="restrictTwoDecimals(this);  handleNumberInput(this);" /></td>
+                    <td><input type="number" id="I1COIN" class="form-control" value="0" readonly oninput="restrictTwoDecimals(this);  handleNumberInput(this);" /></td>
+                </tr>
+                <tr>
+                    <th>Issuable Pcs</th>
+                    <td style="max-width: 50px; white-space: nowrap;">
+                    </td>
+                    <td><input type="number" id="I100AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this); handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I50AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I20AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this); handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I10AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I5AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I2AMTpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I20COINpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I10COINpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I5COINpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I2COINpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                    <td><input type="number" id="I1COINpcs" class="form-control issuablePCS" value="0" oninput="restrictTwoDecimals(this);  handleNumberInput(this); calculateIssuableAmountFromPCS(this); calculateNonIssuableFromIssuablePCS(this); validateIssuablePCS(this);" /></td>
+                </tr>
+                <!-- RATE Row -->
+                <tr>
+                    <th>Percentage Rate</th>
+                    <td style="max-width: 80px; white-space: nowrap;">
+                        <div style="display: flex; align-items: center; gap: 5px;">
+                            <input type="number" id="commonRateissueable" class="form-control" placeholder="Rate" style="width: 50px; padding: 2px 6px;" />
+                            <input type="checkbox" id="applyToAllissueable" onchange="applyRateToAllissueable()" style="margin: 0;" />
+
+                        </div>
+                    </td>
+                    <td><input type="number" id="rateI100" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateI50" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateI20" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateI10" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateI5" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateI2" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateIC20" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateIC10" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateIC5" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateIC2" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                    <td><input type="number" id="rateIC1" class="form-control centered-input Issuable" value="0" oninput="restrictTwoDecimals(this); calculateIssuableCharges(); updateTotalConversionIssuableCharge(); handleNumberInput(this);" /></td>
+                </tr>
+                <tr>
+                    <th>Total Charges</th>
+                    <td></td>
+                    <td id="totalI100"></td>
+                    <td id="totalI50"></td>
+                    <td id="totalI20"></td>
+                    <td id="totalI10"></td>
+                    <td id="totalI5"></td>
+                    <td id="totalI2"></td>
+                    <td id="totalIC20"></td>
+                    <td id="totalIC10"></td>
+                    <td id="totalIC5"></td>
+                    <td id="totalIC2"></td>
+                    <td id="totalIC1"></td>
+                </tr>
+            </table>
+        </div>
+        <!-- Conversion Charge non Isuable -->
+        <div class="card">
+            <h4>Conversion Charge (Non-Issuable) - <span id="lblConversionNI"></span></h4>
+            <table border="1" style="width: 100%; text-align: center;">
+                <thead>
+                    <tr>
+                        <th>Denomination</th>
+                        <th></th>
+                        <th>500</th>
+                        <th>200</th>
+                        <th>100</th>
+                        <th>50</th>
+                        <th>20</th>
+                        <th>10</th>
+                        <th>5</th>
+                        <th>2</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (System.Data.DataRow row in ViewBag.PickupData.Rows)
+                    {
+                        <tr>
+                            <th>Pcs</th>
+                            <td></td>
+                            <td id="pcsni500">@row["dsn500"]</td>
+                            <td id="pcsni200">@row["dsn200"]</td>
+                            <td id="pcsni100">@row["dsn100"]</td>
+                            <td id="pcsni50">@row["dsn50"]</td>
+                            <td id="pcsni20">@row["dsn20"]</td>
+                            <td id="pcsni10">@row["dsn10"]</td>
+                            <td id="pcsni5">@row["dsn5"]</td>
+                            <td id="pcsni2">@row["dsn2"]</td>
+                        </tr>
+                    }
+                    <tr>
+                        <th>Amount</th>
+                        <td></td>
+                        <td id="amtni500"></td>
+                        <td id="amtni200"></td>
+                        <td id="amtni100"></td>
+                        <td id="amtni50"></td>
+                        <td id="amtni20"></td>
+                        <td id="amtni10"></td>
+                        <td id="amtni5"></td>
+                        <td id="amtni2"></td>
+                    </tr>
+
+                    <tr>
+                        <th>Percentage Rate</th>
+                        <td style="max-width: 50px; white-space: nowrap;">
+                            <div style="display: flex; align-items: center; gap: 6px;">
+                                <input type="number" id="commonRate" class="form-control" placeholder="Rate" style="width: 50px; padding: 2px 6px;" />
+                                <input type="checkbox" id="applyToAll" onchange="applyRateToAll()" style="margin: 0;" />
+                                @*<label for="applyToAll" style="margin: 0; font-size: 13px;">Apply</label>*@
+                            </div>
+                        </td>
+                        <td><input type="number" id="rateNI500" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI200" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI100" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this);calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI50" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI20" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI10" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this);calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI5" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+                        <td><input type="number" id="rateNI2" class="form-control centered-input rateInput" value="0" oninput="restrictTwoDecimals(this); calculateNonIssuableCharges(); updateTotalConversionNICharge(); handleNumberInput(this);" /></td>
+
+                    </tr>
+
+                    <tr>
+                        <th>Total Charges</th>
+                        <td></td>
+                        <td id="totalni500"></td>
+                        <td id="totalni200"></td>
+                        <td id="totalni100"></td>
+                        <td id="totalni50"></td>
+                        <td id="totalni20"></td>
+                        <td id="totalni10"></td>
+                        <td id="totalni5"></td>
+                        <td id="totalni2"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+
+
+        <!-------Total Charges------------>
+
+        <div class="card">
+            <h4>Charge Summary</h4>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Transit</th>
+                        <th>Burial</th>
+                        <th>Conversion (Non-Issuable)</th>
+                        <th>Conversion (Issuable)</th>
+                        <th>Total Charges</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td id="tdTransit"></td>
+                        <td id="tdBurial"></td>
+                        <td id="tdConvNI"></td>
+                        <td id="tdConvI"></td>
+                        <td id="tdTotal"></td>
+                    </tr>
+
+                </tbody>
+            </table>
+            <div class="row">
+                <div style="margin-top: 10px; display: flex; align-items: flex-start; gap: 20px;">
+                    <div class="col-md-1">
+                        <label style="font-size:12px">From Location</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" placeholder="From Location" style="width: 200px; text-align: left;" id="txtfromlocation" maxlength="100" />
+                    </div>
+                    <div class="col-md-1">
+                        <label style="font-size:12px">To Location</label>
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" placeholder="To Location" style="width: 200px; text-align: left;" id="txttolocation" maxlength="100" />
+                    </div>
+                    <div class="col-md-1">
+                        <label style="font-size:12px">Sol ID</label><br />
+                    </div>
+                    <div class="col-md-2">
+                        <input type="text" class="form-control" id="txtcustomersolid" placeholder="Customer Branch Sol ID" style="width: 200px;" maxlength="50" />
+                    </div>
+                </div>
+                <div style="margin-top: 10px; display: flex; align-items: flex-start; gap: 20px;">
+
+                    <div class="col-md-3">
+                        <input type="file" id="fileUpload" />
+                    </div>
+                    <div>
+                        <table id="fileTable" border="1">
+                            <thead>
+                                <tr>
+                                    <th style="padding: 5px;">File Name</th>
+                                    <th style="padding: 5px;">Download</th>
+                                    <th style="padding: 5px;">Delete</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+            <div style="margin-top: 10px;">
+                <div style="margin-top: 10px; display: flex; gap: 10px;">
+                    <button id="btnsubmit" class="btn btn-primary" onclick="saveBurialDenominations()">Submit</button>
+                    <button id="btnCancel" class="btn btn-secondary">Cancel</button>
+                    <button id="btnapproved" class="btn btn-primary" onclick="approvedBurialDeno()">Approved</button>
+                    <button id="btnreject" class="btn btn-secondary">Reject</button>
+                </div>
+            </div>
+        </div>
+        <div class="modal fade" id="rejectModal" tabindex="-1" role="dialog" aria-labelledby="rejectModalLabel" aria-hidden="true">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="rejectModalLabel">Reject Reason</h5>
+                        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                            <span>&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <label for="ddlRejectReason">Select Reason</label>
+                        <select id="ddlRejectReason" class="form-control"></select>
+
+                        <label for="txtRejectComment" class="mt-3">Comment (optional)</label>
+                        <textarea id="txtRejectComment" class="form-control" rows="3" placeholder="Enter additional comments..."></textarea>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" id="btnSubmitReject" class="btn btn-danger">Submit</button>
+                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="loader" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(255,255,255,0.8); z-index:9999; text-align:center; padding-top:20%;">
+            <img src="~/Content/assest/images/loaderimage.gif" alt="Loading..." style="width:80px; height:80px;">
+
+        </div>
+
+        <input type="hidden" value="@ViewBag.cdpid" id="hdncdpid" />
+        <input type="hidden" value="@ViewBag.stop" id="hdnstopid" />
+        <input type="hidden" value="@ViewBag.AdhocId" id="hdnAdhocId" />
+        <input type="hidden" id="hdnDailyRunStopId" name="DailyRunStopId" />
+        <input type="hidden" id="hdnstatus" />
+
+        <div class="md-overlay"></div>
+    </div>
+    <div class="modal fade" id="messageModal" tabindex="-1" aria-labelledby="messageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5 class="modal-title" id="messageModalLabel">Message</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+
+                <div class="modal-body" id="messageModalBody">
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <input type="hidden" value="@ViewBag.adhoc_dailyrunid" id="hdnDailyRunId" />
+    <input type="hidden" value="@ViewBag.amount" id="hdnamount" />
+
+    <script>
+             var cdpSiteURL = '@cdpSiteURL';
+            $(document).ready(function () {
+
+                $("#hdnAdhocId").val("");
+                $("#btnapproved").hide();
+                $("#btnreject").hide();
+
+
+                //
+                var ID = "@ViewBag.AdhocId";
+                var mode = "ADD";
+                var source = "@ViewBag.source";
+
+                if (ID && ID.trim() == "" && source =='View') {
+                    $("#btnsubmit").hide();
+                    $("#btnCancel").hide();
+                    $("#btnapproved").hide();
+                    $("#btnreject").hide();
+                }
+                if (ID && ID.trim() !== "") {
+                    $.ajax({
+                        url: '@Url.Action("GetDailyRunsStopDetails", "Adhoc")',
+                        data: { AdhocId: ID },
+                        cache: false,
+                        type: "POST",
+                        timeout: 20000,
+                        dataType: "json",
+                        success: function (data) {
+                            let model = data.json ? JSON.parse(data.json) : data;
+                            $("#hdnDailyRunStopId").val(model.DailyRunStopId || "");
+                            $("#hdncdpid").val(model.CdpId || "");
+                            $("#hdnstopid").val(model.StopId || "");
+                            $("#txtcustomersolid").val(model.CustomerSolId || "");
+                            $("#txttransit").val(model.TransitCharge || "");
+                            $("#hdnAdhocId").val(@ViewBag.AdhocId);
+                            debugger;
+                            // Burial Inputs
+                            $("#issB500").val(model.IssuableBurial500P || "");
+                            $("#issB200").val(model.IssuableBurial200P || "");
+                            $("#issB100").val(model.IssuableBurial100P || "");
+                            $("#rateB500").val(model.BurialRate500 || "");
+                            $("#rateB200").val(model.BurialRate200 || "");
+                            $("#rateB100").val(model.BurialRate100 || "");
+                            $("#totalB500").text(model.BurialTotal500 || "0");
+                            $("#totalB200").text(model.BurialTotal200 || "0");
+                            $("#totalB100").text(model.BurialTotal100 || "0");
+
+                            $("#issBpcs500").val((model.IssuableBurial500P ?? "") / 500);
+                            $("#issBpcs200").val((model.IssuableBurial200P ?? "") / 200);
+                            $("#issBpcs100").val((model.IssuableBurial100P ?? "") / 100);
+
+                            // Non-Issuable
+                            $("#rateNI500").val(model.ConversionNIper500P || "");
+                            $("#rateNI200").val(model.ConversionNIper200P || "");
+                            $("#rateNI100").val(model.ConversionNIper100P || "");
+                            $("#rateNI50").val(model.ConversionNIper50P || "");
+                            $("#rateNI20").val(model.ConversionNIper20P || "");
+                            $("#rateNI10").val(model.ConversionNIper10P || "");
+                            $("#rateNI5").val(model.ConversionNIper5P || "");
+                            $("#rateNI2").val(model.ConversionNIper2P || "");
+                            $("#totalni500").text(model.ConversionNITotal500P || "0");
+                            $("#totalni200").text(model.ConversionNITotal200P || "0");
+                            $("#totalni100").text(model.ConversionNITotal100P || "0");
+                            $("#totalni50").text(model.ConversionNITotal50P || "0");
+                            $("#totalni20").text(model.ConversionNITotal20P || "0");
+                            $("#totalni10").text(model.ConversionNITotal10P || "0");
+                            $("#totalni5").text(model.ConversionNITotal5P || "0");
+                            $("#totalni2").text(model.ConversionNITotal2P || "0");
+
+
+
+                            // Issuable Conversion
+                            $("#rateI100").val(model.ConversionIssuablePer100P || "");
+                            $("#rateI50").val(model.ConversionIssuablePer50P || "");
+                            $("#rateI20").val(model.ConversionIssuablePer20P || "");
+                            $("#rateI10").val(model.ConversionIssuablePer10P || "");
+                            $("#rateI5").val(model.ConversionIssuablePer5P || "");
+                            $("#rateI2").val(model.ConversionIssuablePer2P || "");
+                            $("#rateIC20").val(model.ConversionIssuablePer20C || "");
+                            $("#rateIC10").val(model.ConversionIssuablePer10C || "");
+                            $("#rateIC5").val(model.ConversionIssuablePer5C || "");
+                            $("#rateIC2").val(model.ConversionIssuablePer2C || "");
+                            $("#rateIC1").val(model.ConversionIssuablePer1C || "");
+                            $("#totalI100").text(model.ConversionIssuableTotal100P || "0");
+                            $("#totalI50").text(model.ConversionIssuableTotal50P || "0");
+                            $("#totalI20").text(model.ConversionIssuableTotal20P || "0");
+                            $("#totalI10").text(model.ConversionIssuableTotal10P || "0");
+                            $("#totalI5").text(model.ConversionIssuableTotal5P || "0");
+                            $("#totalI2").text(model.ConversionIssuableTotal2P || "0");
+                            $("#totalIC20").text(model.ConversionIssuableTotal20C || "0");
+                            $("#totalIC10").text(model.ConversionIssuableTotal10C || "0");
+                            $("#totalIC5").text(model.ConversionIssuableTotal5C || "0");
+                            $("#totalIC2").text(model.ConversionIssuableTotal2C || "0");
+                            $("#totalIC1").text(model.ConversionIssuableTotal1C || "0");
+
+
+
+                            // Denominations
+                            $("#denom2000").val(model.Denomination2000 || 0);
+                            $("#denom500").val(model.Denomination500 || 0);
+                            $("#denom200").val(model.Denomination200 || 0);
+                            $("#denom100").val(model.Denomination100 || 0);
+                            $("#denom50").val(model.Denomination50 || 0);
+                            $("#denom20").val(model.Denomination20 || 0);
+                            $("#denom10").val(model.Denomination10 || 0);
+                            $("#denom5").val(model.Denomination5 || 0);
+                            $("#denom2").val(model.Denomination2 || 0);
+                            $("#denom1").val(model.Denomination1 || 0);
+                            $("#pickupAmt").val(model.PickupAmount || 0);
+
+                            // Conversion NI Amounts
+                            $("#amtni500").text(model.ConversionNIAMT500 || "0");
+                            $("#amtni200").text(model.ConversionNIAMT200 || "0");
+                            $("#amtni100").text(model.ConversionNIAMT100 || "0");
+                            $("#NI100AMT").text(model.ConversionNI100 || "0");
+                            $("#amtni50").text(model.ConversionNIAMT50 || "0");
+                            $("#amtni20").text(model.ConversionNIAMT20 || "0");
+                            $("#amtni10").text(model.ConversionNIAMT10 || "0");
+                            $("#amtni5").text(model.ConversionNIAMT5 || "0");
+                            $("#amtni2").text(model.ConversionNIAMT2 || "0");
+
+
+                            $("#amtI100").text(model.ConversionIssuableAMT100 || 0);
+                            $("#amtI50").text(model.ConversionIssuableAMT50 || 0);
+                            $("#amtI20").text(model.ConversionIssuableAMT20 || 0);
+                            $("#amtI10").text(model.ConversionIssuableAMT10 || 0);
+                            $("#amtI5").text(model.ConversionIssuableAMT5 || 0);
+                            $("#amtI2").text(model.ConversionIssuableAMT2 || 0);
+                           // alert(model.ConversionChargeIss100);
+                            $("#I100AMT").val(model.ConversionChargeIss100 || 0);
+                            $("#I50AMT").val(model.ConversionChargeIss50 || 0);
+                            $("#I20AMT").val(model.ConversionChargeIss20 || 0);
+                            $("#I10AMT").val(model.ConversionChargeIss10 || 0);
+                            $("#I5AMT").val(model.ConversionChargeIss5 || 0);
+                            $("#I2AMT").val(model.ConversionChargeIss2 || 0);
+
+                            $("#I20COIN").text(model.ConversionChargeIss20Coin || 0);
+                            $("#I10COIN").text(model.ConversionChargeIss10Coin || 0);
+                            $("#I5COIN").text(model.ConversionChargeIss5Coin || 0);
+                            $("#I2COIN").text(model.ConversionChargeIss2Coin || 0);
+                            $("#I1COIN").text(model.ConversionChargeIss1Coin || 0);
+                            //pcs
+                            $("#I100AMTpcs").val((model.ConversionChargeIss100 ?? "") / 100);
+                            $("#I50AMTpcs").val((model.ConversionChargeIss50 ?? "") / 50);
+                            $("#I20AMTpcs").val((model.ConversionChargeIss20 ?? "") / 20);
+                            $("#I10AMTpcs").val((model.ConversionChargeIss10 ?? "") / 10);
+                            $("#I5AMTpcs").val((model.ConversionChargeIss5 ?? "") / 5);
+                            $("#I2AMTpcs").val((model.ConversionChargeIss2 ?? "") / 2);
+
+                            $("#I20COINpcs").val((model.ConversionChargeIss20Coin ?? "") / 20);
+                            $("#I10COINpcs").val((model.ConversionChargeIss10Coin ?? "") / 10);
+                            $("#I5COINpcs").val((model.ConversionChargeIss5Coin ?? "") / 5);
+                            $("#I2COINpcs").val((model.ConversionChargeIss2Coin ?? "") / 2);
+                            $("#I1COINpcs").val((model.ConversionChargeIss1Coin ?? "") / 1);
+
+                            $("#txtfromlocation").val(model.fromlocation || "");
+                            $("#txttolocation").val(model.tolocation || "");
+
+                            let amt100 = parseFloat($("#amtni100").text().trim()) || 0;
+                            let pcs100 = amt100 / 100;
+                            $("#pcsni100").text(pcs100 || 0);
+
+                            let am50 = parseFloat($("#amtni50").text().trim()) || 0;
+                            let pc50 = am50 / 50;
+                            $("#pcsni50").text(pc50 || 0);
+
+
+                            let amt20 = parseFloat($("#amtni20").text().trim()) || 0;
+                            let pcs20 = amt20 / 20;
+                            $("#pcsni20").text(pcs20 || 0);
+
+                            let amt10 = parseFloat($("#amtni10").text().trim()) || 0;
+                            let pcs10 = amt10 / 10;
+                            $("#pcsni10").text(pcs10 || 0);
+
+                            let amt5 = parseFloat($("#amtni5").text().trim()) || 0;
+                            let pcs5 = amt5 / 5;
+                            $("#pcsni5").text(pcs5 || 0);
+
+                            let amt2 = parseFloat($("#amtni2").text().trim()) || 0;
+                            let pcs2 = amt2 / 2;
+                            $("#pcsni2").text(pcs2 || 0);
+                            //ISSUABLE
+                            //let amtI100 = parseFloat($("#I100AMT").val()) || 0;
+                            //let pcsI100 = amtI100 / 100;
+                            //$("#pcsI100").text(pcsI100 || 0);
+                            //$("#amtI100").text(pcsI100 * 100);
+
+                            let amtI100 = parseFloat($("#I100AMT").val()) || 0;
+                            let pcsI100 = amtI100 / 100;
+                            $("#pcsI100").text(pcsI100 || 0);
+
+                            let amtI50 = parseFloat($("#I50AMT").val()) || 0;
+                            let pcsI50 = amtI50 / 50;
+                            $("#pcsI50").text(pcsI50 || 0);
+
+                            let amtI20 = parseFloat($("#I20AMT").val()) || 0;
+                            let pcsI20 = amtI20 / 20;
+                            $("#pcsI20").text(pcsI20 || 0);
+
+                            let amtI10 = parseFloat($("#I10AMT").val()) || 0;
+                            let pcsI10 = amtI10 / 10;
+                            $("#pcsI10").text(pcsI10 || 0);
+
+                            let amtI5 = parseFloat($("#I5AMT").val()) || 0;
+                            let pcsI5 = amtI5 / 5;
+                            $("#pcsI5").text(pcsI5 || 0);
+
+                            let amtI2 = parseFloat($("#I2AMT").text()) || 0;
+                            let pcsI2 = amtI2 / 2;
+                            $("#pcsI2").text(pcsI2 || 0);
+                            // Common Rates
+                            $("#commonRateB").val(model.BurialRatePer100 || "");
+                            $("#commonRate").val(model.PercentageRateNI || "");
+                            $("#commonRateissueable").val(model.ConversionIssuableRate || "");
+
+                            let Transit = parseFloat($("#txttransit").val()) || 0;
+                            $("#tdTransit").text(Transit);
+                            $("#lbltransit").text(Transit);
+
+                            $("#tdBurial").text(model.BurialTotal || 0);
+                            $("#lblburial").text(model.BurialTotal || 0);
+
+                            $("#tdConvNI").text(model.ConversionNITotal || 0 );
+                            $("#lblConversionNI").text(model.ConversionNITotal || 0);
+
+                            $("#tdConvI").text(model.ConversionIssuableTotal || 0);
+                            $("#lblConversionICharge").text(model.ConversionIssuableTotal || 0 )
+
+                            $("#tdTotal").text(model.TotalCharge || 0);
+
+                            var mode = "EDIT";
+
+                            var dailyrunstopid = model.DailyRunStopId;
+                            let isViewMode = (source === "View" || source === "BMApproved" || source === "HOApproved");
+
+                          //  $("#btnapproved").prop("disabled", true);
+                            fetch(cdpSiteURL + `/Adhoc/GetUploadedFiles?dailyrunstopid=${dailyrunstopid}`)
+                                .then(res => res.json())
+                                .then(resp => {
+                                    if (resp.success && resp.data) {
+                                        let tbody = $("#fileTable tbody");
+                                        tbody.empty();
+
+                                        let totalFiles = resp.data.length;
+                                        let downloadedFiles = 0;
+
+                                        resp.data.forEach((file, index) => {
+                                            tbody.append(`
+                                            <tr>
+                                                <td>${file.OriginalFileName}</td>
+                                                <td>
+                                                    <a href="${cdpSiteURL}/Adhoc/DownloadFile?fileId=${file.FileId}&dailyrunstopid=${dailyrunstopid}"
+                                                       target="_blank"
+                                                       class="file-download-main"
+                                                       data-index="${index}"
+                                                       data-fileid="${file.FileId}">
+                                                       Download
+                                                    </a>
+                                                </td>
+                                              <td class="delete-col">
+                                                    ${!isViewMode ? `<button class="btn btn-danger btn-sm delete-file" data-fileid="${file.FileId}">
+                                                        <i class="fa fa-trash"></i>
+                                                    </button>` : ""}
+                                                </td>
+
+                                            </tr>
+                                        `);
+                                        });
+
+                                        $("#fileTable").on("click", ".file-download-main", function () {
+                                            let link = $(this);
+                                            let fileId = link.data("fileid");
+
+                                            let isHOApproval = $("#hdnstatus").val() === "HOApproved";
+
+                                            if (!link.data("downloaded")) {
+                                                link.data("downloaded", true);
+                                                link.text("Downloaded").css("color", "gray");
+
+                                                let updateUrl = "";
+                                                let checkUrl = "";
+                                                let buttonId = "#btnapproved";
+
+                                                if (isHOApproval) {
+                                                    updateUrl = `/Adhoc/UpdateFileDownloadStatus_HO?fileId=${fileId}`;
+                                                    checkUrl = `/Adhoc/CheckAllFilesDownloaded_HO?dailyrunstopid=${dailyrunstopid}`;
+                                                } else {
+                                                    updateUrl = `/Adhoc/UpdateFileDownloadStatus?fileId=${fileId}`;
+                                                    checkUrl = `/Adhoc/CheckAllFilesDownloaded?dailyrunstopid=${dailyrunstopid}`;
+                                                }
+
+                                                fetch(cdpSiteURL + updateUrl, { method: "POST" })
+                                                    .then(res => res.json())
+                                                    .then(resp => {
+                                                        if (resp.success) {
+                                                            return fetch(cdpSiteURL + checkUrl);
+                                                        }
+                                                    })
+                                                    .then(res => res.json())
+                                                    .then(checkResp => {
+                                                        if (checkResp.success && checkResp.allDownloaded) {
+                                                           // $(buttonId).prop("disabled", false);
+                                                        }
+                                                    })
+                                                    .catch(err => console.error("Error updating file status:", err));
+                                            }
+                                        });
+                                    }
+                                })
+                                .catch(err => console.error("Error loading files:", err));
+
+                            // DELETE file from DB in edit mode
+                            $("#fileTable").on("click", ".delete-file", function () {
+                                let fileId = $(this).data("fileid");
+                                let row = $(this).closest("tr");
+
+                                if (!confirm("Are you sure you want to delete this file?")) return;
+
+                                fetch(cdpSiteURL + `/Adhoc/DeleteFile?fileId=${fileId}`, {
+                                    method: "POST"
+                                })
+                                    .then(res => res.json())
+                                    .then(resp => {
+                                        if (resp.success) {
+                                            alert("File deleted successfully!");
+                                            row.remove(); // remove from UI
+                                        } else {
+                                            alert("Failed: " + resp.message);
+                                        }
+                                    })
+                                    .catch(err => console.error("Delete error:", err));
+                            });
+
+                            $("#btnsubmit").show();
+                                $("#btnCancel").show();
+                                $("#btnapproved").hide();
+                                $("#btnreject").hide();
+
+                            if (source == 'BMApproved') {
+                                $("#btnsubmit").hide();
+                                $("#btnCancel").hide();
+                                $("#btnapproved").show();
+                                $("#btnreject").show();
+                                $("#issB500, #issB200, #issB100, #rateB500, #rateB200, #rateB100, \
+                                #rateNI500, #rateNI200, #rateNI100, #rateNI50, #rateNI20, #rateNI10, #rateNI5, #rateNI2, \
+                                #rateI100, #rateI50, #rateI20, #rateI10, #rateI5, #rateI2, \
+                                #rateIC20, #rateIC10, #rateIC5, #rateIC2, #rateIC1, \
+                                #denom2000, #denom500, #denom200, #denom100, #denom50, #denom20, #denom10, #denom5, #denom2, #denom1, #txttransit, \
+                                #pickupAmt, #commonRateB, #commonRate, #commonRateissueable, #txtcustomersolid, #NI100AMT, #NI50AMT, #NI20AMT, #NI10AMT, #NI5AMT, \
+                                #NI2AMT, #issBpcs500,#issBpcs200,#issBpcs100, #I100AMTpcs,#I50AMTpcs, #I20AMTpcs, #I10AMTpcs ,#I5AMTpcs,#I2AMTpcs,#I20COINpcs, #I10COINpcs, #I5COINpcs, #I2COINpcs")
+                                    .prop("readonly", true);
+                                $("#fileUpload").prop("disabled", true);
+                                $("#hdnstatus").val('BMApproved');
+                            }
+                            else if (source == 'HOApproved') {
+                                $("#btnsubmit").hide();
+                                $("#btnCancel").hide();
+                                $("#btnapproved").show();
+                                $("#btnreject").show();
+                                $("#issB500, #issB200, #issB100, #rateB500, #rateB200, #rateB100, \
+                                #rateNI500, #rateNI200, #rateNI100, #rateNI50, #rateNI20, #rateNI10, #rateNI5, #rateNI2, \
+                                #rateI100, #rateI50, #rateI20, #rateI10, #rateI5, #rateI2, \
+                                #rateIC20, #rateIC10, #rateIC5, #rateIC2, #rateIC1, \
+                                #denom2000, #denom500, #denom200, #denom100, #denom50, #denom20, #denom10, #denom5, #denom2, #denom1, #txttransit, \
+                                #pickupAmt, #commonRateB, #commonRate, #commonRateissueable, #txtcustomersolid, #NI100AMT, #NI50AMT, #NI20AMT, #NI10AMT, #NI5AMT, \
+                                #NI2AMT,#issBpcs500,#issBpcs200,#issBpcs100, #I100AMTpcs,#I50AMTpcs, #I20AMTpcs, #I10AMTpcs ,#I5AMTpcs,#I2AMTpcs,#I20COINpcs, #I10COINpcs, #I5COINpcs, #I2COINpcs")
+                                    .prop("readonly", true);
+                                $("#fileUpload").prop("disabled", true);
+                                $("#hdnstatus").val('HOApproved');
+                            }
+
+                            else if (source == 'View') {
+                                $("#btnsubmit").hide();
+                                $("#btnCancel").hide();
+                                $("#btnapproved").hide();
+                                $("#btnreject").hide();
+                                $("#issB500, #issB200, #issB100, #rateB500, #rateB200, #rateB100, \
+                                #rateNI500, #rateNI200, #rateNI100, #rateNI50, #rateNI20, #rateNI10, #rateNI5, #rateNI2, \
+                                #rateI100, #rateI50, #rateI20, #rateI10, #rateI5, #rateI2, \
+                                #rateIC20, #rateIC10, #rateIC5, #rateIC2, #rateIC1, \
+                                #denom2000, #denom500, #denom200, #denom100, #denom50, #denom20, #denom10, #denom5, #denom2, #denom1, #txttransit,\
+                                #pickupAmt, #commonRateB, #commonRate, #commonRateissueable, #txtcustomersolid, #NI100AMT, #NI50AMT, #NI20AMT, #NI10AMT, #NI5AMT, \
+                                #NI2AMT, #issBpcs500, #issBpcs200, #issBpcs100, #I100AMTpcs,#I50AMTpcs, #I20AMTpcs, #I10AMTpcs ,#I5AMTpcs,#I2AMTpcs,#I20COINpcs, #I10COINpcs, #I5COINpcs, #I2COINpcs")
+                                    .prop("readonly", true);
+                                $("#fileUpload").prop("disabled", true);
+                                $("#hdnstatus").val('View');
+                            }
+                        }
+
+                    });
+                }
+                $("#fileTable").on("click", ".delete-file", function () {
+
+                    let fileId = $(this).data("fileid");
+                    let row = $(this).closest("tr");
+
+                    if (!confirm("Are you sure you want to delete this file?")) return;
+
+                    fetch(cdpSiteURL + `/Adhoc/DeleteUploadedFile?fileId=${fileId}`, {
+                        method: "POST"
+                    })
+                        .then(res => res.json())
+                        .then(resp => {
+                            if (resp.success) {
+                                row.remove();
+                                alert("File deleted successfully.");
+                            } else {
+                                alert("Error deleting file.");
+                            }
+                        })
+                        .catch(err => console.error("Delete error:", err));
+                });
+
+                $("#btnreject").click(function () {
+                    $("#rejectModal").modal("show");
+
+                    // Load reasons into dropdown
+                    $.ajax({
+                        url: cdpSiteURL + "/Adhoc/GetRejectedReasons",
+                        type: "GET",
+                        success: function (data) {
+                            let ddl = $("#ddlRejectReason");
+                            ddl.empty();
+                            ddl.append($("<option>").val("").text("-- Select Reason --"));
+                            $.each(data, function (i, item) {
+                                ddl.append($("<option>").val(item.Value).text(item.Text));
+                            });
+                        },
+                        error: function () {
+                            alert("Error loading rejection reasons");
+                        }
+                    });
+                });
+                $("#btnSubmitReject").click(function () {
+                    let reasonId = $("#ddlRejectReason").val();
+                    let comment = $("#txtRejectComment").val().trim();
+
+                    if (!reasonId) {
+                        alert("Please select a reason.");
+                        return;
+                    }
+
+                    let data = {
+                        dailyrunstopid: document.getElementById("hdnDailyRunStopId").value,
+                        cdpid: document.getElementById("hdncdpid").value,
+                        stopid: document.querySelector("#hdnstopid").value,
+                        AdhocId: $("#hdnAdhocId").val(),
+                        AddedBy: $("#hdnUserId").val(),
+                        ReasonId: reasonId,
+                        Comment: comment,
+                        Branch: '@ViewBag.Branch',
+                        Bank: '@ViewBag.Bank',
+                        TransitDate: '@ViewBag.TransitDate',
+                        StopName: '@ViewBag.StopId',
+                    };
+
+                    $.ajax({
+                        url: cdpSiteURL + '/Adhoc/SubmitRejection',
+                        type: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(data),
+                        success: function (response) {
+                            alert(response.message);
+                            if (response.status === "Success") {
+                                $("#rejectModal").modal("hide");
+                                $("#btnapproved").prop("disabled", true);
+                                $("#btnreject").prop("disabled", true);
+                            }
+                        },
+                        error: function (xhr) {
+                            alert("Error: " + xhr.responseText);
+                        }
+                    });
+                });
+
+
+
+                $("#btnCancel").click(function () {
+                    sessionStorage.setItem("Adhoc_ReloadAfterCancel", "true");
+                    window.location.href = cdpSiteURL + "/Adhoc/Adhoc";
+                });
+
+
+                var dailyRunStopId = sessionStorage.getItem("dailyrunstopid");
+                if (dailyRunStopId) {
+                    $("#hdnDailyRunStopId").val(dailyRunStopId);
+                }
+                $("#issB100").on("input", function () {
+
+                    if ($(this).val().trim() !== "0") {
+                        $("#rateI100").val("0").prop("readonly", true);
+                        $("#I100AMT").val("0").prop("readonly", true);
+                        $("#I100AMTpcs").val("0").prop("readonly", true);
+
+                    } else {
+                        $("#rateI100").prop("readonly", false);
+                        $("#I100AMT").prop("readonly", false);
+                        $("#I100AMTpcs").prop("readonly", false);
+                    }
+                });
+                $("#rateI100").on("input", function () {
+                    if ($(this).val().trim() !== "0") {
+                        $("#issB100").prop("readonly", true);
+                        $("#I100AMTpcs").prop("readonly", true);
+                    } else {
+                        $("#issB100").prop("readonly", false);
+                        $("#I100AMTpcs").prop("readonly", false);
+                    }
+                });
+                $("#issBpcs100").on("input", function () {
+                    if ($(this).val().trim() !== "0") {
+                        $("#rateI100").val("0").prop("readonly", true);
+                        $("#I100AMT").val("0").prop("readonly", true);
+                        $("#I100AMTpcs").val("0").prop("readonly", true);
+                    } else {
+                        $("#rateI100").prop("readonly", false);
+                        $("#I100AMT").prop("readonly", false);
+                        $("#I100AMTpcs").prop("readonly", false);
+                    }
+                });
+
+                var stopId = sessionStorage.getItem("StopId");
+                var branch = sessionStorage.getItem("Branch");
+                var bank = sessionStorage.getItem("Bank");
+                var solId = sessionStorage.getItem("SolId");
+                var transitDate = sessionStorage.getItem("TransitDate");
+                var fromLoc = sessionStorage.getItem("FromLoc");
+                var toLoc = sessionStorage.getItem("ToLoc");
+                var dailyrunstopid = sessionStorage.getItem("dailyrunstopid");
+
+                $(".label-stopid").text(stopId);
+                $(".label-branch").text(branch);
+                $(".label-bank").text(bank);
+                $(".label-solid").text(solId);
+                $(".label-transitdate").text(transitDate);
+                $(".label-fromloc").text(fromLoc);
+                $(".label-toloc").text(toLoc);
+                $(".label-dailyrunstopid").text(dailyrunstopid);
+
+                calculatePickupAmounts();
+                calculateAmountsNI();
+                calculateAmountsIssuable();
+
+                $(document).on("input", "#issB500", function () {
+
+                    let pickupAmt = parseFloat($("#pickup500").text()) || 0;
+                    let issuableAmt = parseFloat($(this).val()) || 0;
+                    let remaining = pickupAmt - issuableAmt;
+                    $("#amtni500").text(remaining);
+
+                    let pcs = Math.floor(remaining / 500);
+                    $("#pcsni500").text(pcs);
+                    calculateNonIssuableCharges();
+                    updateTotalBurialCharge();
+                });
+
+                $(document).on("input", "#issB200", function () {
+                    let pickupAmt1 = parseFloat($("#pickup200").text()) || 0;
+                    let issuableAmt1 = parseFloat($(this).val()) || 0;
+                    let remaining1 = pickupAmt1 - issuableAmt1;
+                    $("#amtni200").text(remaining1);
+                    let pcs = Math.floor(remaining1 / 200);
+                    $("#pcsni200").text(pcs);
+                    calculateNonIssuableCharges();
+                    updateTotalBurialCharge();
+                });
+                $(document).on("input", "#issB100", function () {
+                    let pickupAmt2 = parseFloat($("#pickup100").text()) || 0;
+                    let issuableAmt2 = parseFloat($(this).val()) || 0;
+                    let remaining2 = pickupAmt2 - issuableAmt2;
+                    $("#amtni100").text(remaining2);
+                    let pcs = Math.floor(remaining2 / 100);
+                    $("#pcsni100").text(pcs);
+                    calculateNonIssuableCharges();
+                    updateTotalBurialCharge();
+                });
+                $(document).on("input", "#issBpcs500", function () {
+
+                    let pickupAmt = parseFloat($("#pickup500").text()) || 0;
+
+                    let issuablePcs = parseFloat($(this).val()) || 0;
+                    let issuableAmt = issuablePcs * 500;
+                    let remainingAmt = pickupAmt - issuableAmt;
+                    $("#amtni500").text(remainingAmt);
+
+                    let nonIssuablePcs = Math.floor(remainingAmt / 500);
+                    $("#pcsni500").text(nonIssuablePcs);
+                    calculateNonIssuableChargesByPCS();
+                    updateTotalBurialCharge();
+                });
+                $(document).on("input", "#issBpcs100", function () {
+
+                    let pickupAmt = parseFloat($("#pickup100").text()) || 0;
+
+                    let issuablePcs = parseFloat($(this).val()) || 0;
+                    let issuableAmt = issuablePcs * 100;
+                    let remainingAmt = pickupAmt - issuableAmt;
+                    $("#amtni100").text(remainingAmt);
+
+                    let nonIssuablePcs = Math.floor(remainingAmt / 100);
+                    $("#pcsni100").text(nonIssuablePcs);
+                    $("#pcsI100").text(nonIssuablePcs);
+                    calculateNonIssuableChargesByPCS();
+                    updateTotalBurialCharge();
+                });
+                $(document).on("input", "#issBpcs200", function () {
+
+                    let pickupAmt = parseFloat($("#pickup200").text()) || 0;
+
+                    let issuablePcs = parseFloat($(this).val()) || 0;
+                    let issuableAmt = issuablePcs * 200;
+                    let remainingAmt = pickupAmt - issuableAmt;
+                    $("#amtni200").text(remainingAmt);
+
+                    let nonIssuablePcs = Math.floor(remainingAmt / 200);
+                    $("#pcsni200").text(nonIssuablePcs);
+                    calculateNonIssuableChargesByPCS();
+                    updateTotalBurialCharge();
+                });
+
+            });
+
+
+        function loadFiles() {
+
+            let dailyrunstopid = $("#hdnDailyRunStopId").val();  // Must exist in page
+            let mode = ($("#hdnAdhocId").val().trim() === "") ? "ADD" : "EDIT";
+
+            fetch(cdpSiteURL + `/Adhoc/GetUploadedFiles?dailyrunstopid=${dailyrunstopid}`)
+                .then(res => res.json())
+                .then(resp => {
+
+                    if (!resp.success || !resp.data) return;
+
+                    let tbody = $("#fileTable tbody");
+                    tbody.empty();
+
+                    resp.data.forEach((file, index) => {
+
+                        let deleteBtn = "";
+
+                        // show delete icon only in ADD or EDIT
+                        if (mode === "ADD" || mode === "EDIT") {
+                            deleteBtn = `
+                        <span class="btnDeleteFile"
+                              data-fileid="${file.FileId}"
+                              style="cursor:pointer; color:red; font-size:20px;">
+                            ❌
+                        </span>`;
+                        }
+
+                        tbody.append(`
+                    <tr>
+                        <td>${file.OriginalFileName}</td>
+
+                        <td>
+                            <a href="${cdpSiteURL}/Adhoc/DownloadFile?fileId=${file.FileId}&dailyrunstopid=${dailyrunstopid}"
+                               target="_blank"
+                               class="file-download-main"
+                               data-fileid="${file.FileId}">
+                               Download
+                            </a>
+                        </td>
+
+                        <td style="text-align:center;">
+                            ${deleteBtn}
+                        </td>
+                    </tr>
+                `);
+                    });
+                })
+                .catch(err => console.error("Error loading files:", err));
+        }
+        // ---------------- DOWNLOAD HANDLER ----------------
+        $("#fileTable").on("click", ".file-download-main", function () {
+
+            let fileId = $(this).data("fileid");
+            let dailyrunstopid = $("#hdnDailyRunStopId").val();
+            let isHOApproval = $("#hdnstatus").val() === "HOApproved";
+
+            // Change text to Downloaded
+            $(this).text("Downloaded").css("color", "gray");
+
+            let updateUrl = isHOApproval
+                ? `/Adhoc/UpdateFileDownloadStatus_HO?fileId=${fileId}`
+                : `/Adhoc/UpdateFileDownloadStatus?fileId=${fileId}`;
+
+            let checkUrl = isHOApproval
+                ? `/Adhoc/CheckAllFilesDownloaded_HO?dailyrunstopid=${dailyrunstopid}`
+                : `/Adhoc/CheckAllFilesDownloaded?dailyrunstopid=${dailyrunstopid}`;
+
+            fetch(cdpSiteURL + updateUrl, { method: "POST" })
+                .then(res => res.json())
+                .then(resp => {
+                    if (resp.success) {
+                        return fetch(cdpSiteURL + checkUrl);
+                    }
+                })
+                .then(res => res.json())
+                .then(resp => {
+                    // If needed - check all downloaded
+                });
+        });
+
+
+        // ---------------- DELETE HANDLER ----------------
+        $("#fileTable").on("click", ".btnDeleteFile", function () {
+
+            let fileId = $(this).data("fileid");
+
+            if (!confirm("Are you sure you want to delete this file?")) return;
+
+            fetch(cdpSiteURL + `/Adhoc/DeleteFile?fileId=${fileId}`, {
+                method: "POST"
+            })
+                .then(res => res.json())
+                .then(resp => {
+                    if (resp.success) {
+                        alert("File deleted successfully.");
+                        loadFiles();   // reload table
+                    } else {
+                        alert("Failed to delete file.");
+                    }
+                });
+        });
+
+            function approvedBurialDeno() {
+                $("#loader").show();
+                let ID = document.getElementById("hdnAdhocId").value;
+                let data = {
+                    dailyrunstopid: document.getElementById("hdnDailyRunStopId").value,
+                    cdpid: document.getElementById("hdncdpid").value,
+                    stopid: document.querySelector("#hdnstopid").value,
+                    AdhocId: document.getElementById("hdnAdhocId").value,
+                    ApprovedBy: $("#hdnstatus").val(),
+                     Branch: '@ViewBag.Branch',
+                    Bank: '@ViewBag.Bank',
+                    TransitDate: '@ViewBag.TransitDate',
+                    StopName: '@ViewBag.StopId',
+                };
+
+                $.ajax({
+                    url: cdpSiteURL + "/Adhoc/ApprovedAdhocCharges",
+                    type: "POST",
+                    contentType: "application/json",
+                    data: JSON.stringify(data),
+                    success: function (response) {
+
+                        alert(response.message);
+                        if (response.status == "Success") {
+                        $("#btnapproved").prop("disabled", true);
+                            $("#btnreject").prop("disabled", true);
+                        }
+                    },
+                    error: function (xhr) {
+                        alert("Error: " + xhr.responseText);
+                    }
+                });
+                $("#loader").hide();
+            }
+            function getNumberFromCell(id) {
+                let txt = document.getElementById(id).textContent.trim();
+                txt = txt.replace(/[^0-9]/g, "");  // remove everything except digits
+                return parseInt(txt, 10) || 0;
+        }
+        function calculateIssuableAmount(denomination) {
+            let pcs = document.getElementById('issBpcs' + denomination).value || 0;
+            let amountField = document.getElementById('issB' + denomination);
+
+            amountField.value = pcs * denomination;
+
+            // If you already have total calculation
+            if (typeof updateTotalBurialCharge === "function") {
+                updateTotalBurialCharge();
+            }
+        }
+        function calculateIssuablePcs(denomination) {
+            const amount = parseInt(document.getElementById(`issB${denomination}`).value) || 0;
+            document.getElementById(`issBpcs${denomination}`).value = amount / denomination;
+        }
+        function calculateIssuableAmountFromPCS(input) {
+
+            let pcs = parseFloat(input.value) || 0;
+
+            // Extract denomination number from ID (100, 50, 20, 1 etc.)
+            let denom = parseInt(input.id.match(/\d+/)[0]);
+
+            // Amount textbox ID = remove 'pcs'
+            let amountId = input.id.replace("pcs", "");
+
+            document.getElementById(amountId).value = pcs * denom;
+
+            if (typeof updateTotalBurialCharge === "function") {
+                calculateNonIssuableChargesByPCS();
+            }
+        }
+        function calculateNonIssuableFromIssuablePCS(input) {
+
+            let issuablePCS = parseFloat(input.value) || 0;
+
+            let denom = parseInt(input.id.match(/\d+/)[0]);
+
+            let originalPCS = parseFloat($("#pcsI" + denom).text()) || 0;
+
+            let nonIssuablePCS = originalPCS - issuablePCS;
+            if (nonIssuablePCS < 0) nonIssuablePCS = 0;
+
+            $("#pcsni" + denom).text(nonIssuablePCS);
+
+            let nonIssuableAmt = nonIssuablePCS * denom;
+            $("#amtni" + denom).text(nonIssuableAmt.toFixed(2));
+
+            if (typeof updateTotalBurialCharge === "function") {
+                calculateNonIssuableChargesByPCS();
+            }
+        }
+
+        function calculateIssuableAndDisplay(input) {
+
+            let pcs = parseFloat(input.value) || 0;
+
+            // extract denomination from ID (100, 50, 20, 10, 1 etc.)
+            let denom = parseInt(input.id.match(/\d+/)[0]);
+
+            // 1️⃣ Show PCS in <td id="pcsI100">
+            let pcsTdId = "pcsI" + denom;
+            $("#" + pcsTdId).text(pcs);
+
+            // 2️⃣ Show Amount in <td id="amtni100">
+            let amount = pcs * denom;
+            let amtTdId = "amtni" + denom;
+            $("#" + amtTdId).text(amount.toFixed(2));
+
+            if (typeof updateTotalBurialCharge === "function") {
+                updateTotalBurialCharge();
+            }
+        }
+
+            function saveBurialDenominations() {
+                debugger;
+                $("#loader").show();
+                let ID = document.getElementById("hdnAdhocId").value;
+                let mode = (ID && ID.trim() !== "") ? "EDIT" : "ADD";
+                if (mode === "ADD") {
+                    if (!window.uploadedFiles || window.uploadedFiles.length === 0) {
+                        alert("⚠️ Please upload at least one mail file (.msg or .eml).");
+                        $("#loader").hide();
+                        return;
+                    }
+
+                    let hasMailFile = window.uploadedFiles.some(f =>
+                        f.name.toLowerCase().endsWith(".msg") || f.name.toLowerCase().endsWith(".eml")
+                    );
+                    if (!hasMailFile) {
+                        alert("⚠️ Please upload at least one mail file (.msg or .eml).");
+                        $("#loader").hide();
+                        return;
+                    }
+                }
+                let valid = true;
+                let messages = [];
+                debugger;
+                const mapping = [
+                    { iss: "#issB500", rate: "#rateB500", label: "500" },
+                    { iss: "#issB200", rate: "#rateB200", label: "200" },
+                    { iss: "#issB100", rate: "#rateB100", label: "100" }
+                ];
+
+                //mapping.forEach(m => {
+                //    let issVal = parseFloat($(m.iss).val()) || 0;
+                //    let rateVal = parseFloat($(m.rate).val()) || 0;
+
+                //    if (issVal > 0 && rateVal <= 0) {
+                //        valid = false;
+                //        messages.push(`⚠ Rate for Burial ${m.label} is required and must be greater than 0.`);
+                //        $("#loader").hide();
+                //        return false;
+
+                //    }
+                //});
+
+
+                if (!valid) {
+                    alert(messages.join("\n"));
+                    $("#loader").hide();
+                    return false;
+                }
+
+                let validNI = true;
+                let messagesNI = [];
+
+                const mappingNI = [
+                    { amt: "#amtni500", rate: "#rateNI500", label: "500" },
+                    { amt: "#amtni200", rate: "#rateNI200", label: "200" },
+                    //{ amt: "#amtni100", rate: "#rateNI100", label: "100" },
+                    //{ amt: "#amtni50", rate: "#rateNI50", label: "50" },
+                    //{ amt: "#amtni20", rate: "#rateNI20", label: "20" },
+                    //{ amt: "#amtni10", rate: "#rateNI10", label: "10" },
+                    //{ amt: "#amtni5", rate: "#rateNI5", label: "5" },
+                    //{ amt: "#amtni2", rate: "#rateNI2", label: "2" }
+                ];
+
+                //mappingNI.forEach(m => {
+                //    let amtVal = parseFloat($(m.amt).text()) || 0;
+                //    let rateVal = parseFloat($(m.rate).val()) || 0;
+
+                //    if (amtVal > 0 && rateVal <= 0) {
+                //        validNI = false;
+                //        messagesNI.push(`⚠ Rate for Non-Issuable ${m.label} is required and must be greater than 0.`);
+                //    }
+
+                //    if (amtVal === 0) {
+                //        $(m.rate).val(0);
+                //    }
+                //});
+
+                if (!validNI) {
+                    alert(messagesNI.join("\n"));
+                    $("#loader").hide();
+                    return false;
+                }
+
+                    let validIssuable = true;
+                    let messagesIssuable = [];
+
+                    const issuableMapping = [
+                       // { amt: "#amtI100", rate: "#rateI100", label: "Issuable 100" },
+                        { amt: "#amtI50", rate: "#rateI50", label: "Issuable 50" },
+                        { amt: "#amtI20", rate: "#rateI20", label: "Issuable 20" },
+                        { amt: "#amtI10", rate: "#rateI10", label: "Issuable 10" },
+                        { amt: "#amtI5", rate: "#rateI5", label: "Issuable 5" },
+                        { amt: "#amtI2", rate: "#rateI2", label: "Issuable 2" },
+                        { amt: "#amtIC20", rate: "#rateIC20", label: "Issuable Coin 20" },
+                        { amt: "#amtIC10", rate: "#rateIC10", label: "Issuable Coin 10" },
+                        { amt: "#amtIC5", rate: "#rateIC5", label: "Issuable Coin 5" },
+                        { amt: "#amtIC2", rate: "#rateIC2", label: "Issuable Coin 2" },
+                        { amt: "#amtIC1", rate: "#rateIC1", label: "Issuable Coin 1" }
+                    ];
+
+                    //issuableMapping.forEach(m => {
+                    //    let amtVal = parseFloat($(m.amt).text()) || 0;
+                    //    let rateVal = parseFloat($(m.rate).val()) || 0;
+
+                    //    if (amtVal > 0 && rateVal <= 0) {
+                    //        validIssuable = false;
+                    //        messagesIssuable.push(`⚠ Rate for ${m.label} is required and must be greater than 0.`);
+                    //    }
+
+                    //    if (amtVal === 0) {
+                    //        $(m.rate).val(0);
+                    //    }
+                    //});
+
+                    if (!validIssuable) {
+                        alert(messagesIssuable.join("\n"));
+                        $("#loader").hide();
+                        return false;
+                    }
+                let Transit = $("#txttransit").val();
+                if (Transit == "" || Transit == null || Transit == 0)
+                {
+                    alert("Transit Charge is Mandotory");
+                    $("#loader").hide();
+                    return false;
+                }
+                let fromlocation = $("#txtfromlocation").val();
+                if (fromlocation == "" || fromlocation == null || fromlocation == "0") {
+                    alert("From Location is Mandotory");
+                    $("#loader").hide();
+                    return false;
+                }
+                let Tolocation = $("#txttolocation").val();
+                if (Tolocation == "" || Tolocation == null || Tolocation == "0") {
+                    alert("To Location is Mandotory");
+                    $("#loader").hide();
+                    return false;
+                }
+
+                let issB500 = parseInt(document.getElementById("issB500").value.trim(), 10) || 0;
+                let issB200 = parseInt(document.getElementById("issB200").value.trim(), 10) || 0;
+                let issB100 = parseInt(document.getElementById("issB100").value.trim(), 10) || 0;
+
+                let commonRateB = $("#commonRateB").val().trim();
+                let commonRate = $("#commonRate").val().trim();
+                let commonRateissueable = $("#commonRateissueable").val().trim();
+
+                let pcs500 = getNumberFromCell("pickup500");
+                let pcs200 = getNumberFromCell("pickup200");
+                let pcs100 = getNumberFromCell("pickup100");
+
+                //if (pcs500 > 0 && issB500 === 0) {
+                //    alert("Since available 500 pieces > 0, entered value for 500 cannot be 0.");
+                //    $("#loader").hide();
+                //    return false;
+                //}
+                //if (pcs200 > 0 && issB200 === 0) {
+                //    alert("Since available 200 pieces > 0, entered value for 200 cannot be 0.");
+                //    $("#loader").hide();
+                //    return false;
+                //}
+                //if (pcs100 > 0 && issB100 === 0) {
+                //    alert("Since available 100 pieces > 0, entered value for 100 cannot be 0.");
+                //    $("#loader").hide();
+                //    return false;
+                //}
+
+                if (
+                    (issB500 > 0 && issB500 > pcs500) ||
+                    (issB200 > 0 && issB200 > pcs200) ||
+                    (issB100 > 0 && issB100 > pcs100)
+                ) {
+                    alert("Entered values cannot be greater than available pieces.");
+                    $("#loader").hide();
+                    return false;
+                }
+                const pairs = [
+                    { rate: "rateNI500", amt: "amtni500" },
+                    { rate: "rateNI200", amt: "amtni200" },
+                    { rate: "rateNI100", amt: "amtni100" },
+                    { rate: "rateNI50", amt: "amtni50" },
+                    { rate: "rateNI20", amt: "amtni20" },
+                    { rate: "rateNI10", amt: "rateNI10" },
+                    { rate: "rateNI5", amt: "rateNI5" },
+                    { rate: "rateNI2", amt: "rateNI2" }
+                ];
+
+                let isValid = true;
+
+                for (let p of pairs) {
+
+                    let amtEl = document.getElementById(p.amt);
+                    let rateEl = document.getElementById(p.rate);
+
+                    if (!amtEl || !rateEl) {
+                        console.warn("Element missing:", p);
+                        continue;
+                    }
+
+                    // read non-issuable amount
+                    let amtText = amtEl.innerText.trim().replace(/,/g, "");
+                    let amt = parseFloat(amtText) || 0;
+
+                    // read rate value
+                    let rateVal = rateEl.value ? rateEl.value.trim() : "";
+
+                    console.log(p.amt, "Amount:", amt, "|", p.rate, "Rate:", rateVal);
+
+                    if (amt > 0 && (rateVal === "" || rateVal === "0" || isNaN(rateVal))) {
+                        rateEl.style.border = "2px solid red";
+                        isValid = false;
+                    } else {
+                        rateEl.style.border = "";
+                    }
+                }
+
+                if (!isValid) {
+                    alert("Please enter rate for all Non-Issuable denominations where amount is greater than zero.");
+                    $("#loader").hide();
+                    return;
+                }
+
+                let data = {
+                    dailyrunstopid: document.getElementById("hdnDailyRunStopId").value,
+                    cdpid: document.getElementById("hdncdpid").value,
+                    stopid: document.querySelector("#hdnstopid").value,
+                    CustomerSolId: document.getElementById("txtcustomersolid").value,
+
+
+                    transitCharge: document.getElementById("txttransit").value,
+                    // Burial Inputs
+                    IssuableBurial500P: getVal("issB500"),
+                    IssuableBurial200P: getVal("issB200"),
+                    IssuableBurial100P: getVal("issB100"),
+                    BurialRate500: getVal("rateB500"),
+                    BurialRate200: getVal("rateB200"),
+                    BurialRate100: getVal("rateB100"),
+                    BurialTotal500: getText("totalB500"),
+                    BurialTotal200: getText("totalB200"),
+                    BurialTotal100: getText("totalB100"),
+
+                    // Non-Issuable
+                    ConversionNIper500P: getVal("rateNI500"),
+                    ConversionNIper200P: getVal("rateNI200"),
+                    ConversionNIper100P: getVal("rateNI100"),
+                    ConversionNIper50P: getVal("rateNI50"),
+                    ConversionNIper20P: getVal("rateNI20"),
+                    ConversionNIper10P: getVal("rateNI10"),
+                    ConversionNIper5P: getVal("rateNI5"),
+                    ConversionNIper2P: getVal("rateNI2"),
+                    ConversionNITotal500P: getText("totalni500"),
+                    ConversionNITotal200P: getText("totalni200"),
+                    ConversionNITotal100P: getText("totalni100"),
+                    ConversionNITotal50P: getText("totalni50"),
+                    ConversionNITotal20P: getText("totalni20"),
+                    ConversionNITotal10P: getText("totalni10"),
+                    ConversionNITotal5P: getText("totalni5"),
+                    ConversionNITotal2P: getText("totalni2"),
+
+                    // Issuable Conversion
+                    ConversionIssuablePer100P: getVal("rateI100"),
+                    ConversionIssuablePer50P: getVal("rateI50"),
+                    ConversionIssuablePer20P: getVal("rateI20"),
+                    ConversionIssuablePer10P: getVal("rateI10"),
+                    ConversionIssuablePer5P: getVal("rateI5"),
+                    ConversionIssuablePer2P: getVal("rateI2"),
+                    ConversionIssuablePer20C: getVal("rateIC20"),
+                    ConversionIssuablePer10C: getVal("rateIC10"),
+                    ConversionIssuablePer5C: getVal("rateIC5"),
+                    ConversionIssuablePer2C: getVal("rateIC2"),
+                    ConversionIssuablePer1C: getVal("rateIC1"),
+                    ConversionIssuableTotal100P: getText("totalI100"),
+                    ConversionIssuableTotal50P: getText("totalI50"),
+                    ConversionIssuableTotal20P: getText("totalI20"),
+                    ConversionIssuableTotal10P: getText("totalI10"),
+                    ConversionIssuableTotal5P: getText("totalI5"),
+                    ConversionIssuableTotal2P: getText("totalI2"),
+                    ConversionIssuableTotal20C: getText("totalIC20"),
+                    ConversionIssuableTotal10C: getText("totalIC10"),
+                    ConversionIssuableTotal5C: getText("totalIC5"),
+                    ConversionIssuableTotal2C: getText("totalIC2"),
+                    ConversionIssuableTotal1C: getText("totalIC1"),
+
+                    // Denominations (from table cells)
+                    Denomination2000: getColVal(0),
+                    Denomination500: getColVal(1),
+                    Denomination200: getColVal(2),
+                    Denomination100: getColVal(3),
+                    Denomination50: getColVal(4),
+                    Denomination20: getColVal(5),
+                    Denomination10: getColVal(6),
+                    Denomination5: getColVal(7),
+                    Denomination2: getColVal(8),
+                    Denomination1: getColVal(9),
+                    PickupAmount: getColVal(10),
+
+                    ConversionNIAMT500: getText("amtni500"),
+                    ConversionNIAMT200: getText("amtni200"),
+                    ConversionNIAMT100: getText("amtni100"),
+
+                    ConversionNI100: getText("NI100AMT"),
+                    ConversionNIAMT50: getText("amtni50"),
+                    ConversionNIAMT20: getText("amtni20"),
+                    ConversionNIAMT10: getText("amtni10"),
+                    ConversionNIAMT5: getText("amtni5"),
+                    ConversionNIAMT2: getText("amtni2"),
+
+                    ConversionChargeIss100: getText("I100AMT"),
+                    ConversionChargeIss50: getText("I50AMT"),
+                    ConversionChargeIss20: getText("I20AMT"),
+                    ConversionChargeIss10: getText("I10AMT"),
+                    ConversionChargeIss5: getText("I5AMT"),
+                    ConversionChargeIss2: getText("I2AMT"),
+
+                    ConversionChargeIss20Coin: getText("I20COIN"),
+                    ConversionChargeIss10Coin: getText("I10COIN"),
+                    ConversionChargeIss5Coin: getText("I5COIN"),
+                    ConversionChargeIss2Coin: getText("I2COIN"),
+                    ConversionChargeIss1Coin: getText("I1COIN"),
+
+
+                    ConversionIssuableAMT100: getText("amtI100"),
+                    ConversionIssuableAMT50: getText("amtI50"),
+                    ConversionIssuableAMT20: getText("amtI20"),
+                    ConversionIssuableAMT10: getText("amtI10"),
+                    ConversionIssuableAMT5: getText("amtI5"),
+                    ConversionIssuableAMT2: getText("amtI2"),
+
+                    BurialTotal: getText("tdBurial"),
+                    ConversionNITotal: getText("tdConvNI"),
+                    ConversionIssuableTotal: getText("tdConvI"),
+                    TotalCharge: getText("tdTotal"),
+
+                    BurialRatePer100: getVal("commonRateB"),
+                    PercentageRateNI: getVal("commonRate"),
+                    ConversionIssuableRate: getVal("commonRateissueable"),
+                    Mode: mode,
+                    AdhocId: ID,
+                    DailyRunId: $("#hdnDailyRunId").val() || "",
+                    Amount: $("#hdnamount").val() || "",
+                    Branch: '@ViewBag.Branch',
+                    Bank: '@ViewBag.Bank',
+                    TransitDate: '@ViewBag.TransitDate',
+                    StopName: '@ViewBag.StopId',
+                    fromlocation: document.getElementById("txtfromlocation").value,
+                    tolocation: document.getElementById("txttolocation").value
+
+                };
+
+                fetch(cdpSiteURL + '/Adhoc/SaveAdhocCharges', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                })
+                    .then(async (res) => {
+                        const raw = await res.text();
+                        let resp;
+                        try {
+                            resp = JSON.parse(raw);
+                        } catch {
+                            throw new Error("Expected JSON, got:\n" + raw);
+                        }
+                        return resp;
+                    })
+                    .then((resp) => {
+                        const success =
+                            resp?.success === true ||
+                            String(resp?.RetValue || resp?.retStatus || resp?.status || "")
+                                .toUpperCase() === "SUCCESS";
+
+                        const adhocId = resp?.adhocId || resp?.AdhocId || document.getElementById("hdnAdhocId")?.value;
+
+                        if (!success) {
+                            throw new Error(resp?.RetMessage || resp?.message || "Save failed.");
+                        }
+
+                        const msg = resp?.RetMessage || resp?.message || "Charges saved successfully.";
+                        document.getElementById("messageModalBody").innerText = msg;
+
+                        const modalEl = document.getElementById('messageModal');
+                        const modal = new bootstrap.Modal(modalEl);
+                        modal.show();
+
+                        $("#divcpc :input").prop("disabled", true);
+                        $("#btnsubmit").prop("disabled", true);
+                        $("#btnCancel").prop("disabled", false);
+
+                        if (window.uploadedFiles && window.uploadedFiles.length > 0) {
+                            const formData = new FormData();
+                            if (data.dailyrunstopid) formData.append("dailyrunstopid", data.dailyrunstopid);
+
+                            window.uploadedFiles.forEach(f => formData.append("files", f));
+
+                            return fetch(cdpSiteURL + '/Adhoc/SubmitUploadedFiles',
+                                { method: 'POST', body: formData })
+                                .then(r => r.json())
+                                .then(fileResp => {
+                                    if (!fileResp.success) throw new Error(fileResp.message || "File upload failed.");
+                                    window.uploadedFiles = [];
+                                });
+                        }
+                    })
+                    .catch(err => {
+                        $("#messageModalBody").text("Save or upload error: " + (err.message || err));
+                        $("#messageModal").modal("show");
+                    })
+                    .finally(() => $("#loader").hide());
+
+                function getVal(id) {
+                    return parseFloat(document.getElementById(id)?.value) || 0;
+                }
+                function getText(id) {
+                    const el = document.getElementById(id);
+                    if (!el) return 0;
+
+                    let raw;
+                    if (el.tagName === "INPUT" || el.tagName === "TEXTAREA" || el.tagName === "SELECT") {
+                        raw = el.value;
+                    } else {
+                        raw = el.innerText;
+                    }
+
+                    return parseFloat(raw) || 0;
+                }
+
+                function getColVal(index) {
+                    let cell = document.querySelector(`#chargeTable tbody tr td:nth-child(${index + 1})`);
+                    return cell ? parseInt(cell.innerText) || 0 : 0;
+                }
+            }
+
+
+            function calculateBurialCharges() {
+
+                let denoms = [
+                    { amtId: "issB500", rateId: "rateB500", totalId: "totalB500" },
+                    { amtId: "issB200", rateId: "rateB200", totalId: "totalB200" },
+                    { amtId: "issB100", rateId: "rateB100", totalId: "totalB100" }
+                ];
+
+                denoms.forEach(d => {
+                    let amt = parseFloat($("#" + d.amtId).val()) || 0;
+                    let rate = parseFloat($("#" + d.rateId).val()) || 0;
+                    let total = (amt / 1000) * rate;
+                    $("#" + d.totalId).text(total.toFixed(2));
+                });
+            }
+            /***********To Display Total****************/
+
+            function updateTotalBurialCharge() {
+                let b500 = parseFloat($("#totalB500").text()) || 0;
+                let b200 = parseFloat($("#totalB200").text()) || 0;
+                let b100 = parseFloat($("#totalB100").text()) || 0;
+
+                let totalBurial = b500 + b200 + b100;
+
+                $("#lblburial").text(totalBurial.toFixed(2));
+                updateChargesTable();
+            }
+
+            function updateTotalConversionNICharge() {
+                let NI500 = parseFloat($("#totalni500").text()) || 0;
+                let NI200 = parseFloat($("#totalni200").text()) || 0;
+                let NI100 = parseFloat($("#totalni100").text()) || 0;
+                let NI50 = parseFloat($("#totalni50").text()) || 0;
+                let NI20 = parseFloat($("#totalni20").text()) || 0;
+                let NI10 = parseFloat($("#totalni10").text()) || 0;
+                let NI5 = parseFloat($("#totalni5").text()) || 0;
+                let NI2 = parseFloat($("#totalni2").text()) || 0;
+
+                let totalConversionNI = NI500 + NI200 + NI100 + NI50 + NI20 + NI10 + NI5 + NI2;
+
+                $("#lblConversionNI").text(totalConversionNI.toFixed(2));
+                updateChargesTable();
+            }
+            function updateTotalConversionIssuableCharge() {
+                let IP100 = parseFloat($("#totalI100").text()) || 0;
+                let IP50 = parseFloat($("#totalI50").text()) || 0;
+                let IP20 = parseFloat($("#totalI20").text()) || 0;
+                let IP10 = parseFloat($("#totalI10").text()) || 0;
+                let IP5 = parseFloat($("#totalI5").text()) || 0;
+                let IP2 = parseFloat($("#totalI2").text()) || 0;
+                let IC20 = parseFloat($("#totalIC20").text()) || 0;
+                let IC10 = parseFloat($("#totalIC10").text()) || 0;
+                let IC5 = parseFloat($("#totalIC5").text()) || 0;
+                let IC2 = parseFloat($("#totalIC2").text()) || 0;
+                let IC1 = parseFloat($("#totalIC1").text()) || 0;
+
+                let totalConversion = IP100 + IP50 + IP20 + IP10 + IP5 + IP2 + IC20 + IC10 + IC5 + IC2 + IC1;
+
+                $("#lblConversionICharge").text(totalConversion.toFixed(2));
+                updateChargesTable();
+            }
+
+            function updateTransitLabel() {
+                document.getElementById("lbltransit").textContent =
+                    document.getElementById("txttransit").value;
+                updateChargesTable();
+            }
+            /***********To Display Total END****************/
+
+        function calculateNonIssuableCharges() {
+            const mappings = [
+                { amt: "amtni500", rate: "rateNI500", total: "totalni500" },
+                { amt: "amtni200", rate: "rateNI200", total: "totalni200" },
+                { amt: "amtni100", rate: "rateNI100", total: "totalni100" },
+                { amt: "amtni50", rate: "rateNI50", total: "totalni50" },
+                { amt: "amtni20", rate: "rateNI20", total: "totalni20" },
+                { amt: "amtni10", rate: "rateNI10", total: "totalni10" },
+                { amt: "amtni5", rate: "rateNI5", total: "totalni5" },
+                { amt: "amtni2", rate: "rateNI2", total: "totalni2" }
+            ];
+
+            function readNumber(id) {
+                const $el = $("#" + id);
+                if (!$el.length) return 0;
+                let raw = $el.is("input,textarea,select") ? $el.val() : $el.text();
+                if (typeof raw === "string") raw = raw.replace(/,/g, "").trim();
+                return parseFloat(raw) || 0;
+            }
+
+            function writeNumber(id, value) {
+                const $el = $("#" + id);
+                const out = (isNaN(value) ? 0 : value).toFixed(2);
+                if ($el.is("input,textarea,select")) $el.val(out);
+                else $el.text(out);
+            }
+
+            mappings.forEach(m => {
+                const amt = readNumber(m.amt);
+                const rate = readNumber(m.rate);
+                const total = (amt / 100) * rate; // keep your formula
+                writeNumber(m.total, total);
+            });
+
+        }
+
+        function calculateNonIssuableChargesByPCS() {
+
+            const mappings = [
+                { pcs: "pcsni500", denom: 500, rate: "rateNI500", total: "totalni500", amt: "amtni500" },
+                { pcs: "pcsni200", denom: 200, rate: "rateNI200", total: "totalni200", amt: "amtni200" },
+                { pcs: "pcsni100", denom: 100, rate: "rateNI100", total: "totalni100", amt: "amtni100" },
+                { pcs: "pcsni50", denom: 50, rate: "rateNI50", total: "totalni50", amt: "amtni50" },
+                { pcs: "pcsni20", denom: 20, rate: "rateNI20", total: "totalni20", amt: "amtni20" },
+                { pcs: "pcsni10", denom: 10, rate: "rateNI10", total: "totalni10", amt: "amtni10" },
+                { pcs: "pcsni5", denom: 5, rate: "rateNI5", total: "totalni5", amt: "amtni5" },
+                { pcs: "pcsni2", denom: 2, rate: "rateNI2", total: "totalni2", amt: "amtni2" }
+            ];
+
+            function readNumber(id) {
+                const $el = $("#" + id);
+                if (!$el.length) return 0;
+                let raw = $el.is("input,textarea,select") ? $el.val() : $el.text();
+                if (typeof raw === "string") raw = raw.replace(/,/g, "").trim();
+                return parseFloat(raw) || 0;
+            }
+
+            function writeNumber(id, value) {
+                const $el = $("#" + id);
+                const out = (isNaN(value) ? 0 : value).toFixed(2);
+                if ($el.is("input,textarea,select")) $el.val(out);
+                else $el.text(out);
+            }
+
+            mappings.forEach(m => {
+                const pcs = readNumber(m.pcs);
+                const amt = pcs * m.denom;       // PCS → Amount
+                const rate = readNumber(m.rate);
+                const total = (amt / 100) * rate;
+
+                writeNumber(m.amt, amt);
+                writeNumber(m.total, total);
+            });
+        }
+
+
+        function calculateIssuableCharges() {
+            let mappings = [
+                { amt: "I100AMT", rate: "rateI100", total: "totalI100" },
+                { amt: "I50AMT", rate: "rateI50", total: "totalI50" },
+                { amt: "I20AMT", rate: "rateI20", total: "totalI20" },
+                { amt: "I10AMT", rate: "rateI10", total: "totalI10" },
+                { amt: "I5AMT", rate: "rateI5", total: "totalI5" },
+                { amt: "I2AMT", rate: "rateI2", total: "totalI2" },
+                { amt: "I20COIN", rate: "rateIC20", total: "totalIC20" },
+                { amt: "I10COIN", rate: "rateIC10", total: "totalIC10" },
+                { amt: "I5COIN", rate: "rateIC5", total: "totalIC5" },
+                { amt: "I2COIN", rate: "rateIC2", total: "totalIC2" },
+                { amt: "I1COIN", rate: "rateIC1", total: "totalIC1" }
+            ];
+
+            mappings.forEach(m => {
+                // Use .val() for input fields, .text() for span/div
+                let amtElem = $("#" + m.amt);
+                let amt = amtElem.is("input") ? parseFloat(amtElem.val()) || 0 : parseFloat(amtElem.text()) || 0;
+
+                let rate = parseFloat($("#" + m.rate).val()) || 0;
+                let total = (amt / 100) * rate;
+
+                $("#" + m.total).text(total.toFixed(2));
+            });
+
+        }
+
+
+            function applyRateToAllBurial() {
+                let rate = parseFloat($("#commonRateB").val()) || 0;
+                rate = parseFloat(rate.toFixed(2));
+
+                $(".rateInputB").each(function () {
+                    let rateTextbox = $(this);
+                    let denomId = rateTextbox.attr("id").replace("rate", "iss");
+
+                    if (!$("#" + denomId).prop("readonly")) {
+                        rateTextbox.val(rate);
+                    }
+                });
+
+                calculateBurialCharges();
+            }
+
+        //$(document).on(
+        //    "input change",
+        //    "#issB500, #issB200, #issB100, .rateInputB",
+
+        //    calculateBurialCharges()
+
+        //);
+        $("#issB500, #issB200, #issB100, .rateInputB").on("input", calculateBurialCharges);
+
+
+            function calculatePickupAmounts() {
+                let pcs500 = parseInt($("#pcs500").text()) || 0;
+                let pcs200 = parseInt($("#pcs200").text()) || 0;
+                let pcs100 = parseInt($("#pcs100").text()) || 0;
+
+                $("#pickup500").text(pcs500 * 500);
+                $("#pickup200").text(pcs200 * 200);
+                $("#pickup100").text(pcs100 * 100);
+            }
+        function calculateAmountsNI() {
+            let dynamicDenoms = [50, 20, 10, 5, 2];
+
+            //dynamicDenoms.forEach(function (denom) {
+            //    let totalAvailable = parseFloat($("#amtI" + denom).text()) || 0;
+
+            //    let issued = 0;
+            //    let inputElem = $("#I" + denom + "AMT");
+            //    if (inputElem.length) {
+            //        issued = parseFloat(inputElem.val()) || 0;
+            //    }
+            //    let remaining = Math.round((totalAvailable - issued) / denom);
+            //    remaining = remaining < 0 ? 0 : remaining;
+
+            //    $("#pcsni" + denom).text(remaining);
+            //    $("#amtni" + denom).text(remaining * denom);
+            //});
+
+            [500, 200, 100, 50, 20, 10, 5, 2].forEach(function (denom) {
+                let amtElem = $("#amtni" + denom);
+                if (amtElem.length) {
+                    let pcs = parseInt($("#pcsni" + denom).text()) || 0;
+                    amtElem.text(pcs * denom);
+                }
+            });
+        }
+
+
+        function calculateAmountsIssuable() {
+            let denominations = [
+                { pcsId: "pcsI100", amtId: "amtI100", inputId: "I100AMT", value: 100 },
+                { pcsId: "pcsI50", amtId: "amtI50", inputId: "I50AMT", value: 50 },
+                { pcsId: "pcsI20", amtId: "amtI20", inputId: "I20AMT", value: 20 },
+                { pcsId: "pcsI10", amtId: "amtI10", inputId: "I10AMT", value: 10 },
+                { pcsId: "pcsI5", amtId: "amtI5", inputId: "I5AMT", value: 5 },
+                { pcsId: "pcsI2", amtId: "amtI2", inputId: "I2AMT", value: 2 },
+                { pcsId: "pcsIC20", amtId: "amtIC20", inputId: "I20COIN", value: 20 },
+                { pcsId: "pcsIC10", amtId: "amtIC10", inputId: "I10COIN", value: 10 },
+                { pcsId: "pcsIC5", amtId: "amtIC5", inputId: "I5COIN", value: 5 },
+                { pcsId: "pcsIC2", amtId: "amtIC2", inputId: "I2COIN", value: 2 },
+                { pcsId: "pcsIC1", amtId: "amtIC1", inputId: "I1COIN", value: 1 }
+            ];
+
+            denominations.forEach(function (denom) {
+                let pcs = parseInt($("#" + denom.pcsId).text()) || 0;
+                let amt = pcs * denom.value;
+
+                // Set value in amt span/div
+                $("#" + denom.amtId).text(amt);
+
+                // Set value in corresponding input textbox, except for I100AMT
+                if (denom.inputId !== "I100AMT") {
+                    $("#" + denom.inputId).val(amt);
+                }
+            });
+        }
+
+
+            /**********On Checkbox checked event**********/
+            function applyRateToAll() {
+                const isChecked = document.getElementById('applyToAll').checked;
+                const rate = document.getElementById('commonRate').value;
+
+                if (isChecked && rate !== "") {
+                    const inputs = document.querySelectorAll('.rateInput');
+                    inputs.forEach(input => {
+                        input.value = rate;
+                    });
+                }
+                calculateNonIssuableCharges();
+                updateTotalConversionNICharge();
+
+            }
+            function applyRateToAllBurial() {
+                const isChecked = document.getElementById('applyToAllB').checked;
+                const rate = document.getElementById('commonRateB').value;
+
+                if (isChecked && rate !== "") {
+                    const inputs = document.querySelectorAll('.rateInputB');
+                    inputs.forEach(input => {
+                        input.value = rate;
+                    });
+                }
+                calculateBurialCharges();
+                updateTotalBurialCharge();
+            }
+            //function applyRateToAllissueable() {
+            //    const isChecked = document.getElementById('applyToAllissueable').checked;
+            //    const rate = document.getElementById('commonRateissueable').value;
+
+            //    if (isChecked && rate !== "") {
+            //        const inputs = document.querySelectorAll('.Issuable');
+            //        inputs.forEach(input => {
+            //            input.value = rate;
+            //        });
+            //    }
+            //    calculateIssuableCharges();
+            //    updateTotalConversionIssuableCharge();
+            //}
+            function applyRateToAllissueable() {
+                const isChecked = document.getElementById('applyToAllissueable').checked;
+                let rate = parseFloat(document.getElementById('commonRateissueable').value) || 0;
+                rate = parseFloat(rate.toFixed(2));
+
+                if (isChecked && !isNaN(rate)) {
+                    const inputs = document.querySelectorAll('.Issuable');
+                    inputs.forEach(input => {
+
+                        if (!input.readOnly) {
+                            input.value = rate;
+                        }
+                    });
+                }
+
+                calculateIssuableCharges();
+                updateTotalConversionIssuableCharge();
+            }
+
+            /**********On Checkbox checked event End**********/
+            $("#commonRateB").on("input", function () {
+                let val = this.value;
+                if (val.includes(".")) {
+                    let parts = val.split(".");
+                    if (parts[1].length > 2) {
+                        this.value = parts[0] + "." + parts[1].substring(0, 2);
+                    }
+                }
+            });
+            $("#commonRate").on("input", function () {
+                let val = this.value;
+                if (val.includes(".")) {
+                    let parts = val.split(".");
+                    if (parts[1].length > 2) {
+                        this.value = parts[0] + "." + parts[1].substring(0, 2);
+                    }
+                }
+            });
+            $("#commonRateissueable").on("input", function () {
+                let val = this.value;
+                if (val.includes(".")) {
+                    let parts = val.split(".");
+                    if (parts[1].length > 2) {
+                        this.value = parts[0] + "." + parts[1].substring(0, 2);
+                    }
+                }
+            });
+        function validateIssuablePCS(pcsInput) {
+            let enteredPCS = parseFloat(pcsInput.value) || 0;
+
+            // extract number (100, 50, 20, etc.)
+            let match = pcsInput.id.match(/\d+/);
+            if (!match) return;
+
+            let denom = match[0];
+
+            // check if COIN or NOTE
+            let isCoin = pcsInput.id.includes("COIN");
+
+            let availableId = isCoin ? "pcsIC" + denom : "pcsI" + denom;
+            let availableCell = document.getElementById(availableId);
+
+            if (!availableCell) return;
+
+            let availablePCS = parseFloat(availableCell.innerText) || 0;
+
+            if (enteredPCS > availablePCS) {
+                alert("Issuable PCS cannot be greater than available PCS (" + availablePCS + ")");
+                pcsInput.value = availablePCS; // auto-correct
+            }
+        }
+
+        function calculatePCSIssuable(amountInput) {
+
+            let amount = parseFloat(amountInput.value) || 0;
+
+            let denomAttr = amountInput.getAttribute("data-denomination");
+
+            if (!denomAttr) return;
+
+            let denom = parseFloat(denomAttr);
+            if (isNaN(denom) || denom === 0) return;
+
+            let pcsInput = document.getElementById(amountInput.id + "pcs");
+            if (pcsInput) {
+                pcsInput.value = amount / denom;
+            }
+        }
+            function updateChargesTable() {
+                let transit = parseFloat(document.getElementById("lbltransit").textContent) || 0;
+                let burial = parseFloat(document.getElementById("lblburial").textContent) || 0;
+                let convNI = parseFloat(document.getElementById("lblConversionNI").textContent) || 0;
+                let convI = parseFloat(document.getElementById("lblConversionICharge").textContent) || 0;
+
+                // Update table cells
+                document.getElementById("tdTransit").textContent = transit;
+                document.getElementById("tdBurial").textContent = burial;
+                document.getElementById("tdConvNI").textContent = convNI;
+                document.getElementById("tdConvI").textContent = convI;
+
+                // Calculate total
+                document.getElementById("tdTotal").textContent = (transit + burial + convNI + convI).toFixed(2);
+            }
+
+
+            function handleNumberInput(input) {
+                // If the input is cleared, revert back to 0
+                if (input.value === '' || isNaN(input.value)) {
+                    input.value = 0;
+                }
+            }
+            function formatToTwoDecimals(input) {
+                if (input.value !== '' && !isNaN(input.value)) {
+                    input.value = parseFloat(input.value).toFixed(2);
+                }
+            }
+
+            function restrictTwoDecimals(input) {
+                // Allow only numbers with up to 2 decimal places
+                let value = input.value;
+
+                if (value.includes('.')) {
+                    let [integer, decimal] = value.split('.');
+                    if (decimal.length > 2) {
+                        decimal = decimal.substring(0, 2);
+                        input.value = integer + '.' + decimal;
+                    }
+                }
+            }
+            $(document).ready(function () {
+
+                $('a.btnModelClose').click(function (e) {
+                    sessionStorage.setItem("Adhoc_ReloadAfterCancel", "true");
+                    window.location.href = cdpSiteURL + "/Adhoc/Adhoc";
+
+                });
+            });
+
+            window.uploadedFiles = [];
+
+        $("#fileUpload").on("change", function (e) {
+
+                let newFiles = Array.from(e.target.files);
+
+                if (window.uploadedFiles.length >= 5) {
+                    alert("⚠️ Maximum 5 files can be uploaded.");
+                    $("#fileUpload").val("");
+                    return;
+                }
+
+                let allowedFiles = newFiles.slice(0, 5 - window.uploadedFiles.length);
+
+                window.uploadedFiles = window.uploadedFiles.concat(allowedFiles);
+
+                $("#fileUpload").val("");
+
+                let tbody = $("#fileTable tbody");
+                tbody.empty();
+                window.uploadedFiles.forEach((f) => {
+                    tbody.append(
+                        `<tr><td>${f.name}</td><td>${(f.size / 1024).toFixed(1)} KB</td></tr>`
+                    );
+                });
+
+                let hasMailFile = window.uploadedFiles.some(f =>
+                    f.name.toLowerCase().endsWith(".msg") || f.name.toLowerCase().endsWith(".eml")
+                );
+
+                if (!hasMailFile) {
+                    alert("⚠️ Please upload at least one mail file (.msg or .eml).");
+                }
+                bindNewUploadedFiles();
+            });
+        // Store original values once
+           // let originalPcsI100 = parseFloat(document.getElementById("pcsI100").innerText) || 0;
+           // let originalAmtNi100 = parseFloat(document.getElementById("amtni100").innerText) || 0;
+
+            //function calculateNI100() {
+            //    const amtInput = document.getElementById("I100AMT").value.trim();
+            //    const amtni100 = parseFloat(document.getElementById("amtI100").innerText) || 0;
+
+            //    if (amtInput === "" || parseFloat(amtInput) === 0) {
+            //        // Restore original values instead of resetting to 0
+            //        document.getElementById("pcsI100").innerText = originalPcsI100;
+            //        document.getElementById("pcsni100").innerText = Math.round(amtni100 / 100);
+            //        document.getElementById("amtni100").innerText = Math.round(amtni100 / 100) * 100;
+            //        return;
+            //    }
+
+            //    if (parseFloat(amtInput) > amtni100) {
+            //        alert("Entered amount cannot be greater than available amount.");
+            //        document.getElementById("I100AMT").value = 0;
+            //        return;
+            //    }
+
+            //    const amt = parseFloat(amtInput);
+            //    const pcsI100Val = Math.round(amt / 100);
+            //    const pcsni100Val = Math.round(Math.abs(amt - amtni100) / 100);
+
+            //    document.getElementById("pcsI100").innerText = pcsI100Val;
+            //    document.getElementById("pcsni100").innerText = pcsni100Val;
+            //    document.getElementById("amtni100").innerText = pcsni100Val * 100;
+            //}
+
+
+        // Store original pcs values for each denomination
+        const originalPcs = {};
+        const originalAmtNi = {};
+
+        function initOriginalValues(denominations) {
+            denominations.forEach(denom => {
+                const pcsElem = document.getElementById(`pcsI${denom}`);
+                const amtElem = document.getElementById(`amtI${denom}`);
+                if (pcsElem) originalPcs[denom] = parseFloat(pcsElem.innerText) || 0;
+                if (amtElem) originalAmtNi[denom] = parseFloat(amtElem.innerText) || 0;
+            });
+        }
+
+        // Call this on page load
+        initOriginalValues([100, 50, 20, 10, 5, 2]);
+
+        // Generic calculation function
+        function calculateNI(denomination) {
+            const inputElem = document.getElementById(`NI${denomination}AMT`) || document.getElementById(`I${denomination}AMT`);
+            const amtElem = document.getElementById(`amtI${denomination}`);
+            const pcsIElem = document.getElementById(`pcsI${denomination}`);
+            const pcsNiElem = document.getElementById(`pcsni${denomination}`);
+            const amtNiElem = document.getElementById(`amtni${denomination}`);
+
+            if (!inputElem || !amtElem || !pcsIElem || !pcsNiElem || !amtNiElem) return;
+
+            const amtInput = inputElem.value.trim();
+            const amtAvailable = parseFloat(amtElem.innerText) || 0;
+
+            if (amtInput === "" || parseFloat(amtInput) === 0) {
+                pcsIElem.innerText = originalPcs[denomination];
+                pcsNiElem.innerText = Math.round(amtAvailable / denomination);
+                amtNiElem.innerText = Math.round(amtAvailable / denomination) * denomination;
+                return;
+            }
+
+            const amt = parseFloat(amtInput);
+            if (amt > amtAvailable) {
+                alert("Entered amount cannot be greater than available amount.");
+                inputElem.value = 0;
+                pcsIElem.innerText = originalPcs[denomination];
+                pcsNiElem.innerText = Math.round(amtAvailable / denomination);
+                amtNiElem.innerText = Math.round(amtAvailable / denomination) * denomination;
+                return;
+            }
+
+            const pcsTaken = Math.round(amt / denomination);
+            const pcsRemain = Math.round(Math.abs(amtAvailable - amt) / denomination);
+
+            pcsIElem.innerText = pcsTaken;
+            pcsNiElem.innerText = pcsRemain;
+            amtNiElem.innerText = pcsRemain * denomination;
+        }
+
+        function bindNewUploadedFiles() {
+
+            let tbody = $("#fileTable tbody");
+            tbody.html("");   // Clear only new upload section
+
+            if (!window.uploadedFiles || window.uploadedFiles.length === 0)
+                return;
+
+            window.uploadedFiles.forEach((f, i) => {
+                tbody.append(`
+            <tr data-index="${i}">
+                <td>${f.name}</td>
+                <td>${(f.size / 1024).toFixed(1)} KB</td>
+                <td>
+                   <button class="btn btn-danger btn-sm delete-new" data-index="${i}" title="Delete">
+                    <i class="fa fa-trash"></i>
+                </button>
+
+                </td>
+            </tr>
+        `);
+            });
+        }
+        $("#fileTable").on("click", ".delete-new", function () {
+
+            let index = $(this).data("index");
+
+            // Remove from list
+            window.uploadedFiles.splice(index, 1);
+
+            // Remove from UI
+            $(this).closest("tr").remove();
+        });
+
+
+    </script>
+
+</body>
+

@@ -1,0 +1,117 @@
+﻿
+@{
+    Layout = null;
+}
+
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+
+
+
+    Grid_OnRowSelect = function (e) {
+       
+        var invoiceno = $("#txtprimarypickup");
+        var hdnprimaryGuid = $("#hdnprimaryGuid");
+
+        var data = this.dataItem(this.select());
+        var concatenatedValue = data.invoiceno + ' - ' + data.consignee_name;
+         invoiceno.val(concatenatedValue);
+        //invoiceno.val(data.invoiceno);
+        //invoiceno.val(data.consignee_name);
+        hdnprimaryGuid.val(data.shipmentid);//IMP
+
+        try {
+            $("#CreateWindowSP").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+        try {
+            $("#CreateWindowSP").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+    }
+
+   
+</script>
+
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.PrimaryPickup>()
+                         .Name("PrimaryP")
+                         .Columns(columns =>
+                         {
+                             // columns.Bound(p => p.ShipperID).Filterable(false).Width(80).HtmlAttributes(new {@onselect="Myfunction();"});
+                             columns.Bound(p => p.shipmentid).Visible(false).Width(80);
+                             columns.Bound(p => p.invoiceno).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.consignee_name).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.consignee_address).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.branchname).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                         })
+                         .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                         .Sortable()
+                         .Scrollable()
+                         // .Groupable()
+
+                         .Selectable(selectable => selectable
+                         .Mode(GridSelectionMode.Single))
+                         .PersistSelection(false)
+                         .Filterable(f => f.Mode(GridFilterMode.Row))
+                         .HtmlAttributes(new { style = "height:400px;" })
+                         .DataSource(dataSource => dataSource
+                         .Ajax()
+                         .PageSize(5)
+                         .ServerOperation(false)
+
+                         )
+                         .Events(events => events.Change("Grid_OnRowSelect"))
+
+.ColumnMenu()
+                         .Resizable(resize => resize.Columns(true))
+                         .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#txtprimarypickup").click(function () {
+            debugger;
+           var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var branch = $("#ddloriginBranch").val();
+                var Customer_Group_Guid = $("#hdncustomergroupGuid").val();
+                if (Customer_Group_Guid == "" || Customer_Group_Guid == null || branch == "") {
+                    alert("Please select Origin branch and Cilemnt Name");
+                    return false;
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("GetPrimaryPickupDOM", "Shipment")",
+                        type: "POST",
+                        data: { Customer_Group_Guid: Customer_Group_Guid, branch: branch },
+                        dataType: "json",
+                        success: function (response) {
+                            var entityGrid = $("#PrimaryP").data("kendoGrid");
+                            var data = JSON.parse(response);
+                            entityGrid.dataSource.data(data);
+
+                        },
+                        error: function (response) {
+                            alert('Error');
+
+                        },
+                    });
+                }
+            }
+        });
+            
+    });
+</script>

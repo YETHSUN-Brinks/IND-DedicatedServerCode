@@ -1,0 +1,546 @@
+﻿<input type="hidden" id="hdnStopType" class="form-control" value="" />
+<input type="hidden" id="hdnStopId" class="form-control" value="" />
+<input type="hidden" id="hdnServiceType" class="form-control" value="" />
+<input type="hidden" id="hdndailyrunid" class="form-control" value="" />
+<input type="hidden" id="hdndailyrunstopid" class="form-control" value="" />
+<input type="hidden" id="hdnvehicletypeid" class="form-control" value="" />
+<input type="hidden" id="hdnrundate" class="form-control" value="" />
+<input type="hidden" id="hdnbranchidChq" class="form-control" value="" />
+<input type="hidden" id="hdnChequeSaveType" class="form-control" value="Yes" />
+<input type="hidden" id="hdnisFirstTime" class="form-control" value="Yes" />
+<input type="hidden" id="hdntxtcdpidchq" class="form-control" value="" />
+<input type="hidden" id="hdnPickUpDateChq" class="form-control" value="" />
+<input type="hidden" id="hdnAddEditCheque" class="form-control" value="" />
+<input type="hidden" id="hdnDrservicetypeidCheque3" class="form-control" value="" />
+<input type="hidden" id="hdnDrcilentcodeidCheque" class="form-control" value="" />
+<input type="hidden" id="hdnreasonidCheque" class="form-control" value="" />
+
+<nav>
+    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link active" id="nav_PickUpCheque" data-toggle="tab" href="#nav_OneCheque" role="tab" aria-controls="nav_OneCheque" aria-selected="true">Pick-Up</a>
+        @*<a class="nav-item nav-link disabledField" id="nav_NillPickUpCheque" data-toggle="tab" href="#nav_TwoCheque" role="tab" aria-controls="nav_TwoCheque" aria-selected="false">Nill Pick-Up</a>*@
+        <a class="nav-item nav-link disabledField" id="nav_NoPickUpCheque" data-toggle="tab" href="#nav_ThreeCheque" role="tab" aria-controls="nav_ThreeCheque" aria-selected="false">No Pick-Up</a>
+        <a class="nav-item nav-link disabledField" id="nav_CancelPickupCheque" data-toggle="tab" href="#nav_FourCheque" role="tab" aria-controls="nav_FourCheque" aria-selected="false">Cancel Pick-Up</a>
+    </div>
+</nav>
+<div class="tab-content py-3 px-3 px-sm-0" id="nav-tabContent">
+    <div class="tab-pane fade show active" id="nav_OneCheque" role="tabpanel" aria-labelledby="nav_PickUpCheque">
+        <div class="row headerPickup1">
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control" id="txtArrivalDateCheque" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTimeCheque" onkeypress="return chkIsNumber(event)" onchange="ArrivalTimeChq(this)" class="form-control inptField headerTime" value="13:14" autocomplete="off">
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control" id="txtDepartureDateCheque" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTimeCheque" onkeypress="return chkIsNumber(event)" onchange="DepartureTimeChq(this)" class="form-control inptField headerTime" value="13:14" autocomplete="off">
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKMCheque" style="width:100px" class="inptField form-control" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2 leftMargin">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceTypeCheque" name="select" class="form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmtCheque" class="inputLi inptField form-control" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Total Amt.</label>
+                    <input type="text" id="txtTotalAmtCheque" step="0.01" class="inputLi inptField form-control" placeholder="Total Amt." autocomplete="off" />
+                </div>
+            </div>
+            @*<div class="col-md-1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Route</label>
+                        <input type="text" id="txtRouteNum1ATM" class="inptField form-control" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Branch</label>
+                        <input type="text" id="txtBranchName1ATM" class="inptField form-control" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Run Date</label>
+                        <input type="text" id="txtrundate1ATM" class="inptField form-control" disabled="disabled" placeholder="Run Date" autocomplete="off" />
+                    </div>
+                </div>*@
+            <div class="col-md-2">
+                <div class="form-group" style="margin-left: -.61em;">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div id="ServiceTypeChequePickUpCheck">
+            <div class="row">
+                <div class="col-md-2" id="ReqNo">
+                    <div class="form-group">
+                        <label for="RequestNo">Request No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtReqNo" class="inptField form-control" placeholder="Request No" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-3" id="ChequeTotAmt">
+                    <div class="form-group">
+                        <label for="ChequeTotAmtLbl">Cheque Total Amount <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        @*onkeypress="return chkIsNumber(event)" oninput="handleInput(this)"*@
+                        <input type="text" id="txtChequeTotAmt" step="0.01" class="inptField form-control" placeholder="Cheque Total Amount" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="Quantity">
+                    <div class="form-group">
+                        <label for="Quantitylbl">Quantity <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtQuantity" onkeypress="return chkIsNumber(event)" oninput="processSeal(this)" class="inptField form-control" placeholder="Quantity" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-3" id="CustomerName">
+                    <div class="form-group">
+                        <label for="CustomerNamelbl">Customer Name <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtCustomerName" class="inptField form-control" placeholder="Customer Name" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="ClientCodeCQ">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Client Code  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <select id="ddlClientCodeCQ" name="select" class="ddlField form-control form-control-inverse">
+                            <option value="0">--Select--</option>
+                        </select>
+                    </div>
+                </div>
+               
+
+            </div>
+            <div class="row">
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label for="Addresslbl">Seal Number <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtchequesealno" class="inptField form-control" placeholder="Seal No." onkeypress="return chkIsNumber(event)" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="form-group">
+                        <label for="Addresslbl">Address <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <textarea id="txtaddress" name="txtaddress" class="textArea form-control" placeholder="Address" rows="2"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-1">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="padding-top:30px;"><a class="button deposit" id="btnSaveChequePickupData"><span><i class="fa  fa-file-text"></i></span> Save</a>&nbsp;&nbsp;&nbsp;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="col-md-1">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td style="padding-top:30px;"><a class="button deposit" id="btnSaveaddChequePickupData"><span><i class="fa  fa-file-text"></i></span> Save&Add &Aacute;</a>&nbsp;&nbsp;&nbsp;</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <hr />
+            <div class="col-sm-6" id="cheque">
+                <div id="table-scroll" class="table-scroll" style="margin:0 .3em 0 .5em">
+                    <table id="tblcheque" class="main-table table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="6">Cheque Details</th>
+                            </tr>
+                            <tr>
+                                <th style="width:30px;" scope="col">&nbsp;</th>
+                                <th class="hdndisplayData" style="width:0px;" scope="col">RowNumber</th>
+                                <th style="width:30px;" scope="col">RequestNo.</th>
+                                <th style="width:70px;" scope="col">Cheque Amt</th>
+                                <th style="width:70px;" scope="col">Cheque Qty</th>
+                                <th style="width:70px;" scope="col">Cilent Code</th>
+                                <th style="width:70px;" scope="col">Seal#</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyCompletedFinalizeChequedetails">
+                            <tr> <td colspan="4" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        </div>
+    <div class="tab-pane fade" id="nav_TwoCheque" role="tabpanel" aria-labelledby="nav_NillPickUpCheque">
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtArrivalDateCheque2" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTimeCheque2" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime2(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtDepartureDateCheque2" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTimeCheque2" onkeypress="return chkIsNumber(event)" onchange="DepartureTime2(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKMCheque2" style="width:100px" class="inputKM inptField form-control headerField" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2 leftMargin">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceTypeCheque2" name="select" class="form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmtCheque2" class="inputLi inptField form-control headerField" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Total Amt.</label>
+                    <input type="text" id="txtTotalAmtCheque2" class="inputLi inptField form-control headerField" placeholder="Total Amt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="RequestNo">Request/Counter No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtChequeReqNo" class="inptField form-control" placeholder="Request No" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="ChequeTotAmtLbl">Cheque Total Amount</label>
+                    <input type="text" id="txtChequeTotAmt" class="inptField form-control" placeholder="Cheque Total Amount" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="Quantitylbl">Quantity</label>
+                    <input type="text" id="txtChequeQuantity" class="inptField form-control" placeholder="Quantity" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2" id="CustomerName">
+                <div class="form-group">
+                    <label for="CustomerNamelbl">Customer Name</label>
+                    <input type="text" id="txtChequeCustomerName" class="inptField form-control" placeholder="Customer Name" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="form-group">
+                    <label for="Addresslbl">Address</label>
+                    <textarea id="txtChequeaddress" name="txtaddress" class="form-control" placeholder="Address" rows="2"></textarea>
+                </div>
+            </div>
+            <div class="col-md-1">
+                <table>
+                    <tbody>
+                        <tr>
+                            <td style="padding-top:30px;"><a class="button deposit" id="btnSaveChequePickupData"><span><i class="fa  fa-file-text"></i></span> Save</a>&nbsp;&nbsp;&nbsp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <hr />
+        <div class="row mt-2">
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="lblShiftNo">Shift No <i style="color: green; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtShiftNo" class="inptField form-control" placeholder="Shift No" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="lblPOSNo">POS No <i style="color: green; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtPOSNo" class="inptField form-control" placeholder="POS No" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="lblCashierNo">Cashier No <i style="color: green; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtCashierNo" class="inptField form-control" placeholder="Cashier No" autocomplete="off" />
+                </div>
+            </div>
+        </div>
+        <hr />
+    </div>
+    <div class="tab-pane fade" id="nav_ThreeCheque" role="tabpanel" aria-labelledby="nav_NoPickUpCheque">
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtArrivalDateCheque3" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTimeCheque3" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime3(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtDepartureDateCheque3" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTimeCheque3" onkeypress="return chkIsNumber(event)" onchange="DepartureTimecheque(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKMCheque3" style="width:100px" class="inputKM inptField form-control headerField" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmtCheque3" class="inputLi inptField form-control headerField" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            @*<div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Total Amt.</label>
+                    <input type="text" id="txtTotalAmtCheque3" class="inputLi inptField form-control headerField" placeholder="Total Amt." autocomplete="off" />
+                </div>
+            </div>*@
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+        </div>
+        <hr />
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="CDPReason">Reason</label>
+                    <select id="ddlReasonCheque3" name="select" class="form-control form-control-inverse">
+                        <option value="">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceTypeCheque3" name="select" class="form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2 col-xl-3">
+                <div class="form-group">
+                    <label for="BillingCustomer">Remarks</label>
+                    <textarea id="w3remarkCheque4" name="w3review" class="form-control" placeholder="Remarks" cols="20" rows="2"></textarea>
+                </div>
+            </div>
+            @*<div class="col-sm-2"> commented kumaran(26/7/2023) instructed by Chethan
+                    <div class="form-group">
+                        <label for="CDPReason">Client Code</label>
+                        <select id="ddlReason" name="select" class="form-control form-control-inverse">
+                            <option value="">--Select--</option>
+                        </select>
+                    </div>
+                </div>*@
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="CDPReason">&nbsp;</label><br />
+                    <a class="button deposite" id="btnSaveNoPickupDataCheque"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a>
+                </div>
+            </div>
+        </div>
+        <hr>
+    </div>
+    <div class="tab-pane fade" id="nav_FourCheque" role="tabpanel" aria-labelledby="nav_CancelPickupCheque">
+        <div class="row">
+            <div id="table-scroll" class="table-scroll" style="padding:1em">
+                <table id="main-table" class="main-table">
+                    <thead>
+                        <tr>
+                            <th colspan="6">You are cancelling Stop</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyInvoiceFinalize">
+                        <tr>
+                            <td>Branch</td>
+                            <td><input type="text" id="txtBranchNameCheque" class="inptField form-control" disabled="disabled" placeholder="Branch" autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Date</td>
+                            <td><input type="text" id="txtrundateCheque" class="inptField form-control" disabled="disabled" placeholder="Branch" autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Run No.</td>
+                            <td><input type="text" id="txtRouteNumCheque" class="inptField form-control" disabled="disabled" placeholder="Branch" autocomplete="off" /></td>
+
+                        </tr>
+                        <tr>
+                            <td>Stop ID</td>
+                            <td><input type="text" id="txtStopIDCheque" class="inptField form-control" disabled="disabled" placeholder="Branch" autocomplete="off" /></td>
+
+                        </tr>
+                        <tr>
+                            <td>Reason Of Cancel <i style="color: red; font-size: .5em" class="fa fa-star"></i></td>
+                            <td>
+                                <select id="ddlReasonCheque" name="select" class="ddlField form-control" style="width: 50%;">
+                                    <option value="">--Select--</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Remark <i style="color: red; font-size: .5em" class="fa fa-star"></i></td>
+                            <td>
+                                <textarea id="w3remarkCheque" class="inptField form-control" name="w3review" rows="2" placeholder="Remarks" cols="20"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>&nbsp;</td>
+                            <td><a class="button deposite" id="btnSaveCancelPickupDataCheque"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+       
+                            <div class="col-sm-6">
+                                <div id="table-scroll" class="table-scroll" style="padding:1em">
+                                    <table id="main-table" class="main-table table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th colspan="6">Completed Stop in Route</th>
+                                            </tr>
+                                            <tr>
+                                                <th class="" style="width:30px;" scope="col">Stop/ATM</th>
+                                                <th class="" style="width:70px;" scope="col">Arrival Time</th>
+                                                <th class="" style="width:70px;" scope="col">Departure Time</th>
+                                                <th class="" style="width:10px;" scope="col">KM</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="tbodyCompletedFinalizeCheque">
+                                            <tr> <td colspan="4" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+            </div>
+        </div>
+        <script>
+            $(document).ready(function () {
+                $("a#btnSaveChequePickupData").click(function () {
+                    btnSubmitChequepickupData();
+                });
+
+                $("a#btnSaveCancelPickupDataCheque").click(function () {
+                    SubmitCancelPickupDataCheque();
+                });
+
+                $("a#btnSaveNoPickupDataCheque").click(function () {
+                    SubmitNoPickupDataCheque();
+                });
+                $("a#btnSaveaddChequePickupData").click(function () {
+                    btnSubmitAddChequepickupData();
+                });
+            });
+
+            function handleInput(inputs) {
+                processSeal(inputs);
+            }
+            function processSeal(inputs) {
+                let value = inputs.value;
+                let numbers = value.replace(/[^0-9/]/g, "");
+                inputs.value = numbers;
+            }
+
+
+        </script>

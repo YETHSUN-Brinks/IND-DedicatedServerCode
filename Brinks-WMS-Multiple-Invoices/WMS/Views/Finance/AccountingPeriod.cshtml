@@ -1,0 +1,57 @@
+﻿@{
+    ViewBag.Title = "AccountingPeriod";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+    <style type="text/css">
+        
+    </style>
+</head>
+<body>
+    <form>
+        <div class="row">
+            <input type="hidden" id="hdnShipmentid" />
+
+            <hr class="hrline" />
+            <h4 class="headertext">&nbsp;&nbsp;Accounting Period</h4>
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Accounting Period Start:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("AccountingPeriodStart").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;" })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Accounting Period End:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("AccountingPeriodEnd").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;" })
+                        )
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <br />
+            <div class="f1-buttons btnCommonButton">
+                <button type="submit" id="btn_Ok" class="btn btn-primary">OK</button>
+                <button type="button" id="btn_Cancel" class="btn btn-primary">Cancel</button>
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        $("#btn_Cancel").click(function () {
+            debugger
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                $(':checkbox, :radio').prop('checked', false);
+            }
+        });
+    </script>
+</body>

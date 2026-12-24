@@ -1,0 +1,163 @@
+﻿@{
+    ViewBag.Title = "ARExtract";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+    <style type="text/css">
+      
+    </style>
+</head>
+<body>
+    <form>
+        <div class="row">
+            <input type="hidden" id="hdnShipmentid" />
+            <hr class="hrline" />
+            <h4 class="headertext">&nbsp;&nbsp;Ar Extract</h4>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Extract Format:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()
+                                                                                                                                               .Name("ddlstatus32")
+                                                                                                                                               .OptionLabel("--Select Status--")
+                                                                                                                                               .DataTextField("statusname")
+                                                                                                                                               .DataValueField("statusid")
+                                                                                                                                               .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                                               .Filter("contains")
+                                                                                                                                               .DataSource(source =>
+                                                                                                                                               {
+                                                                                                                                                   source.Read(read =>
+                                                                                                                                                               {
+                                                                                                                                                                   read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+
+                                                                                                                                                               })
+                                                                                                                                                                   .ServerFiltering(false);
+                                                                                                                                               })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Start #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtInvoiceStart" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice End #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtInvoiceEnd" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Credit Note Start #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtCreditNoteStart" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Credit Note End #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtCreditNoteEnd" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Batch #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtInvoiceBatch" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Extract Batch #:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtExtractBatch" class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Extract Date:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("ExtractDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;" })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Extract All Customer:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="checkbox" id="chkExtractAllCustomer" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Accounting Period:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("AccountingPeriod").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;" })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Tax Period:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("TaxPeriod").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;" })
+                        )
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <br />
+            <div class="f1-buttons btnCommonButton">
+                <button type="submit" id="btn_Extract" class="btn btn-primary">Extract</button>
+                <button type="button" id="btn_Cancel" class="btn btn-primary">Cancel</button>
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        $("#btn_Cancel").click(function () {
+            debugger
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                $(':checkbox, :radio').prop('checked', false);
+            }
+        });
+    </script>
+</body>

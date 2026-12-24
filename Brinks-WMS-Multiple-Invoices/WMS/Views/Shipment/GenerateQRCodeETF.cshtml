@@ -1,0 +1,364 @@
+﻿
+@{
+    ViewBag.Title = "GenerateQRCodeETF";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<head>
+    <style type="text/css">
+
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<script type="text/javascript">
+
+    $(document).ready(function ()
+    {
+
+
+        $("#ByPalletBoxGrid, #btnRackQR, #btnPalletBoxQR").hide();
+
+
+         var ddlQRCodeType = $("#ddlQRCodeType").kendoDropDownList({
+                dataTextField: "Text",
+                dataValueField: "Value",
+                dataSource: {
+                    transport: {
+                        read: {
+                            url: "@Url.Action("GetQRCodeTypes", "Shipment")",
+                            dataType: "json"
+                        }
+                    }
+                },
+         }).data("kendoDropDownList");
+
+
+        $("#btndosearch").click(function () {
+
+            var count = 0;
+
+            if ($("#ddlMutualFund").val() == "") {
+                $('#ddlMutualFund').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlMutualFund').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlBranch").val() == "") {
+                $('#ddlBranch').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlBranch').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var brId = document.getElementById("ddlBranch").value;
+            var MutualFund = document.getElementById("ddlMutualFund").value;
+            var qrCodeType = ddlQRCodeType.value();
+
+            if (qrCodeType === "rdbRack") {
+                $("#ByRackGrid, #btnRackQR").show();
+                $("#ByPalletBoxGrid, #btnPalletBoxQR").hide();
+
+                     $.ajax({
+                             url: "@Url.Action("GetByRack", "Shipment")",
+                             type: "POST",
+                             data: { MutualFund: MutualFund, branchId: brId },
+                             dataType: "json",
+                             success: function (response) {
+                                 var entityGrid = $("#ByRackGrid").data("kendoGrid");
+                                 entityGrid.dataSource.data(response);
+                             },
+                             error: function (response) {
+                                 swal({
+                                     title: "<small style=\"color: #000000;\"> Error. </small>",
+                                     customClass: 'swal-wide',
+                                     html: true
+                                 });
+
+                             },
+                         });
+
+            } else if (qrCodeType === "rdbPalletbox") {
+                $("#ByPalletBoxGrid, #btnPalletBoxQR").show();
+                $("#ByRackGrid, #btnRackQR").hide();
+
+                          $.ajax({
+                            url: "@Url.Action("GetByPalletBox", "Shipment")",
+                            type: "POST",
+                              data: { MutualFund: MutualFund, branchId: brId },
+                            dataType: "json",
+                            success: function (response) {
+                                var entityGrid = $("#ByPalletBoxGrid").data("kendoGrid");
+                                entityGrid.dataSource.data(response);
+                            },
+                            error: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+
+                            },
+                        });
+                      }
+                });
+
+                       $("#btnRackQR").click(function ()
+                           {
+                              debugger
+                              var QRRackList = [];
+                           var AllRacklist = [];
+                              var gridRack = $("#ByRackGrid").data("kendoGrid");
+                              if (gridRack.dataSource.data().length != 0) {
+                                  for (var i = 0; i <= gridRack.dataSource.data().length - 1; i++) {
+                                      AllRacklist.push(gridRack.dataSource.data()[i]);
+                                  }
+                              }
+                                  var sellIds = gridRack._selectedIds;
+                                  for (const [key, value] of Object.entries(sellIds)) {
+                                      for (var i = 0; i <= AllRacklist.length - 1; i++) {
+                                          var row = AllRacklist[i];
+                                          if (row.rackid == key) {
+                                              QRRackList.push("ShipmentId:" + row.ETFShipmentID + "/" + "RackId:" + row.rackid + "/" + row.binno + "/" + row.noofpallet + "/" + row.noofbars + "/" + row.MF + "/" + row.Custodian);
+                                          }
+                                      }
+                           }
+                           console.log("Rack List", JSON.stringify(QRRackList));
+                            $("#ViewRackDetails_Window").kendoWindow({
+                                  modal: true,
+                                  width: "1000px",
+                                  scrollable: true,
+                                  title: "View QRCode",
+                                  visible: false,
+                                  content: {
+                                      url: "@Url.Action("GenerateQRCodeForRack", "QRCodeGeneration")",
+                                      data: { 'QrList': JSON.stringify(QRRackList) }
+                                  },
+                                  actions: [
+                                      "Close"
+                                  ],
+                              });
+                            $("#ViewRackDetails_Window").data("kendoWindow").center().open();
+                            $("#ViewRackDetails_Window").data("kendoWindow").title("View QRCode");
+                       });
+
+
+        $("#btnPalletBoxQR").click(function ()
+           {
+                                       debugger;
+                                       var QRCodeViewList = [];
+                                       var AllPalletList = [];
+                                       var gridPallet = $("#ByPalletBoxGrid").data("kendoGrid");
+                                       if (gridPallet.dataSource.data().length != 0) {
+                                           for (var i = 0; i <= gridPallet.dataSource.data().length - 1; i++) {
+                                                AllPalletList.push(gridPallet.dataSource.data()[i]);
+                                           }
+                                       }
+                                     var SelectedIds = gridPallet._selectedIds;
+                                              for (const [key, value] of Object.entries(SelectedIds)) {
+                                                 for (var i = 0; i <= AllPalletList.length - 1; i++) {
+                                                   var row = AllPalletList[i];
+                                                     if (row.palletid == key) {
+                                                         QRCodeViewList.push("ShipmentId:" + row.ETFShipmentID + "/" + "RackId:" + row.rackid + "/" + "PalletId:" + row.palletid + "/" + row.RackNo + "/" + row.palletno + "/" + row.MF + "/" + row.Custodian);
+                                                     }
+                                                 }
+                                        }
+
+                                $("#ViewPalletBox_Window").kendoWindow({
+                                           modal: true,
+                                           width: "1000px",
+                                           scrollable: true,
+                                           title: "View QRCode",
+                                           visible: false,
+                                           content: {
+                                               url: "@Url.Action("GenerateQRCodeForPalletBox", "QRCodeGeneration")",
+                                               data: { 'QrCodeViewList': JSON.stringify(QRCodeViewList) }
+                                           },
+                                           actions: [
+                                               "Close"
+                                           ],
+                                });
+                                $("#ViewPalletBox_Window").data("kendoWindow").center().open();
+                                $("#ViewPalletBox_Window").data("kendoWindow").title("View QRCode");
+        });
+
+
+    });
+</script>
+<div class="row col-sm-14">
+    <h3 style="margin: 0 0 0 0; background-color: #e7e7e7;">Generate QR Code </h3>
+</div>
+<div class="row">
+    <div class="row col-sm-12">
+        <br />
+        <div class="form-group">
+            <div class="col-sm-2 form-group" style="left:8%">
+                <label style="display: inline-block;width: 180px;text-align:left"> Mutual Fund<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:17%">
+                <label style="display: inline-block;width: 180px;text-align:left"> Branch<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:28%">
+                <label style="display: inline-block;width: 180px;text-align:left"> QR Code Type :</label>
+            </div>
+        </div>
+    </div>
+    <div class="row col-sm-12">
+        <div class="form-group">
+            <div class="col-sm-3 form-group" style="left:8%">
+                @(Html.Kendo().DropDownList()
+                    .Name("ddlMutualFund")
+                    .OptionLabel("--Select Mutual Fund--")
+                    .DataTextField("MutualFund_Name")
+                    .DataValueField("guid")
+                    //.DataValueField("MutualFund_Code")
+                    .HtmlAttributes(new { style = "width:100%" })
+                    .Filter("contains")
+                    .DataSource(source =>
+                    {
+                      source.Read(read =>
+                      {
+                          read.Action("GetMutualFund", "Shipment");
+                      })
+                      .ServerFiltering(false);
+                    })
+                 )
+            </div>
+            <div class="col-sm-3 form-group" style="left:9%">
+                @(Html.Kendo().DropDownList()
+                             .Name("ddlBranch")
+                             .OptionLabel("--Select Branch--")
+                             .DataTextField("Name")
+                             .DataTextField("branchname")
+                             .DataValueField("branchid")
+                             .Filter("contains")
+                             .HtmlAttributes(new { style = "width:100%" })
+                          .DataSource(source =>
+                          {
+                              source.Read(read =>
+                              {
+                                  read.Action("GetBranch", "Transfer");
+                              })
+                              .ServerFiltering(false);
+                          })
+                          )
+            </div>
+            <div class="col-sm-3 form-group" style="left:11%">
+                <input id="ddlQRCodeType" style="width:100%" />
+            </div>
+            <div class="col-sm-2 form-group" style="left:15%">
+                <button type="button" class="btn btn-primary" id="btndosearch">Search</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @(Html.Kendo().Grid<ShipmentModel.RackModelcs>()
+             .Name("ByRackGrid")
+             .Columns(columns =>
+             {
+                 columns.Select().Width(50);
+                 columns.Bound(p => p.ETFShipmentID).Filterable(false).Visible(false);
+                 columns.Bound(p => p.rackid).Filterable(false).Visible(false);
+                 columns.Bound(p => p.binno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Number ").Width(100);
+                 columns.Bound(p => p.noofpallet).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Number Of Pallet").Width(100);
+                 columns.Bound(p => p.noofbars).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Number of Bar").Width(100);
+                 columns.Bound(p => p.weight).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Weight").Width(100);
+                 columns.Bound(p => p.MF).Filterable(false).Visible(false);
+                 columns.Bound(p => p.Custodian).Filterable(false).Visible(false);
+
+             })
+                     .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                     .Sortable()
+                     .Scrollable()
+                     .Filterable(f => f.Mode(GridFilterMode.Row))
+                     .HtmlAttributes(new { style = "height:350px;" })
+                     .DataSource(dataSource => dataSource
+                     .Ajax()
+                     .PageSize(5)
+                     .ServerOperation(false)
+                     .Model(model =>
+                     {
+                         model.Id<Guid>(p => p.rackid);
+                     })
+                     )
+                     .PersistSelection(true)
+                     .AutoBind(false)
+                     .ColumnMenu()
+                     .Resizable(resize => resize.Columns(true))
+                     .Reorderable(reorder => reorder.Columns(true))
+            )
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @(Html.Kendo().Grid<ShipmentModel.PalletBoxModel>()
+          .Name("ByPalletBoxGrid")
+          .Columns(columns =>
+          {
+              columns.Select().Width(50);
+              columns.Bound(p => p.ETFShipmentID).Filterable(false).Visible(false);
+              columns.Bound(p => p.rackid).Filterable(false).Visible(false);
+              columns.Bound(p => p.palletid).Filterable(false).Visible(false);
+              columns.Bound(p => p.RackNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Number").Width(100);
+              columns.Bound(p => p.palletno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Pallet Number").Width(100);
+              columns.Bound(p => p.noofbars).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Number Of Bars").Width(100);
+              columns.Bound(p => p.weight).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Weight").Width(100);
+              columns.Bound(p => p.MF).Filterable(false).Visible(false);
+              columns.Bound(p => p.Custodian).Filterable(false).Visible(false);
+
+          })
+                  .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                  .Sortable()
+                  .Scrollable()
+                  .Filterable(f => f.Mode(GridFilterMode.Row))
+                  .HtmlAttributes(new { style = "height:350px;" })
+                  .DataSource(dataSource => dataSource
+                  .Ajax()
+                  .PageSize(10)
+                  .ServerOperation(false)
+                  .Model(model =>
+                  {
+                      model.Id<Guid>(p => p.palletid);
+                  })
+                  )
+                  .PersistSelection(true)
+                  .AutoBind(false)
+                  .ColumnMenu()
+                  .Resizable(resize => resize.Columns(true))
+                  .Reorderable(reorder => reorder.Columns(true))
+         )
+    </div>
+</div>
+<div class="row col-sm-12 form-group text-end pb-5" style="text-align:center; padding-top: 5px">
+    <button type="button" class="btn btn-primary" id="btnRackQR">Generate QR Code</button>
+    <button type="button" class="btn btn-primary" id="btnPalletBoxQR">Generate QR Code</button>
+</div>
+
+<div id="ViewRackDetails_Window" style="display:none"></div>
+<div id="ViewPalletBox_Window" style="display:none"></div>
+
+

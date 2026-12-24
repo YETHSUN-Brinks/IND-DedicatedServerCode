@@ -1,0 +1,298 @@
+﻿
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+
+    function validatAlphaNumericInput(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+
+        // Allow alphanumeric characters (A-Z, a-z, 0-9)
+        if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || (charCode >= 48 && charCode <= 57)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    function validateMaxCapacity(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        var inputValue = evt.target.value;
+
+        // Allow only integers (0-9) and limit to 2 digits
+        if (charCode > 31 && (charCode < 48 || charCode > 57) || inputValue.length >= 2) {
+            return false;
+        }
+
+        return true;
+    }
+
+    function refreshGrids() {
+        var grdpalletBoxDetails = $("#grdpalletBoxDetails").data("kendoGrid");
+
+        if (grdpalletBoxDetails) {
+            grdpalletBoxDetails.dataSource.read();
+        }
+    }
+
+    var PalletrackId;
+
+$(document).ready(function () {
+
+    debugger
+    var formData = new FormData();
+    formData.append("ETFshipmentId", $("#ddlSubCommodity").val());
+    $.ajax({
+        url: "@Url.Action("Openrackdetil", "QRCodeGeneration")",
+        type: 'POST',
+        dataType: "json",
+        processData: false,
+        contentType: false,
+        data: formData,
+        success: function (response) {
+            if (response.success) {
+                debugger
+                var grdpaletList = $("#GrdViewPaletGrid").data("kendoGrid");
+                if (response.data && Array.isArray(response.data)) {
+                    grdpaletList.dataSource.data(response.data);
+
+                    if (response.data.length > 0) {
+                        PalletrackId = response.data[0].RackId;
+                        console.log("RackId:", PalletrackId);
+                    } else {
+                        console.log("No data available to read RackId");
+                    }
+
+                }
+                else {
+                    console.error("Response data is not an array:", response.data);
+                }
+
+                if (response.NewBoxNumber) {
+                    $("#txtPalletNewBoxNumber").val(response.NewBoxNumber);
+                  //  $("#txtPalletNewBoxNumber").prop("readonly", true);
+                    console.log("New Box Number set to:", $("#txtPalletNewBoxNumber").val());
+                } else {
+                    console.log("New Box Number is not in the response");
+                }
+
+            } else {
+                alert(response.result || "An error occurred");
+            }
+        },
+        error: function (xhr, status, error) {
+            console.log("XHR:", xhr);
+            console.log("Status:", status);
+            console.log("Error:", error);
+            var errorMessage = "An error occurred while processing the file. ";
+            if (xhr.responseJSON && xhr.responseJSON.Error) {
+                errorMessage += "Details: " + xhr.responseJSON.Error;
+            }
+            alert(errorMessage);
+        }
+    });
+
+
+    var isSaving = false;
+    $("#btnsavePalletButton").off('click');
+
+    $("#btnsavePalletButton").click(function (e) {
+
+        e.preventDefault();
+
+        if (isSaving) {
+          //  alert("Save operation already in progress");
+            return;
+        }
+
+        var newBoxnopallet = $("#txtPalletNewBoxNumber").val().trim();
+        if (newBoxnopallet === "") {
+            alert("This rack is full. Please add another rack.");
+            $("#btnsavePalletButton").prop("disabled", true);
+            $("#txtPalletMaxCapacity").prop("disabled", true);
+            return;
+        }
+
+        isSaving = true;
+        var count = 0;
+
+        if ($("#txtPalletMaxCapacity").val() == "") {
+            document.getElementById("txtPalletMaxCapacity").style.border = "1px solid red";
+            count = count + 1;
+        }
+        else {
+            document.getElementById("txtPalletMaxCapacity").style.border = "1px solid #cccccc";
+        }
+
+        if ($("#txtManualBoxNumber").val() == "") {
+            document.getElementById("txtManualBoxNumber").style.border = "1px solid red";
+            count = count + 1;
+        }
+        else {
+            document.getElementById("txtManualBoxNumber").style.border = "1px solid #cccccc";
+        }
+
+
+        if (count > 0) {
+            alert("Please Fill All * Required Field.");
+            return false;
+        }
+        else {
+            debugger
+            var SaveData = new FormData();
+            debugger
+            SaveData.append("ETFshipmentId", $("#ddlSubCommodity").val());
+            SaveData.append("RackId", PalletrackId);
+            SaveData.append("PalletNewBoxNumber", $("#txtPalletNewBoxNumber").val());
+            SaveData.append("MaxCapacity", $("#txtPalletMaxCapacity").val());
+            SaveData.append("ManualBoxNumber", $("#txtManualBoxNumber").val());
+
+            $.ajax({
+                url: "@Url.Action("Insert_PalletdataDealIn_ETF", "QRCodeGeneration")",
+                type: "POST",
+                dataType: "json",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: SaveData,
+                // beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                    console.log(response);
+                    if (response.retStatus == "Failed") {
+                        //   hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + response.retMessage + " </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        isSaving = false;
+                    }
+                    else {
+
+                        if (response.retStatus == "Success") {
+                            isSaving = false;
+                            refreshGrids();
+                            alert(response.retMessage);
+                            $("#btnsavePalletButton").prop('disabled', true);
+
+                        }
+                    }
+                },
+            });
+        }
+    });
+
+
+    $("#btnClosePaletETF").click(function () {
+        try {
+            $("#ViewPalletWindowETF").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+    });
+
+});
+
+
+</script>
+
+<div class="row col-sm-12">
+    <br />
+    <div class="form-group">
+
+        <div class="row">
+            <div class="col-sm-12">
+                @(Html.Kendo().Grid<ShipmentModel.OpenrackDetail_AddPallet>()
+                                .Name("GrdViewPaletGrid")
+                                .Columns(columns =>
+                                {
+
+                                    columns.Bound(p => p.RackId).Filterable(false).Visible(false);
+                                    columns.Bound(p => p.RackNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Number").Width(60); ;
+                                    columns.Bound(p => p.RackMaxCapacity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Max Capacity").Width(60); ;
+                                    columns.Bound(p => p.BoxCount).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Box Count").Width(60);
+                                    columns.Bound(p => p.ToBeaddedBox).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("To Be Added Box").Width(50);
+
+
+                                })
+                                .Pageable(p =>
+                                 p.PageSizes(new List<object> { 5, 10, 20, 100 })
+                                 )
+                                 //.Pageable()
+                                 .Sortable()
+                                 .Scrollable()
+                                 //.Groupable()
+                                 //.Selectable(selectable => selectable
+                                 //.Mode(GridSelectionMode.Single))
+                                 .PersistSelection(false)
+                                 .Filterable(f => f.Mode(GridFilterMode.Row))
+                                 .HtmlAttributes(new { style = "height:200px;" })
+                                 .DataSource(dataSource => dataSource
+                                 .Ajax()
+                                 .PageSize(20)
+                                 //.Events(e => e.RequestEnd("onRequestEnd"))
+                                 .ServerOperation(false)
+                                 .Model(model =>
+                                 {
+
+                                     model.Id(p => p.RackId);
+                                 })
+                                 // .Read(read => read.Action("Openrackdetil", "Shipment"))
+                                 )
+                                 .ColumnMenu()
+                                 .AutoBind(false)
+                                 .Resizable(resize => resize.Columns(true))
+                                 .Reorderable(reorder => reorder.Columns(true))
+
+                                             )
+
+            </div>
+        </div>
+
+    </div>
+</div>
+<br />
+<div class="row col-sm-12">
+    <div class="col-sm-2 form-group" style="left:-7%">
+        <label class="control-label">New Box Number:</label>
+    </div>
+    <div class="col-sm-4 form-group" style="left:-8%">
+        @*<input class="form-control col-sm-2" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" id="txtNewBoxNumber" readonly />*@
+        <input class="form-control col-sm-2" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" id="txtPalletNewBoxNumber" readonly />
+    </div>
+</div>
+
+<div class="row col-sm-12 ">
+    <div class="col-sm-2 form-group" style="left:-7%">
+        <label class="control-label">Max Capacity<span style="color:red">*</span>:</label>
+    </div>
+    <div class="col-sm-4 form-group" style="left:-8%">
+        <input id="txtPalletMaxCapacity" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" class="form-control col-sm-2" onkeypress="return validateMaxCapacity(event)" />
+    </div>
+</div>
+
+<div class="row col-sm-12 ">
+    <div class="col-sm-2 form-group" style="left:-7%">
+        <label class="control-label">Manual Box Number<span style="color:red">*</span>:</label>
+    </div>
+    <div class="col-sm-4 form-group" style="left:-8%">
+        <input id="txtManualBoxNumber" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" class="form-control col-sm-2" onkeypress="return validatAlphaNumericInput(event)" maxlength="10" />
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="f1-buttons">
+        <div class="col-md-12 text-right">
+            <button class="btn btn-primary" id="btnsavePalletButton">Save</button>
+            <button type="submit" id="btnClosePaletETF" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+</div>

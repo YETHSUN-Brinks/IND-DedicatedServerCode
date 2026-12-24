@@ -1,0 +1,256 @@
+﻿
+@{
+    Layout = null;
+}
+<div class="container">
+    <div class="row">
+        <div class="row">
+            <input type="hidden" id="hdnPageId" />
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Page Name<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtPageName1" type="text" class="form-control">
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Parent Page:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(
+                            Html.Kendo().DropDownList()
+                            .Name("ddlParentPageAdd")
+                            .OptionLabel("--Select Page--")
+                            .DataTextField("PageName")
+                            .DataValueField("PageId")
+                            .HtmlAttributes(new { style = "width:100%" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                {
+                                    read.Action("GetPageList", "User");
+                                })
+                                .ServerFiltering(false);
+                            })
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Action Name<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtActionName" type="text" class="form-control">
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Description:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtDescription" type="text" class="form-control">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Permission's <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-8 form-group">
+                    <input type="checkbox" id="chkAll" name="chkAll" /><label>Select All</label>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                </div>
+                <div class="col-sm-8 form-group" style="border-style: ridge;">
+                    @{
+                        <div class="row">
+                            @foreach (var item in ViewBag.PermissionList)
+                            {
+                                <div class="col-sm-3">
+                                    <input id="chkPermissionList" name="chkPermissionList"
+                                            type="checkbox"
+                                            value="@item.PermissionId" />
+                                    <label style="display:inline">@item.AccessName</label>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12 form-group" style="text-align: center;">
+                    <button type="Button" id="btn_SavePage" class="btn btn-primary">Save</button>
+
+                    <button type="Button" id="btn_PageClose" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    $("#btn_PageClose").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $('#gridPageDetails').data('kendoGrid').dataSource.read();
+            $('#gridPageDetails').data('kendoGrid').refresh();
+            $("#myPageModalMan").modal('hide');
+        }
+    });
+
+    $("#btn_SavePage").click(function () {
+        debugger
+        var ApplicationAccess = [];
+        $.each($("input[name='chkPermissionList']:checked"), function () {
+            var details = {
+                PermissionId: ($(this).val())                       
+            }
+            ApplicationAccess.push(details);
+        });
+        
+       
+        var PageName = $("#txtPageName1").val();
+        var PageId = $("#hdnPageId").val();
+        var ParentPageId = $("#ddlParentPageAdd").val();
+        var ActionName = $("#txtActionName").val();
+        var Description = $("#txtDescription").val();
+
+        var Details =
+        {
+                PageName: PageName,
+                PageId: PageId,
+                ParentPageId: ParentPageId,
+                ActionName: ActionName,
+                Description: Description
+        }
+        debugger
+        if (PageName != "" /*&& ActionName != "" && ApplicationAccess.length != 0*/) {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertPage", "User")",
+                dataType: "json",
+                data: { obj: Details, PermissionIds: ApplicationAccess},
+                success: function (response) {
+                    debugger
+                    if (response.ReturnValue == 0) {
+                        $("#hdnPageId").val(response.ReturnID);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else if (response == -2) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Duplicate Page Name Cannot Be Inserted. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                },
+                error: function (response) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please Fill All The Mandatory Details. </small>",
+                customClass: 'swal-wide',
+                html: true
+
+            });
+            return false;
+        }
+    });
+
+    $("input[type=checkbox][name=chkAll]").change(function () {
+        debugger
+        $.each($("input[name='chkPermissionList']"), function () {
+
+            if ($("input[type = checkbox][name = chkAll]").prop("checked") == true) {
+                item = $(this);
+                item.prop('checked', true);
+            }
+            else {
+                item = $(this);
+                item.prop('checked', false);
+            }
+           
+
+        });
+
+    });
+
+    $(document).ready(function () {
+         var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getPageDetailsData", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger
+                    var PageData = JSON.parse(response[0]);
+                    //$("#hdnUserID").val(id);
+                    $("#hdnPageId").val(PageData[0].PageId);
+                    $("#txtPageName1").val(PageData[0].PageName);
+                    $("#ddlParentPageAdd").data('kendoDropDownList').value(PageData[0].ParentPageId);
+                    $("#txtDescription").val(PageData[0].Description);
+                    $("#txtActionName").val(PageData[0].ActionName);
+                    var obj = JSON.parse(response[1]);
+                    debugger; 
+                    var result = obj.map(function (val) {
+                        return val.PermissionId;
+                    }).join(',');
+                    var array = result.split(',');
+                    $.each($("input[name='chkPermissionList']"), function () {
+                        item = $(this);
+                        if (jQuery.inArray(item.val(), array) !== -1) {
+                            item.prop('checked', true);
+                        }
+                    });
+                },
+                error: function (response) {
+
+                    alert("Contact To Admin");
+                }
+
+            });
+         }
+    });
+</script>

@@ -1,0 +1,2308 @@
+Received: from SA1P223MB0655.NAMP223.PROD.OUTLOOK.COM (2603:10b6:806:25e::14)
+ by IA1P223MB1291.NAMP223.PROD.OUTLOOK.COM with HTTPS; Mon, 6 Oct 2025
+ 09:45:54 +0000
+ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
+ b=LNApdiz0kW46tM4dkNTO6jAx8G4WkNp18ZxR5uJf/Lfpr2Zb9nlgb1Ohm0UPNtaV2jgwTr6HXkBWCMzU7JBy2J4pNOzhrmaHiPiGv/VkKYAaVAgvEjc4Qtfz8pgQa7YT0+P82SguzpNbdhoLll4BWrNqDxi6beGEL1zRG04tUPq5uInmuAG8/FLFWK/a5LtuR/oN3s1lYkKZfVCZT2aAVLbSHq0hfRogVzHkfiv/Qo3kNwsYag45+g/KAM2P4UpcDfDT/kHcfvmnnX7dWxISAQgGCvBOh2hEndVkDI+l72tkp6ce1znyg8wfh/Hl8JMnCcwSfmgKLB8hFhuCdYf5AQ==
+ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=R0TpDFLXwV+QZ8cV0peMyV6K8GD7jneuw93l/r8Aq8E=;
+ b=YEedXluaMI95LhJUNA5wLFrZOzN75uiwhiLxVTksddNxv+KN147eG8C/2ezUjgfl6AqmbMXW/p9jAypH4iqeE9jRsrC6jHzCmhsyoAbiFbbjAupXCzdxR0Y/ypHzK5WJECz1YQMJummwlF+hZZ7iPkd9ROsGG1tcyxK9U0xQ8OZu9GPB0ZCFYnt9++ABc6ybqZ8GlyihJdN85U/GiRQin/xNoeINblrroy2TU+M50eKQnm+/RVYFKVJ41t4WYmJ38g8a0ZR20DP/4Xr4ASt3AUsTEYddDaZhT1XfMxNo8HMrK4KwbQFaJIPatXtIHm922xbWqrx/4RmHUQFEINiMHQ==
+ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=fail (sender ip is
+ 170.10.132.61) smtp.rcpttodomain=brinks.com smtp.mailfrom=kotak.com;
+ dmarc=fail (p=reject sp=reject pct=100) action=oreject header.from=kotak.com;
+ dkim=fail (signature did not verify) header.d=kotak.com; arc=pass (0 oda=0
+ ltdi=0 93)
+Received: from SA1P222CA0089.NAMP222.PROD.OUTLOOK.COM (2603:10b6:806:35e::19)
+ by SA1P223MB0655.NAMP223.PROD.OUTLOOK.COM (2603:10b6:806:25e::14) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.20.9182.20; Mon, 6 Oct
+ 2025 09:45:49 +0000
+Received: from SN1PEPF0002BA4C.namprd03.prod.outlook.com
+ (2603:10b6:806:35e:cafe::e4) by SA1P222CA0089.outlook.office365.com
+ (2603:10b6:806:35e::19) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.20.9182.20 via Frontend Transport; Mon,
+ 6 Oct 2025 09:45:49 +0000
+Authentication-Results: spf=fail (sender IP is 170.10.132.61)
+ smtp.mailfrom=kotak.com; dkim=fail (signature did not verify)
+ header.d=kotak.com;dmarc=fail action=oreject
+ header.from=kotak.com;compauth=none reason=451
+Received-SPF: Fail (protection.outlook.com: domain of kotak.com does not
+ designate 170.10.132.61 as permitted sender) receiver=protection.outlook.com;
+ client-ip=170.10.132.61; helo=us-smtp-inbound-delivery-1.mimecast.com;
+Received: from us-smtp-inbound-delivery-1.mimecast.com (170.10.132.61) by
+ SN1PEPF0002BA4C.mail.protection.outlook.com (10.167.242.69) with Microsoft
+ SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.20.9203.9
+ via Frontend Transport; Mon, 6 Oct 2025 09:45:48 +0000
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=dkim.mimecast.com; s=201903; t=1759743948;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references:dkim-signature;
+	bh=R0TpDFLXwV+QZ8cV0peMyV6K8GD7jneuw93l/r8Aq8E=;
+	b=GMyVHQBRMTx/ajzWuKjh4Z2JzbdrHcca0EkhCKYx1pPra09Qk+yDoR5ZV0pOJC0c6+lmLp
+	eDA5LN28lqK5OWkSPOKtaaeCtHT2z7L/ifjGNIgXUcfQMYF4sj5CReQ/MHW2xT538i36r4
+	haUHK63a4coCCyJAKDuu1dFERfegLfD893640eBiW1fDS3lZx2xFdnJOmtiDyes30ZfoU1
+	dCAEoIWcDB1Sj3YPjR8bp4tTcLxFyuse7tQTPKqNOYKvuX2RAEO3hSOfwuTzLe4g12S5YL
+	Er+Vd62jx94+osLU09eSvqni2Eg4LhxuA2ULXINIEV5jWoyezr7ZYkQHY7ndSg==
+ARC-Seal: i=1; s=201903; d=dkim.mimecast.com; t=1759743948; a=rsa-sha256;
+	cv=none;
+	b=OQCc9D7HZvYwWc/cKOHfXGw8N+nli6n9lTNQWfYeoP0ivkbRHTfJTlkts5YGOOymKjozmb
+	HA/UILLzhiahLZH6korkOmo/CRBAnCwZGOlHvM4b4diTpGUDFph/OdAKuKvGyhk75Sq72q
+	Yby059on9qiLa7Zgf3KxFkOIAxjwGnOXLVmUtVa1UqrcSHTdcoW5Gbr0rb9ZkWjxHy0sK5
+	YP4+6OkwZQFfUaikPs2ccj2y17plBYR9FIBL+tEE8kB6raBaFmPNohS0jmWOW6ohfsO2S0
+	4YXGxcBBsY2wv8f5XYlHsWygieXm4+3rYbC7WCc8Yk3jHgJC/mIxy4oCtjrGyw==
+ARC-Authentication-Results: i=1;
+	relay.mimecast.com;
+	dkim=pass header.d=kotak.com header.s=Outgoing01 header.b="rUmX/s73";
+	dmarc=pass (policy=reject) header.from=kotak.com;
+	spf=pass (relay.mimecast.com: domain of jaideep.sethi@kotak.com designates 121.241.26.27 as permitted sender) smtp.mailfrom=jaideep.sethi@kotak.com
+Authentication-Results-Original: relay.mimecast.com;	dkim=pass
+ header.d=kotak.com header.s=Outgoing01 header.b="rUmX/s73";	dmarc=pass
+ (policy=reject) header.from=kotak.com;	spf=pass (relay.mimecast.com: domain
+ of jaideep.sethi@kotak.com designates 121.241.26.27 as permitted sender)
+ smtp.mailfrom=jaideep.sethi@kotak.com
+Received: from outbound5.kotak.com (outbound5.kotak.com [121.241.26.27]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ us-mta-14-7TkqxlH5McCep_OnkxGMEw-1; Mon, 06 Oct 2025 05:45:43 -0400
+X-MC-Unique: 7TkqxlH5McCep_OnkxGMEw-1
+X-Mimecast-MFC-AGG-ID: 7TkqxlH5McCep_OnkxGMEw_1759743940
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple;
+  d=kotak.com; i=@kotak.com; q=dns/txt; s=Outgoing01;
+  t=1759743945; x=1791279945;
+  h=from:to:cc:subject:date:message-id:references:
+   in-reply-to:mime-version;
+  bh=pXii/xIpGSz127BTjaWyLBZV+pnIBm8/uYXL9ugieQs=;
+  b=rUmX/s73hBJWFSLLpRXpxKtBW9sGoaAjqeuD1zclH7g6B2oDnBApoLLP
+   4MekeyrF12A3wtyO72wcM0ICXOcSJ7kDiB39yUrsIGPNIfpJqTysN9zwH
+   VItP9QtMoa+2GpcqwUwpQYFDyRv19WlY4FRu0yaT0g9ncDS5S4bi5chbI
+   cHA0XmWD2ekaVKx3bbRa0EKwgN3yElo3G3StKH1Kf7MW91QKExU36esit
+   yUKT4Tuzq3yWUqUli6Cssi5+yNWq3hKyr/n6OE+/tXx56EdVbd7CEP2Mi
+   KytX+Xw63W1R4CRUjhoUDtDNU22uHDXtJQRH34NH02d7H0Y3GX4ELyPJ5
+   Q==
+X-CSE-ConnectionGUID: hR9nA6dfRUqJt86xgcrDwA==
+X-CSE-MsgGUID: L8C3LWVGSCSUZGbQV9MYvw==
+Received: from unknown (HELO dcdlpemail) ([10.10.2.225])
+  by outbound5.kotak.com with ESMTP; 06 Oct 2025 15:15:41 +0530
+Received: from DLPEMAIL3 (DLPEMAIL3 [127.0.0.1])
+	by DLPEMAIL3.localdomain (Service) with ESMTP id ECB0CC00059;
+	Mon,  6 Oct 2025 15:19:15 +0530 (IST)
+Received: from KMB-GOR-MBX13.KotakGroup.com (unknown [10.240.8.216])
+	by DLPEMAIL3.localdomain (Service) with ESMTP id C369AC00058;
+	Mon,  6 Oct 2025 15:19:15 +0530 (IST)
+Received: from KMB-GOR-MBX15.KotakGroup.com (10.240.8.218) by
+ KMB-GOR-MBX13.KotakGroup.com (10.240.8.216) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id
+ 15.1.2507.44; Mon, 6 Oct 2025 15:15:39 +0530
+Received: from KMB-GOR-MBX15.KotakGroup.com ([10.240.8.218]) by
+ KMB-GOR-MBX15.KotakGroup.com ([10.240.8.218]) with mapi id 15.01.2507.044;
+ Mon, 6 Oct 2025 15:15:39 +0530
+From: <jaideep.sethi@kotak.com>
+To: <Taukir.Khan@brinks.com>, <hari.singh@kotak.com>
+CC: <Raghvendra.Shahi@brinks.com>, <05300_moradabad_servicedl@kotak.com>,
+	<tarun.bhatia@kotak.com>, <mohammad.furqan@kotak.com>,
+	<anmol.sharma1@kotak.com>, <Asit.Dubey@brinks.com>
+Subject: RE: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KMBL
+ 5300-MORADABAD BRANCH.
+Thread-Topic: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KMBL
+ 5300-MORADABAD BRANCH.
+Thread-Index: Adw2e/4Zw6JewZICTuiosLGixMJVlgAGKh5wAAAVrwwABCWnZgAAFmQw
+Date: Mon, 6 Oct 2025 09:45:39 +0000
+Message-ID: <238331583fb14b2cac4398d7df18a358@kotak.com>
+References: <MA5P287MB5112231580FCA06DEB06918788E3A@MA5P287MB5112.INDP287.PROD.OUTLOOK.COM>
+ <MA5P287MB51129CA5F09FACE003285A5088E3A@MA5P287MB5112.INDP287.PROD.OUTLOOK.COM>
+ <IA1P223MB129149BB96E2632F40E00B5E88E3A@IA1P223MB1291.NAMP223.PROD.OUTLOOK.COM>
+ <IA1P223MB1291287D05787A883CBA6B9188E3A@IA1P223MB1291.NAMP223.PROD.OUTLOOK.COM>
+In-Reply-To: <IA1P223MB1291287D05787A883CBA6B9188E3A@IA1P223MB1291.NAMP223.PROD.OUTLOOK.COM>
+Accept-Language: en-US
+X-MS-Has-Attach: yes
+X-MS-TNEF-Correlator:
+secloreauxiliary: $op-header-end$
+x-seclore-classification: {"Kotak Bank Policy Server
+ (304c7f26f2799659d1808a346576b755d8e3f590)":{"ClassificationDisplayName":"Public","ClassificationMode":"ClassificationMode_UserDriven","LabelId":"5","Version":"1"}}$op-header-end$
+x-originating-ip: [10.214.16.146]
+X-Mimecast-Spam-Score: -4
+X-Mimecast-MFC-PROC-ID: J2Dt8EYZAGlZnQnmZjFAqf6uzNtmExOt_7GsjcWPVmQ_1759743940
+Content-Language: en-US
+Content-Type: multipart/related;
+	boundary="_005_238331583fb14b2cac4398d7df18a358kotakcom_";
+	type="multipart/alternative"
+Return-Path: jaideep.sethi@kotak.com
+X-MS-Exchange-Organization-ExpirationStartTime: 06 Oct 2025 09:45:49.1875
+ (UTC)
+X-MS-Exchange-Organization-ExpirationStartTimeReason: OriginalSubmit
+X-MS-Exchange-Organization-ExpirationInterval: 1:00:00:00.0000000
+X-MS-Exchange-Organization-ExpirationIntervalReason: OriginalSubmit
+X-MS-Exchange-Organization-Network-Message-Id: 795a063a-9746-48cd-24b2-08de04bd2194
+X-EOPAttributedMessage: 0
+X-EOPTenantAttributedMessage: b83bc3a1-63f8-4f5c-b86a-cc3b3239905c:0
+X-MS-Exchange-Organization-MessageDirectionality: Incoming
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SN1PEPF0002BA4C:EE_|SA1P223MB0655:EE_|IA1P223MB1291:EE_
+X-MS-Exchange-Organization-AuthSource: SN1PEPF0002BA4C.namprd03.prod.outlook.com
+X-MS-Exchange-Organization-AuthAs: Anonymous
+X-MS-Office365-Filtering-Correlation-Id: 795a063a-9746-48cd-24b2-08de04bd2194
+X-MS-Exchange-AtpMessageProperties: SA|SL
+X-MS-Exchange-Organization-SCL: -1
+X-Microsoft-Antispam: BCL:0;ARA:13230040|31092699021|8096899003|4076899003|7053199007|4053099003|13003099007|4013099003;
+X-Forefront-Antispam-Report: CIP:170.10.132.61;CTRY:US;LANG:en;SCL:-1;SRV:;IPV:CAL;SFV:SKN;H:us-smtp-inbound-delivery-1.mimecast.com;PTR:us-smtp-delivery-1.mimecast.com;CAT:NONE;SFS:(13230040)(31092699021)(8096899003)(4076899003)(7053199007)(4053099003)(13003099007)(4013099003);DIR:INB;
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 06 Oct 2025 09:45:48.9857
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 795a063a-9746-48cd-24b2-08de04bd2194
+X-MS-Exchange-CrossTenant-Id: b83bc3a1-63f8-4f5c-b86a-cc3b3239905c
+X-MS-Exchange-CrossTenant-AuthSource: SN1PEPF0002BA4C.namprd03.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: Internet
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA1P223MB0655
+X-MS-Exchange-Transport-EndToEndLatency: 00:00:05.3051607
+X-MS-Exchange-Processed-By-BccFoldering: 15.20.9182.017
+X-Microsoft-Antispam-Mailbox-Delivery:
+	ucf:0;jmr:0;auth:0;dest:I;ENG:(910005)(944506478)(944626604)(920097)(930097)(140003);
+X-Microsoft-Antispam-Message-Info:
+	=?Windows-1252?Q?3VCtI+T3e9SQuLKejcCIVnajGBNUIl/EOBF43lDHBhdkynRpYojwhKhJ?=
+ =?Windows-1252?Q?9EXnIObx9wgyzZmW81ha9vflf0qPDC6/IpJCQmuWeTyn1bsviW/9N4Du?=
+ =?Windows-1252?Q?CyfKXt9xnjL6gd1oeMKFLQ1VI2cmlit5wPfih9wMvAb6p8udoWrJR/yI?=
+ =?Windows-1252?Q?L6NxM0fNjqnXCqZTVCk+ELOJj5SnJyY5p7xZDSlrpO3vwOR4XvArxAeF?=
+ =?Windows-1252?Q?3rcrL9l+2G1EAziTafojPpaz8G8NRRuaK91C8epWFdat8SBRvr9XMZbr?=
+ =?Windows-1252?Q?CIeWjvC6nb1dGYYhsFYX05ITLkhnSAhw94lwMNuwmaPzbLF2QnEdEMc6?=
+ =?Windows-1252?Q?y0512CiY+zWi5pb98ViirHURWcmMITW4ZnPbeouYUDkeLTKoPSG/IvJN?=
+ =?Windows-1252?Q?2D8RkrCxurs9mJTh9LzyWwun3mxnrIean0U/IKxShwKpQdwTAtJWuxRn?=
+ =?Windows-1252?Q?5ugVqVU69X2tFn0ZcJYs/MEJQaitEwQ2nQEHopOTIw11nCh7Op4TJyjm?=
+ =?Windows-1252?Q?kH6CpUurLx8PJHtU1kt297DinvpnQOam/lj8lm5O5IwWXzAMAoODX0c6?=
+ =?Windows-1252?Q?g6A4AkZTV5blEW4LoVZAR+GqWsKbkBxtYO6eAI62jBI/BNg70BDgxBwJ?=
+ =?Windows-1252?Q?Bl8hqxUSB0mXQa5TpT03chb/XgZZmGym42cnci9sRvRN9SPyhWza/PWs?=
+ =?Windows-1252?Q?SrkeZ5NafnzXtSY9p0iYe9yotfgrY4ciz7ee8jJ7T1h36p+XoDTbX+V7?=
+ =?Windows-1252?Q?qp5NPbH52wBQVhxUwJE1dANVfxM3d4o/SJcH1cjtAMJo/SVJp9Efh+7H?=
+ =?Windows-1252?Q?fmgGUWSqQyardaRUnbWt5I4WgWVYorLDNCBCTXdz2j5iBu7D7brf+i/1?=
+ =?Windows-1252?Q?sVQVg44sMx4ON+TGnt5sAPmgIp58DKKruNBSiCO1IEMX1FZZ9X9LgMKT?=
+ =?Windows-1252?Q?aRy2Gvca+9c7JwEJkQpIderm08BoX/hWuTy0p5kWngqhI7u/BlVcQg4H?=
+ =?Windows-1252?Q?Fk6e4QAW4x1CKt1X3pHwFVkhAOGPNJd3E1HxJsWIxUM4efcBjK682enX?=
+ =?Windows-1252?Q?KXnDuVEVkJ9shpOOEQuNuPa+bRCJ7oBMYGky7FrKfdDfi8iOco3hXpo4?=
+ =?Windows-1252?Q?ObOXIHWf0Wfm0N2K4NWxCpP4KR9WyQmZwzH3U9v0cim+xKWRYPSlaes4?=
+ =?Windows-1252?Q?mi16FuOtFfAkO4Wny6gYQe1oKqxvafwSNEzo0dAxW7ZU19ZT/Cz3XSVa?=
+ =?Windows-1252?Q?22pUuvOV/qqWG5yTI4ZDQ7cbGc3iAgM77sFFuufPxOty7NZBI7Da5mXe?=
+ =?Windows-1252?Q?X/hpetxvcgXXOAcyTgNtJ+NYwCARE5bL+Mn2AykfqEjWo0FGx2kx2la8?=
+ =?Windows-1252?Q?kr0dQo9vKFgpqM3PZ/QdAEHBOP6NnsOZqR9jIuodLYxcxscxeviQWNTV?=
+ =?Windows-1252?Q?tqxvPCHCY3CWqbwc2kG2iJbYRbm/pZam+VRkJ18BXiX/E+1eCDqXFrXg?=
+ =?Windows-1252?Q?jRDwevBwYnof92bi6NQncs8rCTLbDgvXF7i2YCAGXZyt/DmFFIDT3Sn4?=
+ =?Windows-1252?Q?3E2KtICLn7OhnDFSBD3lP0nFkTzVywWd6ldV2nXqs7bBd+BsXg1s6YCB?=
+ =?Windows-1252?Q?VclgR/ojyW0Rn3Pmxfy8+Yh9yGGru4AIjin/Aa0u2aVmo5SoD3wPZ0n3?=
+ =?Windows-1252?Q?FaO8gvoHzzHQB5kb/vgsjyPTnDFw7+uFueVOp1d8T7LVSoDAFAFobdG4?=
+ =?Windows-1252?Q?vhKXjJ4W91K7rbcpoux96Z3KMBLVSNvPKkF4xfS4njEclS2pMvaHwYjs?=
+ =?Windows-1252?Q?fEooXz1iN9zGv3W5kViZyTX0EgGiXS1TJLe8QQnWuXZJEjwBqWsf4uug?=
+ =?Windows-1252?Q?XMJ5AvCiWRjYcy2vQCXdnA0z3bjfoNgJeC5MMp//swvweOe6rbYEgbVC?=
+ =?Windows-1252?Q?TKTrlmBRBonHgtzN5YOOoeNFsxNV2Vr4AVagb+/X0UiKbZH9J/6lXUHI?=
+ =?Windows-1252?Q?px93FaAixFDrHYn1lTROzqwbepLX7IwJiyXkMMNDVvknpVmGFKcXsJhV?=
+ =?Windows-1252?Q?HEuw7AUONDsAj5wKUc8Tj0/PrVKHdwoVfz4TRBSDC5i2Ibya5idydgPM?=
+ =?Windows-1252?Q?FExECrXrtT/M4PXuLj4qjRISonrXWh59DJ3uY0aNoH+2j2k20E7P9ema?=
+ =?Windows-1252?Q?DYqTro3G1sT+NmqFgNygW1U2MqmbHZSrQNo7oq/1SlwypUAABlx1HMQt?=
+ =?Windows-1252?Q?EvdjJk+M8f/lrv0vArdP60SmiNC42uf6htfHjgeBMDxMnEF+5iUwy2dF?=
+ =?Windows-1252?Q?j9nFxEC4Q+2VxOx5ZYMq/IRXUzA=3D?=
+MIME-Version: 1.0
+
+--_005_238331583fb14b2cac4398d7df18a358kotakcom_
+Content-Type: multipart/alternative;
+	boundary="_000_238331583fb14b2cac4398d7df18a358kotakcom_"
+
+--_000_238331583fb14b2cac4398d7df18a358kotakcom_
+Content-Type: text/plain; charset="Windows-1252"
+Content-Transfer-Encoding: quoted-printable
+
+Caution: EXTERNAL EMAIL; use caution with links and attachments
+
+
+Classification: Public
+SR NO_33523521
+
+Thanks and Regards,
+JAIDEEP SETHI| Deputy Manager |Kotak Mahindra Bank Ltd.
+213, Ground Floor, Delhi Road Moradabad 244 001| 05912 - 481113 | Mob: +918=
+171194323
+
+[cid:image003.jpg@01D8EEB7.7AD7AB90]
+If I am unreach-able, please contact Mr.Hari Singh |  Mobile +91 8395899362=
+| Email: hari.singh@kotak.com<mailto:hari.singh@kotak.com>
+In case of escalation, please contact Shelendra Agarwal| Branch  Manager | =
+Email : shelendra.agarwal@kotak.com<mailto:shelendra.agarwal@kotak.com>
+If I am unavailable please contact hari.singh@kotak.com<mailto:hari.singh@k=
+otak.com> (8395899362)
+
+In case of escalation , Please contact shelendra.agarwal@kotak.com<mailto:m=
+ohammad.furqan@kotak.com>
+
+
+
+
+From: Taukir Khan <Taukir.Khan@brinks.com>
+Sent: 06 October 2025 15:13
+To: Hari Singh (Consumer Bank, KMBL) <hari.singh@kotak.com>
+Cc: Raghvendra Shahi <Raghvendra.Shahi@brinks.com>; 05300_moradabad_service=
+dl <05300_moradabad_servicedl@kotak.com>; Tarun Bhatia (Consumer Bank, KMBL=
+) <tarun.bhatia@kotak.com>; Mohammad Furqan (Consumer Bank, KMBL) <mohammad=
+.furqan@kotak.com>; Anmol Sharma (Consumer Bank, KMBL) <anmol.sharma1@kotak=
+.com>; Asit Dubey <Asit.Dubey@brinks.com>
+Subject: Re: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KM=
+BL 5300-MORADABAD BRANCH.
+
+""The Sender of this email is from non Kotak domain""
+Dear team  ,
+
+
+Please share sr number  ,
+
+
+
+Best Regards
+
+Taukir Khan
+Lucknow Branch
+Mobile: +917304445914
+Brinks India Private Limited
+Email: taukir.khan@brinks.com<mailto:abc.xyz@brinks.com>
+Website: https://in.brinks.com/<https://url.us.m.mimecastprotect.com/s/SxHl=
+COYzJqTDo0yNSEfyuGOteH?domain=3Din.brinks.com/>
+[cid:image002.png@01DC36D4.0ECF5E30]
+
+________________________________
+From: Taukir Khan <Taukir.Khan@brinks.com<mailto:Taukir.Khan@brinks.com>>
+Sent: 06 October 2025 1:14 PM
+To: Hari Singh (Consumer Bank, KMBL) <hari.singh@kotak.com<mailto:hari.sing=
+h@kotak.com>>
+Cc: Raghvendra Shahi <Raghvendra.Shahi@brinks.com<mailto:Raghvendra.Shahi@b=
+rinks.com>>; 05300_moradabad_servicedl <05300_moradabad_servicedl@kotak.com=
+<mailto:05300_moradabad_servicedl@kotak.com>>; Tarun Bhatia (Consumer Bank,=
+ KMBL) <tarun.bhatia@kotak.com<mailto:tarun.bhatia@kotak.com>>; Mohammad Fu=
+rqan (Consumer Bank, KMBL) <mohammad.furqan@kotak.com<mailto:mohammad.furqa=
+n@kotak.com>>; Anmol Sharma (Consumer Bank, KMBL) <anmol.sharma1@kotak.com<=
+mailto:anmol.sharma1@kotak.com>>; Asit Dubey <Asit.Dubey@brinks.com<mailto:=
+Asit.Dubey@brinks.com>>
+Subject: Re: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KM=
+BL 5300-MORADABAD BRANCH.
+
+
+Dear Team    ,
+
+
+
+Please find the required C.E list for cash remittance for your branch & C.E=
+ will reach branch At a time & required crew detail is mentioned below:-
+
+
+
+Custodian Name 1:- Sonu Saini ( 14144)
+
+Custodian Name 2:- Satendra Kumar (  14512 )
+
+ Gunman Name 1:- Om Prakesh Sharma
+
+Gunman Name 2:- Arvind Kumar
+
+ Driver Name :- Rajeev Kumar
+
+ Vehicle No:- UP-32-LN-8111
+
+
+
+
+Best Regards
+
+Taukir Khan
+Lucknow Branch
+Mobile: +917304445914
+Brinks India Private Limited
+Email: taukir.khan@brinks.com<mailto:abc.xyz@brinks.com>
+Website: https://in.brinks.com/<https://url.us.m.mimecastprotect.com/s/SxHl=
+COYzJqTDo0yNSEfyuGOteH?domain=3Din.brinks.com/>
+[cid:image002.png@01DC36D4.0ECF5E30]
+
+________________________________
+From: Hari Singh (Consumer Bank, KMBL) <hari.singh@kotak.com<mailto:hari.si=
+ngh@kotak.com>>
+Sent: 06 October 2025 1:11 PM
+To: Taukir Khan <Taukir.Khan@brinks.com<mailto:Taukir.Khan@brinks.com>>
+Cc: Raghvendra Shahi <Raghvendra.Shahi@brinks.com<mailto:Raghvendra.Shahi@b=
+rinks.com>>; Anil Kumar Verma <Anil.Verma@brinks.com<mailto:Anil.Verma@brin=
+ks.com>>; Anoop Kumar Sharma <Anoop.Sharma@brinks.com<mailto:Anoop.Sharma@b=
+rinks.com>>; 05300_moradabad_servicedl <05300_moradabad_servicedl@kotak.com=
+<mailto:05300_moradabad_servicedl@kotak.com>>; Tarun Bhatia (Consumer Bank,=
+ KMBL) <tarun.bhatia@kotak.com<mailto:tarun.bhatia@kotak.com>>; Mohammad Fu=
+rqan (Consumer Bank, KMBL) <mohammad.furqan@kotak.com<mailto:mohammad.furqa=
+n@kotak.com>>; Anmol Sharma (Consumer Bank, KMBL) <anmol.sharma1@kotak.com<=
+mailto:anmol.sharma1@kotak.com>>
+Subject: RE: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KM=
+BL 5300-MORADABAD BRANCH.
+
+Caution: EXTERNAL EMAIL; use caution with links and attachments
+
+
+Classification: Public
+
+Kindly update
+
+
+
+Hari Singh | Branch Operations Manager | Kotak Mahindra Bank Ltd.
+Delhi Road Moradabad-244001 (Uttar Pradesh) |+91 8395899362 (M)
+
+
+
+If I am unreach-able, please contact=96Jaideep Sethi (M)- +91 8171194323 | =
+Email:Jaideep.sethi@kotak.com
+
+In case of escalation, please contact Mr Shelendra Agarwal |B M | +91 83958=
+99369 (M) | Email: shelendra.agarwal@kotak.com<mailto:shelendra.agarwal@kot=
+ak.com>
+
+
+
+An AMFI-Registered Mutual Fund Distributor =96 Reg No. (ARN) 1390.
+
+
+
+
+
+From: Hari Singh (Consumer Bank, KMBL)
+Sent: Monday, October 6, 2025 10:17 AM
+To: Taukir Khan <Taukir.Khan@brinks.com<mailto:Taukir.Khan@brinks.com>>
+Cc: Raghvendra Shahi <Raghvendra.Shahi@brinks.com<mailto:Raghvendra.Shahi@b=
+rinks.com>>; Anil Kumar Verma <Anil.Verma@brinks.com<mailto:Anil.Verma@brin=
+ks.com>>; Anoop Kumar Sharma <Anoop.Sharma@brinks.com<mailto:Anoop.Sharma@b=
+rinks.com>>; 05300_moradabad_servicedl <05300_moradabad_servicedl@kotak.com=
+<mailto:05300_moradabad_servicedl@kotak.com>>; Tarun Bhatia (Consumer Bank,=
+ KMBL) <tarun.bhatia@kotak.com<mailto:tarun.bhatia@kotak.com>>; Mohammad Fu=
+rqan (Consumer Bank, KMBL) <mohammad.furqan@kotak.com<mailto:mohammad.furqa=
+n@kotak.com>>
+Subject: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To KMBL 5=
+300-MORADABAD BRANCH.
+
+
+
+Classification: Public
+
+Dear Team,
+
+
+
+Please arrange for cash van with armed guard for indent of cash as per deta=
+ils below. Please share the detail of Armed guard and custodian names.
+
+=B7    Date and time of cash Movement  06-10-2025  Time- 03:00 PM
+
+=B7    Amount of Cash =96 14.50 lakh
+
+
+
+Cash Pick-Up Request
+
+Branch Name & Sol ID: Moradabad 5300
+
+Date- 06/10/2025
+
+
+
+DENOMINATION
+
+NO. OF PIECES
+
+AMOUNT
+
+Notes
+
+500
+
+2000
+
+1000000
+
+200
+
+1000
+
+200000
+
+100
+
+1000
+
+100000
+
+50
+
+0
+
+0
+
+20
+
+0
+
+0
+
+10
+
+10000
+
+100000
+
+Coins
+
+20
+
+2500
+
+50000
+
+10
+
+0
+
+0
+
+5
+
+0
+
+0
+
+2
+
+0
+
+0
+
+1
+
+0
+
+0
+
+TOTAL
+
+
+
+
+
+1450000
+
+
+
+=B7    Pick Up Location =96 Kotak Mahindra Bank Moradabad Civil Lines -2440=
+01
+
+=B7    Delivery Location =96Kotak Mahindra Bank  Moradabad 244001 .
+
+
+
+Hari Singh | Branch Operations Manager | Kotak Mahindra Bank Ltd.
+Delhi Road Moradabad-244001 (Uttar Pradesh) |+91 8395899362 (M)
+
+
+
+If I am unreach-able, please contact=96Jaideep Sethi (M)- +91 8171194323 | =
+Email:Jaideep.sethi@kotak.com
+
+In case of escalation, please contact Mr Shelendra Agarwal |B M | +91 83958=
+99369 (M) | Email: shelendra.agarwal@kotak.com<mailto:shelendra.agarwal@kot=
+ak.com>
+
+
+
+An AMFI-Registered Mutual Fund Distributor =96 Reg No. (ARN) 1390.
+
+
+
+
+
+
+
+DISCLAIMER:
+This communication is confidential and privileged and is directed to and fo=
+r the use of the addressee only. The recipient if not the addressee should =
+not use this message if erroneously received, and access and use of this e-=
+mail in any manner by anyone other than the addressee is unauthorized. If y=
+ou are not the intended recipient, please notify the sender by return email=
+ and immediately destroy all copies of this message and any attachments and=
+ delete it from your computer system permanently. The recipient acknowledge=
+s that Kotak Mahindra Bank Limited may be unable to exercise control or ens=
+ure or guarantee the integrity of the text of the email message and the tex=
+t is not warranted as to completeness and accuracy. Before opening and acce=
+ssing the attachment, if any, please check and scan for virus.
+
+
+DISCLAIMER:
+This communication is confidential and privileged and is directed to and fo=
+r the use of the addressee only. The recipient if not the addressee should =
+not use this message if erroneously received, and access and use of this e-=
+mail in any manner by anyone other than the addressee is unauthorized. If y=
+ou are not the intended recipient, please notify the sender by return email=
+ and immediately destroy all copies of this message and any attachments and=
+ delete it from your computer system permanently. The recipient acknowledge=
+s that Kotak Mahindra Bank Limited may be unable to exercise control or ens=
+ure or guarantee the integrity of the text of the email message and the tex=
+t is not warranted as to completeness and accuracy. Before opening and acce=
+ssing the attachment, if any, please check and scan for virus.
+
+--_000_238331583fb14b2cac4398d7df18a358kotakcom_
+Content-Type: text/html; charset="WINDOWS-1252"
+Content-Transfer-Encoding: quoted-printable
+
+<html xmlns:v=3D"urn:schemas-microsoft-com:vml" xmlns:o=3D"urn:schemas-micr=
+osoft-com:office:office" xmlns:w=3D"urn:schemas-microsoft-com:office:word" =
+xmlns:m=3D"http://schemas.microsoft.com/office/2004/12/omml" xmlns=3D"http:=
+//www.w3.org/TR/REC-html40"><head>
+<meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3DWindows-1=
+252">
+<meta name=3D"Generator" content=3D"Microsoft Word 15 (filtered medium)">
+<!--[if !mso]><style>v\:* {behavior:url(#default#VML);}
+o\:* {behavior:url(#default#VML);}
+w\:* {behavior:url(#default#VML);}
+.shape {behavior:url(#default#VML);}
+</style><![endif]--><style><!--
+/* Font Definitions */
+@font-face
+	{font-family:"Cambria Math";
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:"Calibri Light";
+	panose-1:2 15 3 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Calibri;
+	panose-1:2 15 5 2 2 2 4 3 2 4;}
+@font-face
+	{font-family:Consolas;
+	panose-1:2 11 6 9 2 2 4 3 2 4;}
+@font-face
+	{font-family:"Segoe UI";
+	panose-1:2 11 5 2 4 2 4 2 2 3;}
+@font-face
+	{font-family:Cambria;
+	panose-1:2 4 5 3 5 4 6 3 2 4;}
+@font-face
+	{font-family:"Comic Sans MS";
+	panose-1:3 15 7 2 3 3 2 2 2 4;}
+@font-face
+	{font-family:"Bookman Old Style";
+	panose-1:2 5 6 4 5 5 5 2 2 4;}
+@font-face
+	{font-family:Aptos;}
+@font-face
+	{font-family:-apple-system;}
+/* Style Definitions */
+p.MsoNormal, li.MsoNormal, div.MsoNormal
+	{margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+h2
+	{mso-style-priority:9;
+	mso-style-link:"Heading 2 Char";
+	mso-margin-top-alt:auto;
+	margin-right:0cm;
+	mso-margin-bottom-alt:auto;
+	margin-left:0cm;
+	font-size:18.0pt;
+	font-family:"Times New Roman",serif;
+	font-weight:bold;}
+a:link, span.MsoHyperlink
+	{mso-style-priority:99;
+	color:#0563C1;
+	text-decoration:underline;}
+a:visited, span.MsoHyperlinkFollowed
+	{mso-style-priority:99;
+	color:#954F72;
+	text-decoration:underline;}
+p
+	{mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+pre
+	{mso-style-priority:99;
+	mso-style-link:"HTML Preformatted Char";
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Courier New";}
+span.Heading2Char
+	{mso-style-name:"Heading 2 Char";
+	mso-style-priority:9;
+	mso-style-link:"Heading 2";
+	font-family:"Calibri Light",sans-serif;
+	color:#2E74B5;}
+span.HTMLPreformattedChar
+	{mso-style-name:"HTML Preformatted Char";
+	mso-style-priority:99;
+	mso-style-link:"HTML Preformatted";
+	font-family:Consolas;}
+p.msonormal0, li.msonormal0, div.msonormal0
+	{mso-style-name:msonormal;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xelementtoproof, li.xelementtoproof, div.xelementtoproof
+	{mso-style-name:x_elementtoproof;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxmsonormal, li.xxmsonormal, div.xxmsonormal
+	{mso-style-name:x_x_msonormal;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxmsonormal0, li.xxmsonormal0, div.xxmsonormal0
+	{mso-style-name:x_x_msonormal0;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxmsonormal, li.xxxxmsonormal, div.xxxxmsonormal
+	{mso-style-name:x_x_xxmsonormal;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxmsonormal0, li.xxxxmsonormal0, div.xxxxmsonormal0
+	{mso-style-name:x_x_xxmsonormal0;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxelementtoproof, li.xxxxelementtoproof, div.xxxxelementtoproof
+	{mso-style-name:x_x_xxelementtoproof;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxmsonormal, li.xxxxxmsonormal, div.xxxxxmsonormal
+	{mso-style-name:x_x_xxxmsonormal;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxmsonormal0, li.xxxxxmsonormal0, div.xxxxxmsonormal0
+	{mso-style-name:x_x_xxxmsonormal0;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxxmsonormal, li.xxxxxxmsonormal, div.xxxxxxmsonormal
+	{mso-style-name:x_x_xxxxmsonormal;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:11.0pt;
+	font-family:"Calibri",sans-serif;}
+p.xxxxxxmsonormal0, li.xxxxxxmsonormal0, div.xxxxxxmsonormal0
+	{mso-style-name:x_x_xxxxmsonormal0;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxxwordsection, li.xxxxxxwordsection, div.xxxxxxwordsection
+	{mso-style-name:x_x_xxxxwordsection;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:12.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxxmsochpdefault, li.xxxxxxmsochpdefault, div.xxxxxxmsochpdefault
+	{mso-style-name:x_x_xxxxmsochpdefault;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxxmsochpdefault, li.xxxxxmsochpdefault, div.xxxxxmsochpdefault
+	{mso-style-name:x_x_xxxmsochpdefault;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxxxmsochpdefault, li.xxxxmsochpdefault, div.xxxxmsochpdefault
+	{mso-style-name:x_x_xxmsochpdefault;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman",serif;}
+p.xxmsochpdefault, li.xxmsochpdefault, div.xxmsochpdefault
+	{mso-style-name:x_x_msochpdefault;
+	mso-style-priority:99;
+	margin:0cm;
+	margin-bottom:.0001pt;
+	font-size:10.0pt;
+	font-family:"Times New Roman",serif;}
+span.xxmsohyperlink
+	{mso-style-name:x_x_msohyperlink;
+	color:#0563C1;
+	text-decoration:underline;}
+span.xxmsohyperlinkfollowed
+	{mso-style-name:x_x_msohyperlinkfollowed;
+	color:#954F72;
+	text-decoration:underline;}
+span.xxheading2char
+	{mso-style-name:x_x_heading2char;
+	font-family:"Calibri Light",sans-serif;
+	color:#2E74B5;}
+span.xxhtmlpreformattedchar
+	{mso-style-name:x_x_htmlpreformattedchar;
+	font-family:Consolas;}
+span.xxxxmsohyperlink
+	{mso-style-name:x_x_xxmsohyperlink;
+	color:#0563C1;
+	text-decoration:underline;}
+span.xxxxmsohyperlinkfollowed
+	{mso-style-name:x_x_xxmsohyperlinkfollowed;
+	color:#954F72;
+	text-decoration:underline;}
+span.xxxxheading2char
+	{mso-style-name:x_x_xxheading2char;
+	font-family:"Calibri Light",sans-serif;
+	color:#2E74B5;}
+span.xxxxhtmlpreformattedchar
+	{mso-style-name:x_x_xxhtmlpreformattedchar;
+	font-family:Consolas;}
+span.xxxxxmsohyperlink
+	{mso-style-name:x_x_xxxmsohyperlink;
+	color:#0563C1;
+	text-decoration:underline;}
+span.xxxxxmsohyperlinkfollowed
+	{mso-style-name:x_x_xxxmsohyperlinkfollowed;
+	color:#954F72;
+	text-decoration:underline;}
+span.xxxxxheading2char
+	{mso-style-name:x_x_xxxheading2char;
+	font-family:"Calibri Light",sans-serif;
+	color:#2E74B5;}
+span.xxxxxhtmlpreformattedchar
+	{mso-style-name:x_x_xxxhtmlpreformattedchar;
+	font-family:Consolas;}
+span.xxxxxxmsohyperlink
+	{mso-style-name:x_x_xxxxmsohyperlink;
+	color:#0563C1;
+	text-decoration:underline;}
+span.xxxxxxmsohyperlinkfollowed
+	{mso-style-name:x_x_xxxxmsohyperlinkfollowed;
+	color:#954F72;
+	text-decoration:underline;}
+span.xxxxxxemailstyle19
+	{mso-style-name:x_x_xxxxemailstyle19;
+	font-family:"Calibri",sans-serif;
+	color:windowtext;}
+span.xxxxxxemailstyle20
+	{mso-style-name:x_x_xxxxemailstyle20;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle21
+	{mso-style-name:x_x_xxxxemailstyle21;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle22
+	{mso-style-name:x_x_xxxxemailstyle22;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle23
+	{mso-style-name:x_x_xxxxemailstyle23;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle24
+	{mso-style-name:x_x_xxxxemailstyle24;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle25
+	{mso-style-name:x_x_xxxxemailstyle25;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle26
+	{mso-style-name:x_x_xxxxemailstyle26;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle27
+	{mso-style-name:x_x_xxxxemailstyle27;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle28
+	{mso-style-name:x_x_xxxxemailstyle28;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle29
+	{mso-style-name:x_x_xxxxemailstyle29;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle30
+	{mso-style-name:x_x_xxxxemailstyle30;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle31
+	{mso-style-name:x_x_xxxxemailstyle31;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle32
+	{mso-style-name:x_x_xxxxemailstyle32;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle33
+	{mso-style-name:x_x_xxxxemailstyle33;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle34
+	{mso-style-name:x_x_xxxxemailstyle34;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxxemailstyle35
+	{mso-style-name:x_x_xxxxemailstyle35;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxemailstyle45
+	{mso-style-name:x_x_xxxemailstyle45;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxemailstyle46
+	{mso-style-name:x_x_xxxemailstyle46;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxemailstyle47
+	{mso-style-name:x_x_xxxemailstyle47;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxxemailstyle48
+	{mso-style-name:x_x_xxxemailstyle48;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxemailstyle57
+	{mso-style-name:x_x_xxemailstyle57;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxxxemailstyle58
+	{mso-style-name:x_x_xxemailstyle58;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxemailstyle66
+	{mso-style-name:x_x_emailstyle66;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.xxemailstyle67
+	{mso-style-name:x_x_emailstyle67;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+span.EmailStyle76
+	{mso-style-type:personal-reply;
+	font-family:"Calibri",sans-serif;
+	color:#1F497D;}
+.MsoChpDefault
+	{mso-style-type:export-only;
+	font-size:10.0pt;}
+@page WordSection1
+	{size:612.0pt 792.0pt;
+	margin:72.0pt 72.0pt 72.0pt 72.0pt;}
+div.WordSection1
+	{page:WordSection1;}
+--></style><!--[if gte mso 9]><xml>
+<o:shapedefaults v:ext=3D"edit" spidmax=3D"1026" />
+</xml><![endif]--><!--[if gte mso 9]><xml>
+<o:shapelayout v:ext=3D"edit">
+<o:idmap v:ext=3D"edit" data=3D"1" />
+</o:shapelayout></xml><![endif]-->
+</head>
+<body lang=3D"EN-IN" link=3D"#0563C1" vlink=3D"#954F72">
+<!-- Yellow caution banner -->
+<table border=3D"0" cellspacing=3D"0" cellpadding=3D"0" align=3D"left" widt=
+h=3D"100%">
+<tbody>
+<tr>
+<!-- Remove the next line if you don't want the Yellow bar on the left side=
+ -->
+<td style=3D"background:#ffb900;padding:5pt 2pt 5pt 2pt"></td>
+<td width=3D"100%" cellpadding=3D"7px 6px 7px 15px" style=3D"background:#ff=
+f8e5;padding:5pt 4pt 5pt 12pt;word-wrap:break-word">
+<div style=3D"color:#222222;"><span style=3D"color:#222; font-weight:bold;"=
+>Caution:</span> EXTERNAL EMAIL; use caution with links and attachments
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<br>
+<div>
+<div class=3D"WordSection1">
+<p align=3D"center" style=3D"text-align:center"><span style=3D"color:lime">=
+Classification: Public<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D;mso-fareast-language:EN-US">SR NO_</sp=
+an><span style=3D"font-size:10.5pt;font-family:-apple-system;color:#181818;=
+background:white">33523521</span><span style=3D"font-size:11.0pt;font-famil=
+y:&quot;Calibri&quot;,sans-serif;color:#1F497D"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D;mso-fareast-language:EN-US"><o:p>&nbsp=
+;</o:p></span></p>
+<p class=3D"MsoNormal"><b><span lang=3D"EN-US" style=3D"font-size:11.0pt;fo=
+nt-family:&quot;Calibri&quot;,sans-serif;color:#002060">Thanks and Regards,=
+</span></b><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:#002060"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:#002060">JAIDEEP SETHI|&nbsp;Deputy Manager=
+ |Kotak Mahindra Bank Ltd.</span></b><span lang=3D"EN-US" style=3D"font-siz=
+e:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#002060"><o:p></o=
+:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:#1F497D">213, Ground Floor, Del=
+hi Road Moradabad 244 001</span><span lang=3D"EN-US" style=3D"font-size:11.=
+0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#200E8E">|
+ 05</span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;=
+Calibri&quot;,sans-serif;color:#1F497D">912
+</span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Cal=
+ibri&quot;,sans-serif;color:#200E8E">-</span><span lang=3D"EN-US" style=3D"=
+font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#1F497D">=
+ 481113</span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-family:&q=
+uot;Calibri&quot;,sans-serif;color:#200E8E">
+ | Mob: +91</span><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-famil=
+y:&quot;Calibri&quot;,sans-serif;color:#1F497D">8171194323</span><span lang=
+=3D"EN-US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-s=
+erif;color:#200E8E"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:black"><o:p>&nbsp;</o:p></span>=
+</p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D"><img width=3D"267" height=3D"183" sty=
+le=3D"width:2.7812in;height:1.9062in" id=3D"_x0000_i1033" src=3D"cid:image0=
+01.jpg@01DC36D4.0ECF5E30" alt=3D"cid:image003.jpg@01D8EEB7.7AD7AB90"></span=
+><b><span lang=3D"EN-US" style=3D"font-size:11.0pt;color:#2D259B"><o:p></o:=
+p></span></b></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:10.0pt;font-=
+family:&quot;Bookman Old Style&quot;,serif;color:black">If I am
+<b>unreach-able</b>, please contact Mr.Hari Singh | &nbsp;Mobile +91 839589=
+9362| Email:</span><span lang=3D"EN-US" style=3D"font-size:10.0pt;font-fami=
+ly:&quot;Bookman Old Style&quot;,serif;color:#0070C0">
+<a href=3D"mailto:hari.singh@kotak.com">hari.singh@kotak.com</a></span><spa=
+n lang=3D"EN-US" style=3D"font-size:10.0pt;font-family:&quot;Bookman Old St=
+yle&quot;,serif;color:black"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#200E8E">In case of escalation, please contact
+</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans=
+-serif;color:#1F497D">Shelendra Agarwal</span><span style=3D"font-size:11.0=
+pt;font-family:&quot;Calibri&quot;,sans-serif;color:#200E8E">| Branch&nbsp;=
+ Manager | Email :
+<a href=3D"mailto:shelendra.agarwal@kotak.com">shelendra.agarwal@kotak.com<=
+/a><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:#1F497D">If I am unavailable pl=
+ease contact
+<u><a href=3D"mailto:hari.singh@kotak.com">hari.singh@kotak.com</a> </u>(83=
+95899362)<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:#1F497D"><o:p>&nbsp;</o:p></spa=
+n></p>
+<p class=3D"MsoNormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;font-=
+family:&quot;Calibri&quot;,sans-serif;color:#1F497D">In case of escalation =
+, Please contact
+</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans=
+-serif;color:#200E8E"><a href=3D"mailto:mohammad.furqan@kotak.com">shelendr=
+a.agarwal@kotak.com</a></span><span lang=3D"EN-US" style=3D"font-size:11.0p=
+t;font-family:&quot;Calibri&quot;,sans-serif;color:#1F497D"><o:p></o:p></sp=
+an></p>
+<p class=3D"MsoNormal"><span style=3D"color:#1F497D;mso-fareast-language:EN=
+-US"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D"><o:p>&nbsp;</o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D;mso-fareast-language:EN-US"><o:p>&nbsp=
+;</o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#1F497D;mso-fareast-language:EN-US"><o:p>&nbsp=
+;</o:p></span></p>
+<div>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm">
+<p class=3D"MsoNormal"><b><span lang=3D"EN-US" style=3D"font-size:11.0pt;fo=
+nt-family:&quot;Calibri&quot;,sans-serif">From:</span></b><span lang=3D"EN-=
+US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"> =
+Taukir Khan &lt;Taukir.Khan@brinks.com&gt;
+<br>
+<b>Sent:</b> 06 October 2025 15:13<br>
+<b>To:</b> Hari Singh (Consumer Bank, KMBL) &lt;hari.singh@kotak.com&gt;<br=
+>
+<b>Cc:</b> Raghvendra Shahi &lt;Raghvendra.Shahi@brinks.com&gt;; 05300_mora=
+dabad_servicedl &lt;05300_moradabad_servicedl@kotak.com&gt;; Tarun Bhatia (=
+Consumer Bank, KMBL) &lt;tarun.bhatia@kotak.com&gt;; Mohammad Furqan (Consu=
+mer Bank, KMBL) &lt;mohammad.furqan@kotak.com&gt;; Anmol
+ Sharma (Consumer Bank, KMBL) &lt;anmol.sharma1@kotak.com&gt;; Asit Dubey &=
+lt;Asit.Dubey@brinks.com&gt;<br>
+<b>Subject:</b> Re: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lak=
+h To KMBL 5300-MORADABAD BRANCH.<o:p></o:p></span></p>
+</div>
+</div>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+<h2><em><span style=3D"font-size:15.0pt;color:red">&quot;&quot;The Sender o=
+f this email is from non Kotak domain&quot;&quot;</span></em><o:p></o:p></h=
+2>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black">Dear team&nbsp; ,<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black">Please share sr number&nbsp; ,<o:p></o:p></span></p>
+</div>
+<div id=3D"Signature">
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#333333"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:#333333">Best Regards<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Taukir Khan<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Lucknow Branch<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E;background:white">Mobile: +91730444591=
+4</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,san=
+s-serif;color:#201F1E"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Brinks India Private Limited<o:p></o:=
+p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Email: taukir.</span><u><span style=
+=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#4678=
+86">khan<a href=3D"mailto:abc.xyz@brinks.com"><span style=3D"color:#467886"=
+>@brinks.com</span></a></span></u><span style=3D"font-size:11.0pt;font-fami=
+ly:&quot;Calibri&quot;,sans-serif;color:#201F1E"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Website:
+</span><u><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,s=
+ans-serif;color:#467886"><a href=3D"https://url.us.m.mimecastprotect.com/s/=
+SxHlCOYzJqTDo0yNSEfyuGOteH?domain=3Din.brinks.com/" target=3D"_blank" title=
+=3D"https://in.brinks.com/"><span style=3D"color:#467886">https://in.brinks=
+.com/</span></a></span></u><span style=3D"font-size:11.0pt;font-family:&quo=
+t;Calibri&quot;,sans-serif"><o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-align:justify"><span style=3D"font-siz=
+e:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#201F1E"><img bor=
+der=3D"0" width=3D"340" height=3D"57" style=3D"width:3.5416in;height:.5937i=
+n" id=3D"Picture_x0020_1" src=3D"cid:image002.png@01DC36D4.0ECF5E30" alt=3D=
+"cid:image002.png@01DC36D4.0ECF5E30"></span><span style=3D"font-size:11.0pt=
+;font-family:&quot;Calibri&quot;,sans-serif;color:#201F1E"><o:p></o:p></spa=
+n></p>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+</div>
+<div class=3D"MsoNormal" align=3D"center" style=3D"text-align:center">
+<hr size=3D"2" width=3D"98%" align=3D"center">
+</div>
+<div id=3D"divRplyFwdMsg">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> Taukir=
+ Khan &lt;<a href=3D"mailto:Taukir.Khan@brinks.com">Taukir.Khan@brinks.com<=
+/a>&gt;<br>
+<b>Sent:</b> 06 October 2025 1:14 PM<br>
+<b>To:</b> Hari Singh (Consumer Bank, KMBL) &lt;<a href=3D"mailto:hari.sing=
+h@kotak.com">hari.singh@kotak.com</a>&gt;<br>
+<b>Cc:</b> Raghvendra Shahi &lt;<a href=3D"mailto:Raghvendra.Shahi@brinks.c=
+om">Raghvendra.Shahi@brinks.com</a>&gt;; 05300_moradabad_servicedl &lt;<a h=
+ref=3D"mailto:05300_moradabad_servicedl@kotak.com">05300_moradabad_serviced=
+l@kotak.com</a>&gt;; Tarun Bhatia (Consumer Bank,
+ KMBL) &lt;<a href=3D"mailto:tarun.bhatia@kotak.com">tarun.bhatia@kotak.com=
+</a>&gt;; Mohammad Furqan (Consumer Bank, KMBL) &lt;<a href=3D"mailto:moham=
+mad.furqan@kotak.com">mohammad.furqan@kotak.com</a>&gt;; Anmol Sharma (Cons=
+umer Bank, KMBL) &lt;<a href=3D"mailto:anmol.sharma1@kotak.com">anmol.sharm=
+a1@kotak.com</a>&gt;;
+ Asit Dubey &lt;<a href=3D"mailto:Asit.Dubey@brinks.com">Asit.Dubey@brinks.=
+com</a>&gt;<br>
+<b>Subject:</b> Re: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lak=
+h To KMBL 5300-MORADABAD BRANCH.</span>
+<o:p></o:p></p>
+<div>
+<p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">Dear Team&nbsp; &nbsp; ,</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">&nbsp;</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">Please find the required C.E list for cash remittance for y=
+our branch&nbsp;&amp; C.E will reach branch&nbsp;At a time &amp; required c=
+rew detail is mentioned below:-</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">&nbsp;</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">Custodian Name 1:- Sonu Saini ( 14144)</span><o:p></o:p></p=
+>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">Custodian Name 2:- Satendra Kumar (&nbsp; 14512 )</span><o:=
+p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">&nbsp;Gunman Name 1:- Om Prakesh Sharma</span><o:p></o:p></=
+p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">Gunman Name 2:- Arvind Kumar</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">&nbsp;Driver Name :- Rajeev Kumar</span><o:p></o:p></p>
+<p class=3D"xelementtoproof" style=3D"mso-margin-top-alt:12.0pt;margin-righ=
+t:0cm;margin-bottom:12.0pt;margin-left:0cm;background:white">
+<span style=3D"font-size:11.5pt;font-family:&quot;Segoe UI&quot;,sans-serif=
+;color:#242424">&nbsp;Vehicle No:- UP-32-LN-8111</span><o:p></o:p></p>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div id=3D"x_Signature">
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:Aptos;co=
+lor:black"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#333333"><o:p>&nbsp;</o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-family:&quot;Calibri&quot;,sans-=
+serif;color:#333333">Best Regards<o:p></o:p></span></p>
+</div>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Taukir Khan<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Lucknow Branch<o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E;background:white">Mobile: +91730444591=
+4</span><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,san=
+s-serif;color:#201F1E"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Brinks India Private Limited<o:p></o:=
+p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Email: taukir.</span><u><span style=
+=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#4678=
+86">khan<a href=3D"mailto:abc.xyz@brinks.com" id=3D"OWA39fe05e2-c84c-426a-4=
+bac-f4a685e849b4"><span style=3D"color:#467886">@brinks.com</span></a></spa=
+n></u><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-=
+serif;color:#201F1E"><o:p></o:p></span></p>
+<p class=3D"MsoNormal"><span style=3D"font-size:11.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#201F1E">Website:
+</span><u><span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,s=
+ans-serif;color:#467886"><a href=3D"https://url.us.m.mimecastprotect.com/s/=
+SxHlCOYzJqTDo0yNSEfyuGOteH?domain=3Din.brinks.com/" target=3D"_blank" title=
+=3D"https://in.brinks.com/" id=3D"OWAf92c1596-9c25-f7b5-b1e8-a1729064a934">=
+<span style=3D"color:#467886">https://in.brinks.com/</span></a></span></u><=
+span style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif">=
+<o:p></o:p></span></p>
+<p class=3D"MsoNormal" style=3D"text-align:justify"><span style=3D"font-siz=
+e:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:#201F1E"><img bor=
+der=3D"0" width=3D"340" height=3D"57" style=3D"width:3.5416in;height:.5937i=
+n" id=3D"Picture_x0020_3" src=3D"cid:image002.png@01DC36D4.0ECF5E30" alt=3D=
+"cid:image002.png@01DC36D4.0ECF5E30"></span><span style=3D"font-size:11.0pt=
+;font-family:&quot;Calibri&quot;,sans-serif;color:#201F1E"><o:p></o:p></spa=
+n></p>
+<div>
+<p class=3D"MsoNormal"><span style=3D"font-size:14.0pt;font-family:&quot;Ca=
+libri&quot;,sans-serif;color:#174E86"><o:p>&nbsp;</o:p></span></p>
+</div>
+</div>
+<div class=3D"MsoNormal" align=3D"center" style=3D"text-align:center">
+<hr size=3D"2" width=3D"98%" align=3D"center">
+</div>
+<div id=3D"x_divRplyFwdMsg">
+<p class=3D"MsoNormal"><b><span style=3D"font-size:11.0pt;font-family:&quot=
+;Calibri&quot;,sans-serif;color:black">From:</span></b><span style=3D"font-=
+size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif;color:black"> Hari S=
+ingh (Consumer Bank, KMBL) &lt;<a href=3D"mailto:hari.singh@kotak.com">hari=
+.singh@kotak.com</a>&gt;<br>
+<b>Sent:</b> 06 October 2025 1:11 PM<br>
+<b>To:</b> Taukir Khan &lt;<a href=3D"mailto:Taukir.Khan@brinks.com">Taukir=
+.Khan@brinks.com</a>&gt;<br>
+<b>Cc:</b> Raghvendra Shahi &lt;<a href=3D"mailto:Raghvendra.Shahi@brinks.c=
+om">Raghvendra.Shahi@brinks.com</a>&gt;; Anil Kumar Verma &lt;<a href=3D"ma=
+ilto:Anil.Verma@brinks.com">Anil.Verma@brinks.com</a>&gt;; Anoop Kumar Shar=
+ma &lt;<a href=3D"mailto:Anoop.Sharma@brinks.com">Anoop.Sharma@brinks.com</=
+a>&gt;;
+ 05300_moradabad_servicedl &lt;<a href=3D"mailto:05300_moradabad_servicedl@=
+kotak.com">05300_moradabad_servicedl@kotak.com</a>&gt;; Tarun Bhatia (Consu=
+mer Bank, KMBL) &lt;<a href=3D"mailto:tarun.bhatia@kotak.com">tarun.bhatia@=
+kotak.com</a>&gt;; Mohammad Furqan (Consumer Bank,
+ KMBL) &lt;<a href=3D"mailto:mohammad.furqan@kotak.com">mohammad.furqan@kot=
+ak.com</a>&gt;; Anmol Sharma (Consumer Bank, KMBL) &lt;<a href=3D"mailto:an=
+mol.sharma1@kotak.com">anmol.sharma1@kotak.com</a>&gt;<br>
+<b>Subject:</b> RE: CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lak=
+h To KMBL 5300-MORADABAD BRANCH.</span>
+<o:p></o:p></p>
+<div>
+<p class=3D"MsoNormal">&nbsp;<o:p></o:p></p>
+</div>
+</div>
+<div>
+<table class=3D"MsoNormalTable" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" align=3D"left" width=3D"100%" style=3D"width:100.0%">
+<tbody>
+<tr>
+<td style=3D"background:#FFB900;padding:5.0pt 2.0pt 5.0pt 2.0pt"></td>
+<td width=3D"100%" style=3D"width:100.0%;background:#FFF8E5;padding:5.0pt 4=
+.0pt 5.0pt 12.0pt;word-wrap:break-word">
+<div>
+<p class=3D"MsoNormal" style=3D"mso-element:frame;mso-element-frame-hspace:=
+2.25pt;mso-element-wrap:around;mso-element-anchor-vertical:paragraph;mso-el=
+ement-anchor-horizontal:column;mso-height-rule:exactly">
+<b><span style=3D"color:#222222">Caution:</span></b><span style=3D"color:#2=
+22222"> EXTERNAL EMAIL; use caution with links and attachments
+<o:p></o:p></span></p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p class=3D"MsoNormal"><span lang=3D"EN-US"><o:p>&nbsp;</o:p></span></p>
+<div>
+<div>
+<p align=3D"center" style=3D"text-align:center"><span lang=3D"EN-US" style=
+=3D"color:lime">Classification: Public</span><span lang=3D"EN-US"><o:p></o:=
+p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;fon=
+t-family:&quot;Calibri&quot;,sans-serif;color:#1F497D">Kindly update
+</span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;fon=
+t-family:&quot;Calibri&quot;,sans-serif;color:#1F497D">&nbsp;</span><span l=
+ang=3D"EN-US"><o:p></o:p></span></p>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:10.5pt;font-family:&quot;=
+Comic Sans MS&quot;;color:black">Hari Singh | Branch Operations Manager | K=
+otak Mahindra Bank Ltd.<br>
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">Delhi Road Moradabad-244001 (Uttar Pradesh) |+=
+91 8395899362&nbsp;(M)</span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:7.5pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:7.5pt;font-family:&quot;C=
+omic Sans MS&quot;;color:black">If I am
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">unreach-able</span><span style=3D"font-size:7.=
+5pt;font-family:&quot;Comic Sans MS&quot;;color:black">,
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">please contact=96Jaideep Sethi (M)- +91 817119=
+4323 | Email</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-famil=
+y:&quot;Comic Sans MS&quot;;color:#3B3838">:Jaideep.sethi@kotak.com</span><=
+span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:7.5pt;font-family:&quot;C=
+omic Sans MS&quot;;color:black">In case of escalation,
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">please contact Mr
+</span><span style=3D"font-size:7.5pt;font-family:&quot;Comic Sans MS&quot;=
+;color:black">Shelendra Agarwal
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">|B M | +91
+</span><span style=3D"font-size:7.5pt;font-family:&quot;Comic Sans MS&quot;=
+;color:black">8395899369
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">(M) | Email:</span><span lang=3D"EN-US" style=
+=3D"font-size:7.5pt;font-family:&quot;Comic Sans MS&quot;;color:#3333FF">
+<a href=3D"mailto:shelendra.agarwal@kotak.com">shelendra.agarwal@kotak.com<=
+/a></span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:7.5pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:9.0pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">An AMFI-Registered Mutual Fu=
+nd Distributor =96 Reg No. (ARN) 1390.</span><span lang=3D"EN-US"><o:p></o:=
+p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:9.0pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+</div>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;fon=
+t-family:&quot;Calibri&quot;,sans-serif;color:#1F497D">&nbsp;</span><span l=
+ang=3D"EN-US"><o:p></o:p></span></p>
+<div>
+<div style=3D"border:none;border-top:solid #E1E1E1 1.0pt;padding:3.0pt 0cm =
+0cm 0cm">
+<p class=3D"xxmsonormal"><b><span lang=3D"EN-US" style=3D"font-size:11.0pt;=
+font-family:&quot;Calibri&quot;,sans-serif">From:</span></b><span lang=3D"E=
+N-US" style=3D"font-size:11.0pt;font-family:&quot;Calibri&quot;,sans-serif"=
+> Hari Singh (Consumer Bank, KMBL)
+<br>
+<b>Sent:</b> Monday, October 6, 2025 10:17 AM<br>
+<b>To:</b> Taukir Khan &lt;<a href=3D"mailto:Taukir.Khan@brinks.com">Taukir=
+.Khan@brinks.com</a>&gt;<br>
+<b>Cc:</b> Raghvendra Shahi &lt;<a href=3D"mailto:Raghvendra.Shahi@brinks.c=
+om">Raghvendra.Shahi@brinks.com</a>&gt;; Anil Kumar Verma &lt;<a href=3D"ma=
+ilto:Anil.Verma@brinks.com">Anil.Verma@brinks.com</a>&gt;; Anoop Kumar Shar=
+ma &lt;<a href=3D"mailto:Anoop.Sharma@brinks.com">Anoop.Sharma@brinks.com</=
+a>&gt;;
+ 05300_moradabad_servicedl &lt;<a href=3D"mailto:05300_moradabad_servicedl@=
+kotak.com">05300_moradabad_servicedl@kotak.com</a>&gt;; Tarun Bhatia (Consu=
+mer Bank, KMBL) &lt;<a href=3D"mailto:tarun.bhatia@kotak.com">tarun.bhatia@=
+kotak.com</a>&gt;; Mohammad Furqan (Consumer Bank,
+ KMBL) &lt;<a href=3D"mailto:mohammad.furqan@kotak.com">mohammad.furqan@kot=
+ak.com</a>&gt;<br>
+<b>Subject:</b> CASH INDENT FROM KMBL MORADABAD 0144 BRANCH --14.50 Lakh To=
+ KMBL 5300-MORADABAD BRANCH.</span><span lang=3D"EN-US"><o:p></o:p></span><=
+/p>
+</div>
+</div>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US">&nbsp;<o:p></o:p></span></p>
+<p align=3D"center" style=3D"text-align:center"><span lang=3D"EN-US" style=
+=3D"color:lime">Classification: Public</span><span lang=3D"EN-US"><o:p></o:=
+p></span></p>
+<p class=3D"xxxxmsonormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;f=
+ont-family:&quot;Calibri&quot;,sans-serif;color:black">Dear Team,</span><sp=
+an lang=3D"EN-US"><o:p></o:p></span></p>
+<div>
+<div>
+<div>
+<p class=3D"xxxxxxmsonormal"><span style=3D"color:black">&nbsp;</span><span=
+ lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxxxxxwordsection"><span lang=3D"EN-US" style=3D"font-family:&q=
+uot;Cambria&quot;,serif;color:black;letter-spacing:1.0pt;background:yellow"=
+>Please arrange for cash van with armed guard for indent of cash as per det=
+ails below. Please share the detail of Armed guard
+ and custodian names. </span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;text-indent:-18.=
+0pt;line-height:150%">
+<span lang=3D"EN-US" style=3D"font-family:&quot;Cambria&quot;,serif;color:b=
+lack;letter-spacing:1.0pt;background:yellow">=B7&nbsp;&nbsp;&nbsp; Date and=
+ time of cash Movement&nbsp; 06-10-2025 &nbsp;Time- 03:00 PM</span><span la=
+ng=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;text-indent:-18.=
+0pt;line-height:150%">
+<span lang=3D"EN-US" style=3D"font-family:&quot;Cambria&quot;,serif;color:b=
+lack;letter-spacing:1.0pt;background:yellow">=B7&nbsp;&nbsp;&nbsp;&nbsp;Amo=
+unt of Cash&nbsp;=96 14.50 lakh</span><span lang=3D"EN-US"><o:p></o:p></spa=
+n></p>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;line-height:150%=
+"><span lang=3D"EN-US" style=3D"font-size:11.0pt;line-height:150%;font-fami=
+ly:&quot;Calibri&quot;,sans-serif;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<table class=3D"MsoNormalTable" border=3D"0" cellspacing=3D"0" cellpadding=
+=3D"0" width=3D"0" style=3D"width:256.0pt;border-collapse:collapse">
+<tbody>
+<tr style=3D"height:15.0pt">
+<td width=3D"398" nowrap=3D"" colspan=3D"4" valign=3D"bottom" style=3D"widt=
+h:256.0pt;border:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:=
+15.0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><span=
+ style=3D"color:black">Cash Pick-Up Request</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"398" nowrap=3D"" colspan=3D"4" valign=3D"bottom" style=3D"widt=
+h:256.0pt;border:solid windowtext 1.0pt;border-top:none;background:yellow;p=
+adding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><span=
+ style=3D"color:black">Branch Name &amp; Sol ID: Moradabad 5300</span><o:p>=
+</o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"398" nowrap=3D"" colspan=3D"4" valign=3D"bottom" style=3D"widt=
+h:256.0pt;border:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0=
+cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><span=
+ style=3D"color:black">Date- 06/10/2025</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.75pt">
+<td width=3D"70" nowrap=3D"" valign=3D"bottom" style=3D"width:36.65pt;borde=
+r:solid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height=
+:15.75pt">
+<p class=3D"xxmsonormal"><span style=3D"color:black">&nbsp;</span><o:p></o:=
+p></p>
+</td>
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.75pt">
+<p class=3D"xxmsonormal"><span style=3D"color:black">DENOMINATION</span><o:=
+p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.75pt">
+<p class=3D"xxmsonormal"><span style=3D"color:black">NO. OF PIECES</span><o=
+:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.75pt">
+<p class=3D"xxmsonormal"><span style=3D"color:black">AMOUNT</span><o:p></o:=
+p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"70" nowrap=3D"" rowspan=3D"6" style=3D"width:36.65pt;border:so=
+lid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:15.=
+0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><span=
+ style=3D"color:black">Notes</span><o:p></o:p></p>
+</td>
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">500</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">2000</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">1000000</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">200</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">1000</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">200000</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">100</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">1000</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">100000</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">50</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">20</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">10</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">10000</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">100000</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"70" nowrap=3D"" rowspan=3D"5" style=3D"width:36.65pt;border:so=
+lid windowtext 1.0pt;border-top:none;padding:0cm 5.4pt 0cm 5.4pt;height:15.=
+0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><span=
+ style=3D"color:black">Coins</span><o:p></o:p></p>
+</td>
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">20</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">2500</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">50000</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">10</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">5</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">2</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:15.0pt">
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">1</span><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;padding:0cm 5.4pt 0cm 5.4pt;height:15.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><span s=
+tyle=3D"color:black">0</span><o:p></o:p></p>
+</td>
+</tr>
+<tr style=3D"height:21.0pt">
+<td width=3D"70" nowrap=3D"" valign=3D"bottom" style=3D"width:36.65pt;borde=
+r:solid windowtext 1.0pt;border-top:none;background:yellow;padding:0cm 5.4p=
+t 0cm 5.4pt;height:21.0pt">
+<p class=3D"xxmsonormal" align=3D"center" style=3D"text-align:center"><b><s=
+pan style=3D"color:black">TOTAL</span></b><o:p></o:p></p>
+</td>
+<td width=3D"140" nowrap=3D"" valign=3D"bottom" style=3D"width:89.65pt;bord=
+er-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-ri=
+ght:solid windowtext 1.0pt;background:yellow;padding:0cm 5.4pt 0cm 5.4pt;he=
+ight:21.0pt">
+<p class=3D"xxmsonormal"><b><span style=3D"font-size:16.0pt;color:black">&n=
+bsp;</span></b><o:p></o:p></p>
+</td>
+<td width=3D"104" nowrap=3D"" valign=3D"bottom" style=3D"width:77.8pt;borde=
+r-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-rig=
+ht:solid windowtext 1.0pt;background:yellow;padding:0cm 5.4pt 0cm 5.4pt;hei=
+ght:21.0pt">
+<p class=3D"xxmsonormal"><b><span style=3D"color:black">&nbsp;</span></b><o=
+:p></o:p></p>
+</td>
+<td width=3D"85" nowrap=3D"" valign=3D"bottom" style=3D"width:51.9pt;border=
+-top:none;border-left:none;border-bottom:solid windowtext 1.0pt;border-righ=
+t:solid windowtext 1.0pt;background:yellow;padding:0cm 5.4pt 0cm 5.4pt;heig=
+ht:21.0pt">
+<p class=3D"xxmsonormal" align=3D"right" style=3D"text-align:right"><b><spa=
+n style=3D"color:black">1450000</span></b><o:p></o:p></p>
+</td>
+</tr>
+</tbody>
+</table>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;line-height:150%=
+"><span lang=3D"EN-US" style=3D"font-size:11.0pt;line-height:150%;font-fami=
+ly:&quot;Calibri&quot;,sans-serif;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;text-indent:-18.=
+0pt;line-height:150%">
+<span lang=3D"EN-US" style=3D"font-family:&quot;Cambria&quot;,serif;color:b=
+lack;letter-spacing:1.0pt;background:yellow">=B7&nbsp;&nbsp;&nbsp;&nbsp;Pic=
+k Up Location =96 Kotak
+</span><span lang=3D"EN-US" style=3D"color:black;background:yellow">Mahindr=
+a Bank Moradabad Civil Lines -244001</span><span lang=3D"EN-US"><o:p></o:p>=
+</span></p>
+<p class=3D"xxxxxxwordsection" style=3D"text-align:justify;text-indent:-18.=
+0pt;line-height:150%">
+<span lang=3D"EN-US" style=3D"font-family:&quot;Cambria&quot;,serif;color:b=
+lack;letter-spacing:1.0pt;background:yellow">=B7&nbsp;&nbsp;&nbsp;&nbsp;Del=
+ivery Location =96</span><span style=3D"font-family:&quot;Arial&quot;,sans-=
+serif;color:black;background:yellow">Kotak Mahindra Bank &nbsp;</span><span=
+ lang=3D"EN-US" style=3D"font-family:&quot;Cambria&quot;,serif;color:black;=
+letter-spacing:1.0pt;background:yellow">Moradabad
+ 244001 .</span><span lang=3D"EN-US"><o:p></o:p></span></p>
+</div>
+</div>
+</div>
+<p class=3D"xxmsonormal"><b><span lang=3D"EN-US" style=3D"color:black">&nbs=
+p;</span></b><span lang=3D"EN-US"><o:p></o:p></span></p>
+<div>
+<p class=3D"xxmsonormal"><span style=3D"font-size:10.5pt;font-family:&quot;=
+Comic Sans MS&quot;;color:black">Hari Singh | Branch Operations Manager | K=
+otak Mahindra Bank Ltd.<br>
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">Delhi Road Moradabad-244001 (Uttar Pradesh) |+=
+91 8395899362&nbsp;(M)</span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:7.5pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:7.5pt;font-family:&quot;C=
+omic Sans MS&quot;;color:black">If I am
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">unreach-able</span><span style=3D"font-size:7.=
+5pt;font-family:&quot;Comic Sans MS&quot;;color:black">,
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">please contact=96Jaideep Sethi (M)- +91 817119=
+4323 | Email:Jaideep.sethi@kotak.com</span><span lang=3D"EN-US"><o:p></o:p>=
+</span></p>
+<p class=3D"xxmsonormal"><span style=3D"font-size:7.5pt;font-family:&quot;C=
+omic Sans MS&quot;;color:black">In case of escalation,
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">please contact Mr
+</span><span style=3D"font-size:7.5pt;font-family:&quot;Comic Sans MS&quot;=
+;color:black">Shelendra Agarwal
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">|B M | +91
+</span><span style=3D"font-size:7.5pt;font-family:&quot;Comic Sans MS&quot;=
+;color:black">8395899369
+</span><span lang=3D"EN-US" style=3D"font-size:7.5pt;font-family:&quot;Comi=
+c Sans MS&quot;;color:black">(M) | Email:
+<a href=3D"mailto:shelendra.agarwal@kotak.com">shelendra.agarwal@kotak.com<=
+/a></span><span lang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:7.5pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:9.0pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">An AMFI-Registered Mutual Fu=
+nd Distributor =96 Reg No. (ARN) 1390.</span><span lang=3D"EN-US"><o:p></o:=
+p></span></p>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:9.0pt;font=
+-family:&quot;Comic Sans MS&quot;;color:black">&nbsp;</span><span lang=3D"E=
+N-US"><o:p></o:p></span></p>
+</div>
+<p class=3D"xxmsonormal"><span lang=3D"EN-US" style=3D"font-size:11.0pt;fon=
+t-family:&quot;Calibri&quot;,sans-serif;color:#1F497D">&nbsp;</span><span l=
+ang=3D"EN-US"><o:p></o:p></span></p>
+<p class=3D"xxxxmsonormal"><span lang=3D"EN-US">&nbsp;<o:p></o:p></span></p=
+>
+</div>
+<p><span lang=3D"EN-US"><br>
+DISCLAIMER:<br>
+This communication is confidential and privileged and is directed to and fo=
+r the use of the addressee only. The recipient if not the addressee should =
+not use this message if erroneously received, and access and use of this e-=
+mail in any manner by anyone other
+ than the addressee is unauthorized. If you are not the intended recipient,=
+ please notify the sender by return email and immediately destroy all copie=
+s of this message and any attachments and delete it from your computer syst=
+em permanently. The recipient acknowledges
+ that Kotak Mahindra Bank Limited may be unable to exercise control or ensu=
+re or guarantee the integrity of the text of the email message and the text=
+ is not warranted as to completeness and accuracy. Before opening and acces=
+sing the attachment, if any, please
+ check and scan for virus.<o:p></o:p></span></p>
+</div>
+</div>
+</div>
+<table class=3D"MsoNormalTable" border=3D"0" cellpadding=3D"0" width=3D"100=
+%" style=3D"width:100.0%">
+<tbody>
+<tr>
+<td style=3D"background:white;padding:.75pt .75pt .75pt .75pt"></td>
+</tr>
+</tbody>
+</table>
+<p class=3D"MsoNormal"><o:p>&nbsp;</o:p></p>
+</div>
+<p><br>
+DISCLAIMER:<br>
+This communication is confidential and privileged and is directed to and fo=
+r the use of the addressee only. The recipient if not the addressee should =
+not use this message if erroneously received, and access and use of this e-=
+mail in any manner by anyone other
+ than the addressee is unauthorized. If you are not the intended recipient,=
+ please notify the sender by return email and immediately destroy all copie=
+s of this message and any attachments and delete it from your computer syst=
+em permanently. The recipient acknowledges
+ that Kotak Mahindra Bank Limited may be unable to exercise control or ensu=
+re or guarantee the integrity of the text of the email message and the text=
+ is not warranted as to completeness and accuracy. Before opening and acces=
+sing the attachment, if any, please
+ check and scan for virus.</p>
+</div>
+</body>
+</html>
+
+--_000_238331583fb14b2cac4398d7df18a358kotakcom_--
+
+--_005_238331583fb14b2cac4398d7df18a358kotakcom_
+Content-Type: image/jpeg; name="image001.jpg"
+Content-Description: image001.jpg
+Content-Disposition: inline; filename="image001.jpg"; size=6342;
+	creation-date="Mon, 06 Oct 2025 09:45:38 GMT";
+	modification-date="Mon, 06 Oct 2025 09:45:38 GMT"
+Content-ID: <image001.jpg@01DC36D4.0ECF5E30>
+Content-Transfer-Encoding: base64
+
+/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMg
+IyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09
+PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCAC3AQsDASIA
+AhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQA
+AAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3
+ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWm
+p6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEA
+AwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSEx
+BhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElK
+U1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3
+uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDCooor
+yD9MCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAoo
+ooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiii
+gAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKA
+CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK
+KKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK0/Dulw6zrUNj
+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
+P/zzP5iiijkQfWZdkf/Z
+
+--_005_238331583fb14b2cac4398d7df18a358kotakcom_
+Content-Type: image/png; name="image002.png"
+Content-Description: image002.png
+Content-Disposition: inline; filename="image002.png"; size=16710;
+	creation-date="Mon, 06 Oct 2025 09:45:38 GMT";
+	modification-date="Mon, 06 Oct 2025 09:45:38 GMT"
+Content-ID: <image002.png@01DC36D4.0ECF5E30>
+Content-Transfer-Encoding: base64
+
+iVBORw0KGgoAAAANSUhEUgAAAVUAAAA5CAYAAACGTbi7AAAAAXNSR0IArs4c6QAAIABJREFUeF7t
+nQeYXVX19n/n9j69l/SENJJgCiHUEHpC70akqaAICPzp0kOJNEEwIKIIijQpYoHQAiSmkt7bJJmZ
+TK+318+1zz0zNyGIot/DRO95npk7c+4p++yz97vXelfTUslUCkB+nXDKTOYvXoHDm4/Z5iYaT6Bp
+GjaLGX9nC0dOmcirL/4MG5CMw6Lla5l+3hVozgJMZjCRIBkLkuu28v47b1CcZ1HHahqEY3D7fY/x
+5G9exVlQTcTkIhlo4+2n72TKQSNJ2iCZAqc0JPn3g1MaO9tjHHHeVXQm7fjbm3nlV49z0rgiLHKM
+/GjS8iSxeAKT1Sr/YE5A3AyXz36bF97+iGQyyelHj+fZW87HaZGjIWmS45JoJpPcRu3757feo02Y
+0BLptsgF0u3Rd8r/GVdOmSFlQnpJbdL+9L8pkmjSCuNNpIy/5TN9Dbm2ur7xaQJNLiDPnb7mP/8Q
+2SOzPbDf94BMl1h69FtS8V5Q0CxE0k9nEUyIy3eyx0rcYuPDdd2cec1s/CYvVgEuNVX1OWuSTy2F
+lkiBFtf/J4EpmSKVks8EKYFM+ZsUWjKiPhV4SQtSCbQsqP6boCqYp/dnBugZLzhz3Gq9oJpxvOBs
+kiT6q02DqXppGf8b4NwDrAKoagjIkMmC6n4PD9kH+Co9kAXVviipCh6ldGm1V/L9R683U6aVvy2y
+qH0eVHukVON4UxpQM45Ng3BCsDaNxwKR6no9UuteMnQmqPY0OSulfpUJmT1n/++BLKj2VVDVhXcF
+ZgKuPZ8ZOKur573gp4NgkhSWXkDNlFS/bLymJdVkGlAFOhWgpuVO1aC9pd/09RU7ktEW47wvu2X2
++2wP/Lf1QBZU+yKoKiEvrUob4uI+Pw2JcW/21UKaPf3Xx2saxDNk2R7KtFdi7b2swf3uDarCqBpU
+67/eiOwZ2R7Yf3sgC6p9GVS/aFxlGpr2ac7SQfUf4vGXfG/c2gDGzynz+5BqM+10iojff+dFtuXZ
+HvjKPZAF1T4Jqsm0BV3nVvew1u/xqr/IP0CoA5OCWwHDf/VTv0Xa8t9jwc/wDpBmpdE20x6W2Zqs
+pPqV52T2xP28B7Kg2tdB9QsH2N6Amgmf/2hU7uu8fR0vsm4ajhWCZrhdZRxugKsOw71bllPdz5Eh
+2/yv3ANZUO2joBqNxrDZ7brMmEhgMpsJBgK43G7isRgWq5VoJILFYlHfhQJhJdE6nR4ikSB2h5VE
+NIzZZiPQ1YXbl6uuFQuHsToc4rimHHWD3d24vF4FiZFgELvLpQ8m5YeqS8yxYASr00PIH8Tp8e1h
+rJK2yX1NZsNkJif3grD448qPtNPYIpGI8qlzSDv2scXj8T2O/8qjO3titge+hh7IgmofBVUBMwGe
+hDgIa9oeIJNIpDCLc/Bepn/x8zUp9yYBxATJaBCTzUY8FMWiAMwEAoJ6XAVYLCSjUUw2HfBS8Qia
+1UokEMBq0nQwtDmIRGLY3T5i4ShWh4tkLEY0EleBFVarGc0icmlaso1FiCdTWBw5JJPsAaixWEw9
+k9lsVj/qnqkU0WhU/W21WjGZsq5YXwMOZG/5H+yBLKj2RVA162q3RI6Z0NDMJswCsgJd8Thmi6UH
+T+OxBPFECqfdonjOro4AObluSEVJxaIKJOVasVAYq9Opc7SJhH4dkYRVlFgajdN4Fgl2Y3e7dcC1
+OtL8rhF5lTH6lCVMkFPiR9KBBQrUxSfLRiSWVCApYClbQiRuk0lFwwmYCmjL31kg/Q/O6OylvvYe
+yIJqnwRViMTiYDJhMetSZCgcwemwE4nGsNt0kIrFdPxKJJLY7ToitrcHKchzKdCNx0JYrHYFpKFg
+GKerV92WcF6TuLMmdbATVd9s0fQI0/TmDwZwu7zEE0kCIbmvg1RKB0SXXdOBXdT7eBizKZU298u1
+BICtJNL2fwNIM0e7AKpIrirc2CZBw/qWCbxf++zINiDbA1+hB7Kg2kdBNSicqk3nVL9oSyTBbBjl
+dYp0j025OBmUQMY3gqHqvL2Ol+vF4wmsNrOSO4VOsKSPkf8NvJXPcBicVv06plQSk0ismki9CRKh
+MGaXcLj6ghAOh5U0aoBnd3c3Xq9XAagBrIbEmsm9foXxnD0l2wNfew9kQbWPgmpcpYHRcS8t+9HS
+0UVhrk9Z2eMx4SAhEgHNDHYLSK4FsRcFQvJ3CpdLR8TW9gQFeWa6/eD1QDid1UGAUexSAp5yLTk3
+EgcRjo3AqXZ/Co9bw5qOspLrZUZZCTMqP1oigdkkRquEohfiSasuJQs4J3UaIHP7R8YokYQFZLNb
+tgf2xx7IgmofBdVo2s/UADexV815+mlOmXEy5ZWlIhBitcCvn3sZm93BN889WYHtmtU1zJu/gJyC
+Qs4561g1Jp997k/YbU7a2jqYMeNkSoot/O53c4nFIzidYogKccDwoRw+ZZg6XkC8O47KnvXkM6+T
+TGm43R78/iB2q0MF0A4Z1J/hQwbSv8yqQFWS8Vi0OFaz3mKRhsVQZfCpAqxdXV1KWnW5XPj9fjwe
+jzpWvAHkx+l0KoOcSK+ZlMD+OLGybf7f7YEsqPZRUI1hUiq4Aixgw/YGzjn/m9x+862cePxR2K26
+X+iUI8/C5/Pxl7d+qY57bM6rPP7k0wwaMpBnnplDQR4cP/0ytu1uobuznScfvJ/jjp3AlCO+SSxp
+xmw1EQi0c+qMqdx+81UU6DingDWcgGNOu5bahgY8jiTtLfW43W40rNhsuZx1ygwuPGc6w/o50u2M
+qswDqaQYn2yINGrXdGv/7tZ2VqzegGbxMmzwECpKnEoybu/qYs36bXT5NQb268+gfjmKVlAoraTj
+3pBbPQeB7g0rwQ3SRkVTZHjR2lTSFz2pzBduXyQE7yuvwX8RNmRG2P0zj6V3k/Rw2rNDpS5LaxzK
+w0TekWgncpyRlUz6XVPvzfBbVgbWjKySSntJN8CIvDP+Vz4h6YYaoc97hEfvEU1oBMfsOQ4yr2/o
+R4aTn3ynmmu8a7Vj7/CYf6Z3Pn+McUnd90bX6LKp//pQPlXJEhWLp3BY4kQxU9NpYsap53PrNddw
+xozxamCII9JJp9+i+MkXn7tR7Xvq94uZ/dDPGDm8kuefvReXGaafcyvrOmLEoh08fdtlTJkwjiNP
+uZ6ENZ9QLArJdk49djSzb74YwVS70KNJaAvD0Zc+xbod27nqwsMY0t9HyqRR1xDguRfmE27r5IFr
+zufbZ0+irXsXObk5+LGi4VT5JMUs5iZOLBljc3MH006ZSUcgn7def4WJg3XYkyl71PQLWb/Fxq03
+3MQV3x6AT8UxBEhFY8QcuXSEwWQDjwmCnU3k5+TRFY6hOVwEgIYAlLhBPGztkW4c4j2h5ew56jOB
+NPPvTCDN/Hs/Zx8k2Y6+9dIumdARDidwOMwKW7r9Ubwe3Vgox0RCykaKyy4A5NdzfkYDYLZDLJ1g
+2BwDk/BM7WC3QcIGZg9ETODwEUia0Ew6/SP3aEtn2FWKjKaPXRkjRen9wSQ45FQZ14EICTRsbltP
+XlJbMKpUs3gihNmhsiETjUawm51IAqB2k0QAWlQW3zTc9ySgVL0gFJemj7ke4O7pIyOCUe8hWbD1
+rGwZm7EiZe5Lj5FMMDWe1+jrLKj2MVBNxBLYrFGiWNnaZeHEUy/izh9dzRkzxig5LYKZE0+bhdvn
+5eXnrlSv+4mXV/LAQ3MYc0Ahv332btwanHDu3azsFqNQG8/d+i0OHT+BQ0/+MVFrGcFEGC3ZypnH
+DOGhmy5EmZfiortD3GJm4IwH2dXexXsv38XISn0yCBBefetfefvlV3n8/77JDy4+ipQ5TnskxM62
+OHXN3TjcueS5rYwsdeIPR3nj48944KlX6QyVcOdt/8fwsiiD+tlYtWETP7rhEZo7h3D5RZdyzEQ7
+Q4piFAkfbHbSmjCxudZPNOHnG8NLccukC8cIxk18vHwNQyePwWWBNRti2MPNnDC2FJIhSLo/n9Fl
+X8D6PwKqe8fRyWMHQwlWr11PWVkZxcUFiFPJ5q0Niv/u7urETASfK8GgSietDUtwpMKYI2ZcNivR
+aBs2d5xgrBG7u4BwpAJ3+XigEKxeAljZHeymZvMOLB4vjak4Hl8eVn8Su8OFqdRFbU0dhZEkhENE
+tAj9qsqozs3DKYEuUVi7vRZ/KsKYAwZRIobYJOzuDrCzsZZBQ4ZgN5lwikYFfFpTQ8puJ9DSSb/y
+aiKROC6HU7XVkkxgN6XwOSy4LWkbgHrvRq/0gqoAqgBrT+pMY8zsC1TTYm8WVPeTzP8iqX5toJoM
+Q6ydTnsxB513Fzubozz/8J1MGGkjFIVAAi647DE2rVzMc7Ou5swTxqtE/w89/hde/eM8Vq1ej6d/
+BaecOJVrLjmTd+a+xwNP/QFbwVCaW0Wn91Pm28WkCVWs2rCOzqCbSHIouS4Pls4VHD9lJA/e9UN+
+9/ISHvvVa2ytayDU2cKoEQO554arOObIQcz9cAvX3TaLfmMPprisknl/+StDipy89NNbKPGZQfja
+vaXNfUmfXyS1fjUNsM+ctbekujeodnZH2LFjB063l6amJgYNGqI4bbdb42+LVjFy1BCa6mvJsTuo
+rI6xdf1PiPpX4UiZ8DpMBLrr8BVY6IrUkqSaZOx4Bo26BExDwWKl3gTLtqxj09rNJB0OtnR34PXl
+UWjyUlBUTCLfzYb1aylL2fBYTMSscQZUVTCkrIJCh5OmKLz9/koSDhOHjB/NcC+EQrB6RzN/W76E
+iQdPYtyAAiV5NgTh1b8tpbCqgvbaJkb1H0C8o4VcpxWv04HTYsFrs5DncZHrMquqH73Saq/6r/eZ
+Ltl/TlI13mwmuO5BReh+5AZUZ9X/PlhO5WsF1VQUtDC7winO/vEzLPxsM0Nzc3Gb7Dh9pazetI2U
+08YFZ0/nzksnE+mCp5/9lKefe41BI0bzzYsvZOmKRbz/3h/4xpBiph51DH94bwOL1+4mmHRz0okH
+Yw4uYnB/J+u3bmXjllZaOvOpLC6l2tPJzLNnEImYuPP+x4hb8/nBj65FI86zTz7CgAIXP3/sVv62
+cCtX3XALLaEkRaXlVOZ5mTKymvuunokn16rrr0YKxT1SyhjD/ssit77s+z6Dn/tsyJeB6pZttbS3
+t1NUUkZVZSFv/+lDjjjiCDweE8uWr+OgcSPY3VCHI+6grDzEumW3YE6tItduwpLoJpnsxpMTpyXY
+QtKURyp2Mv1H/ACYoPq93YYiDrrDUbqjcT5ctwpvXiHDiwdQkWfmzbWb6ezs5PAhI+hf5FLSplBP
+ov4HUvDu/E3sau/GXuilqqSEYwbmEE3B+roQS9esVAbNU6eNV8cvWNfM+xtWMu7ggwk2d+LTNNyx
+IPlOC16XE6fJrEA13+NW2pNDlKBMbjXDs8WA1X3zrl+QT1jp/EbVC53uyJZTyYLqnuq/2Ho02OJP
+8c077mPJytUMK8jHa/LhzB3Ems27aN+1jSNmnMAj15+PywQzL36W1kCQS39wLueeXqikge9/7152
+bVrMvA/foDEAJ57xIJ0BeGrOdYwfKXyrXqHn1DMvZkdtgttvvJlTjhpGTg5cfd+v+cP78znpzPP4
+0WVTlURy970v85dXf8OLz/2CQDDErXfcTczk4sILZnLGCZMpdUCRTVR/4fvspHqMJ71soi6Y/iOT
+jXHs/l0O5stAVXrgk08XM3zkaFwup/LWWLp0KZVV1TS11jJu/DB2bK/BkyxmQIWH1prfU1DUBfYw
+tOwk3LAds7Ob1vBGbN5iknyDwgEzITEVLGZaY+Dw6uBV257gDwvmUVE9kImD++NxwrsbG2hqamB0
+URW2VJKuRIARI/tTqMHu9jhvzvuUQeMOJGRJUluznXOmTFCc+aqGdpasWa4CUL5x4EEUOHx8unQJ
+28MdDB1zIKZQnGhrJ8UeD7lOOx67HYdZw2u1kutykue0YEuDaqardqaUqe/fu/TQF5Dsqr5beus5
+RDcyy5blVLOcqs6pJsAfhk47TD7/Kmqba3n+4dmMGzkIf0xX/5/61QLefPllLjpxOjddO41DjnmM
+EFGqBpnYtX0lpb4cOhp34NT8/Ob536E5Sjj7W/+Hw1POTx74EYeMgngKJTVMPW4mzU3w4L33cvrx
+1bQGYea1d/PJms1UDhxIc3MreZ48tHiYnZs+46H77qG8vJzzL7iI/oNG8ervf0qlWwdpNyGCbU24
+8kt7IrqMMZ8pe/ZOkb0ZMePo/btw4T8DqvKk8xeuoH///hQX5yoXuPc/mE9hiY/hYyppaWzFmyil
+tMgDsdVgr4dEPdSsp3v7dqzuCB2JTTjyfCQs1RQMOAcS0xUXnrBCwqIrC9t3B3hjwceMHHMQBw8u
+UYAzd+Nutm/fziDhYwMBOmLdTJ48ifJcBxs372L1rlrGHTGZHW3NLFu8iOkHTWFkVR6f1TXywd8+
+ZeDAgbQ3tVCRW4w/GqXFkcLh8+HGhi0Sw2MyK1D1Op0406Ca53aR57CoBXpfqSn3cAhQsubeedfS
+JGoPiu6ZDrMXXLOg2ierqX6t6n8coknwW2DcjBupb97Cuy/NYeSAQqXSibHqly9u4KezH2TaN77B
+Iw9fzqRjbsVTaGfmtyYzbGgl0YCFUCCIyxbn+KkHsaUZTjn9IgryhjPnyesZXgnBCPjscPbZd9K6
+O8X555zOj644UA3l6Zfcz9ptdRx/0jT69xtIRVF/CnK91NVs4uBJQ2luiXDeN79NVdUw5v7pTsxx
+lFEuz7DImpKSUmYP67eWYQnvdbVJZ+NS0mumxfy/W1KNxFCGqZb2ECtWrGDixIOx2zUCwQTNbXX0
+619MY1MDZr+T/tX5kFgF4dXENn9EZ8tObLjxFeXgj9cQNUcImdxUjLkAkqdDMpeoOAqkUaamsYNX
+P/2IA0YeyKEHDFS9/Kf122hqauGYsROpyoF28dxIq83vvjOfgNlBflUlTaEu2hsbGZpTwtEHD6E2
+Ch8sWMzYsWNZMv9vlHjyqR48kFUtu7A4XTgTGnlmM9ZQF/lOGx6nA5fZjMdqI9/jIs9pV1qU7nAn
+Ktm+JE1poQGqvXGEqZ7sa/qD9YynTDQWdz7NRDw9DrOSalZSTVv/IRRHSYxnfv8n1Dds4ubLz2Tk
+qKGYc6po7IrxwAOP0LBrJ8dOmcStP76I0y79CbsadnDO6RO47rJvq0G3fEMcqz1O1QAH7f4wl37n
+Kup2mPnepWJsGsaogTqMXXLBQ2xZ3cKhB4/m5h+fiM2l8euXF/DQT59m+oyjmHX3lfissHGjSNAx
+Rh5o5ZVX1/DY43MozK3mD69ej1ODHCvYJB+C3NwqSv6ebkWZClym/2KveWFvyWT/5VW/TFKNxlHB
+HG6vi66uEAsWLFTS3/Dh/ZSPZYI4tbt3EG82M3pkCWifQvPHNG34VPGYTq0c68B+ENlIa2cdXXEr
+AyZeDIljIVpBxKlb5QUoW6MJnvvr25RXD+CosQcqSuD9mjqWrlzON6qH0K+8ksZwN4XFRUTaO1i0
+YCmTjzyGJr+frlQUq2aiceVGDp4wkYjdxIcLPuaCGUewbGMznpSZwQfk88r8lRRXlpPoDOKIRck3
+J8l1WZShyq6Z8Ij673aQ63DhsJgyQDVDj+kZILqnqWG40ivB6a5WmZvh+/o5/lU8ZLKg+hhP/uZV
+nFlQ7VH/RVJt7YJLr5rN6uXLyLO2MWRoFUGbg8/Wb0IivEYPH8yVl57P1GmH8/by7Vx/0200bFjL
+IQdNweysYN68BYw/9CDmPHsHBS646f7beOm5xZQUDqehto7ZD9zNadOH8dqLHzPnoedxWDqZMs1M
+cZmP73//CU499TyamzZy0rEn0bArpYIEUvYkv/3DK2zdWc93L72K8uLB/OWP91PoRZdAUukQXnGn
+FEUzZcJkZImRuSK5EMSmsC9H//3cNzVzwn8ZqC5bvlYFZ0hqR3GhiseTKoikpLQMu0vySMRp6egk
+1mRlcP8U4a4nWLvi15S6XHi1Qnz5k2FQf9j1Z2p2b8PqHkLFmHMhORxiJURtblKaXQHoxl21LNq+
+icr+g6jOKSE/x8G8ut2s3bCRYs1BLBKnJRZk6AHDiHT6sSZh6qSRBNP+rUJJ/fX1TxlY3Y+Uz0lN
+/S6mHD4O8borSLtU/WnlZryF+QR3t+DUUrgtGjluB0V5uUT8fnJdLhxaivLCfAWo8v4lhaUpnUEt
+mUgRiUVxOoWLh0AkgMMuf0sgg5lIIonVbCKazpwp6Tfddo1IRHzJNaySiTM9pqKxeE86zaykmgVV
+HVSTCZWY1R+CO+9+ivWrVjJuoJvxk0ei5Rcyb9EySov7cdikSUwaN5QIGo1YWL1pN0v/9CFLPlqK
+xVZC1eBhHDJtMocdXYKDAJ9tWsz7b21izYrdpMwOvnvpTKYdVkmgLcorz7zGpk0fMHpKmEOnHszw
+fueyafMuFs9/jRx3Hls3xtmwpYHx06Zw3Omns2T1Bl5/7V1c5gKuv2Ym5UViFJGW2DOcvo00MLrf
+oUrGJfkR9lU864uCA/ZpW+/7O78MVBuaOhSY+nJ9KtzZ2AQX5CdMjPamTqLtTob2SxAMz2HH5rep
+9PbDZxsEZcepIxO1b7J+5yo0RyUjJ58GpmoE6sJhOw5HvlJFQokkG1ubKC4txZXOjlafDoX2RcHn
+gtoQ5DtBJOhEACpydElX3qC8GnMIwt1xvMUWNtZ1MLAiV/Gi4qcqr3V9V5hoMoEnYaKqwKkAWeTK
+puZuBhR5FZAqD1Rxi/WHFNcqi4rDoafMjEnKCgkQsPRWBZZ+qGtuwe3Jxeu00NAWpijf0ZOTw+Bl
+1XBKQDSSwKylcDotWev/7Vnr/57W/5RUEZBYJXGW9aX5pZ1sWDAXd/VgyvsdSDzoxm6XqKUY0USK
+BqtNGZ18YejamcRtN+HOg7gTZbSw0IxZ2NhUMeFujahFj47xWNqxOZIQSxKpnU99aC7OXB+lFeem
+nWx2UrtsJT7XBHwVIwjZIOXwEcOFhPL6W6GsQK5fp3wJWgN28t1lWMSvQFJ0qfrewgVIxpl0SOu+
+LVYKV1R5GDml7+PmP2zhl4Hq6rWb9RSOHp+qwBCNxtX/wgf6Q114cpyE/GFcqSKGDHCTiL1Da8M6
+ir0jwTYCOioVxdK48206Y9uweR30HzMm7RRVAIkCCEuWHt3bPqLoGLAKUtqgVSJepb+7weeFrjR4
+irYhlIFDJEkN2hJxzEkThaJepCBq6cnci0RnOeSdpiCQDtsWkI0lISBpg9MsuVxPADAYghxnrzuV
+JCOSBVaaaITRZhJAEpdgTbdTOlv+V8ZVsw7QzW1Qlq9fz2Dg/V0xfD5rD5uflVSzkqouqaaCBCNN
+2C1Jop1BAi1bcVPD5m1r8Q44kFA8h2LnMHyOUmx5hYi+2GLWs19VyugSS5aM0hh0SPhhDjisXaRC
+XWhxO7g86dyDIaL+WvDXYkt0EehYQ2N8taoaoCUOIhHSqCzqYv3ytYyefDnkDCYS7SLhzcWfsuLU
+8tUEFPHGZtuqbuiP5+G2FKKJrCISt4CpJnKKJOTW49K/KCigp97W/wCo+oNxJAVjLJFSYBoOR1US
+G7vDSSweVXGdiViS4twCcsStQqshGWrFRDWkinQxUpBFEMzbCqlWPRekghcPJPPZtGorVs2KuyBf
+SaoOl4fWbfU4vLks2rmNkWPG8Mnr73LI5MNY31BLe7efXLsHU9iPI9WJ3WHClOdh8sTJjCr2sX5N
+A79+7RVsOR5yc3MxReKUuDyEIiGGHz6BsupyKtxmfvnsm2zvDpNfUc1Jx0/md795Q9EAjXW7uPiC
+b1FeDLsbErzxxhsqwbvFaWfaMcfxzvvvq0VVUlJe/O3pagxLROwzv5lLY1MLTq+PsWPHMWBwOZvX
+7eCTeR8QjwSpLi3m4AkHMWXiIPX0Qcn+5tB7IguqWVBNq//i5ymKl5+uus/Ytf4jSn2tmO0pcocd
+RmenA7M/D0/hAWCTpdpNVzrPtC/eCm2t4JXIGohaFbOJM2VSuTdIxUglu2hOdeETowFxWmpX0Lzl
+fcLheryVJVT2G4stOQSTx0XDkt9iT1rIG3MxtJigqoiEycru7gheRz4qwl9A3L5WJ1QZAEkbmCTa
+XKRVmegi3oqolJZZJClIpqXK8BjIEE//2yXVUCSlQDWeLnkjJXMko5gC1ViCVNJMJByksMCO2w0B
+fy1Bv+RjcGJK5GE3lygpLxprw+GL0BHYQUlJCTZbMSmzm/Y4vPf+fJxWGza3hyU1W7Da3bRs3kVe
+cSkvvP8ORxxzLK/OeZ5zz/kmy7ZuYeXadUQ6A4ji4kI4zjD5/auxmW08ess9fPzRx7w29x0kM4Bk
+OetqbqPSk4M/6Kdk9CAOPXwK3595Arfc+AgLVqxUIPizRx/hhuuvIxYKEgl0c8HMb3HdlSewfHWQ
+q666CslbbLJZueX2O7jz7rtISmWKRII3X36aygJ47vd/Y/aDj+L15RKIRLj77lnMfe893v3zn/C4
+HUQDHZCIkuuyc9bpJ3PjdZdgS0uysoRnQTULqj2calcwiMsawGJvgPBG4ps+oa27k+IDjwXvAB2k
+RLePS4JWFy3eUpUq0J3aDIku6DKD10XKGsWPE3PrIFyCeb4Q2JpJECBIBC/5EG8ksP1NQsE2cism
+YSkcpdMOnbvYvupF8mxuckdcDPECyHPQGYtgdxQjNlybAKq4saQWgikKttG6FGXrBJO4xYhulwZU
+k5STEQdKk54cxHA7lIgazXCo0hVAkypks/9uX6b+r1qzqUf9l/BUAVVFf4iMH4iS6yuko60Zt1f4
+xg5C8XZVBSKV8GLRfHR1RrCLbmzuwO0209DQQEXZQIpyKzG5oRt4693FlOWXYHW7+XTjapwOLw2b
+dqgIuOc/eI+jjz2eObMe5fLLrmDRxo2sWLOWeFeIA4eNoLOpCavLxo72dmLt3dx1/e1YTRZmP/Uk
+7W0tlFRX49QsVHhzqNtdR03tFuxlBTx534M8+/QzbKjZTjAS5qmu4RBFAAAgAElEQVQnH+GpJ55m
++dKl+Dwuigry+cUztyHFJs46+wY6g0EcHi+PPXkv37nsRiKJBC6rmXdfvZ9YAL572e1sq9mJw+Ph
+u5ddTkdnN0899XNKigs55qgjiAW72LhuBetWLmP4oP7cduuNjBk9lCKv7raVBdUsqKZBFTqDMXI8
+ImNupnP1XJo2rGLI4UdD8XAIBSBUQ7i9Ec3kw159MAHLOKV+u7s+heQuaKwhag0TKzPhdk6C4Awd
+7KLrwbKV3eHtJE12KsqmKBD2L36UcDBC4YgroGCkpJuidtN72COLKMovhYLpoJWAOUrCInyqlJZJ
+khP10V23EqtzOdFkAF/1MWDKw1+/HpdNwyRZjFJ2TBYPuPJAAatQAgKq6eKJ6TDFpM7ypT0QBVT/
+e12qautblKEqJy8fhx0kh45hwJPFJBaGxt1+nC4X3dEmTI4WyoqqSSIce+9mYrfKDlWzLUlxXgle
+WWdNqOxhb/xpKQMq+mF22vl47QpycgtpXL+TvKISXl+0gEOPPJpHbpnF1Vddx6dr1rBp23Yc2Pne
+hRcwbVoJ67fFuem++2htbOGMI07g8CmHcd3dd+DIy2XaUVM5++TJqjXvfbCGZ15/ke6Weu768V18
+9ME8Vm3ZhclmZ/YD1/DUz19m+dIlFBcU0Ni0m+9ccilHHzOaH151L82dnRRXlHH7XVdz7Q2z6ezs
+UFTBG7+8nt89+xFP/eIZPLl5VA0YwCsvXMNVN7zGkiWLVPmgWXffzjGTPaxcHeZXTz9OZ0sD3zr/
+LM6ccbACVN0bxYjMEk5JMf1qU9myxIVG7bESt9j4cF03Z14zG7/Ji1Wqaqq0BKLeiYFNUiym0MSa
+psX1/0lgSgp9I58JnROXv2VpTEbUpyKcVQWQBFoqqZf8lF8nnDKT+YtX4PDmY7a5VUE8VdvIYsbf
+2cKRUyby6os/Uw8htZcWLV/L9POuQHMWqIqfktEpGQuS67by/v6QUEVcN9SziLtGgGTKxoZuGyee
+dgl3/ehyzp4u2YBShNGYduZ9+Dxu/vDrKxWH8/hLK7nv4ScZc0Apzz97p5767+w7WdsVVXzkU7d/
+jynjR3HkKT8mbi0kGtWzVJ1xzAgevPlCcqSEiljKRUNOdJLsXozZv4uGDTsoHTUB8soU4KXqPmJ3
+7Wa6AybyqyeSN/g4leu0a+MfadnyKUU5KRK2Llot3VjNw+iX/0PwDIGOeWxd9Sco0jBZPQwYfgLE
+OmhdNof8woFoQ69VfBzaJuLBdWxY+hajpk6FBiu7dvqpGjsBvKWkcKrJTFcHm5a9h8fXSHc4QGW/
+w3FXDmTr4r/gdtmw24uwmPNwusux5FSpDEpquEu5BGWUkgywIqWmB58UWlSSql5ccf/den109xUz
+tnb9VqJx4aIdmCxWlRjc582hpCxXN85EoaHej9vjoT3QgsndQXlhBTGcSNmdmp27SSRbiKXqsWou
+Gre6GT74IMrL9K6NWeHlN5YwoLwfCbOZj1etoLikjPqNu/AWFPH6Jx9zxNTjeGzWo/zf9Tfx/sJF
+rF6/UepVcuetNzFggJU//nU+L/3xLcVt3nXNTcpyddM9d2D3epk2bRoP3HK48pl94hcb+cXLL9Dd
+2cbN11zHsmUreeeDT6gePooHHriI71/+EB1tbeT5cggGuikoyOOHV13NT3/2OI0tzQwadgAXXjqT
+Rx97iub6Oiory7jghGN55rFHVXKYouISbrnjBkaMhIcenc9LL71Ers9FaUkh40YOp6q8iOOmTmRw
+he694LXoxrYsqPYhP1Up/CQuIQKSjkAduPJZ0enknAuu4saLTuWbJx+lFguRBqac/yBOq5m5v/gR
+Lhs89NJybrv3USaNGcwLz/1Y5ZCcfsZN1LR2EkvB7Hvu4BsTipl64s04XV6S0TCEWzj9mAk89OML
+cYqFMxjB5bYTCe/EblpOzdpFuKPFFI2bIiUIlbretO7PRKJBqoYcybb1tQw8Yirhbeuo27KMQf3z
+odBD46oFREwhSkqGYB84AyI2uhe+g8WawuTwYDI5sI4eBy3b2LzuHaoGH4yj+juQtIK2iK1zf8ug
+AQcpNT7g30TCbKexNZ8h408GV5l4E7JhwW/IybPgcZbS3h6hevRB4Iiyc+lrJOJhPO4hFFVMhpwD
+IVWo24HTXtuycOiAY0Rq90qnmXHh+yewGpFimRFBvTFj8tw1uxpxe32EIzFWrV1LaUk5o0f2U/K5
+CCeBrgSNjc043DbM1jjlZcUKUKUM+qLFa2jvaOLAscP04pBhO3m5dr0ChANCmkiqCyjILcDmzWH1
+ps24c/LZtnUX3twS3nzvAyYfPo1f/+p3zPzWJazbtp1PPlmA25fPgKpy1vxtPoXF+XQEupVR6t0/
+3sJbb7Vzxx23KVCdOnUqqUSCpvoG2traqKmt4cijp3LP7adw1Y9eYM227aqaxK9fuIdZs15g8+o1
+5BQV0dnRQX5hHvGYFMu0K99USZ15003f5aabH1KLi0OLo7XtZkh1BUuXLmPmhRdxx83T1VhZsAIe
+eeRRVq1aRV6OF5OWIimcqtvNeeecwXcuPES5eancvllJte84/yfNJlrj4LOIy0graA6WtLo5/5Ir
+uefyMzn7hMOVT127BhNOv5scj5NFv75OAehjb6zl5lkPMn7UEJ76+c2q9tQFF91JR3eQjmCEa2+8
+nVHj8jjzvNtUWRPCflLBNk47ehI/+fG31YCwGbkmtZ2Eut5m46rFVLkmUzBqIpiaoH4ZW7Z8xOCh
+untNW81u8gsT1GxdTXV5BaaSQtrXLCOvMB8cDsJdYaxmF7Foks6WDkoKKoVchcIiJEYxuXU5W5p2
+MHTidHAcCZ1tJBpepqN+A7mu0aTMMSwF9Yo7ba0vpmDMiSjirquGuvp3kaqvDtNYCgr64ykR96xd
+bN/6KW5XDoUF38BUfAiYBkOySM8TKwKq5FXu0e6lIpiulO0RJbN/omk6/FIab+QJ1VliQ2IVxbGl
+tZu8Ai+hCKxYuZqyykoqy/MIhMHfFcRjsxGPRntKiAeDQSoq8mhrC5Ob68BigY8//kxlizrkkANV
+T0WF0rbpIc7St7979V3Kq6qwOj18tmINuYWlrNu0A19RKZ8uXM4Bow/iV795iTPOm8nKNRvYsGoN
+ttx8zjvrTOq3bMBlt/Dxxx/T3tzMdy6/XLVFpETxUpg0aZJKXbhp0yYi7e0MGDmSY489liu/M4qZ
+l/+GTdt3YnM7eeD+a5l17y9o2N1Ebp6PftUDWPzpPIoqqgmFA/gbWygbPICbbvwBd971CG2tHZQX
+eBlc7GHBvLmMHDWWTn83jzw8m5FD9QHR4oe5c7fx9ttvs27taqXtVZaUsau2hv+79jp+eOFElYdC
+5lJW/e8jnKoCVXGKtoEj3qYyLi1scPLNS3/AXd87k3NnHE04miLu0Dj+8p+ron9vzr5cgerP/7ic
+B5/6NYP7lfHLp25U351zwd3UNjTT0hng7vsf5Iij8jjyuNtUyetkqJtEoJUTDjuIh+68HJ8mgyGF
+1fp3z39tC3W75tDdtJsDKmZCXrWK/27Z9C6avZ2CkQfTtiKF0+YkZd1IR2sN5WOPgtrdJELNmAsr
+CNcnVVtdOSna2lux4qWgfCiUDYVEEAKb2bb+M6y+EqrGT/97Ra1q4o3baN/xEm7NTzxUhK+oCKoT
+xHbV091eSP74w8EapWv1J0Row+Eox+s7AQoKIPoxjTULCXZHKS0ZhrNsEtiGQKISUvlKNJXihhbx
+n1X6vR6SqJul0qC6j8q0+xe+iuHuH4OqfCvgum7DDnXoAQf0U/2y7LO1pBJJjpg8mh3bmxAwFa5O
+qkv061fI3LkLlNfASScdh90On322UbkgjRw5AqdTr+gbliorFnjuxXcYMXI0Zpud+QuXUFLejxXr
+NlFa3o+58/6mQPWXz/2Wb337Uj5btZYNW7bi9fq47dYrmTpOL+cze/Zc3n//fVXGZ+LEibz33nuq
+Ou9pp53GqFGj1L1feOEF6uv1Uj/33XcPv3r+RebNX0RJZRW33nots2Y9rJLFiNp/9dUXcdttD6kQ
+XXF97W7roGpgf2644Yc8/PAcamvrqS7N564bf8hPH7yfuvomFbA6YfzB/Oja8/lseaNKWZiXl8f0
+aUXsahKAXcGzT/1C+buecNzx3HTtDIotWVDtU2GqAqqi/itH6Gir0qdWtrs599uXcdMlp3Lu9OMw
+WzXakzD+tJvI87n59NlbcVjgwRcXcMv9jzJu9Aief+4ObBZJrXcjdfWN+KMJZv3kUSYfns+xJ/5Y
+qT+mWAh7KsSp06Zw93Vn9KgtehmN9axddS+lPi8FVZdCU4Rg8zwa25ZTWmXHWTKMrQvjDDpgGIHA
+RyRjLXj7TaRtxRryDz5A1TnZvKidISPHwzAfzcsWYLfm4TtwMiSc0F5Lc82nNLU3MXj4ZOzVY+io
+8xML1hNr+wC7ZPCPlVMw/mCwtdK4aBG5vqHYR42Dho0sX/IRBSU+qiedCrFvqJIf0bbX2bJjGbm+
+IZRXTYK8EZAqgUghWCSoUXcqT5oNVVhPnKFb+626xLrfg2oaUNPJPfQFYc8kygKkH89fQm5+ASOG
+D6SzO8GW7dsUgEaCIQ6dPIYtG2spKioiFAop8KquLmDJknUUFhayceNGjj/+MFXN99NPF5Kfn8/Q
+oUOV+5XwikJ3P/H064w7aLzibD+Zv5Cyyv6sXreJ8qqB/PGduYpT/enPnuJ7P7hSJTZftnIlZrOV
+C751PuNGDSIc6ODZZ59V0mhxcbEC1XfeeUep6GeddRZXXz1NzZHbZ72p+5zG49xwww0sX7GGTxZ+
+RllFP+655wdcc81P1EJQUFDAqy9dxU8eXqiAWGgFmQPyc9NN1/PYY08oLwa3w8Rf37yTj97bxhWX
+focBo8cQCkW47Ps/4I9/+jPL5s9nzKRJPPzwjRQXwuo1Ma68/HLCkSCnzpjOPbedT74pC6p9ClQN
+TlV4LW+4EVw+1nU6Oe3cC7ntsvM4/7TjlHwlUSiHn/Njxe289/T1ioN98g9LmPXoHAb278eLv7lN
+7Tv9/Ftp7+wmZbZzw6130G+wi5kX3qlKR0eDXVjjIU477lAeuGWmyvZkj8dxOgTW17N66cMUeb2U
+lp9PYlcnnf5lBJM7SGgdFBQMwhQfhWtQP3Yte5pkvJXqolFooht6gtASZvfOIsqOmgGOLjbO+wtO
+t4/q8YeR2tlELB6gO1SDP9hJZfUozM58tm6vw2ULEulYhD2ZojhnCubhB0LtJ9RsX0P/sUeC5qRt
+yxY6/K04PFD+jWOhq4zmTWvIK21ie+0m3N6RlPefBO7+fy+HmA8BN9jF+q+rprpxSma/7kqkG6as
+qpaREmD3byvVXmnrPg+q22pq2Vlbz0HjJ+B06Nn+BSyHDCpnzdptDBs4kB01NarUSiAQUBLrkCGV
+rFmzlWHDBrF27UY6Ojo47LBJxGKwePESBg8eTHl5HhGJHbDBiy9/xAHDR5LSzCxctJTS8grWrN9C
+SUU1L738GqeddS533nMfl1x6Ges3beaTBYvUmCwqzicaaMLpMFNXV6facN5556n39OKLLyp/2sMO
+O4xZt89U++Y8O485c+ao3AWnnHIKtXUNfPDhIuVtMGfOLK699l51nerqat545QYa2+A737lP7RNg
+lXvefvvtzJ49W/GzqWSUBZ8+oWJHbrjxKeZ9/Am5uflYHXZKyyrYuGWz6hOH1caY0QdSv7uWSMBP
+e3sbTz7xOEdNLFDqf5ZT7WOGqlBaP3Mlu8BiZ2ltnJPPOIc7r7yIS2eeoQaTgOrUc24ix+fhrSdv
+UfHtT/z+PWY/8QuqKir5w6sPqWJqx5/8A2p21pLULNz/8GNMnFzBGWffqlb2YKATWyrC6ccfyQM3
+X6AGgvykwi2YHI3UbXmVzuZmKryHk+OS+kONBMN1dEeasdsLyC2aDF4HTWtexqJ1kWMrxtyvlI5l
+b5FIOnA5D8M5ZipYI2z/bAHhZBdVVVXU72pjyMABaLYU2zeuVdaPguIyIR7IKXbTvm0+uc48tJKj
+wGKj5m/PEU92MnjCNNo27ya/dJC4J7Bj60LKyioxJ8tVqKVzoIuNixeSUzSC0sox4CrV+dukV4Wr
+ij9qRFIbSHFABag6n6phwyRFC/dMqrl/af17tHbvAio6a2wkOGxoaCUUCROJJfAHQypUddjQfsoD
+Z/78JRx16AQadncozlTGiUiH1dVFbNiwQ4FcTo6N996br96lSHoCRiKpejx6McGWVvj4kwXkFRRi
+0iwqeUpObh5banaRl1/IO3M/4Khjjufnc57mhJNOom53Ixs3b8FittHcUkeO14zDaSYnJ4chQ4Yw
+c+ZMFi5cyC9/+UtVnVc41Qce+JFa+159bT4PPvig4lrHjx9PMmFi8ZK1WMx2Zs2axRNPPKHoAWnr
+gw/eTGUZPPbER4qflWsJtXHFFVfw5JNPqjLqosa/8Pzj5OUJvVHPjTffjMebR3NbKweOGUdVv2o+
+W7qM9evX64aqeJTRI0cx/qCx/PCH5yvvmRJPFlT7nKQaSqEylFuSAUVQbWjRuOh7V3DtJWdz4tQj
+cDqtinc95KSLKSku4v3fPqDA4fEX3uH2+x9iwriD+PkT9ytD1bcu+AFNjc20dXVx16zZHDb1QCYe
+cpaaDGZNw2lJMWPqIdx98/fxmFE0AlKnKtlOMrSd3TtqcFtKya0aqMqsEOsGqaYppJw5F1xW6K4B
+UwC6uyHaQHfTIjraxcXpRLTqQ0DzEo/5aepeRzjSQa6nhPyiAWp/08Y1BMO7KC0vwuErB7tU5WyH
+lKRL6g9alNrVrxCOdDKgejzd7WZyB0+CaCd1W/5MMhWipGgQtrxKMDvYtnoNZQOH4cwvAYvEXIlv
+qlMPQVRQGkuXuhZA1f1S9wBVfdd+Lq3umfbQwNvMrLFd/jAbNmxAM1sZO3ak4kPr69toaKinu7MT
+p92h1H+RDGtqanTD5t/9T8eOHaMMUuJmuWnTVlpbWxXwlZbmqaQ14u8qDpHdAZQUK9xrU0sAt8dN
+c3OHCldt7+yiuDRfScVSTr2zI0Q4FsVsthAK+bFahJiNKwD3+WzK/zUQgSVL1irJUqTi6nIxBaGq
+SWzZslNRF0ITNDe1YrZ6FLiOPdDHilVdigeV5xg7tlSFkMr20cc71adIqyNG+Fi1qo1oNIrFlOTg
+ieU9S9TytU10dgXIzc8npZkYOtTL6tVttLW1ULNtK1MmH0wiFqe8tEiVRvM59VwDWef/PiSpamYT
+oSTYJGBFCkBZHXSbbNz/6HNcfOYJDKwsprGlndzCPJ78/YeYTRqXn32kEkMWb6hn8Yr1WLUk3z73
+GIUNv/rV65RVVrBtew3HnjiDnEInr7w+D7fbq5yLuztbGFpVwklTD0KLJDGlIlgcViKBDuzipyWe
+4OKPZXfqsd4qlY+UDDaBlLiWUgHCAkfaoL2Obes/YuBgE7Vbt1M55hzIGaNzmm5JNLEVk3J49kBC
+RrcM3iiYa/Ukbt0mcIt0aQZ/QgdFW4ykfy3bt2/F6xhK8cAJEv8KtgjYavTkL8kcSLr0c9w+sEh+
+P3l6m5royZQZTfbtofaLgUqyZZoxYVPq/z4qO++n0uoXg6o8kLxGc9r7QY6UnspM6S10rJJs01m9
+xNAj3RkIxPB4rPj9+mcolMTp1C8kICvMT3d3FIfDpoZJd7cYuTTlrSKuWJKQJJ0bRXkeSOCBbN1B
+cIszSsY+0SjsAtASMB1M4XHpPsTGmiffi4ou8fmyv8OfINdjJiz0g0lVdVH3FOlbPo1N6AlVVTuj
+Dzo6ITejqrk8kbTPKSkj0veUhCoyhOT+smD43Prf8Zie9kD6KJVACTIqs1bW+t93XKoEVHtSnkm9
+JU0jqFmUlCVrs7wsedFyjJHiTDgc2YQ2kO/UKpmeLIbPpQwAuYacZ2TlMV6+ipBXqm86AkQTNS6j
+VK+KDJEtI0+cmkuS0SqoKqTSXc+SD//MhEOH0rXrIyVh+6qOgRwxIhURNaUw21uI48dGLprEb8U8
+6fRFu3V1PCmquk/PyK4aLiNfnlKeTHLDSbIOIx+czOJmvVnxonT9Dpn9co5ETRl+qL0Tw7D26wkD
+9Fzueg73/zZQ3fdakMlu7E0QGGBlnPn/I54s856ZbTHuuff3mSBqtO/LPuVa/07b93CrSyc6M4DV
++NRHTXqIZtzPaG+28F9fS/1n1p18FKYoMDMR0XRFVYW39TgC6UFusumKkAEVvaCql+LNcATXJL6s
+N32aMQBVbki5lyqaJ7HwVmJY9LRme/GM8m80poJNlOOz1SyeAg1sXzEPr0WjsNJD/bq5+PJL8VSc
+CK4RKsdmQkqcaJ2klPqdgyUlMY1pMUDi9DVJppl+EgFE6QAV+JRufzp9X8+qIccLHSESZsyuI6jK
+wabLXErVNZKl9GCMvqT0XLMnzj+tsO1bwNs3Qu2He78IyJTD/78JRkZ39AqFe8O2fsQXg6LeAiP7
+wr/TvfpVRAuRcfCvfeplVvTw0D1hU6+YavShek71MHJ8JuyaiavMaFk/1b6T+V+pPPpaq6mXpde8
+kb+MvI3GK9xbfjSGggG+KsRFBoihz0kWfJFCNcsemq4CmZRIijqoJjSzMuHIfrNyNdIHSYIIEiMf
+SZqxm2wk4kGclnZioYUsnPc6h02bAa2NbFq7kIFDJmEpOhEs1XpeEyWLCqDZMAtgi1Apg3LvH7m/
+HJ+enXtLHfpuiW2WXkiDoVxcwqtNcUmdrMxtKux5Dyu+7pOqu1DJpvetHuOf7tk9Zsy/M633n3P3
+Brn/TMv3rka691X3BbiZsG5Ng1cm3Bvf/+PP3kqoRpLyf+683mVFpe7qbbCqHGH87O0WkmapewQX
+GXMWEppeQSDr/N9HnP8ldrpHgUmPeMPAYABM5rqYcXSPtKGr9ekVV3yzelL2CtEkV7GrhMS9GJIG
+VQFhLaEATc7S0zrYVUZ9fWH2K1ekSMqKXZXLiGCmlvqdv6OzcR3DJxxP+4p1tPkDDBpzAjgPg7gP
+HDHiJIkpQLViFoOG3Nx4IIOPSD9MPJ2B3WigOkyNZ6EBDPlc2mTI6Poc0DK+E/eo9M40gPb2Wm+y
+FEOJSzfkfxBU/zMgmnEVg0baw5Xiy0A1E2QzFrmv1LjexfMrna7mjej96UGnxl0aVAVgjcS78nzK
+FzgNwup/GYTWLKj2vcz/6ZeYuSim1QxDgtUzKhnSln78noJZBn0gEqhSZ9KybhpUxZJpXEWnCdLg
+q8VIEdWN++nUEFpK3JHkrh2kSBFPubBr4tvZTSK4ii3rf8mwoflADtvmryenegIFBxwPyWG6Uckl
+WTCTxJNuzOLV0CNiR0CTvKfClZrUWJZ0p3raPmly2ngkDRR1n8b0AiH5iTw9HK9QCvoyYDjxp/ng
+HjDeRx13oRP23mSCqO3fYeW+2lT+es7at4r+bz2/AiMjqitzYUuryvt8UBlVmYrFvmre/LM9ZDzT
+vsiOf+YaBt1khPlmSqmZgogx/zLAVT2EhbjSoLKSat9R/9OcoALKNLDqNID+kgVYBd50y7Wu8CfQ
+1SVzuoJOIq2uK9hQoKobZnQdWYw4VsXbGhKwQSsoXlUTgBKJ0AIpMRoZOGPsF/DzoIkHgLmZ7rp5
+NO18i0GTR8C69ezaEaNqwkwoGA+JUpVxP2EJk1JmX5uSUBU+yrNZhY+V1DDSUh9xAVF5DkVfiQSQ
+NrcqglnuL6AuJ0u2KXHxMRYGuYZsIrma9uKBDUndAEshxtKAurdkqhpmHPe/AKxfAKpCaH/VAAiD
+ztkXfmVe83N8954n6Lz3v67+76HGq+dIl6L+Vz7T80pvkRT/k3HWO1+MkaHrOTIPDS1IPz5uzL9s
+6r9qIiYXyUAbbz99J1MOGqmSyAs351ToI+CksbM9xhHnXUVn0o6/vZlXfvU4J40r0hPP9yy3SWLx
+RE+1RlF342a4fPbbvPD2R8rX7vSjx/PsLeer5M4KMsWFKpFE2yeoCtjpsLknqOoSnQ6qJsxKYpNq
+UGmivIcGyKhjriz7enEyY0oZbpl6MTP5RtIMuyGSNgApkjYNtAJ8hrpu3crutW/iTtbiK7UTXr8U
+R85wGHEpaP3AKoGEVuJJvcCa5CdQfdRD/vpBkyz9XaSQ2lPV6jtbmiNVIq2Aqcrcn+l5kJGnUvWA
+SDp6ISTVTWrCGguRIaXLYWnVUpVWSW/GRFczxbiusczsCxn6/r4vZzH2AlODc9cx4d+T1KWPjdV6
+7z42+joDUA1jYmav/qeWM6WRixzxL34ao0cfWb3eI3vTcMa8MTxsjGeQESf7spxqX+FU/wlQ1S2b
+BnckL14vNiaSqjgKieVeh+C0E9QeK6Z4AOheAJnrgOFepa+8IeUwTyQ9vAVtTSFICsimq6HJCclN
+bP7sLQYVu+hq3kq0q47isUdD/gnEwz4sHt2QlBT6IO0XqGgoY9YLUGsdqhhxCjcx+kuglE4PyPVt
+aQ415dapAAMwlYiQpgjUSBbrXk8uv55cqTrnlTnD5Zj0scaMMWaGmuj/HZLqvwyqqg8Nie7fXDSM
+97C39v0FUqqAqvDfmeD6nwLVr/okexMIhhy6r0cyWHljPcoE3iyo9iVQ7bE4GsNiX1zfnuS+jjf6
+Pl2a7XUI6ZVJdSnEGBx7mwd6B2H6bMEkY7QoidEQMUStipAMNbC7biPN9TuxmZL0ryrBVTUcTOWg
+CedptCINeMbE6pn1Rvy9LmELsPZIm6qpGZKjkjIzth7+M0Oy+hya7EO9/dx1Mi/6v8ap7vXs/47a
+n3mpfdGZX0AnGOtk5ilflXn4qiC693n7av4/yz4bok5WUu1TEVUiMejO61/Hlqnu7KEZE1fski7R
+iF9pWrKLhgj6/SSTcTwup0oAo3OeOj+a3bI98L/UAzJDss7/fc75v++DqlQMMFnTJUl6VOa0kiR8
+pUmMSFlQ/V8Ck+yz6j2QBdW/a7R9zqVKvOL7pKSaaeVM+04ZuOgAAADoSURBVMD2BBXIcJKU77Jf
+LFISOLsPl6XszMv2wH95D2RBNQuqnxviX6z+C6imwVMRYWn/PIk+URk3JHOFSK/CtyrL1n/59Mk+
+XrYHPt8DWVDNguq/AKoZhrBkEk0Z09L0/d5Whs8Z2rLTL9sD/xs9kAXVLKh+IahmfpHp7Cz7JX+k
+1I3XVHRWmkjKPMFwU/rfmEfZp8z2QE8PZEE1C6r7BNW0kt/z3d6gavhkGaHP6fT5e/qRfk3eC9n5
+ne2Br7MHsqCaBdUvAFU9u0AvK7onP7pHrox9OfVl6dSvc15n7/019kBfBdX/BzH83LDJKZ03AAAA
+AElFTkSuQmCC
+
+--_005_238331583fb14b2cac4398d7df18a358kotakcom_--

@@ -1,0 +1,364 @@
+﻿
+@{
+    ViewBag.Title = "Position Creation";
+    Layout = null;
+}
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Site<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlSite")
+.OptionLabel("--Select Site--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+//.Events(e => e.Change("Cascadingdropdown"))
+.DataSource(source =>
+{
+    source.Read(read =>
+                                                                                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                                                                                        read.Action("GetSitelist", "Storage");
+
+                                                                                                                                                                                                                                                                                                                    })
+                                                                                                                                                                                                                                                                                                                    .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Vault<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlVault")
+.OptionLabel("--Select Vault--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                                                                                                                                                                        {
+                                                                                                                                                                                                                                                                                                                    read.Action("GetVaultList", "Storage");
+
+                                                                                                                                                                                                                                                                                                                })
+                                                                                                                                                                                                                                                                                                                        .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Position Code<span style="color:red">*</span> </label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationPositionCode" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Area<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlArea")
+.OptionLabel("--Select Area--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                                                                                                                                                                        {
+                                                                                                                                                                                                                                                                                                                    read.Action("GetAreaList", "Storage");
+
+                                                                                                                                                                                                                                                                                                                })
+                                                                                                                                                                                                                                                                                                                        .ServerFiltering(false);
+})
+                    )
+
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Description<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationDescription" type="text" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Remark<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationRemark" type="text" class="form-control">
+                </div>
+
+                <div>
+                    <label id="GuidPosition" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuid" />
+                </div>
+                <div>
+                    <label id="GuidSite" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuidSite" />
+                </div>
+                <div>
+                    <label id="GuidVault" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuidVault" />
+                </div>
+
+                <div>
+                    <label id="GuidVault" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuidArea" />
+                </div>
+
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 form-group">
+                <h4><label class="control-label">Storage Space</label></h4>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Length<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationLength" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Width<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationWidth" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Height<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationHeight" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Maximun Loading/Sq.m.<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationMaximun" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_SavePosition" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_ClosePosition" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+
+        $("#btn_ClosePosition").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridPosition').data('kendoGrid').dataSource.read();
+                $('#gridPosition').data('kendoGrid').refresh();
+                $("#myPositionModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_SavePosition").click(function () {
+            debugger;
+            var count = 0;
+
+            var checkSession = funCheckSession();
+
+            if (($("#txtCreationPositionCode").val() == "")) {
+                document.getElementById("txtCreationPositionCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationPositionCode").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationDescription").val() == "")) {
+                document.getElementById("txtCreationDescription").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationDescription").style.border = "1px solid #cccccc";
+            }
+
+            if ($("#ddlSite").val() == "") {
+                $('#ddlSite').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlSite').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlVault").val() == "") {
+                $('#ddlVault').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlVault').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlArea").val() == "") {
+                $('#ddlArea').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlArea').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                PositionCode: $("#txtCreationPositionCode").val(),
+                Description: $("#txtCreationDescription").val(),
+                Remark: $("#txtCreationRemark").val(),
+                Length: $("#txtCreationLength").val(),
+                Width: $("#txtCreationWidth").val(),
+                Height: $("#txtCreationHeight").val(),
+                Maximun: $("#txtCreationMaximun").val(),
+                Site_Guid: $("#ddlSite").val(),
+                Site: $("#ddlSite").data('kendoDropDownList').text(),
+                Vault: $("#ddlVault").data('kendoDropDownList').text(),
+                Vault_Guid: $("#ddlVault").val(),
+                Area: $("#ddlArea").data('kendoDropDownList').text(),
+                Area_Guid: $("#ddlArea").val(),
+                guid: $("#GuidPosition").val(),
+                //guid: $("#hdnGuidSite").val(),
+                //guid: $("#hdnGuidVault").val(),
+
+
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertPositionData", "Storage")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        $('#gridPosition').data('kendoGrid').dataSource.read();
+                        $('#gridPosition').data('kendoGrid').refresh();
+                        $("#myPositionModalMan").modal('hide');
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getPositionDetails", "Storage")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+                    $("#GuidPosition").val(response[0].Guid);
+                    $("#txtCreationPositionCode").val(response[0].PositionCode);
+                    $("#txtCreationRemark").val(response[0].Remark);
+                    $("#txtCreationDescription").val(response[0].Description);
+                    $("#txtCreationLength").val(response[0].Length);
+                    $("#txtCreationWidth").val(response[0].Width);
+                    $("#txtCreationHeight").val(response[0].Height);
+                    $("#txtCreationMaximun").val(response[0].Maximun);
+                    $("#ddlSite").data('kendoDropDownList').value(response[0].Site_Guid);
+                    $("#ddlVault").data('kendoDropDownList').value(response[0].Vault_Guid);
+                    $("#ddlArea").data('kendoDropDownList').value(response[0].Area_Guid);
+
+                   debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+    });
+</script>

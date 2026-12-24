@@ -1,0 +1,279 @@
+﻿@{
+    ViewBag.Title = "Customer Index";
+}
+
+<script type="text/javascript">
+
+        function showPageLoadingSpinner() {
+            $('#ajaxLoaderDiv1').show();
+
+        }
+
+        function hidePageLoadingSpinner(i) {
+            
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv1').hide();
+                }, 1500);
+            }
+        }
+
+        function fnbtnNewCustomer() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+
+                $.ajax({
+                    url: '@Url.Action("CustomerCreation", "Customer")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+                        
+                        $('#myCustomerModalMan .modal-body').html(data);
+                        $("#myCustomerModalMan").modal('show');
+                        hidePageLoadingSpinner(true);
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenCustomer() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridCustomer").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.Guid;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("CustomerCreation", "Customer")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            
+                            $('#myCustomerModalMan .modal-body').html(data);
+                            $("#myCustomerModalMan").modal('show');
+                            hidePageLoadingSpinner(true);
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {           
+
+            $("#myCustomerModalManClose").click(function () {
+                
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridCustomer').data('kendoGrid').dataSource.read();
+                    $('#gridCustomer').data('kendoGrid').refresh();
+                    $("#myCustomerModalMan").modal('hide');
+
+
+                }
+            });                  
+             
+            $("#btnCustomersearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var Customersearch = $("#txtCustomerName").val();
+                    var Citysearch = $("#txtCity11").val();
+                    var SiteCodesearch = $("#txtSiteCode").val();
+
+                    var Details = {
+                        CustomerName: Customersearch,
+                        CityName: Citysearch,
+                        SiteCode: SiteCodesearch,
+                    }
+                    
+                    if (Customersearch == "" && Citysearch == "" && SiteCodesearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchCustomerSearchDetails", "Customer")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner(true);
+                                
+                                var entityGrid = $("#gridCustomer").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+                                var dataList = [];
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner(true);
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                
+                            },
+                        });
+                    }
+                }
+            });
+        });
+</script>
+
+<div>
+    <div id='ajaxLoaderDiv1' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+                                                                                                                                                    .Name("panelbar")
+                                                                                                                                                    .TemplateId("panelbar-template")
+                                                                                                                                                    .Items(panelbar =>
+                                                                                                                                                    {
+                                                                                                                                                        panelbar.Add().Text("Customer-Search Details")
+                                                                                                                                                                    .Expanded(false)
+                                                                                                                                                                    .Content(@<div>
+                                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                                            <br />
+                                                                                                                                                                            <div class="form-group">
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Customer Name :</label>
+                                                                                                                                                                                </div>
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> City :</label>
+                                                                                                                                                                                </div>
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> SiteCode :</label>
+                                                                                                                                                                                </div>
+                                                                                                                                                                            </div>
+                                                                                                                                                                        </div>
+
+
+                                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                                            <div class="form-group">
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <input id="txtCustomerName" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                                    <input type="hidden" id="hdnCode" />
+                                                                                                                                                                                </div>
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <input id="txtCity11" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                                    <input type="hidden" id="hdnCode" />
+                                                                                                                                                                                </div>
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <input id="txtSiteCode" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                                    <input type="hidden" id="hdnGroup" />
+                                                                                                                                                                                </div>
+                                                                                                                                                                            </div>
+                                                                                                                                                                        </div>
+
+                                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                                            <div class="form-group">
+
+                                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                                    <button type="button" class="btn btn-primary" id="btnCustomersearchDetail">Search</button>
+                                                                                                                                                                                </div>
+                                                                                                                                                                            </div>
+                                                                                                                                                                        </div>
+                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                        );
+                                                                                                                                                        })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewCustomer" onclick="return fnbtnNewCustomer();" class="btn btn-primary" data-toggle="modal">
+                    Add to List
+                </button>
+
+                <button id="btnOpenCustomer" type="button" class="btn btn-primary" onclick="return fnbtnOpenCustomer();">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.CustomerViewModel>()
+                                                                                                                                                                                .Name("gridCustomer")
+                                                                                                                                                                                .Columns(columns =>
+                                                                                                                                                                                {
+                                                                                                                                                                                    columns.Bound(p => p.Guid).Filterable(false).Width(80).Visible(false);
+                                                                                                                                                                                    columns.Bound(p => p.CustomerName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                    columns.Bound(p => p.IscustomerUltimate).Filterable(false).Width(120).Title("Is Ultimate Customer");
+                                                                                                                                                                                    columns.Bound(p => p.CustomerAddress).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                    columns.Bound(p => p.SiteCountry).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                    // columns.Bound(p => p.IscustomerUltimate).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                    columns.Bound(p => p.CityName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                    columns.Bound(p => p.SiteCode).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                                                                                                                                                                                })
+                                                                                                                                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                                                                                                                            .NoRecords()
+                                                                                                                                                            .Sortable()
+                                                                                                                                                            .Scrollable()
+                                                                                                                                                            .Events(events =>
+                                                                                                                                                            {
+                                                                                                                                                            })
+                                                                                                                                                            .Selectable(selectable => selectable
+                                                                                                                                            .Mode(GridSelectionMode.Single))
+                                                                                                                                            .PersistSelection(true)
+                                                                                                                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                                                                            .HtmlAttributes(new { style = "height:700px;" })
+                                                                                                                                            .DataSource(dataSource => dataSource
+                                                                                                                                            .Ajax()
+                                                                                                                                            .ServerOperation(false)
+                                                                                                                                            .PageSize(10)
+
+                                                                                                                                             .Read(read => read.Action("CustomerBind", "Customer"))
+
+                                                                                                                                            )
+                                                                                                                                            .ColumnMenu()
+                                                                                                                                            .Resizable(resize => resize.Columns(true))
+                                                                                                                                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+    </form>
+
+    <div id="myCustomerModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myCustomerModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myCustomerModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

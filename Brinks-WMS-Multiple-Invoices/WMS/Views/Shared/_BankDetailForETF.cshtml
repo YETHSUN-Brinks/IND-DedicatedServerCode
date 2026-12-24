@@ -1,0 +1,52 @@
+﻿
+
+@{
+    Layout = null;
+}
+
+<script type="text/javascript">
+    function Myfunction() {
+        alert("welcome")
+    }
+    Grid_OnRowBranch = function (e) {
+
+        var Branch = $("#txtBranch");
+        var hdnBranch = $("#hdnBranch");
+
+
+        var data = this.dataItem(this.select());
+
+        $("#OpenBranch").data("kendoWindow").close();
+        Branch.val(data.BranchName);//IMP
+        hdnBranch.val(data.BranchId);//IMP
+    }
+</script>
+
+<div class="row">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.BranchList_ViewModel>()
+        .Name("BranchListETF")
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.BranchId).Visible(false).Width(80);
+            columns.Bound(p => p.BranchName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+        })
+        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+        .Sortable()
+        .Scrollable()
+        // .Groupable()
+        .Selectable(selectable => selectable
+        .Mode(GridSelectionMode.Single))
+        .PersistSelection(false)
+        .Filterable(f => f.Mode(GridFilterMode.Row))
+        .HtmlAttributes(new { style = "height:400px;" })
+        .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(5)
+        .Read(read => read.Action("GetBranchForETF", "QRCodeGeneration"))
+        )
+        .Events(events => events.Change("Grid_OnRowBranch"))
+        )
+    </div>
+</div>
+

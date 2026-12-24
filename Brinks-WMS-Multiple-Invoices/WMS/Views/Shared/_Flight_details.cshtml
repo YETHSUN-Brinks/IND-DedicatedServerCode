@@ -1,0 +1,185 @@
+﻿@{
+    ViewBag.Title = "_Flight_details";
+    Layout = null;
+}
+<script type="text/javascript">
+    function Move() {
+        debugger;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid1 = $("#FlightList").data("kendoGrid");
+            var rows = grid1.dataItem(grid1.select());
+            var grid2 = $("#FlightListData").data("kendoGrid");
+            var gridData = grid2.dataSource.data();
+            var count = 0;
+            if (rows != null) {
+                if (gridData.length > 0) {
+
+                    for (var i = 0; i < gridData.length; i++) {
+                        debugger;
+                        var fnum2 = gridData[i].flightno;
+                        if (rows.flightno == fnum2) {
+                            count++;
+                        }
+                    }
+                    if (count != 0) {
+                        alert("this flight details aready exist...");
+                    }
+                    else {
+                        var ins = { Guid: rows.Guid, flightno: rows.flightno, FromAirPort: rows.FromAirPort, ToAirPort: rows.ToAirPort, FromCity: rows.FromCity, ToCity: rows.ToCity }; 
+                        grid2.dataSource.insert(ins);
+                    }
+                }
+                else {
+                    var ins = { Guid: rows.Guid, flightno: rows.flightno, FromAirPort: rows.FromAirPort, ToAirPort: rows.ToAirPort, FromCity: rows.FromCity, ToCity: rows.ToCity }; 
+                    grid2.dataSource.insert(ins);
+                }
+                count = 0;
+            }
+            else {
+                alert("Please select any one record!");
+            }
+        }
+    }
+    function Reverse() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid2 = $("#FlightListData").data("kendoGrid");
+            var rows = grid2.dataItem(grid2.select());
+            if (rows == null) {
+                alert("Please sselect any one record!");
+            }
+            grid2.removeRow(grid2.select());
+        }
+    }
+    function passdata() {
+        debugger;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var flightname = $("#txtflight");
+            var hdnflightguid = $("#hdnflightguid")
+            var flightgrd = $("#FlightListData").data("kendoGrid");
+            var fgrid = flightgrd.dataSource.data();
+            if (fgrid.length > 0) {
+                var flist = '';
+                var ftext = '';
+                for (var i = 0; i < fgrid.length; i++) {
+                    flist += fgrid[i].Guid + ' ';
+                    ftext += fgrid[i].flightno + ' ';
+                }
+                $("#hdnflightguid").val(flist);
+                $("#txtflight").val(ftext);
+            }
+            else {
+                alert(" Please add atleast one flight details!. ");
+            }
+        }
+    }
+    function Movedata() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            var flightgrd = $("#FlightList").data("kendoGrid");
+            var FlightData = $("#FlightListData").data("kendoGrid");
+            var fgrid = flightgrd.dataItem(flightgrd.select());
+            if (fgrid != null) {
+                var lst = [];
+                var obj = {
+                    Guid: fgrid.Guid,
+                    FromAirPort: fgrid.FromAirPort,
+                    FromCity: fgrid.FromCity,
+                    ToAirPort: fgrid.ToAirPort,
+                    ToCity: fgrid.ToCity,
+                    flightno: fgrid.flightno
+                };
+                lst.push(obj);
+                FlightData.dataSource.data(lst);
+                alert("W1");
+            }
+            else {
+                alert("Please select one flight details!.");
+            }
+        }
+    }
+    Grid_OnRowflight = function (e) {
+        var flightname = $("#txtflight");
+        var hdnflightguid = $("#hdnflightguid")
+        var data = this.dataItem(this.select());
+        $("#FlightWindow").data("kendoWindow").close();
+        flightname.val(data.flightno);//IMP
+        hdnflightguid.val(data.Guid);//IMP
+    }
+</script>
+<div class="row" style="padding-top:1px;">
+    <div class="col-sm-12">
+        <button type="button" class="btn btn-primary" id="btnADD" onclick="return passdata();" style="padding-bottom:5px;">Add</button>
+        <button type="button" class="btn btn-primary" id="btnflightclose" style="padding-bottom:5px;">Close</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.Tblflight>()
+            .Name("FlightList")
+            .Columns(columns =>
+            {
+                columns.Bound(x => x.Guid).Visible(false);
+                columns.Bound(p => p.flightno).Width(110).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.FromAirPort).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.ToAirPort).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.FromCity).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.ToCity).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .Selectable(selectable => selectable
+            .Mode(GridSelectionMode.Single))
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:250px;" })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(5)
+                .Read(read => read.Action("GetFlightList_Reader", "Shipment"))
+            )
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+<br />
+<div class="row">
+    <div class="col-sm-12">
+        <button type="button" class="btn btn-primary" id="btnmove" onclick="return Move();">Move</button>
+        <button type="button" class="btn btn-primary" id="btnreverse" onclick="return Reverse();">Delete</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.Tblflight>()
+            .Name("FlightListData")
+            .Columns(columns =>
+            {
+                columns.Bound(x => x.Guid).Visible(false);
+                columns.Bound(p => p.flightno).Width(110).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.FromAirPort).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.ToAirPort).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.FromCity).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.ToCity).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .Selectable(selectable => selectable
+            .Mode(GridSelectionMode.Single))
+            .HtmlAttributes(new { style = "height:250px;" })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(5)
+            )
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>

@@ -1,0 +1,287 @@
+﻿
+@{
+    ViewBag.Title = "BarDetailsReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+</style>
+
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <script>
+     $.ajax({
+            type: "POST",
+            url: '@Url.Action("GetCommodityGroup", "Report")',
+            dataType: "json",
+            contentType: "application/json",
+            success: function (data) {
+
+                var s = '<option value="0">--Select Commodity Group--</option>';
+                for (var i = 0; i < data.length; i++) {
+                    s += '<option value="' + data[i].guid + '">' + data[i].name + '</option>';
+                }
+                $("#CommodityGroupID").html(s);
+
+            },
+            error() {
+                alert("Error In GetCommodityGroup Calling");
+            }
+
+        });
+        </script>
+        <form>
+            <h4>Bar Status Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipper Name<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @*<input id="txtShipper" type="text" class="form-control">
+                                    <input type="hidden" id="hdnShipper" />
+                                    <span class="input-group-btn">
+                                        <button id="btnShipper" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>*@
+                                @(
+                                                                                                            Html.Kendo().DropDownList()
+                                                                                                            .Name("ddlRMShipper")
+                                                                                                            .OptionLabel("--Select Shipper--")
+                                                                                                            .DataTextField("Name")
+                                                                                                            .DataValueField("Guid")
+                                                                                                            .HtmlAttributes(new { style = "width:100%" })
+                                                                                                            .Filter("contains")
+                                                                                                            .DataSource(source =>
+                                                                                                            {
+                                                                                                                source.Read(read =>
+                                                                                                                {
+                                                                                                                    read.Action("BindCustomerGroupListDropDownNew", "CustomerGroup");
+                                                                                                                })
+                                                                                                            .ServerFiltering(false);
+                                                                                                            })
+                                )
+
+                            </div>
+
+
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Date <span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("SelectedDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> MAWB#/BL No :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtMawbNo" type="text" class="form-control" />
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        @*<label style="display: inline-block;width: 200px;text-align:right"> MAWB#/BL No :</label>*@
+                        <label style="display: inline-block;width: 200px;text-align:right">
+                            Commodity Group
+                            @*&nbsp;<span style="color:red;">*</span>*@
+                            :
+                        </label>
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        <select class="form-control m-select2" id="CommodityGroupID"></select>
+                    </div>
+
+                    <div class="col-sm-3 form-group">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                            Search
+                        </button>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="BarDetailReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="CreateWindow" style="display:none;">
+        @Html.Partial("TEST1")
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var myCreateWindow = $("#CreateWindow");
+        $("#txtShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        myCreateWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Shipper List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnViewReport").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                $('#BarDetailReoprt').show();
+
+                var BranchId = $("#hdnBranch").val();
+                var CustId = $("#ddlRMShipper").val();// $("#hdnShipper").val();
+                var SelectedDate = $("#SelectedDate").val();
+                var CommodityGroupID = $("#CommodityGroupID").val();
+
+                var MawbNo = $("#txtMawbNo").val();
+
+
+                if ($("#ddlRMShipper").val() == "") {
+                    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                }
+                else {
+                    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "none");
+                }
+
+                if (CustId == "" && SelectedDate=="") {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("GetBarDetailReport", "Report")',
+                        data: { BranchId: BranchId, CustId: CustId, SelectedDate: SelectedDate, CommodityGroupID: CommodityGroupID,  MawbNo: MawbNo},
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            //alert(data);
+                            //console.log(data);
+                            debugger
+                            $('#BarDetailReoprt').html(data);
+                            $('#BottomHeaderDiv').show();
+                        }
+                    });
+
+
+                }
+            }
+        });
+    });
+</script>
+
+
+

@@ -1,0 +1,87 @@
+﻿
+@{
+    ViewBag.Title = "AdjustmentRequest";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+    $(document).ready(function () {
+        var table = $("#tblAdjustmentRequest").DataTable({
+            "autoWidth": false,
+            scrollY: 300,
+            "scrollX": true,
+            columns: [{ data: "AdjustmentID", title: "Adjustment ID", width: "5%" },
+            { data: "AdjustmentStatus", title: "Adjustment Status", width: "5%" },
+            { data: "Customer", title: "Customer", width: "15%" },
+            { data: "AdjustmentDate", title: "Adjustment Date", width: "5%" }
+             ]
+        });
+
+        $('#tblAdjustmentRequest tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+        });
+    });
+</script>
+
+<h4>Adjustment Request</h4>
+<hr />
+<div class="row">
+    <div class="col-sm-12 form-group">
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myNewRequestModal">
+          New Request
+        </button>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myOpenDetailModal">
+            Open Detail
+        </button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table id="tblAdjustmentRequest" class="display table table-bordered" cellspacing="0" width="100%"></table>
+    </div>
+</div>
+
+<div id="myNewRequestModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">New Request</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("AdjustmentRequestNewRequestOpenDetail", "Adjustment")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myOpenDetailModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Open Detail</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("AdjustmentRequestOpenDetail", "Adjustment")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+

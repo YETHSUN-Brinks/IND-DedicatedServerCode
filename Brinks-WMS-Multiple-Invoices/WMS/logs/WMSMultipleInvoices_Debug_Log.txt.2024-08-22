@@ -1,0 +1,216 @@
+ERROR 2024-08-22 09:00:13 Error : The source contains no DataRows.
+ERROR 2024-08-22 10:59:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:08:45 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:20:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:41:51 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:41:59 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:43:58 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:44:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 11:53:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:21:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:21:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:21:25 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:23:19 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:23:24 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:24:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:29:34 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:29:40 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:29:40 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:29:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:33:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:33:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:38:55 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:38:55 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:47:25 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:48:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:54:48 Error : The source contains no DataRows.
+ERROR 2024-08-22 12:56:07 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:00:27 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:04:06 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:07:39 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:12:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:12:15 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:12:54 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:14:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:20:56 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:37:44 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:37:59 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:38:09 Error : The source contains no DataRows.
+ERROR 2024-08-22 01:54:00 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-08-22 01:54:05 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-08-22 02:10:38 Error : A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ERROR 2024-08-22 02:11:03 Error : A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: Named Pipes Provider, error: 40 - Could not open a connection to SQL Server)
+ERROR 2024-08-22 02:23:23 Error : The source contains no DataRows.
+ERROR 2024-08-22 02:23:47 Error : The source contains no DataRows.
+ERROR 2024-08-22 02:42:19 Error : The source contains no DataRows.
+ERROR 2024-08-22 02:42:25 Error : The source contains no DataRows.
+ERROR 2024-08-22 02:42:25 Error : The source contains no DataRows.
+ERROR 2024-08-22 02:45:25 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:02:47 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:04:04 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:06:33 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:06:38 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:15:41 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:15:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:17:20 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:19:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:19:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:20:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:20:18 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:32:01 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:37:45 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:37:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:51:26 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:51:34 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:58:06 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:58:06 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:59:09 Error : The source contains no DataRows.
+ERROR 2024-08-22 03:59:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:04:30 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:04:59 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:04:59 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:05:09 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:06:56 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:08:37 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:11:57 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:12:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:12:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:12:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:12:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:13:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:13:06 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:13:09 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:13:24 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:13:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:14:07 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:14:31 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:14:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:14:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:15:22 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:15:23 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:15:59 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:16:05 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:20:26 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:33:38 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:33:47 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:00 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:27 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:40 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:34:58 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:35:12 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:35:21 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:35:31 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:35:39 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:36:01 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:36:21 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:36:34 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:36:42 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:37:12 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:37:35 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:37:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:38:18 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:38:33 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:38:45 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:39:00 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:39:15 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:39:26 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:39:36 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:39:50 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:40:14 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:40:44 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:40:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:07 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:13 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:19 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:30 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:41:57 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:42:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:42:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:42:37 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:42:47 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:43:03 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:43:13 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:43:34 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:43:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:44:08 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:44:23 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:44:39 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:44:50 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:45:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:45:31 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:46:17 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:49:12 Error : The source contains no DataRows.
+ERROR 2024-08-22 04:54:27 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:04:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:07:41 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:09:03 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-08-22 05:09:22 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-08-22 05:10:03 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-08-22 05:10:43 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:10:48 Error : String was not recognized as a valid DateTime.
+ERROR 2024-08-22 05:11:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:11:11 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:12:31 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:12:42 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:13:40 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:14:20 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:14:20 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:15:40 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:16:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:16:05 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:16:05 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:17:04 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:18:36 Error : String was not recognized as a valid DateTime.
+ERROR 2024-08-22 05:20:05 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:20:09 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:20:15 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:20:16 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:20:54 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:34:57 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-08-22 05:34:57 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-08-22 05:37:27 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:37:27 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:44:37 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:48:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:49:03 Error : The source contains no DataRows.
+ERROR 2024-08-22 05:52:53 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-08-22 05:52:53 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-08-22 06:00:33 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:00:50 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-08-22 06:00:50 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-08-22 06:01:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:02:35 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:02:52 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:12:24 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:12:33 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:12:33 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:12:49 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:26:46 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:27:00 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:29:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:33:41 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:33:48 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:35:33 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-08-22 06:35:33 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-08-22 06:48:07 Error : Object reference not set to an instance of an object.
+ERROR 2024-08-22 06:49:21 Error : Object reference not set to an instance of an object.
+ERROR 2024-08-22 06:49:44 Error : Object reference not set to an instance of an object.
+ERROR 2024-08-22 06:57:28 Error : The source contains no DataRows.
+ERROR 2024-08-22 06:57:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 07:10:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 07:10:32 Error : The source contains no DataRows.
+ERROR 2024-08-22 07:19:07 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:03:51 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:06:18 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:16:26 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:16:26 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:25:50 Error : The source contains no DataRows.
+ERROR 2024-08-22 08:26:02 Error : The source contains no DataRows.
+ERROR 2024-08-22 09:15:55 Error : The source contains no DataRows.

@@ -1,0 +1,92 @@
+﻿
+@{
+    ViewBag.Title = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        // DataTable
+        var table = $('#tblTransport').DataTable({
+            scrollY: 300,
+            "scrollX": true
+        });
+
+        $('#tblTransport tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+        });
+    });
+</script>
+
+<h4>Transport</h4>
+<hr />
+<div class="row">
+    <div class="col-sm-12 form-group">
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myTransportAddModal">
+            New Request
+        </button>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myTransportOpenModal">
+            Open Detail
+        </button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table id="tblTransport" class="display table table-bordered" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+                    <th>Transport Name</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr>
+                    <td>By Air</td>
+                    <td>Remarks</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div id="myTransportAddModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">New Request</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("AddTransport", "Transport")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myTransportOpenModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Edit Detail</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("ViewTransportDetail", "Transport")
+            </div>
+        </div>
+    </div>
+</div>
+
+

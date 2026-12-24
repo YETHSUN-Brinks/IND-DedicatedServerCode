@@ -1,0 +1,387 @@
+﻿
+@{
+    Layout = null;
+}
+
+<style>
+    .zind {
+        z-index: 100000 !important;
+        width: 500px !important;
+    }
+</style>
+
+
+<script type="text/javascript">
+
+    var uploadedFile = null;
+
+    function onSelect(e) {
+
+        var file = e.files[0];
+
+        if (file) {
+
+            var errors = [];
+
+            var extension = file.extension.toLowerCase();
+            if (extension !== '.xlsx' && extension !== '.xls') {
+                errors.push({ Reason: "Please upload an Excel file (.xlsx or .xls)" });
+            }
+
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+
+                if (!workbook.SheetNames.includes('Sheet1')) {
+                    errors.push({ Reason: "Sheet1 not found" });
+                }
+
+                if (workbook.SheetNames.includes('Sheet1')) {
+
+                    var sheet = workbook.Sheets['Sheet1'];
+
+                    if (!sheet['A1']) {
+                        errors.push({ Reason: "Data must start from column A" });
+                    }
+
+                    var headers = ['Bar No.', 'weight', 'brandname', 'palletno'];
+
+                    for (var i = 0; i < headers.length; i++) {
+                        var cell = sheet[XLSX.utils.encode_cell({ r: 0, c: i })];
+
+                        if (!cell || cell.v.toString().toLowerCase() !== headers[i].toLowerCase()) {
+                            errors.push({
+                                Reason: `Header mismatch at column ${String.fromCharCode(65 + i)}`
+                            });
+                        }
+                    }
+
+                    var range = XLSX.utils.decode_range(sheet['!ref']);
+
+                    for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+
+                        var rowValues = [];
+                        var hasData = false;
+
+                        for (var C = 0; C < headers.length; C++) {
+                            var cell = sheet[XLSX.utils.encode_cell({ c: C, r: R })];
+                            var value = (cell && cell.v) ? cell.v.toString().trim() : "";
+
+                            if (value !== "") hasData = true;
+
+                            rowValues.push(value);
+                        }
+
+                        if (!hasData) continue;
+
+                        var barNo = rowValues[0];
+                        var weight = rowValues[1];
+                        var brand = rowValues[2];
+                        var palletNo = rowValues[3];
+
+      
+                        if (rowValues.some(v => v === "")) {
+                            errors.push({
+                                barno: barNo,
+                                palletno: palletNo,
+                                weight: weight,
+                                brandname: brand,
+                                Reason: `Row ${R + 1} incomplete`
+                            });
+                            continue;
+                        }
+
+                        if (!/^[a-z0-9\-\/_.\s]+$/i.test(barNo)) {
+                            errors.push({
+                                barno: barNo,
+                                palletno: palletNo,
+                                weight: weight,
+                                brandname: brand,
+                                Reason: "Invalid Bar No"
+                            });
+                        }
+
+                        if (!/^\d+(\.\d+)?$/.test(weight)) {
+                            errors.push({
+                                barno: barNo,
+                                palletno: palletNo,
+                                weight: weight,
+                                brandname: brand,
+                                Reason: "Weight must be numeric"
+                            });
+                        } else if (parseFloat(weight) <= 0) {
+                            errors.push({
+                                barno: barNo,
+                                palletno: palletNo,
+                                weight: weight,
+                                brandname: brand,
+                                Reason: "Weight must be > 0"
+                            });
+                        }
+
+                        if (!/^[a-z0-9\-]+$/i.test(palletNo)) {
+                            errors.push({
+                                barno: barNo,
+                                palletno: palletNo,
+                                weight: weight,
+                                brandname: brand,
+                                Reason: "Invalid Pallet No"
+                            });
+                        }
+                    }
+                }
+
+                if (errors.length > 0) {
+
+                    $("#grdpalletSilverValidation").show();
+                    $("#btnExportToExcelUpload").show();
+
+                    var grid = $("#grdpalletSilverValidation").data("kendoGrid");
+
+                    if (grid) {
+                        grid.dataSource.data(errors);
+                        grid.refresh();
+                    }
+
+                    $("#btnExcelUpload").hide();
+
+                } else {
+
+                    $("#grdpalletSilverValidation").hide();
+                    $("#btnExportToExcelUpload").hide();
+                    $("#btnExcelUpload").show();
+                }
+            };
+
+            reader.readAsArrayBuffer(file.rawFile);
+        }
+    }
+
+    var dealId = "@ViewBag.DealId";
+
+    $(document).ready(function () {
+
+        $("#grdpalletSilverValidation").hide();
+        $("#btnExportToExcelUpload").hide();
+
+        $("#btnExportToExcelUpload").click(function (e) {
+            var grid = $("#grdpalletSilverValidation").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+   $("#btnExcelUpload").click(function () {
+       debugger
+    var formData = new FormData();
+       formData.append("dealinid", dealId);
+
+       var fileUpload = $("#ExcelFiles").data("kendoUpload");
+    var files = fileUpload.getFiles();
+
+    if (files.length > 0) {
+        formData.append("fileUpload1", files[0].rawFile);
+    } else {
+        alert("Please select a file to upload.");
+        return;
+    }
+   $.ajax({
+        url: "@Url.Action("SilverPalletBar_UploadETF", "QRCodeGeneration")",
+        type: "POST",
+        dataType: "json",
+        processData: false,
+        contentType: false,
+        data: formData,
+
+        success: function (response) {
+            debugger
+            console.log("Raw response:", response);
+
+            if (response.ReturnStatus === "Exception") {
+                alert(response.Error || "Something went wrong");
+                return;
+            }
+
+
+            if (response.ReturnStatus === "Failed") {
+
+                $("#grdpalletSilverValidation").show();
+                $("#btnExportToExcelUpload").show();
+
+                var gridData = response.Result;
+
+                if (!gridData || gridData.length === 0) {
+                    alert("No validation errors found");
+                    return;
+                }
+
+                var grid = $("#grdpalletSilverValidation").data("kendoGrid");
+
+                if (grid) {
+                    grid.dataSource.data(gridData);
+                    grid.refresh();
+                } else {
+                    console.error("Validation Grid not initialized");
+                }
+            }
+
+
+            else if (response.ReturnStatus === "Success") {
+
+                $("#grdpalletSilverValidation").hide();
+                $("#btnExportToExcelUpload").hide();
+
+                var data = response.Data;
+
+                if (!data || data.length === 0) {
+                    alert("No data returned from server");
+                    return;
+                }
+
+                var rightGrid = $("#grdRightBarlist").data("kendoGrid");
+
+                if (rightGrid) {
+                    rightGrid.dataSource.data(data);
+                    rightGrid.refresh();
+                }
+
+
+                var leftGrid = $("#grdLefBarlist").data("kendoGrid");
+
+                if (leftGrid) {
+                    var leftData = leftGrid.dataSource.data();
+
+                    var filtered = leftData.filter(function (x) {
+                        return !data.some(function (d) {
+                            return d.barno === x.barno;
+                        });
+                    });
+
+                    leftGrid.dataSource.data(filtered);
+                    leftGrid.refresh();
+                }
+
+                alert(response.ReturnMessage || "Bars moved successfully");
+            }
+
+            else {
+                console.warn("Unknown status:", response.ReturnStatus);
+                alert("Unexpected response from server");
+            }
+        },
+
+        error: function (xhr, status, error) {
+
+            console.log("XHR:", xhr);
+            console.log("Status:", status);
+            console.log("Error:", error);
+
+            var errorMessage = "An error occurred while processing the file.";
+
+            if (xhr.responseJSON && xhr.responseJSON.Error) {
+                errorMessage += "\nDetails: " + xhr.responseJSON.Error;
+            }
+
+            alert(errorMessage);
+        }
+    });
+
+});
+
+    });
+</script>
+
+<div class="row">
+
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Upload File:</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<input type="file" id="filesPacking" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />*@
+            @(Html.Kendo().Upload()
+                     .Name("ExcelFiles")
+                     .HtmlAttributes(new { aria_label = "files" })
+                     .Async(a => a
+                     .AutoUpload(true)
+                     )
+                     .Events(events => events
+                     .Select("onSelect")
+                     )
+                     .Multiple(false)
+                     .Validation(validation => validation.AllowedExtensions(new string[] { ".xls", ".xlsx", ".csv" })
+                     )
+         )
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExcelUpload" style="display:none;">Upload</button>
+
+    </div>
+</div>
+
+<div class="row">
+
+    <div class="col-sm-6" style="left:85%">
+        <button type="button" class="btn btn-info" id="btnExportToExcelUpload">Export To Excel</button>
+    </div>
+
+</div>
+<br />
+<div class="row">
+    <div class="col-sm-12">
+
+
+        @(Html.Kendo().Grid<ShipmentModel.PalletValidationResult>()
+              .Name("grdpalletSilverValidation")
+              .Columns(columns =>
+              {
+                  columns.Bound(p => p.barno).Width(80);
+                  columns.Bound(p => p.palletno).Width(80);
+                  columns.Bound(p => p.weight).Title("Weight").Width(80);
+                  columns.Bound(p => p.brandname).Width(120).Title("Brand Name");
+                  columns.Bound(p => p.Reason).Width(120).Title("Reason");
+
+
+              })
+
+                      .Pageable(p => p
+                              .PageSizes(new int[] { 10, 20, 50, 100 })
+                              .Info(true)
+                          )
+                              .Sortable()
+                              .Scrollable()
+                              .PersistSelection(false)
+                              .Filterable(f => f.Mode(GridFilterMode.Row))
+                              .HtmlAttributes(new { style = "height:400px;" })
+                              .DataSource(dataSource => dataSource
+                              .Ajax()
+                              .PageSize(10)
+                              .ServerOperation(false)
+                              .Model(model =>
+                              {
+
+                                  model.Id(p => p.barno);
+                              })
+                              )
+                              .ColumnMenu()
+                              //  .AutoBind(false)
+                              .Resizable(resize => resize.Columns(true))
+                              .Reorderable(reorder => reorder.Columns(true))
+                        )
+    </div>
+</div>
+

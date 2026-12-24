@@ -1,0 +1,1346 @@
+﻿@model ShipmentModel.VaultOutModel
+
+@{
+    Layout = null;
+}
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+    function disableDatesHandler(date) {
+
+        if (date > new Date()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    function IsDigit(evt, elementId) {
+        var charCode = evt.charCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 46 && charCode != 0) {
+            return false;
+        }
+
+        else {
+            var len = document.getElementById(elementId).value.length;
+            var index = document.getElementById(elementId).value.indexOf('.');
+            if (charCode == 0) {
+                return true;
+            }
+            if (index > 0 && charCode == 46) {
+                return false;
+            }
+            if (index > 0) {
+                var CharAfterdot = (len + 1) - index;
+                if (CharAfterdot > 3) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+</script>
+<div class="top-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">Open :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransOpenStatusDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+            </div>
+        </div>
+        @*<div class="row">
+                <div class="col-sm-12">
+                    <label class="control-label col-sm-3">Ready  :</label>
+                    <div class="col-sm-5">
+                        @(Html.Kendo().DateTimePicker()
+                                    .Name("ReadyStatusDate").Format("dd-MM-yyyy HH:mm")
+                                    .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                    .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                    </div>
+                    <input type="checkbox" id="chkReadyStatusDate" class="checkbox" />
+                </div>
+            </div>*@
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">Vault Out  :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransVaultOutDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+                <input type="checkbox" id="vlttranschkVaultOutDate" class="checkbox" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">In-transit :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransInTranStatusDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+                <input type="checkbox" id="vlttranschkInTranStatusDate" class="checkbox" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">Arrived at Branch :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransArrAtBranchStatusDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+                <input type="checkbox" id="vlttranschkArrAtBranchStatusDate" class="checkbox" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">Quantity Check :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransQualityStatusDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+                <input type="checkbox" id="vlttranschkQualityStatusDate" class="checkbox" />
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <label class="control-label col-sm-3">Vault-in :</label>
+                <div class="col-sm-5">
+                    @(Html.Kendo().DateTimePicker()
+                                                                        .Name("vlttransVaultInStatusDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                                                        .Events(e => e.Change("vlttransChngMaxMinDt"))
+                                                                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+                </div>
+                <input type="checkbox" id="vlttranschkVaultInStatusDate" class="checkbox" />
+            </div>
+        </div>
+        <br />
+        <div class="row form-group" id="ModeVaultOut" name="ModeVaultOut">
+            <div class="col-sm-12">
+
+                <div class="col-sm-4 form-group" id="ModesID">
+                    <input type="radio" name="Vault-Out" value="Air"> <label>Air</label>
+                    <input type="radio" name="Vault-Out" value="Road"> <label>Road</label>
+                    <input type="radio" name="Vault-Out" value="MultiMode"> <label>Multi Mode</label>
+                </div>
+                <div class="col-sm-5" id="VaultinFields">
+                    <div id="BHRadio">
+                        <input type="radio" name="BrinksHired" value="Brinks"> <label>Brinks</label>
+                        <input type="radio" name="BrinksHired" value="Hired"> <label>Hired</label>
+                    </div><br />
+                    <input type="text" id="txtTruckNumber" name="txtTruckNumber" placeholder="Vehicle Number" class="form-control no-paste " style="display:none" onkeypress="return allowAlphanumericOnly(event)" /><br />
+                    <input type="text" id="txtAirLineName" name="txtAirLineName" placeholder="Air Line Name" class="form-control no-paste " style="display:none" onkeypress="return allowAlphanumericOnly(event)" /><br />
+                    <input type="text" id="txtDocketNo" name="txtDocketNo" placeholder="Docket Number" class="form-control no-paste " style="display:none" onkeypress="return allowAlphanumericOnly(event)" /><br />
+                    <input type="text" id="txtBankRefNo" name="txtBankRefNo" placeholder="Bank Reference no" class="form-control no-paste " style="display:none" /><br />
+                    <input type="text" id="txtAWBNumber" name="txtAWBNumber" placeholder="AWB Number" class="form-control no-paste " style="display:none" onkeypress="return allowAlphanumericOnly(event)" /><br />
+                    <input type="text" id="txtVendorname" name="txtVendorname" placeholder="Vendor Name" class="form-control no-paste " style="display:none" onkeypress="return allowAlphanumericOnly(event)" />
+
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="VTdivupload1">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;">POD Upload : <span style="color:red">*</span></label>
+                </div>
+                <div class="col-sm-4">
+                    <input type="file" id="file1" class="form-control vaultfile1 vaultfilenew1" docType="VaultPOD">
+                </div>
+            </div>
+        </div>
+        <div class="row" id="VTdivupload2">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;">Miscellaneous :</label>
+                </div>
+                <div class="col-sm-4">
+                    <input type="file" id="file2" class="form-control vaultfile1" docType="VaultMISC">
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="VTdivuploadInvalue">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;"> Invoice Value<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4">
+                    <input id="txtVoInvoiceValue" step="any" onpaste="return IsDigit(event,this.id)" type="number" min="0" onkeypress="return IsDigit(event,this.id)" class="form-control" style="height:20px" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row" id="VTdivupload3">
+            <div class="col-sm-12">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;">Remarks :</label>
+                </div>
+                <div class="col-sm-4">
+                    <textarea style="height:20px" cols="3" id="txtVaultRemarksnew" class="form-control"></textarea>
+                </div>
+                <div class="col-sm-3">
+                    @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                        {
+                            <div class="col-sm-12">
+                                <button type="button" id="btnVaultTransferfilenew" class="btn btn-primary">Upload</button>
+                            </div>
+                        }}
+                </div>
+            </div>
+        </div>
+        <div class="row" id="VTdivupload4">
+            <div class="col-sm-12">
+                @(
+                                Html.Kendo().Grid<ShipmentModel.ShipDetailModel.TblShipmentDocument>()
+                                .Name("grd_VaultdocumentNew")
+                                .Columns(columns =>
+                                {
+                                    columns.Bound(p => p.filename).Title("Name").Width(100);
+                                    columns.Bound(p => p.remarks).Title("Remark").Width(100);
+                                    columns.Bound(p => p.path).Visible(false);
+                                    columns.Bound(p => p.docTypes).Title("Document Type");
+                                    columns.Bound("").ClientTemplate(
+                                                                                    "<a href='" +
+                                                                                    Url.Action("PODDownload", "Delivery") +
+                                                                                    "?filename=#=filename#&path=#=path#'" +
+                                                                                    ">Download</a>"
+                                                                                ).Title("Download");
+                                })
+                                .ColumnMenu()
+                                .Scrollable()
+                                .Resizable(resize => resize.Columns(true))
+                                .HtmlAttributes(new { style = "height:150px;" })
+                                .DataSource(dataSource => dataSource
+                                .Ajax()
+                            ))
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-4">
+
+                </div>
+                <div class="col-sm-6">
+                    @*@{
+                        if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                        {
+                            <button type="button" id="vlttransbtnRollBack1" class="btn btn-primary">RollBack</button>
+                        } }*@
+                    <input type="hidden" id="vlttranshdnShipmentId" />
+                    <input type="hidden" id="vlttranshdnHawbId" />
+                    <button type="button" id="vlttransbtnSave" class="btn btn-primary">Save</button>
+                    <button type="button" id="vlttransbtnClosed" class="btn btn-primary">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    function toJSDate(dateTime) {
+        if (dateTime != '') {
+            var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime[0].split("/");
+            var time = dateTime[1].split(":");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[0], date[1] - 1, time[0], time[1]);
+        }
+    }
+    function _toJSDate(dateTime) {
+        if (dateTime != '') {
+            var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime[0].split("-");
+            var time = dateTime[1].split(":");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[1]-1, date[0], time[0], time[1]);
+        }
+    }
+    function allowAlphanumericOnly(event) {
+        const char = String.fromCharCode(event.which || event.keyCode);
+        if (!/[a-zA-Z0-9]/.test(char)) {
+            event.preventDefault();
+            return false;
+        }
+        return true;
+    }
+
+    $(document).ready(function () {
+
+        $('.no-paste').on('paste', function (e) {
+            e.preventDefault();
+            alert('Pasting is not allowed in this field. Please type manually.');
+            return false;
+        });
+
+        // Also prevent cut operation
+        $('.no-paste').on('cut', function (e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Prevent drag and drop
+        $('.no-paste').on('drop', function (e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Prevent right-click context menu
+        $('.no-paste').on('contextmenu', function (e) {
+            e.preventDefault();
+            return false;
+        });
+
+        // Prevent Ctrl+V, Ctrl+X keyboard shortcuts
+        $('.no-paste').on('keydown', function (e) {
+            // Prevent Ctrl+V (paste)
+            if (e.ctrlKey && e.keyCode === 86) {
+                e.preventDefault();
+                alert('Pasting is disabled. Please type manually.');
+                return false;
+            }
+            // Prevent Ctrl+X (cut)
+            if (e.ctrlKey && e.keyCode === 88) {
+                e.preventDefault();
+                return false;
+            }
+            // Prevent Ctrl+A (select all) - optional
+            if (e.ctrlKey && e.keyCode === 65) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+
+        $("#txtAWBNumber").on('input', function () {
+            var value = $(this).val();
+            // Remove decimal points and commas as user types
+            var cleanValue = value.replace(/[.,]/g, '');
+            if (value !== cleanValue) {
+                $(this).val(cleanValue);
+            }
+        });
+
+        // Prevent decimal input in real-time for Truck Number
+        $("#txtTruckNumber").on('input', function () {
+            var value = $(this).val();
+            // Remove decimal points and commas as user types
+            var cleanValue = value.replace(/[.,]/g, '');
+            if (value !== cleanValue) {
+                $(this).val(cleanValue);
+            }
+        });
+
+        var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+        //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+        var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+        var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+        var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+        var QualityStatusDate = $("#vlttransQualityStatusDate").data("kendoDateTimePicker");
+        var VaultInStatusDate = $("#vlttransVaultInStatusDate").data("kendoDateTimePicker");
+        var entityGrid = $("#Vaultgrid").data("kendoGrid");
+        var selectedItem = entityGrid.dataItem(entityGrid.select());
+        if (selectedItem != null) {
+            var date = selectedItem.TransferDate.split("-");
+            var transferdate = new Date(date[2], date[1] - 1, date[0]);
+            OpenStatusDate.min(transferdate);
+            VaultOutDate.min(transferdate);
+            InTranStatusDate.min(transferdate);
+            ArrAtBranchStatusDate.min(transferdate);
+            QualityStatusDate.min(transferdate);
+            VaultInStatusDate.min(transferdate);
+        }
+
+        /* Validate status based on the previous status */
+        if (OpenStatusDate.value() != null) {
+            var valOpenStatusDate = new Date(OpenStatusDate.value());
+            VaultOutDate.min(valOpenStatusDate);
+            InTranStatusDate.min(valOpenStatusDate);
+            ArrAtBranchStatusDate.min(valOpenStatusDate);
+            QualityStatusDate.min(valOpenStatusDate);
+            VaultInStatusDate.min(valOpenStatusDate);
+        }
+        if (VaultOutDate.value() != null) {
+            var valVaultOutDate = new Date(VaultOutDate.value());
+            InTranStatusDate.min(valVaultOutDate);
+            OpenStatusDate.max(valVaultOutDate);
+            ArrAtBranchStatusDate.min(valVaultOutDate);
+            QualityStatusDate.min(valVaultOutDate);
+            VaultInStatusDate.min(valVaultOutDate);
+;
+        }
+
+        if (InTranStatusDate.value() != null) {
+            var valInTranStatusDate = new Date(InTranStatusDate.value());
+            ArrAtBranchStatusDate.min(valInTranStatusDate);
+            VaultOutDate.max(valInTranStatusDate);
+            ArrAtBranchStatusDate.min(InTranStatusDate);
+            QualityStatusDate.min(InTranStatusDate);
+            VaultInStatusDate.min(InTranStatusDate);
+        }
+        if (ArrAtBranchStatusDate.value() != null) {
+            var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+            QualityStatusDate.min(valArrAtBranchStatusDate);
+            InTranStatusDate.max(valArrAtBranchStatusDate);
+            VaultInStatusDate.min(ArrAtBranchStatusDate);
+        }
+
+        if (QualityStatusDate.value() != null) {
+            var valQualityStatusDate = new Date(QualityStatusDate.value());
+            VaultInStatusDate.min(valQualityStatusDate);
+            ArrAtBranchStatusDate.max(valQualityStatusDate);
+        }
+
+        if (VaultInStatusDate.value() != null) {
+            var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+            QualityStatusDate.max(valVaultInStatusDate);
+        }
+        /* End of Validate status based on the previous status */
+
+        $('#vlttransbtnClosed').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var item = '';
+                vlttransstatusdetails(item);
+                $("#Vaulttranscustomstatuswindow").data("kendoWindow").close();
+            }
+        });
+
+        $('#vlttransbtnRollBack1').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                if ($("#vlttranshdnLastStatusId").val() == 38) {
+                    return false;
+                }
+
+                else if ($("#vlttranshdnLastStatusId").val() == 40) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Vault Out To Open?')) {
+                        vlttransRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+
+                else if ($("#vlttranshdnLastStatusId").val() == 41) {
+                    if (confirm('Are you Sure You Want to Rollback Status from In-Transit To Vault Out?')) {
+                        vlttransRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+                else if ($("#vlttranshdnLastStatusId").val() == 42) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Arrived At Branch To In-Transit?')) {
+                        vlttransRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+                else if ($("#vlttranshdnLastStatusId").val() == 43) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Quantity Check To Arrived At Branch?')) {
+                        vlttransRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+                else if ($("#vlttranshdnLastStatusId").val() == 44) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Vault-In to Quantity Check?')) {
+                        vlttransRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+            }
+        });
+
+        function vlttransRollBack() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var shipmentid = $("#vlttranshdnShipmentId").val();
+                var hawbid = $("#vlttranshdnHawbId").val();
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("RollBackTrackingStatus", "Transfer")",
+                    data: { shipmentid: shipmentid, hawbid: hawbid, statusid: $("#vlttranshdnCurrentStatusId").val()},
+                    dataType: "json",
+                    error: function (response) {
+                        alert('Contact To Admin');
+                    },
+                    success: function (response) {
+                        var item = '';
+                        vlttransstatusdetails(item);
+                        alert(response);
+                    }
+
+                });
+            }
+        }
+
+  //     $('input[type=radio][name=Vault-Out]').change(function () {
+  //    if (this.value == "true") {
+  //        // By Air selected
+  //        $("#txtTruckNumber").show();
+  //        $("#txtAWBNumber").show();
+  //        $("#txtTruckNumber").val('');
+  //        $("#txtAWBNumber").val('');
+  //        // Change placeholder to Air Number
+  //        $("#txtTruckNumber").attr('placeholder', 'Airline name ');
+  //    }
+  //    else {
+  //        // By Road selected
+  //        $("#txtTruckNumber").val('');
+  //        $("#txtAWBNumber").val('');
+  //        $("#txtTruckNumber").show();
+  //        $("#txtAWBNumber").hide();
+  //        // Change placeholder back to Truck Number
+  //        $("#txtTruckNumber").attr('placeholder', 'Vehicle Number');
+  //    }
+        //});
+
+
+        $("#BHRadio").hide();
+        $('input[type=radio][name=Vault-Out]').change(function () {
+            if (this.value == "Air" ) {
+                // By Air selected - keep existing functionality unchanged
+                $("#txtTruckNumber").hide();
+                $("#txtAWBNumber").show();
+                $("#txtDocketNo").show();
+                $("#txtBankRefNo").show();
+                $("#txtAirLineName").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAirLineName").val('');
+                $("#txtDocketNo").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtBankRefNo").val('');
+                $("#txtVendorname").hide();
+                $("#BHRadio").hide();
+
+
+                // Hide Brinks/Hired radio buttons for By Air
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').hide();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+            else if (this.value == "Road") {
+                // By Road selected
+                $("#BHRadio").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtVendorname").val('');
+                $("#txtDocketNo").val('');
+                $("#txtTruckNumber").show();
+                $("#txtAirLineName").hide();
+                $("#txtBankRefNo").val('');
+                $("#txtBankRefNo").show();
+                $("#txtDocketNo").show();
+                $("#txtAWBNumber").hide();
+                $("#txtVendorname").hide();
+
+
+                // Show Brinks/Hired radio buttons for By Road
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+            else if (this.value == "MultiMode") {
+                // By Road selected
+                $("#BHRadio").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtVendorname").val('');
+                $("#txtDocketNo").val('');
+                $("#txtAirLineName").val('');
+                $("#txtTruckNumber").show();
+                $("#txtAirLineName").show();
+                $("#txtBankRefNo").val('');
+                $("#txtBankRefNo").show();
+                $("#txtDocketNo").show();
+                $("#txtAWBNumber").show();
+                $("#txtVendorname").show();
+
+
+                // Show Brinks/Hired radio buttons for By Road
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+        });
+
+        // Handle Brinks/Hired radio button changes
+        $('input[type=radio][name=BrinksHired]').change(function () {
+            if (this.value == "Brinks") {
+                // Brinks selected
+                $("#txtVendorname").show();
+                $("#txtVendorname").val('Brinks');
+                $("#txtVendorname").prop('readonly', true);
+            }
+            else {
+                // Hired selected
+                $("#txtVendorname").show();
+                $("#txtVendorname").val('');
+                $("#txtVendorname").prop('readonly', false);
+            }
+        });
+
+
+        $('#vlttransbtnSave').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var OpenStatusDate = _toJSDate($("#vlttransOpenStatusDate").val());
+                //var ReadyStatusDate = toJSDate($("#vlttransReadyStatusDate").val())
+                var VaultOutDate = _toJSDate($("#vlttransVaultOutDate").val())
+                var InTranStatusDate = _toJSDate($("#vlttransInTranStatusDate").val())
+                var ArrAtBranchStatusDate = _toJSDate($("#vlttransArrAtBranchStatusDate").val())
+                var QualityStatusDate = _toJSDate($("#vlttransQualityStatusDate").val())
+                var VaultInStatusDate = _toJSDate($("#vlttransVaultInStatusDate").val())
+
+                //var OpenStatusDate = $("#vlttransOpenStatusDate").val();
+                ////var ReadyStatusDate = toJSDate($("#vlttransReadyStatusDate").val())
+                //var VaultOutDate = $("#vlttransVaultOutDate").val();
+                //var InTranStatusDate = $("#vlttransInTranStatusDate").val();
+                //var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").val();
+                //var QualityStatusDate = $("#vlttransQualityStatusDate").val();
+                //var VaultInStatusDate = $("#vlttransVaultInStatusDate").val();
+
+                //if ($("#vlttransReadyStatusDate").val() != '') {
+                //    if ($("#vlttransOpenStatusDate").val() == '') {
+                //        alert("All Dates Above Ready Date Must be entered.");
+                //        return false;
+                //    }
+                //    else if (ReadyStatusDate < OpenStatusDate) {
+                //        alert("Ready Date Cannot be Smaller than Open Date.");
+                //        return false;
+                //    }
+                //}
+                if ($("#vlttranshdnCurrentStatusId").val() == 44) {
+                    var entityGrid = $("#grd_VaultdocumentNew").data("kendoGrid");
+                    var entityData = entityGrid.dataSource.data();
+                    var int = 0;
+                    if (entityData.length != 0) {
+                        $.each(entityData, function (i, row) {
+                            if (row.docTypes == 'VaultPOD') {
+                                int = 1;
+                            }
+                        });
+                    }
+                    if (int==0){
+                        alert("Please Upload POD Doc.");
+                        return false;
+                    }
+                }
+
+
+                if ($("#vlttransVaultOutDate").val() != '') {
+                    if ($("#vlttransOpenStatusDate").val() == '') {
+                        alert("All Dates Above Vault Out Date Must be entered.");
+                        return false;
+                    }
+                    else if (VaultOutDate < OpenStatusDate) {
+                        alert("Vault Out Date Cannot be Smaller than Open Status Date.");
+                        return false;
+                    }
+                }
+
+                if ($("#vlttransInTranStatusDate").val() != '') {
+                    if ($("#vlttransOpenStatusDate").val() == '' || $("#vlttransVaultOutDate").val() == '') {
+                        alert("All Dates Above In-transit Must be entered.");
+                        return false;
+                    }
+                    else if (InTranStatusDate < VaultOutDate) {
+                        alert("In-transit Date Cannot be Smaller than Vault Out Date.");
+                        return false;
+                    }
+                    else if (OpenStatusDate > InTranStatusDate) {
+
+                        alert('Open Date greater than transit Date.');
+                        return false;
+                    }
+                    var selectedMode = $('input[name="Vault-Out"]:checked').val();
+                    if (!selectedMode) {
+                        alert("Please select transportation mode (By Air or By Road).");
+                        return false;
+                    }
+
+                    // Validate corresponding fields based on selected mode
+                    if (selectedMode === "Air") { // By Air selected
+                        var airlineName = $("#txtAirLineName").val().trim();
+                        var awbNumber = $("#txtAWBNumber").val().trim();
+                        var DocketNo = $("#txtDocketNo").val().trim();
+                        var BankRefNo = $("#txtBankRefNo").val().trim();
+
+                        if (airlineName === "") {
+                            alert("Airline Name is required when selecting By Air.");
+                            return false;
+                        }
+                        if (awbNumber === "") {
+                            alert("AWB Number is required when selecting By Air.");
+                            return false;
+                        }
+                        if (DocketNo === "") {
+                            alert("Docket Number is required when selecting By Air.");
+                            return false;
+                        }
+                        if (BankRefNo === "") {
+                            alert("Bank reference number is required when selecting By Air.");
+                            return false;
+                        }
+                    } else if (selectedMode === "Road") { // By Road selected
+                        var vehicleNumber = $("#txtTruckNumber").val().trim();
+                        var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                        var vendorName = $("#txtVendorname").val().trim();
+                        var DocketNo = $("#txtDocketNo").val().trim();
+                        var BankRefNo = $("#txtBankRefNo").val().trim();
+
+                        if (vehicleNumber === "") {
+                            alert("Vehicle Number is required when selecting By Road.");
+                            return false;
+                        }
+
+                        if (DocketNo === "") {
+                            alert("Docket Number is required when selecting By Road.");
+                            return false;
+                        }
+
+                        if (!selectedBrinksHired) {
+                            alert("Please select either Brinks or Hired option.");
+                            return false;
+                        }
+
+                        if (vendorName === "") {
+                            alert("Vendor Name is required when selecting By Road.");
+                            return false;
+                        }
+                        if (BankRefNo === "") {
+                            alert("Bank reference number is required when selecting By Air.");
+                            return false;
+                        }
+                    }
+                    else if (selectedMode === "MultiMode") { // By multimode selected
+                        var vehicleNumber = $("#txtTruckNumber").val().trim();
+                        var airlineName = $("#txtAirLineName").val().trim();
+                        var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                        var vendorName = $("#txtVendorname").val().trim();
+                        var DocketNo = $("#txtDocketNo").val().trim();
+                        var BankRefNo = $("#txtBankRefNo").val().trim();
+                        var awbNumber = $("#txtAWBNumber").val().trim();
+                        if (vehicleNumber === "") {
+                            alert("Vehicle Number is required");
+                            return false;
+                        }
+
+                        if (airlineName === "") {
+                            alert("Airline Name is required ");
+                            return false;
+                        }
+
+                        if (DocketNo === "") {
+                            alert("Docket Number is required ");
+                            return false;
+                        }
+
+                        if (!selectedBrinksHired) {
+                            alert("Please select either Brinks or Hired option.");
+                            return false;
+                        }
+
+                        if (vendorName === "") {
+                            alert("Vendor Name is required ");
+                            return false;
+                        }
+                        if (BankRefNo === "") {
+                            alert("Bank reference number is required");
+                            return false;
+                        }
+                        if (awbNumber === "") {
+                            alert("AWB Number is required ");
+                            return false;
+                        }
+                    }
+                }
+
+                if ($("#vlttransArrAtBranchStatusDate").val() != '') {
+                    if ($("#vlttransOpenStatusDate").val() == '' || $("#vlttransVaultOutDate").val() == '' || $("#vlttransInTranStatusDate").val() == '') {
+                        alert("All Dates Above Arrived at Airport Must be entered.");
+                        return false;
+                    }
+                    else if (ArrAtBranchStatusDate < InTranStatusDate) {
+                        alert("Arrived at Branch Date Cannot be Smaller than In-Transit Date.");
+                        return false;
+                    }
+                }
+                if ($("#vlttransQualityStatusDate").val() != '') {
+                    if ($("#vlttransOpenStatusDate").val() == '' || $("#vlttransVaultOutDate").val() == '' || $("#vlttransInTranStatusDate").val() == '' || $("#vlttransArrAtBranchStatusDate").val() == '') {
+                        alert("All Dates Above Quantity Check Must be entered.");
+                        return false;
+                    }
+                    else if (QualityStatusDate < ArrAtBranchStatusDate) {
+                        alert("Quantity Check Date Cannot be Smaller than Arrived at Airport Date.");
+                        return false;
+                    }
+                }
+
+                if ($("#vlttransVaultInStatusDate").val() != '') {
+                    if ($("#vlttransOpenStatusDate").val() == '' || $("#vlttransVaultOutDate").val() == '' || $("#vlttransInTranStatusDate").val() == '' || $("#vlttransArrAtBranchStatusDate").val() == '' || $("#vlttransQualityStatusDate").val() == '') {
+                        alert("All Dates Above Vault in Must be entered.");
+                        return false;
+                    }
+                    else if (VaultInStatusDate < QualityStatusDate) {
+                        alert("Vault in Date Cannot be Smaller than Quantity Check Date.");
+                        return false;
+                    }
+                    if ($("#txtVoInvoiceValue").val() == "") {
+                        document.getElementById("txtVoInvoiceValue").style.border = "1px solid red";
+                        alert("Please Fill All * Required Field");
+                        return false;
+                    } else {
+                        document.getElementById("txtVoInvoiceValue").style.border = "1px solid #cccccc";
+                    }
+                    var selectedMode1 = $('input[name="Vault-Out"]:checked').val();
+                    if (selectedMode1 === "MultiMode") { // By multimode selected
+                        var vehicleNumber = $("#txtTruckNumber").val().trim();
+                        var airlineName = $("#txtAirLineName").val().trim();
+                        var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                        var vendorName = $("#txtVendorname").val().trim();
+                        var DocketNo = $("#txtDocketNo").val().trim();
+                        var BankRefNo = $("#txtBankRefNo").val().trim();
+                        var awbNumber = $("#txtAWBNumber").val().trim();
+
+                        if (vehicleNumber === "") {
+                            alert("Vehicle Number is required ");
+                            return false;
+                        }
+
+                        if (awbNumber === "") {
+                            alert("AWB Number is required ");
+                            return false;
+                        }
+
+                        if (airlineName === "") {
+                            alert("Airline Name is required ");
+                            return false;
+                        }
+
+                        if (DocketNo === "") {
+                            alert("Docket Number is required ");
+                            return false;
+                        }
+
+                        if (!selectedBrinksHired) {
+                            alert("Please select either Brinks or Hired option.");
+                            return false;
+                        }
+
+                        if (vendorName === "") {
+                            alert("Vendor Name is required");
+                            return false;
+                        }
+                        if (BankRefNo === "") {
+                            alert("Bank reference number is required ");
+                            return false;
+                        }
+                    }
+
+                }
+
+
+
+                if (OpenStatusDate > VaultOutDate) {
+
+                    alert('Open Date greater than Vault Out Date.');
+                    return false;
+                }
+
+                var statusList = [];
+                var shipmentid = $("#vlttranshdnShipmentId").val();
+                var hawbid = $("#vlttranshdnHawbId").val();
+                if ($("#vlttransOpenStatusDate").val() != '') {
+                    var list = {
+                        status: 38,
+                        StatusDatenew: $("#vlttransOpenStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                //if ($("#vlttransReadyStatusDate").val() != '') {
+                //    var list = {
+                //        status: 39,
+                //        StatusDate: $("#vlttransReadyStatusDate").val()
+                //    };
+                //    statusList.push(list);
+                //}
+                if ($("#vlttransVaultOutDate").val() != '') {
+                    var list = {
+                        status: 40,
+                        StatusDatenew: $("#vlttransVaultOutDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#vlttransInTranStatusDate").val() != '') {
+                    var list = {
+                        status: 41,
+                        StatusDatenew: $("#vlttransInTranStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#vlttransArrAtBranchStatusDate").val() != '') {
+                    var list = {
+                        status: 42,
+                        StatusDatenew: $("#vlttransArrAtBranchStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#vlttransQualityStatusDate").val() != '') {
+                    var list = {
+                        status: 43,
+                        StatusDatenew: $("#vlttransQualityStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#vlttransVaultInStatusDate").val() != '') {
+                    var list = {
+                        status: 44,
+                        StatusDatenew: $("#vlttransVaultInStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("InsertTrackingStatus", "Transfer")",
+                    data: { status: statusList, shipmentid: shipmentid, hawbid: hawbid, statusid: $("#vlttranshdnCurrentStatusId").val(), VOInvoiceValue: $("#txtVoInvoiceValue").val(), VaultOut: $("input[name='Vault-Out']:checked").val(), TruckNumber: $("#txtTruckNumber").val(), AilrLinename: $("#txtAirLineName").val(), AWBNumber: $("#txtAWBNumber").val(), Typeofvehicle: $("input[name='BrinksHired']:checked").val(), VendorName: $("#txtVendorname").val(), DocketNumber: $("#txtDocketNo").val(), Bankrefno: $("#txtBankRefNo").val() },
+                    dataType: "json",
+                    error: function (response) {
+                        alert('Contact To Admin');
+                    },
+                    success: function (response) {
+                        alert('Saved successfully');
+                        $("#vlttransbtnRollBack1").hide();
+                        $("#vlttransbtnSave").hide();
+                        //$("#doutbtnClosed").hide();
+                        $("#btnVaultTransferfilenew").hide();
+                    }
+                });
+            }
+        });
+    });
+
+
+    //$("#vlttranschkReadyStatusDate").change(function () {
+    //    if (this.checked) {
+    //        var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+    //        var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+    //        if (ReadyStatusDate.value() == null) {
+    //            alert("Please Select In Ready Date.");
+    //            $('#vlttranschkReadyStatusDate').prop('checked', false);
+    //            return false;
+    //        }
+    //        if (OpenStatusDate.value() == null) {
+    //            var valReadyStatusDate = new Date(ReadyStatusDate.value());
+    //            OpenStatusDate.value(valReadyStatusDate);
+    //        }
+    //    }
+    //});
+
+    $("#vlttranschkVaultOutDate").change(function () {
+        if (this.checked) {
+            var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+            //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+            var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+            if (VaultOutDate.value() == null) {
+                alert("Please Select Vault Out Date.");
+                $('#vlttranschkVaultOutDate').prop('checked', false);
+                return false;
+            }
+            if (OpenStatusDate.value() == null) {
+                var valVaultOutDate = new Date(VaultOutDate.value());
+                OpenStatusDate.value(VaultOutDate);
+            }
+            //if (ReadyStatusDate.value() == null) {
+            //    var valVaultOutDate = new Date(VaultOutDate.value());
+            //    ReadyStatusDate.value(VaultOutDate);
+            //}
+        }
+    });
+
+    $("#vlttranschkInTranStatusDate").change(function () {
+        if (this.checked) {
+            var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+           // var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+            var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+            var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+            if (InTranStatusDate.value() == null) {
+                alert("Please Select In Transit Date.");
+                $('#vlttranschkInTranStatusDate').prop('checked', false);
+                return false;
+            }
+            if (OpenStatusDate.value() == null) {
+                var valInTranStatusDate = new Date(InTranStatusDate.value());
+                OpenStatusDate.value(valInTranStatusDate);
+            }
+            //if (ReadyStatusDate.value() == null) {
+            //    var valInTranStatusDate = new Date(InTranStatusDate.value());
+            //    ReadyStatusDate.value(valInTranStatusDate);
+            //}
+            if (VaultOutDate.value() == null) {
+                var valInTranStatusDate = new Date(InTranStatusDate.value());
+                VaultOutDate.value(valInTranStatusDate);
+            }
+        }
+    });
+
+    $("#vlttranschkArrAtBranchStatusDate").change(function () {
+        if (this.checked) {
+            var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+            //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+            var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+            var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+            var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+            if (ArrAtBranchStatusDate.value() == null) {
+                alert("Please Select In Arrived at Airport Date.");
+                $('#vlttranschkArrAtBranchStatusDate').prop('checked', false);
+                return false;
+            }
+            if (OpenStatusDate.value() == null) {
+                var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+                OpenStatusDate.value(valArrAtBranchStatusDate);
+            }
+            //if (ReadyStatusDate.value() == null) {
+            //    var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+            //    ReadyStatusDate.value(valArrAtBranchStatusDate);
+            //}
+            if (VaultOutDate.value() == null) {
+                var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+                VaultOutDate.value(valArrAtBranchStatusDate);
+            }
+            if (InTranStatusDate.value() == null) {
+                var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+                InTranStatusDate.value(valArrAtBranchStatusDate);
+            }
+        }
+    });
+
+    $("#vlttranschkQualityStatusDate").change(function () {
+        if (this.checked) {
+            var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+            //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+            var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+            var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+            var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+            var QualityStatusDate = $("#vlttransQualityStatusDate").data("kendoDateTimePicker");
+            if (QualityStatusDate.value() == null) {
+                alert("Please Select In Custom Cleared Date.");
+                $('#vlttranschkQualityStatusDate').prop('checked', false);
+                return false;
+            }
+
+            //Branch wise access to tracking outbound
+            $.ajax({
+                url: "@Url.Action("GetBranchwiseAccessToTrackingOB", "Shipment")",
+                type: "POST",
+            async: false,
+            data: { shipid: $("#vlttranshdnShipmentId").val() },
+            dataType: "json",
+            success: function (Branchresponse) {
+                if (Branchresponse[0] == undefined) {
+                    return false;
+                }
+                if (Branchresponse[0].LoginUserBranch == "1") {
+                    if (OpenStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        OpenStatusDate.value(valQualityStatusDate);
+                    }
+                    if (VaultOutDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        VaultOutDate.value(valQualityStatusDate);
+                    }
+                    if (InTranStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        InTranStatusDate.value(valQualityStatusDate);
+                    }
+                    if (ArrAtBranchStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        ArrAtBranchStatusDate.value(valQualityStatusDate);
+                    }
+                } else if (Branchresponse[0].OutBoundFromBranch == Branchresponse[0].LoginUserBranch) {
+                    if (OpenStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        OpenStatusDate.value(valQualityStatusDate);
+                    }
+                    if (VaultOutDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        VaultOutDate.value(valQualityStatusDate);
+                    }
+                    if (InTranStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        InTranStatusDate.value(valQualityStatusDate);
+                    }
+                } else {
+                    if (ArrAtBranchStatusDate.value() == null) {
+                        var valQualityStatusDate = new Date(QualityStatusDate.value());
+                        ArrAtBranchStatusDate.value(valQualityStatusDate);
+                    }
+
+                }
+            }
+        });
+    }
+    });
+
+    $("#vlttranschkVaultInStatusDate").change(function () {
+        if (this.checked) {
+            var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+            //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+            var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+            var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+            var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+            var QualityStatusDate = $("#vlttransQualityStatusDate").data("kendoDateTimePicker");
+            var VaultInStatusDate = $("#vlttransVaultInStatusDate").data("kendoDateTimePicker");
+            if (VaultInStatusDate.value() == null){
+                alert("Please Select Vault In Date.");
+                $('#vlttranschkVaultInStatusDate').prop('checked', false);
+                return false;
+            }
+
+            //Branch wise access to tracking outbound
+            $.ajax({
+                url: "@Url.Action("GetBranchwiseAccessToTrackingOB", "Shipment")",
+                type: "POST",
+            async: false,
+            data: { shipid: $("#vlttranshdnShipmentId").val() },
+            dataType: "json",
+            success: function (Branchresponse) {
+                if (Branchresponse[0] == undefined) {
+                    return false;
+                }
+                if (Branchresponse[0].LoginUserBranch == "1") {
+                    if (OpenStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        OpenStatusDate.value(valVaultInStatusDate);
+                    }
+                    if (VaultOutDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        VaultOutDate.value(valVaultInStatusDate);
+                    }
+                    if (InTranStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        InTranStatusDate.value(valVaultInStatusDate);
+                    }
+                    if (ArrAtBranchStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        ArrAtBranchStatusDate.value(valVaultInStatusDate);
+                    }
+                    if (QualityStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        QualityStatusDate.value(valVaultInStatusDate);
+                    }
+                } else if (Branchresponse[0].OutBoundFromBranch == Branchresponse[0].LoginUserBranch) {
+                    if (OpenStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        OpenStatusDate.value(valVaultInStatusDate);
+                    }
+                    if (VaultOutDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        VaultOutDate.value(valVaultInStatusDate);
+                    }
+                    if (InTranStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        InTranStatusDate.value(valVaultInStatusDate);
+                    }
+                } else {
+                    if (ArrAtBranchStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        ArrAtBranchStatusDate.value(valVaultInStatusDate);
+                    }
+                    if (QualityStatusDate.value() == null) {
+                        var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                        QualityStatusDate.value(valVaultInStatusDate);
+                    }
+                }
+            }
+        });
+    }
+    });
+
+    function vlttransChngMaxMinDt() {
+        var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+        //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+        var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+        var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+        var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+        var QualityStatusDate = $("#vlttransQualityStatusDate").data("kendoDateTimePicker");
+        var VaultInStatusDate = $("#vlttransVaultInStatusDate").data("kendoDateTimePicker");
+        var entityGrid = $("#Vaultgrid").data("kendoGrid");
+        var selectedItem = entityGrid.dataItem(entityGrid.select());
+        if (selectedItem != null) {
+            var date = selectedItem.TransferDate.split("-");
+            var transferdate =  new Date(date[2], date[1] - 1, date[0]);
+            OpenStatusDate.min(transferdate);
+            VaultOutDate.min(transferdate);
+            InTranStatusDate.min(transferdate);
+            ArrAtBranchStatusDate.min(transferdate);
+            QualityStatusDate.min(transferdate);
+            VaultInStatusDate.min(transferdate);
+        }
+        if (OpenStatusDate.value() != null) {
+            var valOpenStatusDate = new Date(OpenStatusDate.value());
+            VaultOutDate.min(valOpenStatusDate);
+            InTranStatusDate.min(valOpenStatusDate);
+            ArrAtBranchStatusDate.min(valOpenStatusDate);
+            QualityStatusDate.min(valOpenStatusDate);
+            VaultInStatusDate.min(valOpenStatusDate);
+        }
+        //else {
+        //    VaultOutDate.min("1899-12-31T18:30:00.000Z");
+        //}
+
+        //if (ReadyStatusDate.value() != null) {
+        //    var valReadyStatusDate = new Date(ReadyStatusDate.value());
+        //    VaultOutDate.min(valReadyStatusDate);
+        //    OpenStatusDate.max(valReadyStatusDate);
+        //}
+        //else {
+        //    VaultOutDate.min("1899-12-31T18:30:00.000Z");
+        //    OpenStatusDate.max("2099-12-30T18:30:00.000Z");
+        //}
+
+        if (VaultOutDate.value() != null) {
+            var valVaultOutDate = new Date(VaultOutDate.value());
+            InTranStatusDate.min(valVaultOutDate);
+            OpenStatusDate.max(valVaultOutDate);
+            ArrAtBranchStatusDate.min(valVaultOutDate);
+            QualityStatusDate.min(valVaultOutDate);
+            VaultInStatusDate.min(valVaultOutDate);
+        }
+        //else {
+        //    InTranStatusDate.min("1899-12-31T18:30:00.000Z");
+        //    OpenStatusDate.max("2099-12-30T18:30:00.000Z");
+        //}
+
+        if (InTranStatusDate.value() != null) {
+            var valInTranStatusDate = new Date(InTranStatusDate.value());
+            ArrAtBranchStatusDate.min(valInTranStatusDate);
+            VaultOutDate.max(valInTranStatusDate);
+            ArrAtBranchStatusDate.min(InTranStatusDate);
+            QualityStatusDate.min(InTranStatusDate);
+            VaultInStatusDate.min(InTranStatusDate);
+        }
+        //else {
+        //    ArrAtBranchStatusDate.min("1899-12-31T18:30:00.000Z");
+        //    VaultOutDate.max("2099-12-30T18:30:00.000Z");
+        //}
+
+
+        if (ArrAtBranchStatusDate.value() != null) {
+            var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+            QualityStatusDate.min(valArrAtBranchStatusDate);
+            InTranStatusDate.max(valArrAtBranchStatusDate);
+            VaultInStatusDate.min(ArrAtBranchStatusDate);
+        }
+        //else {
+        //    QualityStatusDate.min("1899-12-31T18:30:00.000Z");
+        //    InTranStatusDate.max("2099-12-30T18:30:00.000Z");
+        //}
+
+        if (QualityStatusDate.value() != null) {
+            var valQualityStatusDate = new Date(QualityStatusDate.value());
+            VaultInStatusDate.min(valQualityStatusDate);
+            ArrAtBranchStatusDate.max(valQualityStatusDate);
+        }
+        //else {
+        //    VaultInStatusDate.min("1899-12-31T18:30:00.000Z");
+        //    ArrAtBranchStatusDate.max("2099-12-30T18:30:00.000Z");
+        //}
+
+        if (VaultInStatusDate.value() != null) {
+            var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+            QualityStatusDate.max(valVaultInStatusDate);
+        }
+        //else {
+        //    QualityStatusDate.max("2099-12-30T18:30:00.000Z");
+        //}
+    }
+
+    $("#btnVaultTransferfilenew").click(function () {
+        debugger;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            // $("#txtmawabno").attr.css("border-color", "red");
+            var er = true;
+            $(".vaultfilenew1").each(function () {
+                var files = $(this).val();
+                if (files == '') {
+                    alert("Please select POD  document");
+                    er = false;
+                }
+            });
+            var shipmentid = $("#vlttranshdnShipmentId").val();
+            var fileData = new FormData();
+            if (er == true) {
+                var fileUpload_Indivisual = $(".vaultfile1");
+                var lstDocs = [];
+                for (var i = 0; i < fileUpload_Indivisual.length; i++) {
+                    if (fileUpload_Indivisual[i].files.length != 0) {
+                        var docs = {
+                            lblDocType: $(".vaultfile1")["" + i + ""].attributes[3].nodeValue
+                        };
+                        // docs.push($(".lblDocType_" + i).text());
+                        lstDocs.push(docs);
+                        fileData.append("document_type", $(".vaultfile1")["" + i + ""].attributes[2].nodeValue);
+                        fileData.append(fileUpload_Indivisual[i].files[0].name, fileUpload_Indivisual[i].files[0]);
+                        fileData.append("shipmentid_Guid", $("#vlttranshdnShipmentId").val());
+                        fileData.append("remarks", $("#txtVaultRemarksnew").val());
+                    }
+                }
+            }
+            else {
+                return false;
+            }
+            debugger
+            var docTypes = JSON.stringify(lstDocs);
+            fileData.append("docTypes", docTypes);
+            $.ajax({
+                url: "@Url.Action("InsertVaultDocument", "Transfer")",
+                type: "POST",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: fileData,
+                async: false,
+                success: function (response) {
+                    debugger;
+                    $.ajax({
+                        url: "@Url.Action("GetVaultTransferDocument", "Transfer")",
+                        type: "POST",
+                        data: { shipmentId: $("#vlttranshdnShipmentId").val() },
+                        dataType: "json",
+                        success: function (response) {
+                            debugger;
+                            var PODDocGrid = $("#grd_VaultdocumentNew").data("kendoGrid");
+                            var a = JSON.parse(response[0]);
+                            PODDocGrid.dataSource.data(a);
+                            alert("File uploaded Successfully");
+                        },
+                        error: function (response) {
+                            alert("Contact Admin");
+                        }
+                    });
+
+                },
+                error: function (response) {
+                    alert(response.statusText);
+                },
+            });
+        }
+    });
+</script>

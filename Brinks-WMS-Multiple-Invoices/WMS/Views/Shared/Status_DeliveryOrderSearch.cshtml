@@ -1,0 +1,86 @@
+﻿@model ShipmentModel.Shipment
+@{
+    ViewBag.Title = "Status Delivery Order";
+    Layout = null;
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+@*<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />*@
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-4">Requested :</label>
+        <div class="col-sm-6">
+            @(Html.Kendo().DateTimePicker()
+                                .Name("DORequestedDate")
+                                .Value(" 24-Jan-2018 11:50")
+                                .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-4">Approved :</label>
+        <div class="col-sm-6">
+            @(Html.Kendo().DateTimePicker()
+                                .Name("DOApprovedDate")
+                                .Value(" 24-Jan-2018 12:00")
+                                .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-4">Delivery Out :</label>
+        <div class="col-sm-6">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DODeliveryOutDate")
+                        .Value(" 24-Jan-2018 12:15")
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-4">In Transit :</label>
+        <div class="col-sm-6">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOInTransitDate")
+                        .Value(DateTime.Now)
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-4">Delivered :</label>
+        <div class="col-sm-6">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DODeliveredDate")
+                          .Value(DateTime.Now)
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+
+<div class="row"></div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+        </div>
+        <div class="col-sm-1 form-group">
+            <button type="button" class="btn btn-primary">Save</button>
+        </div>
+        <div class="col-sm-1 form-group">
+            <button type="button" class="btn btn-primary">Clear</button>
+        </div>
+    </div>
+</div>
+
+
+
+
+

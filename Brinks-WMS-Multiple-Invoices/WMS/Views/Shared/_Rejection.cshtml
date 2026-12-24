@@ -1,0 +1,112 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <title>_Rejection</title>
+</head>
+<body>
+    <script type="text/javascript">
+       
+    </script>
+    <div>
+        <div class="top-content">
+            <div class="container">
+
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label"> Reason List :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+
+                        </div>
+                        <div class="col-sm-4 form-group">
+
+                            @(Html.Kendo().DropDownList()
+                                                                                                                                     .Name("ddlreason")
+                                                                                                                                     .OptionLabel("--Select Reason--")
+                                                                                                                                     .DataTextField("reason")
+                                                                                                                                     .DataValueField("reasonid")
+                                                                                                                                     .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                                     .Filter("contains")
+
+
+                                                                                                                                     .DataSource(source =>
+                                                                                                                                     {
+                                                                                                                                         source.Read(read =>
+{
+read.Action("GetResion_List", "Delivery");
+
+});
+
+
+                                                                                                                                     })
+
+                            )
+
+                        </div>
+
+                        <div class="col-sm-4 form-group">
+
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label"> Remarks :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+
+                        </div>
+                        <div class="col-sm-4 form-group">
+
+                            <textarea cols="3" id="txt_reasionremarks" class="form-control"></textarea>
+
+                        </div>
+
+                        <div class="col-sm-4 form-group">
+
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+
+                        <div class="col-sm-2 form-group">
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <a id="btn_reasion" class="btn btn-primary" style="color:white" onclick="return RejectRealeseOrder();">Submit</a>
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <button id="btn_rejclose" class="btn btn-primary" data-dismiss="modal">Close</button>
+
+                        </div>
+                        <div class="col-sm-4 form-group">
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,447 @@
+﻿@model CDPStopEntry.Models.TransferReport1
+
+<head>
+
+    <title>Transfer Reports</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/Depositstyle.css" rel="stylesheet" />
+    <link href="~/Content/AddDeposit.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-multiselect@1.1.0/dist/css/bootstrap-multiselect.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-multiselect@1.1.0/dist/js/bootstrap-multiselect.min.js"></script>
+
+
+    <style>
+        .tableBox input.form-control {
+            height: 25px;
+            border: 1px solid;
+        }
+
+
+        .deposit-wrapper {
+            width: 100%;
+        }
+
+        .deposit-heading {
+            text-align: center;
+            border: 1px solid black;
+            font-weight: bold;
+            background: linear-gradient(to right, #007bff, #6a3e3e);
+            margin-bottom: 10px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .deposit-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .deno-table {
+            border-collapse: collapse;
+            width: 300px;
+        }
+
+            .deno-table th,
+            .deno-table td {
+                border: 1px solid #000;
+                padding: 2px;
+                text-align: center;
+            }
+
+            .deno-table th {
+                background: linear-gradient(to right, #68aed1);
+                color: black;
+            }
+
+            .deno-table input {
+                width: 100%;
+                text-align: center;
+                font-size: 14px;
+            }
+
+                .deno-table input[readonly] {
+                    background-color: #f0f0f0;
+                }
+
+        .total-section {
+            margin-top: 15px;
+        }
+    </style>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .modal-actions {
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .multiselect {
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            padding: 6px 10px;
+            background-color: #fff;
+            font-size: 0.9rem;
+        }
+
+
+        .multiselect-container > li > a:hover {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+
+        .multiselect-container .multiselect-search {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            background: url('https://cdn-icons-png.flaticon.com/512/622/622669.png') no-repeat 8px center;
+            background-size: 14px;
+            padding-left: 28px;
+        }
+
+
+        .multiselect.btn {
+            width: 100% !important;
+            text-align: left;
+            padding: 10px;
+            font-family: 'Cambria Math';
+            font-weight: 800;
+            text-align: center !important;
+        }
+
+            .multiselect.btn:after {
+                position: absolute;
+                right: 10px;
+            }
+
+        .multiselect-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: none !important;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            width: 150%;
+        }
+
+
+            .multiselect-container > li > a:hover {
+                background-color: #f0f0f0 !important;
+            }
+
+        .multiselect-search {
+            border-radius: 5px;
+            border: 1px solid #ccc !important;
+            padding: 4px 8px;
+            margin: 5px;
+        }
+
+        .multiselect-container .fas.fa-sm.fa-search.text-muted {
+            display: none !important;
+        }
+
+        .multiselect-container .multiselect-filter > input.multiselect-search {
+            margin-left: 4px !important;
+        }
+
+        .multiselect-container .multiselect-all .form-check-label, .multiselect-container .multiselect-all.dropdown-item, .multiselect-container .multiselect-all.dropdown-toggle, .multiselect-container .multiselect-group .form-check-label, .multiselect-container .multiselect-group.dropdown-item, .multiselect-container .multiselect-group.dropdown-toggle, .multiselect-container .multiselect-option .form-check-label, .multiselect-container .multiselect-option.dropdown-item,
+        .multiselect-container .multiselect-option.dropdown-toggle {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .multiselect-container li a label {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+        }
+
+        .multiselect-container input[type="checkbox"] {
+            order: 0;
+            margin-right: 6px;
+            position: relative;
+            top: 0;
+        }
+
+        .multiselect-container .form-check {
+            display: flex !important;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .multiselect-container .form-check-input {
+            margin: 0 !important;
+            position: relative;
+            top: 0;
+        }
+
+        #SSRReoprt .ReportViewer,
+        #SSRReoprt .FixedTable,
+        #SSRReoprt table,
+        #SSRReoprt div {
+            overflow: visible !important;
+            max-width: 100% !important;
+        }
+
+
+
+        #SSRReoprt iframe {
+            height: 326px !important;
+            width: 100% !important;
+            overflow: auto;
+            border: none;
+        }
+
+        .MenuBarBkGnd ToolBarBackground {
+            background-color: black !important;
+        }
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Please Wait..!</p>
+    </div>
+
+
+   
+    <div class="box">
+        <div class="modelHeader">
+            <h5><span>Transfer Reports</span></h5>
+        </div>
+
+        <div class="box-body cdpstop">
+            <div class="row" id="header">
+
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label>
+                            From Date
+                            <i style="color: red; font-size: .7em" class="fa fa-star"></i>
+                        </label>
+                        <input type="date" id="Dep_Fromdate" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label>
+                            To Date
+                            <i style="color: red; font-size: .7em" class="fa fa-star"></i>
+                        </label>
+                        <input type="date" id="Dep_Todate" class="form-control" required />
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>From Branch</label>
+                        @Html.DropDownListFor(m => m.branchid, new SelectList(Model.branchList, "branchid", "branchname"), "--Select--", new { @class = "form-control form-control-inverse", id = "ddlfrombranch" })
+
+                       
+                    </div>
+                </div>
+
+                <div class="col-md-2">
+                    <div class="form-group">
+                        <label>To Branch</label>
+                        @Html.DropDownListFor(
+                            m => m.branchid,
+                            new SelectList(Model.branchList, "branchid", "branchname"),
+                            "--Select--",
+                            new
+                            {
+                                @class = "form-control form-control-inverse",
+                                id = "ddltobranch"
+                            })
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <a class="btn btn-primary"
+                           id="GetDepositReport"
+                           onclick="GetTransferReports()"
+                           style="margin: 18px 50px; width: 60%; float: right;">
+                            Search
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="deposit-wrapper">
+                <div class="deposit-heading">
+                    Transfer Reports
+                </div>
+            </div>
+
+            <div class="col-sm-12">
+                <hr noshade>
+            </div>
+
+            <div class="col-sm-12"
+                 id="SSRReoprt"
+                 style="display:none; overflow-x:auto; overflow-y:hidden;">
+
+                <div id="reportWrapper" style="width:1000px;">
+                    @Html.Raw(ViewBag.ReportViewer?.ToString())
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+  
+
+    <div id="loader" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+background:rgba(255,255,255,0.8); z-index:9999; text-align:center; padding-top:20%;">
+        <img src="~/Content/assest/images/loaderimage.gif" alt="Loading..." style="width:80px; height:80px;">
+
+    </div>
+    <script>
+
+        $(document).ready(function () {
+
+            var today = new Date();
+
+            var year = today.getFullYear();
+            var month = String(today.getMonth() + 1).padStart(2, '0');
+            var day = String(today.getDate()).padStart(2, '0');
+
+            var todayValue = year + '-' + month + '-' + day;
+
+            $("#Dep_Fromdate").val(todayValue);
+            $("#Dep_Todate").val(todayValue);
+
+        });
+
+        function GetTransferReports() {
+
+            var fromDate = $("#Dep_Fromdate").val();
+            var toDate = $("#Dep_Todate").val();
+
+            if (!fromDate) {
+                alert("Please select From Date.");
+                $("#Dep_Fromdate").focus();
+                return false;
+            }
+
+            if (!toDate) {
+                alert("Please select To Date.");
+                $("#Dep_Todate").focus();
+                return false;
+            }
+
+            var from = new Date(fromDate);
+            var to = new Date(toDate);
+
+            if (to < from) {
+                alert("To Date cannot be earlier than From Date.");
+                $("#Dep_Todate").focus();
+                return false;
+            }
+
+            var differenceInTime = to.getTime() - from.getTime();
+            var differenceInDays = differenceInTime / (1000 * 3600 * 24);
+
+            if (differenceInDays > 31) {
+                alert("Date range cannot be more than 31 days.");
+                $("#Dep_Todate").focus();
+                return false;
+            }
+
+            var fromBranch = $("#ddlfrombranch").val();
+            var toBranch = $("#ddltobranch").val();
+
+            if (!fromBranch || fromBranch === "") {
+                fromBranch = 0;
+            }
+
+            if (!toBranch || toBranch === "") {
+                toBranch = 0;
+            }
+
+            var formattedFromDate = formatDateMMDDYYYY(fromDate);
+            var formattedToDate = formatDateMMDDYYYY(toDate);
+
+
+            $.ajax({
+                url: '@Url.Action("GetTransferReport", "BurialVaultEntry")',
+                type: 'POST',
+                data: {
+                    fromDate: formattedFromDate,
+                    toDate: formattedToDate,
+                    fromBranchId: fromBranch,
+                    toBranchId: toBranch
+                },
+                beforeSend: function () {
+                    $("#loader").show();
+                },
+                success: function (response) {
+
+                    if (response.indexOf("ERROR:") === 0) {
+                        alert(response);
+                        return;
+                    }
+
+                    $("#SSRReoprt").html(response);
+                    $("#SSRReoprt").show();
+                },
+                error: function (xhr, status, error) {
+                    alert("Error while loading Transfer Report: " + error);
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            });
+        }
+
+        function formatDateMMDDYYYY(dateString) {
+
+            var parts = dateString.split("-");
+
+            return parts[1] + "/" + parts[2] + "/" + parts[0];
+        }
+
+
+    </script>
+
+</body>
+
+

@@ -1,0 +1,483 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Branch Vault Reports</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/Depositstyle.css" rel="stylesheet" />
+    <link href="~/Content/AddDeposit.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+ 
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-multiselect@1.1.0/dist/css/bootstrap-multiselect.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-multiselect@1.1.0/dist/js/bootstrap-multiselect.min.js"></script>
+
+
+    <style>
+        .tableBox input.form-control {
+            height: 25px;
+            border: 1px solid;
+        }
+
+
+        .Branch-wrapper {
+            width: 100%;
+        }
+
+        .Branch-heading {
+            text-align: center;
+            border: 1px solid black;
+            font-weight: bold;
+            background: linear-gradient(to right, #007bff, #6a3e3e);
+            margin-bottom: 10px;
+            color: white;
+            font-size: 18px;
+        }
+
+        .branch-container {
+            display: flex;
+            gap: 30px;
+        }
+
+        .deno-table {
+            border-collapse: collapse;
+            width: 300px;
+        }
+
+            .deno-table th,
+            .deno-table td {
+                border: 1px solid #000;
+                padding: 2px;
+                text-align: center;
+            }
+
+            .deno-table th {
+                background: linear-gradient(to right, #68aed1);
+                color: black;
+            }
+
+            .deno-table input {
+                width: 100%;
+                text-align: center;
+                font-size: 14px;
+            }
+
+                .deno-table input[readonly] {
+                    background-color: #f0f0f0;
+                }
+
+        .total-section {
+            margin-top: 15px;
+        }
+    </style>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .modal-actions {
+            margin-top: 15px;
+            text-align: right;
+        }
+
+        .multiselect {
+            border-radius: 6px;
+            border: 1px solid #ced4da;
+            padding: 6px 10px;
+            background-color: #fff;
+            font-size: 0.9rem;
+        }
+
+
+        .multiselect-container > li > a:hover {
+            background-color: #f8f9fa;
+            color: #212529;
+        }
+
+        .multiselect-container .multiselect-search {
+            padding: 6px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            background: url('https://cdn-icons-png.flaticon.com/512/622/622669.png') no-repeat 8px center;
+            background-size: 14px;
+            padding-left: 28px;
+        }
+
+
+        .multiselect.btn {
+            width: 100% !important;
+            text-align: left;
+            padding: 10px;
+            font-family: 'Cambria Math';
+            font-weight: 800;
+            text-align: center !important;
+        }
+
+            .multiselect.btn:after {
+                position: absolute;
+                right: 10px;
+            }
+
+        .multiselect-container {
+            max-height: 300px;
+            overflow-y: auto;
+            border: none !important; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1); 
+            width:150%;
+        }
+
+          
+            .multiselect-container > li > a:hover {
+                background-color: #f0f0f0 !important; 
+            }
+
+        .multiselect-search {
+            border-radius: 5px;
+            border: 1px solid #ccc !important;
+            padding: 4px 8px;
+            margin: 5px;
+        }
+
+        .multiselect-container .fas.fa-sm.fa-search.text-muted {
+            display: none !important;
+        }
+
+        .multiselect-container .multiselect-filter > input.multiselect-search {
+           
+             margin-left: 4px !important;       
+
+        }
+
+        .multiselect-container .multiselect-all .form-check-label, .multiselect-container .multiselect-all.dropdown-item, .multiselect-container .multiselect-all.dropdown-toggle, .multiselect-container .multiselect-group .form-check-label, .multiselect-container .multiselect-group.dropdown-item, .multiselect-container .multiselect-group.dropdown-toggle, .multiselect-container .multiselect-option .form-check-label, .multiselect-container .multiselect-option.dropdown-item, 
+        .multiselect-container .multiselect-option.dropdown-toggle
+         {
+            cursor: pointer;
+            width: 100%;
+        }
+
+        .multiselect-container li a label {
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            gap: 6px; 
+            margin: 0;
+        }
+
+        .multiselect-container input[type="checkbox"] {
+            order: 0; 
+            margin-right: 6px;
+            position: relative;
+            top: 0;
+        }
+
+        .multiselect-container .form-check {
+            display: flex !important;
+            align-items: center;
+            gap: 6px;
+            margin: 0;
+            padding: 0;
+        }
+
+        .multiselect-container .form-check-input {
+            margin: 0 !important;
+            position: relative;
+            top: 0;
+        }
+
+        #SSRReoprt .ReportViewer,
+        #SSRReoprt .FixedTable,
+        #SSRReoprt table,
+        #SSRReoprt div {
+            overflow: visible !important;
+            max-width: 100% !important;
+        }
+
+      
+
+        #SSRReoprt iframe {
+            height: 326px !important;
+            width: 100% !important;
+            overflow: auto;
+            border: none;
+        }
+
+        .MenuBarBkGnd ToolBarBackground {
+            background-color: black !important;
+        }
+
+      
+
+
+
+     
+    </style>
+
+</head>
+
+
+
+<body>
+
+    <div class="overlayBlur" id="overlayBlur"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Please Wait..!</p>
+    </div>
+
+
+    <div class="box">
+        <div class="modelHeader">
+            <h5><span>Branch Vault Reports</span></h5>
+        </div>
+        <div class="box-body cdpstop">
+            <div class="row" id="header">
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label>From Date &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                        <input type="date" id="Fromdate" class="form-control" onchange="validateDate(this)" />
+
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label>To Date &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                        <input type="date" id="Todate" class="form-control" onchange="validateDate(this)" />
+                    </div>
+                </div>
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <label>Branch &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                        <select id="ddlBranch" multiple="multiple" class="form-control"></select>
+                    </div>
+                </div>
+
+                <div class="col-sm-2">
+                    <div class="form-group">
+                        <a class="btn btn-primary" id="GetBranchReport" onclick="GetBranchReport()" style=" margin: 18px 50px; width: 60%; float: right;">Search</a>
+                    </div>
+                </div>
+
+
+
+            </div>
+
+
+            <div class="Branch-wrapper">
+                <div class="Branch-heading">
+                    Branch Vault Reports
+                </div>
+
+
+            </div>
+
+            <div class=" col-sm-12">
+                <hr noshade>
+            </div>
+            <div class="col-sm-12" id="SSRReoprt" style="display:none; overflow-x: auto; overflow-y: hidden;">
+                <div id="reportWrapper" style="width: 1000px;">
+                    @Html.Raw(ViewBag.ReportViewer?.ToString())
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+
+    <div class="md-overlay"></div>
+
+    <script>
+
+
+        $(document).ready(function () {
+
+            loadBranches();
+
+        });
+
+
+    </script>
+
+
+    <script type="text/javascript">
+
+
+            function initBranchDropdown() {
+                $('#ddlBranch').multiselect('destroy').multiselect({
+                    includeSelectAllOption: true,
+                    enableFiltering: true,
+                    enableCaseInsensitiveFiltering: true,
+                    buttonWidth: '100%',
+                    nonSelectedText: '--- SELECT ---',
+                    selectAllText: 'Select All',
+                    allSelectedText: 'All Selected',
+                    nSelectedText: 'selected',
+                    buttonClass: 'btn btn-light border w-100 text-start',
+                    dropRight: true
+                });
+            }
+
+
+
+        function loadBranches() {
+            $.ajax({
+                url: '@Url.Action("DDLBranch", "BurialBranchEntry")',
+                type: 'GET',
+                dataType: 'json',
+                success: function (data) {
+                    var ddlBranch = $('#ddlBranch');
+                    ddlBranch.empty();
+
+                    if (Array.isArray(data) && data.length > 0) {
+                        $.each(data, function (index, item) {
+                            ddlBranch.append(`<option value="${item.BranchId}">${item.BranchName}</option>`);
+                        });
+                    }
+                    initBranchDropdown();
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error fetching branches:", error);
+                    alert('Failed to load branches.');
+                }
+            });
+        }
+
+
+        
+
+        function validateDate(input) {
+            const inputDate = new Date(input.value);
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+            inputDate.setHours(0, 0, 0, 0);
+
+            if (inputDate > today) {
+                alert("Future dates cannot be selected.");
+                input.value = '';
+            }
+        }
+
+
+        function showLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'block';
+        }
+
+        function hideLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'none';
+        }
+
+
+
+      
+
+        function GetBranchReport() {
+
+            var fromDate = $('#Fromdate').val();
+           var toDate = $('#Todate').val();
+           let selectedBranches = $('#ddlBranch').val();
+           let branches = selectedBranches ? selectedBranches.join(',') : null;
+             var bank = $('#ddlBank').val();
+             var accNo = $('#ddlAccNo').val();
+
+
+             if (!fromDate) {
+                 alert("Please select From Date.");
+                 $('#Dep_Fromdate').focus();
+                 return;
+             }
+             if (!toDate) {
+                 alert("Please select To Date.");
+                 $('#Dep_Todate').focus();
+                 return;
+             }
+             if (!branches || branches.length === 0) {
+                 alert("Please select at least one Branch.");
+                 $('#ddlBranch').focus();
+                 return;
+             }
+            
+
+
+             var sendBranches = branches;
+
+             if ($('#ddlBranch').siblings('button').text().trim() === "Select All") {
+                 sendBranches = 0;
+             }
+
+              $('#SSRReoprt').show();
+
+
+           $.ajax({
+                  url: '@Url.Action("GetBranchReports", "BurialBranchEntry")',
+                  type: "POST",
+                  dataType: "html",
+                  data: {
+                      fromDate: fromDate,
+                      toDate: toDate,
+                      branches: sendBranches
+                  },
+                  beforeSend: function () { showLoadingScreen(); },
+                  success: function (data) {
+                      $('#SSRReoprt').html(data);
+                      $('#BottomHeaderDiv').show();
+
+                      setTimeout(function () {
+                          hideLoadingScreen();
+                      }, 5000);
+                      setTimeout(function () {
+                          $('#ReportViewer1').css('overflow', 'visible');
+                          $('#ReportViewer1').css('overflow', '');
+                      }, 5000);
+
+                      
+    
+    
+
+    },
+    error: function (xhr, status, error) {
+    hideLoadingScreen();
+    alert("Error fetching report: " + error);
+    }
+    });
+    }
+
+
+
+
+
+
+
+
+
+    </script>
+
+
+</body>
+</html>

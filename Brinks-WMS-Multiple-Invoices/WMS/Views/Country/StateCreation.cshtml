@@ -1,0 +1,180 @@
+﻿
+@{
+    ViewBag.Title = "State Creation";
+    Layout = null;
+}
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Country<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlCreationCountry")
+                        .DataTextField("name")
+                        .OptionLabel("--Select Country--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetCountrylist", "Country");
+
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">State Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtStateCreationCode" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">State Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtStateCreationName" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-sm-12 form-group">
+            <button type="Button" id="btn_Save" class="btn btn-primary">Save</button>
+            <button type="Button" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        debugger;
+        $("#btn_Close").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridState').data('kendoGrid').dataSource.read();
+                $('#gridState').data('kendoGrid').refresh();
+                $("#myStateModalMan").modal('hide');
+            }
+        });
+
+        $("#btn_Save").click(function () {
+            var count = 0;
+            if ($("#ddlCreationCountry").val() == "") {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (($("#txtStateCreationCode").val() == "")) {
+                document.getElementById("txtStateCreationCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtStateCreationCode").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtStateCreationName").val() == "")) {
+                document.getElementById("txtStateCreationName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtStateCreationName").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var details = {
+                StateCode: $("#txtStateCreationCode").val(),
+                StateName: $("#txtStateCreationName").val(),
+                Country_Guid: $("#ddlCreationCountry").val(),
+                Guid: "@ViewBag.response"
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertStateData", "Country")",
+                dataType: "json",
+                data: { stateModel: details },
+                success: function (response) {
+                    var errorMessage = "";
+                    if (response == "0") {
+                        errorMessage = "Data Updated Successfully";
+                        $('#gridState').data('kendoGrid').dataSource.read();
+                        $('#gridState').data('kendoGrid').refresh();
+                        $("#myStateModalMan").modal('hide');
+                    }
+                    else if (response == "-2") {
+                            errorMessage = "Duplicate Values";
+                        }
+                        else {
+                            errorMessage = "Contact To Admin";
+                    }
+                    if (errorMessage!="") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + errorMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                },
+            });
+        });
+
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getStateDetails", "Country")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    $("#ddlCreationCountry").data('kendoDropDownList').value(response[0].Country_Guid);
+                    $("#txtStateCreationCode").val(response[0].StateCode);
+                    $("#txtStateCreationName").val(response[0].StateName);
+
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+
+            });
+        }
+    });
+</script>
+
+

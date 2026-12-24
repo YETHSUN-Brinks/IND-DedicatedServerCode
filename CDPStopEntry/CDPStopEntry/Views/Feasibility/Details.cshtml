@@ -1,0 +1,956 @@
+﻿@model IEnumerable<CDPStopEntry.Models.FeasibilityModel>
+
+<div id="table-scroll" class="table-scroll tablescroll">
+    <div class="form-group" style="display: flex; justify-content: flex-end; align-items: center;">
+        <label for="search" style="margin-right: 10px;">Search</label>
+        <div style="position: relative; display: inline-block;">
+            <input type="text" class="form-control" autocomplete="off" placeholder="Search here" id="search" style="padding-right: 30px;" />
+            <span class="fa fa-search bgBlack btn-primary btn-sm" style="position: absolute; left: 83%; top: 50%; transform: translateY(-50%); cursor: pointer;"></span>
+        </div>
+    </div>
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            @TempData["ErrorMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @TempData["SuccessMessage"]
+            <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+            </button>
+        </div>
+    }
+    @{
+        var api = ViewBag.Api;
+        TempData["Api"] = api;
+    }
+
+
+    <table id="maintable" class="table main-table display" style="padding: 0px 0px 1.2em;">
+        <thead>
+            <tr>
+                <th><input type="checkbox" id="selectAll"></th>
+                <th>View/ Edit</th>
+                <th>Audit Trial</th>
+                @if (api == "LOI")
+                {
+                    <th>Loi PDF</th>
+                }
+                <th class="extra-columns">FeasibilityID</th>
+                <th>Api</th>
+                <th class="extra-columns">ApiCode</th>
+                <th class="extra-columns">RequestUUId</th>
+                <th class="extra-columns">RequestDateAndTime</th>
+                <th class="extra-columns">BankName</th>
+                <th>BusinessUnit</th>
+                <th>RequestType</th>
+                <th class="extra-columns">ExistingCustomer</th>
+                <th class="extra-columns">AccountNo</th>
+                <th>ClientCode</th>
+                <th class="extra-columns">MisCode</th>
+                <th>State</th>
+                <th>City</th>
+                <th class="extra-columns">Location</th>
+                <th>Pincode</th>
+                <th>CustomerName</th>
+                <th>CompleteAddress</th>
+                <th class="extra-columns">TypeOfService</th>
+                <th class="extra-columns">Frequency</th>
+                <th class="extra-columns">DaysOfWeek</th>
+                <th class="extra-columns">AvgPickupDeliveryCashLimit</th>
+                <th>UniqueLeadId</th>
+                <th class="extra-columns">CountNVerificationRequired</th>
+                <th class="extra-columns">HolidayPickupRequired</th>
+                <th class="extra-columns">VaultingServiceRequired</th>
+                <th class="extra-columns">ClOrBCL</th>
+                <th class="extra-columns">InsuranceRequired</th>
+                <th class="extra-columns">PickupDate</th>
+                <th class="extra-columns">PickupTimingSlot</th>
+                <th class="extra-columns">AgencyName</th>
+                <th class="extra-columns">AgencyCode</th>
+                <th class="extra-columns">CorporationCode</th>
+                <th class="extra-columns">ProductType</th>
+                <th class="extra-columns">SeniorCitizen</th>
+                <th class="extra-columns">BranchCode</th>
+                <th class="extra-columns">BranchName</th>
+                <th class="extra-columns">CustomerContactPersonName</th>
+                <th class="extra-columns">AddressPickup</th>
+                <th class="extra-columns">AddressDelivery</th>
+                <th class="extra-columns">Region</th>
+                <th class="extra-columns">Constitution</th>
+                <th class="extra-columns">CustomerContactNo</th>
+                <th class="extra-columns">CashDepositBranchType</th>
+                <th class="extra-columns">CashDepositBranchCode</th>
+                <th class="extra-columns">CashDepositBranchName</th>
+                <th class="extra-columns">RmBMBackupName</th>
+                <th class="extra-columns">BranchAddress</th>
+                <th class="extra-columns">CashDepostiBranchApproval</th>
+                <th class="extra-columns">CashDepositLocationCity</th>
+                <th class="extra-columns">CashDeliveryBranchCode</th>
+                <th class="extra-columns">CashDeliveryBranchName</th>
+                <th class="extra-columns">BranchManagerName</th>
+                <th class="extra-columns">BmEmployeeId</th>
+                <th class="extra-columns">BmContactNumber</th>
+                <th class="extra-columns">BackupBranchManager</th>
+                <th class="extra-columns">TrialRunDate</th>
+                <th class="extra-columns">ServiceCommencementDate</th>
+                <th class="extra-columns">MaximumLimitAssigned</th>
+                <th class="extra-columns">StationeryindentNo</th>
+                <th class="extra-columns">TypeOfCustomer</th>
+                <th class="extra-columns">AccountantName</th>
+                <th class="extra-columns">AccountantContactNo</th>
+                <th class="extra-columns">AccountantEmailId</th>
+                <th class="extra-columns">CustomerEmailId</th>
+                <th class="extra-columns">ChargeWaiver</th>
+                <th class="extra-columns">DsbDocumentInPlace</th>
+                <th class="extra-columns">ManagedCategory</th>
+                <th class="extra-columns">PickupPointCode</th>
+                <th class="extra-columns">PickupLocationCode</th>
+                <th>ShopId</th>
+                <th class="extra-columns">TariffType</th>
+                <th class="extra-columns">PickupPointLocationDescription</th>
+                <th class="extra-columns">AlternateContactNo</th>
+                <th class="extra-columns">BurialCharges</th>
+                <th class="extra-columns">Mha</th>
+                <th class="extra-columns">Remarks</th>
+                <th class="extra-columns">LoiPDF</th>
+                <th class="extra-columns">Status</th>
+                <th class="extra-columns">AddField1</th>
+                <th class="extra-columns">AddField2</th>
+                <th class="extra-columns">AddField3</th>
+                <th class="extra-columns">AddField4</th>
+                <th class="extra-columns">AddField5</th>
+                <th class="extra-columns">AddField6</th>
+                <th class="extra-columns">AddField7</th>
+                <th class="extra-columns">AddField8</th>
+                <th class="extra-columns">AddField9</th>
+                <th class="extra-columns">AddField10</th>
+                <th class="extra-columns">AddField11</th>
+                <th class="extra-columns">AddField12</th>
+                <th class="extra-columns">AddField13</th>
+                <th class="extra-columns">AddField14</th>
+                <th class="extra-columns">AddField15</th>
+                <th>ResponseSentHDFC</th>
+                <th>AddedOn</th>
+                <th class="extra-columns">ResponseDateAndTime</th>
+                <th>Feasible</th>
+                <th class="extra-columns">AgencyCashPickupCharges</th>
+                <th class="extra-columns">AgencyCountingNVerificationLimit</th>
+                <th class="extra-columns">AgencyCountingNVerificationRate</th>
+                <th class="extra-columns">AgencyCashExceededLimit</th>
+                <th class="extra-columns">AgencyCashExceededRate</th>
+                <th class="extra-columns">HolidayPickupCharges</th>
+                <th class="extra-columns">VaultingCharges</th>
+                <th class="extra-columns">DepositSlipNo</th>
+                <th class="extra-columns">HclSlipNo</th>
+                <th class="extra-columns">PickupAmtDepositSlipWise</th>
+                <th class="extra-columns">PickupAmtBillingWise</th>
+                <th class="extra-columns">BeatCharge</th>
+                <th class="extra-columns">OnCallCharge</th>
+                <th class="extra-columns">TotalPickupCharge</th>
+                <th class="extra-columns">ExtraLimitCharge</th>
+                <th class="extra-columns">CountingCharge</th>
+                <th class="extra-columns">HolidayCharge</th>
+                <th class="extra-columns">BurialCharge</th>
+                <th class="extra-columns">InsuranceCharge</th>
+                <th class="extra-columns">TotalCharge</th>
+                <th class="extra-columns">GstCharge</th>
+                <th class="extra-columns">GrandTotalIncludingGST</th>
+                <th class="extra-columns">NoOfTrips</th>
+                <th>loiconfirm</th>
+                <th>APIStatus</th>
+                <th class="extra-columns">APIResponseMessage</th>
+                <th>APISentOn</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var isDisabled = (item.ResponseSentHDFC?.ToLower() == "completed" ||
+                                  item.APIResponseMessage?.ToLower() == "feasibility request already in client onboarding status" ||
+                                  item.loiconfirm?.ToLower() == "yes") ? "disabled" : "";
+
+                <tr data-id="@item.FeasibilityID" data-api="@item.Api">
+                    <td><input type="checkbox" class="tdcheckbox" @isDisabled></td>
+                    <td>
+                        <a href="#" class="view-row-details"><span class="badge badge-danger"><i class="fa fa-eye"></i></span></a>
+                    </td>
+                    <td>
+                        <a href="#" class="open-audit-trial-popup" data-uniqueleadid="@item.UniqueLeadId" data-apicode="@item.ApiCode">
+                            <span class="badge badge-danger"><i class="fa fa-tasks"></i></span>
+                        </a>
+                    </td>
+                    @if (api == "LOI")
+                    {
+                        <td>
+                            <a href="#" class="open-pdf" data-id="@item.FeasibilityID" data-uniqueleadid="@item.UniqueLeadId"><span class="badge badge-danger"><i class="fa fa-file"></i></span></a>
+                        </td>
+                    }
+
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.FeasibilityID.ToString()) ? "-" : item.FeasibilityID.ToString())</td>
+                    <td>@(string.IsNullOrEmpty(item.Api) ? "-" : item.Api)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ApiCode) ? "-" : item.ApiCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.RequestUUId) ? "-" : item.RequestUUId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.RequestDateAndTime.ToString()) ? "-" : item.RequestDateAndTime.ToString("dd/mm/yyyy"))</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BankName) ? "-" : item.BankName)</td>
+                    <td>@(string.IsNullOrEmpty(item.BusinessUnit) ? "-" : item.BusinessUnit)</td>
+                    <td>@(string.IsNullOrEmpty(item.RequestType) ? "-" : item.RequestType)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ExistingCustomer) ? "-" : item.ExistingCustomer)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AccountNo) ? "-" : item.AccountNo)</td>
+                    <td>@(string.IsNullOrEmpty(item.ClientCode) ? "-" : item.ClientCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.MisCode) ? "-" : item.MisCode)</td>
+                    <td>@(string.IsNullOrEmpty(item.State) ? "-" : item.State)</td>
+                    <td>@(string.IsNullOrEmpty(item.City) ? "-" : item.City)</td>
+                    <td>@(string.IsNullOrEmpty(item.Pincode) ? "-" : item.Pincode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Location) ? "-" : item.Location)</td>
+                    <td>@(string.IsNullOrEmpty(item.CustomerName) ? "-" : item.CustomerName)</td>
+                    <td>@(string.IsNullOrEmpty(item.CompleteAddress) ? "-" : item.CompleteAddress)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.TypeOfService) ? "-" : item.TypeOfService)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Frequency) ? "-" : item.Frequency)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.DaysOfWeek) ? "-" : item.DaysOfWeek)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AvgPickupDeliveryCashLimit) ? "-" : item.AvgPickupDeliveryCashLimit)</td>
+                    <td>@(string.IsNullOrEmpty(item.UniqueLeadId) ? "-" : item.UniqueLeadId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CountNVerificationRequired) ? "-" : item.CountNVerificationRequired)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.HolidayPickupRequired) ? "-" : item.HolidayPickupRequired)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.VaultingServiceRequired) ? "-" : item.VaultingServiceRequired)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ClOrBCL) ? "-" : item.ClOrBCL)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.InsuranceRequired) ? "-" : item.InsuranceRequired)</td>
+                    <td class="extra-columns">@(item.PickupDate.HasValue ? item.PickupDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.PickupTimingSlot) ? "-" : item.PickupTimingSlot)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AgencyName) ? "-" : item.AgencyName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AgencyCode) ? "-" : item.AgencyCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CorporationCode) ? "-" : item.CorporationCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ProductType) ? "-" : item.ProductType)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.SeniorCitizen) ? "-" : item.SeniorCitizen)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BranchCode) ? "-" : item.BranchCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BranchName) ? "-" : item.BranchName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CustomerContactPersonName) ? "-" : item.CustomerContactPersonName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddressPickup) ? "-" : item.AddressPickup)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddressDelivery) ? "-" : item.AddressDelivery)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Region) ? "-" : item.Region)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Constitution) ? "-" : item.Constitution)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CustomerContactNo) ? "-" : item.CustomerContactNo)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDepositBranchType) ? "-" : item.CashDepositBranchType)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDepositBranchCode) ? "-" : item.CashDepositBranchCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDepositBranchName) ? "-" : item.CashDepositBranchName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.RmBMBackupName) ? "-" : item.RmBMBackupName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BranchAddress) ? "-" : item.BranchAddress)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDepostiBranchApproval) ? "-" : item.CashDepostiBranchApproval)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDepositLocationCity) ? "-" : item.CashDepositLocationCity)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDeliveryBranchCode) ? "-" : item.CashDeliveryBranchCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CashDeliveryBranchName) ? "-" : item.CashDeliveryBranchName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BranchManagerName) ? "-" : item.BranchManagerName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BmEmployeeId) ? "-" : item.BmEmployeeId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BmContactNumber) ? "-" : item.BmContactNumber)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BackupBranchManager) ? "-" : item.BackupBranchManager)</td>
+                    <td class="extra-columns">@(item.TrialRunDate.HasValue ? item.TrialRunDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    <td class="extra-columns">@(item.ServiceCommencementDate.HasValue ? item.ServiceCommencementDate.Value.ToString("dd/MM/yyyy") : "-")</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.MaximumLimitAssigned) ? "-" : item.MaximumLimitAssigned)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.StationeryindentNo) ? "-" : item.StationeryindentNo)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.TypeOfCustomer) ? "-" : item.TypeOfCustomer)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AccountantName) ? "-" : item.AccountantName)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AccountantContactNo) ? "-" : item.AccountantContactNo)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AccountantEmailId) ? "-" : item.AccountantEmailId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.CustomerEmailId) ? "-" : item.CustomerEmailId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ChargeWaiver) ? "-" : item.ChargeWaiver)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.DsbDocumentInPlace) ? "-" : item.DsbDocumentInPlace)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.ManagedCategory) ? "-" : item.ManagedCategory)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.PickupPointCode) ? "-" : item.PickupPointCode)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.PickupLocationCode) ? "-" : item.PickupLocationCode)</td>
+                    <td>@(string.IsNullOrEmpty(item.ShopId) ? "-" : item.ShopId)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.TariffType) ? "-" : item.TariffType)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.PickupPointLocationDescription) ? "-" : item.PickupPointLocationDescription)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AlternateContactNo) ? "-" : item.AlternateContactNo)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.BurialCharges) ? "-" : item.BurialCharges)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Mha) ? "-" : item.Mha)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Remarks) ? "-" : item.Remarks)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.LoiPDF) ? "-" : item.LoiPDF)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.Status) ? "-" : item.Status)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField1) ? "-" : item.AddField1)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField2) ? "-" : item.AddField2)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField3) ? "-" : item.AddField3)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField4) ? "-" : item.AddField4)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField5) ? "-" : item.AddField5)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField6) ? "-" : item.AddField6)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField7) ? "-" : item.AddField7)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField8) ? "-" : item.AddField8)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField9) ? "-" : item.AddField9)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField10) ? "-" : item.AddField10)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField11) ? "-" : item.AddField11)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField12) ? "-" : item.AddField12)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField13) ? "-" : item.AddField13)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField14) ? "-" : item.AddField14)</td>
+                    <td class="extra-columns">@(string.IsNullOrEmpty(item.AddField15) ? "-" : item.AddField15)</td>
+                    <td>
+                        @if (string.IsNullOrEmpty(item.ResponseSentHDFC))
+                        {
+                            @("-")
+                        }
+                        else if (item.ResponseSentHDFC == "Pending")
+                        {
+                            var timeDifference = DateTime.Now - item.AddedOn;
+                            if (timeDifference.HasValue)
+                            {
+                                if (timeDifference.Value.TotalDays < 1)
+                                {
+                                    var hoursPending = timeDifference.Value.TotalHours;
+                                    @($"Pending Since {hoursPending.ToString("0")} hours")
+                                }
+                                else
+                                {
+                                    var daysPending = timeDifference.Value.TotalDays;
+                                    @($"Pending Since {daysPending.ToString("0")} days")
+                                }
+                            }
+                            else
+                            {
+                                @("-")
+                            }
+                        }
+                        else
+                        {
+                            @item.ResponseSentHDFC
+                        }
+                    </td>
+                    <td>@(item.AddedOn.HasValue ? item.AddedOn.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+                    <td class="extra-columns">@(item.ResponseDateAndTime.HasValue ? item.ResponseDateAndTime.Value.ToString() : "")</td>
+                    <td>@(string.IsNullOrEmpty(item.Feasible) ? "-" : item.Feasible)</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.AgencyCashPickupCharges) ? item.AgencyCashPickupCharges : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.AgencyCountingNVerificationLimit) ? item.AgencyCountingNVerificationLimit : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.AgencyCountingNVerificationRate) ? item.AgencyCountingNVerificationRate : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.AgencyCashExceededLimit) ? item.AgencyCashExceededLimit : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.AgencyCashExceededRate) ? item.AgencyCashExceededRate : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.HolidayPickupCharges) ? item.HolidayPickupCharges : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.VaultingCharges) ? item.VaultingCharges : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.DepositSlipNo) ? item.DepositSlipNo : "")</td>
+                    <td class="extra-columns">@(!string.IsNullOrEmpty(item.HclSlipNo) ? item.HclSlipNo : "")</td>
+                    <td class="extra-columns">@(item.PickupAmtDepositSlipWise != 0 ? item.PickupAmtDepositSlipWise.ToString() : "")</td>
+                    <td class="extra-columns">@(item.PickupAmtBillingWise != 0 ? item.PickupAmtBillingWise.ToString() : "")</td>
+                    <td class="extra-columns">@(item.BeatCharge != 0 ? item.BeatCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.OnCallCharge != 0 ? item.OnCallCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.TotalPickupCharge != 0 ? item.TotalPickupCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.ExtraLimitCharge != 0 ? item.ExtraLimitCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.CountingCharge != 0 ? item.CountingCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.HolidayCharge != 0 ? item.HolidayCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.BurialCharge != 0 ? item.BurialCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.InsuranceCharge != 0 ? item.InsuranceCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.TotalCharge != 0 ? item.TotalCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.GstCharge != 0 ? item.GstCharge.ToString() : "")</td>
+                    <td class="extra-columns">@(item.GrandTotalIncludingGST != 0 ? item.GrandTotalIncludingGST.ToString() : "")</td>
+                    <td class="extra-columns">@(item.NoOfTrips != 0 ? item.NoOfTrips.ToString() : "")</td>
+                    <td>@(string.IsNullOrEmpty(item.loiconfirm) ? "-" : item.loiconfirm)</td>
+                    <td class="api-status @(!string.IsNullOrEmpty(item.APIStatus) && item.APIStatus.ToLower() == "failure" ? "failure-link" : "")">
+                        @(!string.IsNullOrEmpty(item.APIStatus) ? item.APIStatus : "-")
+                    </td>
+                    <td class="extra-columns api-response-message">@(!string.IsNullOrEmpty(item.APIResponseMessage) ? item.APIResponseMessage : "-")</td>
+                    <td>@(item.APISentOn.HasValue ? item.APISentOn.Value.ToString("dd/MM/yyyy HH:mm") : "-")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+
+
+</div>
+<div class="modal fade" id="apiResponseModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">API Response Message</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p id="modalAPIResponseMessage"></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="auditTrialModal" tabindex="-1" role="dialog" aria-labelledby="auditTrialModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="auditTrialModalLabel">Audit Trial Details</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>UniqueLeadId</th>
+                                <th>Request Received On</th>
+                                <th>Response Updated On</th>
+                                <th>Response Sent On API</th>
+                                <th>API Message</th>
+                                <th>API Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTrialTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="rowDetailsModal" tabindex="-1" role="dialog" aria-labelledby="rowDetailsModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="rowDetailsModalLabel">Details</h4>
+                <div class="ml-auto btn-group">
+                    @if (api == "FEASIBILITY_REQUEST")
+                    {
+                        <button type="button" class="btn btn-primary" id="editButton"><i class="fa fa-edit"></i> Edit</button>
+                        <button type="button" class="btn btn-success" id="saveButtonPopup" disabled><i class="fa fa-save"></i> Save</button>
+                    }
+                    else if (api == "LOI")
+                    {
+                        <button type="button" class="btn btn-success" id="confirmButton"><i class="fa fa-save"></i> Confirm</button>
+                    }
+                </div>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="rowDetailsContent"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" id="okButtonPopup" data-dismiss="modal">Ok</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal fade" id="confirmResponseModal" tabindex="-1" role="dialog" aria-labelledby="confirmResponseModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmResponseModalLabel">Confirm Response</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <b>
+                    Do you want to confirm that we should respond to this LOI request for HDFC?
+                </b>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                <button type="button" class="btn btn-success" id="confirmResponseButton">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+ $("#rowDetailsModal").on('click', '.btn-success', function () {
+        if ($(this).text().trim() === 'Confirm') {
+            $('#confirmResponseModal').modal('show');
+        }
+    });
+
+    $('#confirmResponseButton').click(function () {
+        var feasibilityId = $('#rowDetailsModal').data('feasibilityId');
+        var apiRef = $('#rowDetailsModal').data('apiRef');
+        $.ajax({
+            url: '@Url.Action("ConfirmResponse", "Feasibility")',
+            type: 'POST',
+            data: {
+                feasibilityId: feasibilityId,
+                apiRef: apiRef
+            },
+            success: function (response) {
+                $('#confirmResponseModal').modal('hide');
+                $('#rowDetailsModal').modal('hide');
+                location.reload();
+            },
+            error: function (xhr, status, error) {
+                console.error('Error confirming response:', xhr, status, error);
+            }
+        });
+    });
+$(document).ready(function () {
+    $(".open-pdf").click(function (e) {
+        e.preventDefault();
+
+        var id = $(this).data('id');
+        var uniId = $(this).data('uniqueleadid');
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', '@Url.Action("GetPdf", "Feasibility")' + '?id=' + id, true);
+        xhr.responseType = 'blob';
+
+        xhr.onload = function () {
+            if (xhr.status === 200) {
+                var blob = xhr.response;
+                var url = URL.createObjectURL(blob);
+
+                var link = document.createElement('a');
+                link.href = url;
+                link.download = `loipdf_${uniId}.pdf`;
+                link.click();
+
+                setTimeout(function() {
+                    URL.revokeObjectURL(url);
+                }, 100);
+            } else {
+                console.error('Error fetching PDF:', xhr.status, xhr.statusText);
+            }
+        };
+
+        xhr.onerror = function () {
+            console.error('Network error');
+        };
+
+        xhr.send();
+    });
+});
+
+
+    $(document).ready(function () {
+        $('.open-audit-trial-popup').click(function (e) {
+            e.preventDefault();
+            var uniqueLeadId = $(this).data('uniqueleadid');
+            var apiCode = $(this).data('apicode');
+
+            $.ajax({
+                url: '@Url.Action("GetAuditTrialDetails", "Feasibility")',
+                type: 'GET',
+                data: { uniqueLeadId: uniqueLeadId, apiCode: apiCode  },
+                success: function (data) {
+                    $('#auditTrialTableBody').empty();
+                    data.forEach(function (item) {
+                        var formatDate = function (dateString) {
+                            if (!dateString) return '';
+                            var timestamp = parseInt(dateString.substr(6));
+                            var date = new Date(timestamp);
+                            var formattedDate = ('0' + date.getDate()).slice(-2) + '/' +
+                                ('0' + (date.getMonth() + 1)).slice(-2) + '/' +
+                                date.getFullYear() + ', ' +
+                                ('0' + date.getHours()).slice(-2) + ':' +
+                                ('0' + date.getMinutes()).slice(-2);
+
+                            return formattedDate;
+                        };
+                        var row = '<tr>' +
+                            '<td>' + item.UniqueLeadId + '</td>' +
+                            '<td>' + formatDate(item.RequestReceivedOn) + '</td>' +
+                            '<td>' + formatDate(item.ResponseUpdatedOn) + '</td>' +
+                            '<td>' + formatDate(item.ResponseSentOnAPI) + '</td>' +
+                            '<td>' + item.APIMessage + '</td>' +
+                            '<td>' + item.APIStatus + '</td>' +
+                            '</tr>';
+
+                        $('#auditTrialTableBody').append(row);
+                    });
+                    $('#auditTrialModal').modal('show');
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching audit trial details:', error);
+                }
+            });
+        });
+    });
+    $(document).ready(function () {
+        $('.api-status').click(function () {
+            var apiStatus = $(this).text().trim();
+            if (apiStatus.toLowerCase() === 'failure') {
+                var apiResponseMessage = $(this).closest('tr').find('.api-response-message').text().trim();
+                $('#modalAPIResponseMessage').text(apiResponseMessage);
+                $('#apiResponseModal').modal('show');
+            }
+        });
+    });
+
+    function GetPendingDays(addedOnDate) {
+        var addedDate = new Date(addedOnDate);
+        var currentDate = new Date();
+        var timeDiff = Math.abs(currentDate.getTime() - addedDate.getTime());
+        var diffDays = Math.ceil(timeDiff / (1000 * 3600 * 24));
+
+        return "Pending Since " + diffDays + " days";
+    }
+
+    $('#search').on('keyup', function () {
+        var table = $('#maintable').DataTable();
+        table.search(this.value).draw();
+    });
+    $('#selectAll').change(function () {
+        $('.tdcheckbox:enabled').prop('checked', $(this).prop('checked'));
+        toggleDownloadButton();
+        toggleConfirmButton();
+    });
+
+    $('.tdcheckbox').change(function () {
+        if (!$(this).prop('checked')) {
+            $('#selectAll').prop('checked', false);
+        } else if ($('.tdcheckbox:checked').length === $('.tdcheckbox:enabled').length) {
+            $('#selectAll').prop('checked', true);
+        }
+        toggleDownloadButton();
+        toggleConfirmButton();
+    });
+
+    function toggleDownloadButton() {
+        if ($('.tdcheckbox:checked').length > 0) {
+            $('#downloadData').removeClass('disabled').removeAttr('disabled');
+        } else {
+            $('#downloadData').addClass('disabled').attr('disabled', 'disabled');
+        }
+    }
+    function toggleConfirmButton() {
+        if ($('.tdcheckbox:checked').length > 0) {
+            $('#Loiconfirm').removeClass('disabled').removeAttr('disabled');
+        } else {
+            $('#Loiconfirm').addClass('disabled').attr('disabled', 'disabled');
+        }
+    }
+
+function DownloadExcel() {
+    var selectedRows = [];
+
+    var headers = [];
+    $('#maintable thead th').each(function () {
+        headers.push($(this).text().trim());
+    });
+
+    $('#maintable tbody tr').each(function () {
+        var row = $(this);
+        if (row.find('.tdcheckbox').prop('checked')) {
+            var rowData = {};
+            row.find('td').each(function (index, td) {
+                rowData[headers[index]] = $(td).text().trim();
+            });
+            selectedRows.push(rowData);
+        }
+    });
+
+    fetch('@Url.Action("DownloadExcel", "Feasibility")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedRows),
+    })
+    .then(function(response) {
+        if (!response.ok) {
+            throw new Error('Failed to download Excel');
+        }
+        return response.blob();
+    })
+        .then(function (blob) {
+            var url = window.URL.createObjectURL(blob);
+            var link = document.createElement('a');
+            link.href = url;
+            var now = new Date();
+            var formattedDate = String(now.getDate()).padStart(2, '0') + '-' +
+                String(now.getMonth() + 1).padStart(2, '0') + '-' +
+                now.getFullYear() + ' ' +
+                String(now.getHours()).padStart(2, '0') + '_' +
+                String(now.getMinutes()).padStart(2, '0') + '_' +
+                String(now.getSeconds()).padStart(2, '0')
+            link.download = formattedDate + '.xlsx';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        })
+    .catch(function(error) {
+        console.error('Error downloading Excel:', error);
+    });
+}
+function ConfirmLoi() {
+    var selectedIds = [];
+
+    $('#maintable tbody tr').each(function () {
+        var row = $(this);
+        if (row.find('.tdcheckbox').prop('checked')) {
+            var feasibilityId = row.find('td').eq(4).text().trim();
+            selectedIds.push(parseInt(feasibilityId, 10));
+        }
+    });
+
+    fetch('@Url.Action("ConfirmLoi", "Feasibility")', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(selectedIds),
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            location.reload();
+        } else {
+            console.error('Error:', data.errorMessage);
+        }
+    })
+    .catch(function(error) {
+        console.error('Error updating Loiconfirm:', error);
+    });
+}
+
+
+toggleDownloadButton();
+toggleConfirmButton();
+
+    document.getElementById('uploadFile').addEventListener('change', function () {
+        var fileInput = this;
+        var saveButton = document.getElementById('saveButton');
+        if (fileInput.files.length > 0) {
+            saveButton.style.display = 'inline-block';
+        } else {
+            saveButton.style.display = 'none';
+        }
+    });
+
+    document.getElementById('uploadFile').addEventListener('change', function () {
+        var fileInput = this;
+        var saveButton = document.getElementById('saveButton');
+
+        if (fileInput.files.length > 0) {
+            var file = fileInput.files[0];
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+                var firstSheet = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheet];
+                var json = XLSX.utils.sheet_to_json(worksheet);
+
+                if (json.length > 0) {
+                    saveButton.disabled = false;
+                } else {
+                    saveButton.disabled = true;
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+        } else {
+            saveButton.disabled = true;
+        }
+    });
+
+    $(document).on('click', '.view-row-details', function () {
+        let row = $(this).closest('tr');
+        let feasibilityId = row.data('id');
+        let rowData = row.find('td').map(function () {
+            return $(this).text().trim();
+        }).get();
+
+        let html = '<table class="table">';
+        let headers = $('#maintable thead th').map(function () {
+            return $(this).text().trim();
+        }).get();
+
+        headers.forEach((header, i) => {
+            if (['Select All', 'View/ Edit', 'Audit Trial', 'Loi PDF'].indexOf(header) === -1) {
+                let data = rowData[i] || '';
+                html += `<tr><th>${header}</th><td>${data}</td></tr>`;
+            }
+        });
+
+        html += '</table>';
+        $('#rowDetailsContent').html(html);
+        $('#rowDetailsModal').data('feasibilityId', feasibilityId);
+        $('#rowDetailsModal').data('responseSentHDFC', rowData[headers.indexOf('ResponseSentHDFC')]);
+        $('#rowDetailsModal').data('apiResponseMessage', rowData[headers.indexOf('APIResponseMessage')]);
+        $('#rowDetailsModal').data('apiRef', rowData[headers.indexOf('ApiCode')]);
+        $('#rowDetailsModal').data('loiconfirm', rowData[headers.indexOf('loiconfirm')]);
+        $('#rowDetailsModal').modal('show');
+    });
+
+    $('#rowDetailsModal').on('shown.bs.modal', function () {
+        let responseSentHDFC = $(this).data('responseSentHDFC').toLowerCase();
+        let apiResponseMessage = $(this).data('apiResponseMessage').toLowerCase();
+        let loiconfirm = $(this).data('loiconfirm').toLowerCase();
+
+
+        if (responseSentHDFC === 'completed' || apiResponseMessage === 'feasibility request already in client onboarding status' || loiconfirm ==='yes') {
+            $('#editButton').hide();
+            $('#saveButtonPopup').hide();
+            $('#confirmButton').hide();
+        } else {
+            $('#editButton').show();
+            $('#saveButtonPopup').show();
+            $('#confirmButton').show();
+        }
+    });
+
+
+
+$('#rowDetailsModal').on('shown.bs.modal', function () {
+    $('#editButton').prop('disabled', false);
+    $('#saveButtonPopup').prop('disabled', true);
+});
+    $('#editButton').on('click', function () {
+        var headersToHide = [
+            'PickupDate', 'PickupTimingSlot', 'AgencyName', 'AgencyCode', 'CorporationCode', 'ProductType', 'SeniorCitizen',
+            'BranchCode', 'BranchName', 'CustomerContactPersonName', 'AddressPickup', 'AddressDelivery', 'Region',
+            'Constitution', 'CustomerContactNo', 'CashDepositBranchType', 'CashDepositBranchCode', 'CashDepositBranchName',
+            'RmBMBackupName', 'BranchAddress', 'CashDepostiBranchApproval', 'CashDepositLocationCity', 'CashDeliveryBranchCode',
+            'CashDeliveryBranchName', 'BranchManagerName', 'BmEmployeeId', 'BmContactNumber', 'BackupBranchManager',
+            'TrialRunDate', 'ServiceCommencementDate', 'MaximumLimitAssigned', 'StationeryindentNo', 'TypeOfCustomer',
+            'AccountantName', 'AccountantContactNo', 'AccountantEmailId', 'CustomerEmailId', 'ChargeWaiver', 'DsbDocumentInPlace',
+            'ManagedCategory', 'PickupPointCode', 'PickupLocationCode', 'ShopId', 'TariffType', 'PickupPointLocationDescription',
+            'AlternateContactNo', 'BurialCharges', 'Remarks', 'LoiPDF', 'Status', 'AddField1', 'AddField2', 'AddField3', 'AddField4',
+            'AddField5', 'AddField6', 'AddField7', 'AddField8', 'AddField9', 'AddField10', 'AddField11', 'AddField12', 'AddField13', 'AddField14', 'AddField15',
+            'DepositSlipNo', 'HclSlipNo', 'PickupAmtDepositSlipWise', 'PickupAmtBillingWise', 'BeatCharge',
+            'OnCallCharge', 'TotalPickupCharge', 'ExtraLimitCharge', 'CountingCharge', 'HolidayCharge', 'BurialCharge',
+            'InsuranceCharge', 'TotalCharge', 'GstCharge', 'GrandTotalIncludingGST', 'NoOfTrips', 'APIStatus',
+            'APIResponseMessage', 'APISentOn','ClientCode'
+        ];
+
+        $('#rowDetailsContent tr').each(function () {
+            var headerText = $(this).find('th').text().trim();
+            var cell = $(this).find('td');
+
+            if (headersToHide.includes(headerText)) {
+                $(this).hide();
+            } else {
+                var editableHeaders = [
+                    'AgencyCashPickupCharges', 'AgencyCountingNVerificationLimit', 'AgencyCountingNVerificationRate',
+                    'AgencyCashExceededLimit', 'AgencyCashExceededRate', 'HolidayPickupCharges', 'VaultingCharges',
+                    'CountNVerificationRequired', 'HolidayPickupRequired', 'VaultingServiceRequired', 'ClOrBCL',
+                    'InsuranceRequired', 'Feasible', 'Mha'
+                ];
+
+                if (editableHeaders.includes(headerText)) {
+                    var text = cell.text().trim();
+
+                    if (['CountNVerificationRequired', 'HolidayPickupRequired', 'VaultingServiceRequired', 'InsuranceRequired', 'Feasible', 'Mha'].includes(headerText)) {
+                        cell.html(`
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="${headerText}" id="${headerText}Yes" value="Yes" ${text.toLowerCase() === 'yes' ? 'checked' : ''}>
+                        <label class="form-check-label" for="${headerText}Yes">Yes</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="${headerText}" id="${headerText}No" value="No" ${text.toLowerCase() === 'no' ? 'checked' : ''}>
+                        <label class="form-check-label" for="${headerText}No">No</label>
+                    </div>
+                `);
+                    }
+                    else if (headerText === 'ClOrBCL') {
+                        cell.html(`
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="${headerText}" id="${headerText}CL" value="CL" ${text.toLowerCase() === 'cl' ? 'checked' : ''}>
+                        <label class="form-check-label" for="${headerText}CL">CL</label>
+                    </div>
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="radio" name="${headerText}" id="${headerText}BCL" value="BCL" ${text.toLowerCase() === 'bcl' ? 'checked' : ''}>
+                        <label class="form-check-label" for="${headerText}BCL">BCL</label>
+                    </div>
+                `);
+                    }
+                    else {
+                        cell.html('<input type="text" class="form-control" value="' + (text || '') + '">');
+                    }
+
+                    if (['CountNVerificationRequired', 'HolidayPickupRequired', 'VaultingServiceRequired', 'ClOrBCL', 'InsuranceRequired', 'Feasible', 'AgencyCashPickupCharges', 'AgencyCountingNVerificationLimit', 'AgencyCountingNVerificationRate', 'AgencyCashExceededLimit', 'AgencyCashExceededRate', 'HolidayPickupCharges', 'VaultingCharges', 'Mha'].includes(headerText)) {
+                        $(this).find('th').append('<span class="required-asterisk">*</span>');
+                    }
+                }
+            }
+        });
+
+        $('#editButton').prop('disabled', true);
+        $('#saveButtonPopup').prop('disabled', false);
+        $('#okButtonPopup').hide();
+    });
+
+$('#saveButtonPopup').on('click', function () {
+    var feasibilityId = $('#rowDetailsModal').data('feasibilityId');
+
+    var updatedData = {};
+
+    $('#rowDetailsContent tr').each(function () {
+        var headerText = $(this).find('th').text().trim().replace('*', '');
+        var cell = $(this).find('td');
+        var cellInput = cell.find('input');
+        var radioButton = cell.find('input[type="radio"]:checked');
+
+        if (cellInput.length > 0 && cellInput.attr('type') !== 'radio') {
+            updatedData[headerText] = cellInput.val();
+        } else if (radioButton.length > 0) {
+            updatedData[headerText] = radioButton.val();
+        } else {
+            updatedData[headerText] = cell.text().trim();
+        }
+    });
+
+    updatedData['FeasibilityID'] = feasibilityId;
+
+    var isValid = true;
+    $('#rowDetailsContent tr').each(function () {
+        var headerText = $(this).find('th').text().trim().replace('*', '');
+        var cell = $(this).find('td');
+
+        if (['AgencyCashPickupCharges', 'AgencyCountingNVerificationLimit', 'AgencyCountingNVerificationRate', 'AgencyCashExceededLimit', 'AgencyCashExceededRate', 'HolidayPickupCharges', 'VaultingCharges'].includes(headerText)) {
+            var text = cell.find('input').val().trim();
+            if (!/^\d+(\.\d+)?$/.test(text)) {
+                cell.find('input').addClass('is-invalid');
+                cell.find('.invalid-feedback').remove();
+                cell.append('<span class="invalid-feedback" style="display: block; color: red;">Please enter a valid number.</span>');
+                isValid = false;
+            } else {
+                cell.find('.invalid-feedback').remove();
+                cell.find('input').removeClass('is-invalid');
+            }
+        }
+        else if (['CountNVerificationRequired', 'HolidayPickupRequired', 'VaultingServiceRequired', 'ClOrBCL', 'InsuranceRequired', 'Feasible','Mha'].includes(headerText)) {
+            var radioButton = cell.find('input[type="radio"]:checked');
+            if (radioButton.length === 0) {
+                cell.find('.invalid-feedback').remove();
+                cell.append('<span class="invalid-feedback" style="display: block; color: red;">This field is required.</span>');
+                isValid = false;
+            } else {
+                cell.find('.invalid-feedback').remove();
+            }
+        }
+    });
+
+    if (isValid) {
+        $.ajax({
+            type: 'POST',
+            url: '@Url.Action("UpdateRecord", "Feasibility")',
+            data: JSON.stringify(updatedData),
+            contentType: 'application/json; charset=utf-8',
+            dataType: 'json',
+            success: function (response) {
+                if (response.success) {
+                    $('#rowDetailsModal').modal('hide');
+                    location.reload();
+                } else {
+                    $('#rowDetailsModal').modal('hide');
+                }
+            },
+            error: function (error) {
+                $('#rowDetailsModal').modal('hide');
+            }
+        });
+    }
+});
+
+</script>

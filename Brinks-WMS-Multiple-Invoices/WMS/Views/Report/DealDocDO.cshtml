@@ -1,0 +1,25 @@
+﻿
+@{
+    ViewBag.Title = "Report";
+    Layout = null;
+}
+@using ReportViewerForMvc;
+
+<!DOCTYPE html>
+@*<style>
+        .textarea {
+            width: 1000px;
+            height: 1000px;
+        }
+    </style>*@
+<html>
+
+<body>
+
+    @if (ViewBag.ReportViewer != null)
+    {
+        @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
+    }
+</body>
+</html>
+

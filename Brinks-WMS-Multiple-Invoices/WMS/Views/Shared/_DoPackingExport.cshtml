@@ -1,0 +1,263 @@
+﻿@{
+    Layout = null;
+}
+<br />
+<script type="text/javascript">
+    function onSelect(e) {
+        debugger;
+        try {
+            if (e.files[0].validationErrors) {
+                $("#btnROExcelUpload").hide();
+            }
+            else {
+                $("#btnROExcelUpload").show();
+            }
+        }
+        catch (err) {
+
+        }
+    }
+</script>
+<div class="row">
+    @if (ViewBag.LblErrormsg != null)
+    {
+        <span class="label label-warning"> @ViewBag.LblErrormsg</span>
+    }
+    <div id='ajaxLoaderDiv3' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">DO Packing File :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<input type="file" id="files_exportPacking" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />*@
+            @(Html.Kendo().Upload()
+                        .Name("files_exportPacking")
+                        .HtmlAttributes(new { aria_label = "files" })
+                        .Async(a => a
+                            .AutoUpload(true)
+                        )
+                        .Events(events => events
+                            .Select("onSelect")
+                        )
+                        .Multiple(false)
+                        .Validation(validation => validation.AllowedExtensions(new string[] { ".xls", ".xlsx", ".csv" })
+                        )
+            )
+        </div>
+        <button type="button" class="btn btn-primary" id="btndoexport">Upload</button>
+    </div>
+</div>
+<br />
+<span id="TotalCount"></span><br />
+<span id="NonProblematicCount"></span><br />
+<span id="ProblematicCount"></span><br /><br />
+<button id="exportDO">Export to Excel</button><br /><br />
+<div class="row" id="DivProblamatic" style="display:none">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.DeliveryExcelUpload_Insert>()
+            .Name("grddoexcel")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.packinglistid_Guid).Visible(false);
+                columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                columns.Bound(p => p.hawbid_Guid).Visible(false);
+                columns.Bound(p => p.mawbno);
+                columns.Bound(p => p.invoiceno).Title("invoicenumber");
+                columns.Bound(p => p.CommodityName).Title("commoditytype");
+                columns.Bound(p => p.barno);
+                columns.Bound(p => p.weight);
+                columns.Bound(p => p.weighttype);
+                columns.Bound(p => p.brand);
+                columns.Bound(p => p.boxmark);
+                columns.Bound(p => p.fineness);
+                columns.Bound(p => p.bartype);
+                columns.Bound(p => p.problem);
+                columns.Bound(p => p.problematic_data).Title("Problematic Data");
+            })
+            .Pageable(p =>p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .PersistSelection(false)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:400px;" })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(20)
+                .ServerOperation(false)
+                .Model(model =>
+                {
+                    model.Id(p => p.DeliveryOrder_Guid);
+                })
+            )
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+             .Excel(excel => excel.FileName("Problematic Data.xlsx"))
+        )
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+       // $("#DivProblamatic").hide();
+        $("#btnROExcelUpload").hide();
+        $("#exportDO").hide();
+    });
+    function showPageLoadingSpinner2() {
+        $('#ajaxLoaderDiv3').css("display", "");
+    }
+    function hidePageLoadingSpinner2(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv3').css("display", "none");
+            }, 1500);
+        }
+    }
+    $("#btndoexport").on('click', function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger
+            var deliverygrd = $("#grddeliverycreate").data("kendoGrid");
+            var dgrd = deliverygrd.dataItem(deliverygrd.select());
+            var DeliveryOrder_Guid = $("#hdndeliveryid").val();
+            var shipmentid_Guid = dgrd.shipmentid_Guid;
+            var hawbid_Guid = dgrd.hawbid_Guid;
+            var pckentityGrid = $("#grddopackinglist2").data("kendoGrid");
+            var entitydata = pckentityGrid.dataSource.data();
+            var pckList = [];
+            if (entitydata.length != 0) {
+                $.each(entitydata, function (i, row) {
+                    var details = {
+                        DeleaseOrder_Guid: $("#hdndeliveryid").val(),
+                        packinglistid_Guid: row.packinglistid,
+                        shipmentid_Guid: row.shipmentid_Guid,
+                        hawbid_Guid: row.hawbid_Guid,
+                        barno: row.barno,
+                        boxmark: row.boxmark,
+                        invoicenumber: row.InvoiceNumber,
+                        commoditytype: row.CommodityName,
+                        referenceno: row.referenceno,
+                        ROdate: row.ROdate,
+                        releaseorder_Guid: row.releaseorder_Guid
+                    }
+                    pckList.push(details);
+                });
+            }
+
+            var formData = new FormData();
+            formData.append("DeliveryOrder_Guid", DeliveryOrder_Guid);
+            formData.append("shipmentid_Guid", shipmentid_Guid);
+            formData.append("hawbid_Guid", hawbid_Guid);
+            formData.append("pckList", JSON.stringify(pckList));
+            var fileUpload = $("#files_exportPacking").data("kendoUpload"),
+                files = fileUpload.getFiles();
+            formData.append("files", files[0].rawFile);
+            
+            $.ajax({
+                url: "@Url.Action("import_DeleiveryOrderExcelData", "Delivery")",
+                type: "POST",
+                dataType: "json",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                beforeSend: function () { showPageLoadingSpinner2(); },
+                success: function (data) {
+                    debugger;
+                    //if (data.Error != '') {
+                    //    alert(data.Error);
+                    //}
+                    if (data.message == "Exception") {
+                        alert(data.result)
+                        hidePageLoadingSpinner2(true);
+                        return false;
+                    }
+                    else {
+                        if (data.Result != "[]" && data.Result != "") {
+
+                            var data0 = JSON.parse(data.Result[0]);
+                            var grdpackinglistExcel = $("#grddoexcel").data("kendoGrid");
+                            grdpackinglistExcel.dataSource.data(data0);
+
+                            var dataLength = grdpackinglistExcel.dataSource.data().length
+                            if (dataLength > 0) {
+                                $("#exportDO").show();
+                            }
+                            try {
+                                var data2 = JSON.parse(data.Result[2]);
+                                if (data2.length != 0) {
+                                    var packingListGrid = $("#grddopackinglist1").data("kendoGrid");
+                                    packingListGrid.dataSource.data(data2);
+
+                                    var ligrid1 = $("#grddopackinglist1").data("kendoGrid");
+                                    var lidata1 = ligrid1.dataSource.data();
+                                    var Weight1 = 0;
+                                    var PackCode1 = "";
+                                    $.each(lidata1, function (i, row) {
+                                        Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                                        PackCode1 = row.Code;
+                                    });
+                                    debugger;
+                                    $(".TotalBalDOQty").text(packingListGrid.dataSource.data().length + " " + "Bar " + Weight1 + " " + PackCode1);
+                                }
+                                else {
+                                    var packingListGrid = $("#grddopackinglist1").data("kendoGrid");
+                                    packingListGrid.dataSource.data(data2);
+                                }
+                            }
+                            catch (err) {
+
+                            }
+                            try {
+                                if (data.Result[1] != null) {
+                                    var DOPCKGrid = $("#grddopackinglist2").data("kendoGrid");
+                                    var DOPCKGriddata = JSON.parse(data.Result[1]);
+                                    DOPCKGrid.dataSource.data(DOPCKGriddata);
+
+                                    var ligrid = $("#grddopackinglist2").data("kendoGrid");
+                                    var lidata = ligrid.dataSource.data();
+                                    var Weight = 0;
+                                    var PackCode = "";
+                                    $.each(lidata, function (i, row) {
+                                        Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                                        PackCode = row.Code;
+                                    });
+                                    $("#hdnrightwt").val(Weight);
+                                    $(".TotalBalDORghtweight").text(DOPCKGrid.dataSource.data().length + " Bar  " + Weight + "  " + PackCode);
+                                }
+                            }
+                            catch (err) {
+
+                            }
+
+                            try {
+                                $("#NonProblematicCount").text("NonProblematic data count: " + DOPCKGriddata.length);
+                                $("#ProblematicCount").text("Problematic data count: " + data0.length);
+                                $("#TotalCount").text("Total Count: " + parseInt(DOPCKGriddata.length + data0.length));
+                            } catch (exception) { }
+                            $("#DivProblamatic").show();
+                            $("#grddoexcel .k-grid-toolbar").hide();
+                            $("#grddoexcel .k-grid-edit").hide();
+                            $("#grddoexcel .k-grid-delete").hide();
+                        }
+                    }
+                    hidePageLoadingSpinner2(true);
+                },
+                error: function (err) {
+                    hidePageLoadingSpinner2(true);
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+
+    $("#exportDO").click(function (e) {
+        var grid = $("#grddoexcel").data("kendoGrid");
+        grid.setOptions({
+            excel: {
+                allPages: true
+            }
+        });
+        grid.saveAsExcel({ allPages: true });
+    });
+
+</script>

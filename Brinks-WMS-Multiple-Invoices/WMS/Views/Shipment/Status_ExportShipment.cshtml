@@ -1,0 +1,502 @@
+﻿
+@{
+    ViewBag.Title = "Status Export Order";
+    Layout = null;
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+    function disableDatesHandler(date) {
+        if (date > new Date()) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+</script>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Open :</label>
+        </div>
+        <div class="col-sm-4">
+            @(Html.Kendo().DateTimePicker()
+                                        .Name("ExportOpenDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                            .Events(e => e.Change("ExportMaxMinDtChg"))
+                                            .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <div class="col-sm-3">
+
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">In-transit :</label>
+        </div>
+        <div class="col-sm-4">
+            @(Html.Kendo().DateTimePicker()
+                                            .Name("ExportInTransitDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                            .Events(e => e.Change("ExportMaxMinDtChg"))
+                                            .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <div class="col-sm-3">
+            <input type="checkbox" id="chkExportInTransitStatusDate" class="checkbox" />
+        </div>
+
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Export :</label>
+        </div>
+        <div class="col-sm-4">
+            @(Html.Kendo().DateTimePicker()
+                                            .Name("ExportDate").Format("dd-MM-yyyy HH:mm").Max(DateTime.Now).DateInput(true).DisableDates("disableDatesHandler")
+                                            .Events(e => e.Change("ExportMaxMinDtChg"))
+                                            .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <div class="col-sm-3">
+            <input type="checkbox" id="chkExportDate" class="checkbox" />
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="Expdivupload1">
+    <div class="col-sm-12">
+        <span class="lblDcTpe_0" style="display:none">POD Upload</span>
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">POD Upload : <span style="color:red">*</span></label>
+        </div>
+        <div class="col-sm-4">
+            <input type="file" id="fle1" class="form-control PODFlenew" docType="POD">
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="Expdivupload2">
+    <div class="col-sm-12">
+        <span class="lblDcTpe_1" style="display:none">Miscellaneous</span>
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Miscellaneous :</label>
+        </div>
+        <div class="col-sm-4">
+            <input type="file" class="form-control PODFlenew" docType="MISC">
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="Expdivupload3">
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Remarks :</label>
+        </div>
+        <div class="col-sm-4">
+            <textarea style="height:20px" cols="3" id="ExptxtDocRemarks" class="form-control"></textarea>
+        </div>
+        <div class="col-sm-3">
+            @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                {
+                    <div class="col-sm-12 form-group">
+                        <button type="button" id="ExpbtnPODUpload" class="btn btn-primary">Upload</button>
+                    </div>
+                }}
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="expdivupload4">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.ExportDocUpload>()
+                        .Name("PODDocGrid_StatusExp")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(p => p.document_type).Title("DOCUMENT TYPE");
+                            columns.Bound(p => p.filename).Title("FILENAME");
+                            columns.Bound(p => p.remarks).Title("REMARKS");
+                            columns.Bound(p => p.path).Title("FilePath").Hidden(true);
+                            columns.Bound("").ClientTemplate(
+                                            "<a href='" +
+                                            Url.Action("PODDownloadForExportShipment", "Shipment") +
+                                            "?filename=#=filename#&path=#=path#'" +
+                                            ">Download</a>"
+                                        ).Title("Download");
+                        })
+                        //.Sortable()
+                        .Scrollable()
+                        // .Groupable()
+                        .PersistSelection(true)
+                        .HtmlAttributes(new { style = "height:150px; width:500px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                    ))
+    </div>
+</div>
+
+
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-6 form-group">
+            @{
+                if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                {
+                    @*<button type="button" id="doutbtnRollBack1" class="btn btn-primary">RollBack</button>*@
+                } }
+            <input type="hidden" id="hdnShipmentId" />
+            <button type="button" id="ExpbtnSave" class="btn btn-primary">Save</button>
+            <button type="button" id="ExpbtnClosed" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $('#ExpbtnClosed').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var item = '';
+                Expstatusdetails(item);
+                $("#ExptxtDocRemarks").val(null);
+                $("#Expcustomstatuswindow").data("kendoWindow").close();
+            }
+        });
+
+        @*$('#doutbtnRollBack1').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                if ($("#douthdnLastStatusId").val() == 23) {
+                    return false;
+                }
+
+                else if ($("#douthdnLastStatusId").val() == 24) {
+                    if (confirm('Are you Sure You Want to Rollback Status from In Transit To Delivery Out?')) {
+                        doutRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+
+                else if ($("#douthdnLastStatusId").val() == 25) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Delivered To In Transit?')) {
+                        doutRollBack()
+                    } else {
+                        return false;
+                    }
+                }
+            }
+        });
+
+        function doutRollBack() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var shipmentId = $("#douthdnShipmentId").val();
+                var deliveryorder_Guid = $("#douthdndeliveryorder_Guid").val();
+                var deliveryout_Guid = $("#douthdndeliveryout_Guid").val();
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("RollBackTrackingStatus", "Delivery")",
+                    data: { deliveryorder: deliveryorder_Guid, deliveryout: deliveryout_Guid, statusid: $("#douthdnCurrentStatusId").val()},
+                    dataType: "json",
+                    error: function (response) {
+                        alert('Contact To Admin');
+                    },
+                    success: function (response) {
+                        var item1 = '';
+                        var item2 = '';
+                        doutstatusdetails(item1, item2);
+                        alert(response);
+                    }
+
+                });
+            }
+        }*@
+
+        $('#ExpbtnSave').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+
+                var OpenDate = toJSDate($("#ExportOpenDate").val())
+                var ExpInTranStatusDate = toJSDate($("#ExportInTransitDate").val())
+                var ExportDate = toJSDate($("#ExportDate").val())
+
+                var count = 0;
+                if ($("#ExportOpenDate").val() != '') {
+                    count = count + 1;
+                }
+
+                if ($("#ExportInTransitDate").val() != '') {
+                    if ($("#ExportOpenDate").val() == '') {
+                        alert("All Dates Above In-transit Must be entered.");
+                        return false;
+                    }
+                    else if (ExpInTranStatusDate < OpenDate) {
+                        alert("In-transit Date Cannot be Smaller than Open Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                debugger
+                if ($("#ExportDate").val() != '') {
+                    if ($("#ExportOpenDate").val() == '' || $("#ExportInTransitDate").val() == '') {
+                        alert("All Dates Above Export Date Must be entered.");
+                        return false;
+                    }
+                    else if (ExportDate < ExpInTranStatusDate) {
+                        alert("Export Date Cannot be Smaller than In-Tranit Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if (count == 0 && (ExptxtDocRemarks == "" || ExptxtDocRemarks == null)) {
+                    alert('Please Enter any 1 Date or Remark');
+                    return false;
+                }
+                if (OpenDate > ExpInTranStatusDate) {
+
+                    alert('Open Date greater than In Transit Date.');
+                    return false;
+                }
+                var statusList = [];
+                var shipmentid = $("#hdnShipmentId").val();
+                var status = 0;
+                if ($("#ExportOpenDate").val() != '') {
+                    var list = {
+                        status: 4,
+                        StatusDatenew: $("#ExportOpenDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#ExportInTransitDate").val() != '') {
+                    var list = {
+                        status: 8,
+                        StatusDatenew: $("#ExportInTransitDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#ExportDate").val() != '') {
+                    var list = {
+                        status: 65,
+                        StatusDatenew: $("#ExportDate").val()
+                    };
+                    statusList.push(list);
+                    status = 65;
+                }
+
+                if ($("#ExportDate").val() != '') {
+                    var PODDocGrid = $("#PODDocGrid_StatusExp").data("kendoGrid").dataSource.data();
+                    if (PODDocGrid.length != 0) {
+                        var flag = true;
+                        $.each(PODDocGrid, function (i, row) {
+                            if (row.document_type == 'POD Upload') {
+                                flag = false;
+                            }
+                        });
+                        if (flag == true) {
+                            alert('Upload POD Document');
+                            return false;
+                        }
+
+                    } else {
+                        alert('Upload POD Document');
+                        return false;
+                    }
+                }
+                console.log('Status List:', statusList);
+                console.log('Current Status ID:', $("#hdnCurrentStatusId").val());
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("InsertTrackingStatus", "Shipment")",
+                    data: {
+                        status: statusList, shipmentid: shipmentid, statusid: $("#hdnCurrentStatusId").val(), Remark: $("#ExptxtDocRemarks").val() },
+                    dataType: "json",
+                    error: function (response) {
+                        alert('Contact To Admin');
+                    },
+                    success: function (response) {
+                        debugger
+                        alert('Saved successfully');
+                        if (status == 65) {
+                            debugger;
+                  /*          $("#doutbtnRollBack1").hide();*/
+                            $("#ExpbtnSave").hide();
+                            //$("#doutbtnClosed").hide();
+                            $("#ExpbtnPODUpload").hide();
+                        }
+                    }
+                });
+            }
+        });
+    });
+
+    function toJSDate(dateTime) {
+        debugger;
+        if (dateTime != '') {
+            var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime[0].split("/");
+            var time = dateTime[1].split(":");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[0], date[1] - 1, time[0], time[1]);
+        }
+    }
+
+    $("#chkExportInTransitStatusDate").change(function () {
+        if (this.checked) {
+            var ExpOpenDate = $("#ExportOpenDate").data("kendoDateTimePicker");
+            var ExpInTranStatusDate = $("#ExportInTransitDate").data("kendoDateTimePicker");
+            if (ExpInTranStatusDate.value() == null) {
+                alert("Please Select In Transit Date.");
+                $('#chkExportInTransitStatusDate').prop('checked', false);
+                return false;
+            }
+            if (ExpOpenDate.value() == null) {
+                var valExpInTranStatusDate = new Date(ExpInTranStatusDate.value());
+                ExpOpenDate.value(valExpInTranStatusDate);
+            }
+        }
+    });
+
+    $("#chkExportDate").change(function () {
+        if (this.checked) {
+            var OpenDate = $("#ExportOpenDate").data("kendoDateTimePicker");
+            var ExpInTranStatusDate = $("#ExportInTransitDate").data("kendoDateTimePicker");
+            var ExportDate = $("#ExportDate").data("kendoDateTimePicker");
+            if (ExportDate.value() == null) {
+                alert("Please Select Export Date.");
+                $('#chkExportDate').prop('checked', false);
+                return false;
+            }
+            if (OpenDate.value() == null) {
+                var valExportDate = new Date(ExportDate.value());
+                OpenDate.value(valExportDate);
+            }
+            if (ExpInTranStatusDate.value() == null) {
+                var valExportDate = new Date(ExportDate.value());
+                ExpInTranStatusDate.value(valExportDate);
+            }
+        }
+    });
+
+    function ExportMaxMinDtChg() {
+        debugger;
+        var ExpOpenDate = $("#ExportOpenDate").data("kendoDateTimePicker");
+        var ExpTranStatusDate = $("#ExportInTransitDate").data("kendoDateTimePicker");
+        var ExportDate = $("#ExportDate").data("kendoDateTimePicker");
+
+        if (ExpOpenDate.value() != null) {
+            var valExpOpenDate = new Date(ExpOpenDate.value());
+            ExpTranStatusDate.min(valExpOpenDate);
+        }
+        else {
+            ExpTranStatusDate.min("1899-12-31T18:30:00.000Z");
+        }
+
+        if (ExpTranStatusDate.value() != null) {
+            var valExpTranStatusDate = new Date(ExpTranStatusDate.value());
+            ExportDate.min(valExpTranStatusDate);
+            ExpOpenDate.max(valExpTranStatusDate);
+        }
+        else {
+            ExportDate.min("1899-12-31T18:30:00.000Z");
+            ExportDate.max("2099-12-30T18:30:00.000Z");
+        }
+
+        if (ExportDate.value() != null) {
+            var valExportDate = new Date(ExportDate.value());
+            ExpTranStatusDate.max(valExportDate);
+        }
+        else {
+            ExpTranStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+    }
+
+
+    $('#ExpbtnPODUpload').click(function () {
+        var checkSession = funCheckSession();
+                 if (checkSession == 'false') {
+                     var fileUpload = $(".PODFlenew");
+                     console.log(fileUpload);
+                     if (fileUpload[0].files.length == 0) {
+                         alert("Please select POD  document");
+                         return false;
+                     }
+                     // Create FormData object
+                     var formData = new FormData();
+                     var count = 0;
+                     var docData = [];
+                     var docType = "";
+                     // Looping over all files and add it to FormData object
+                     for (var i = 0; i < fileUpload.length; i++) {
+                         if (fileUpload[i].files.length == 0) {
+                             count++;
+                         }
+                         if (i == 0) {
+                             docType = "POD Upload";
+                             var docs = {
+                                 lblDocType: "POD Upload"
+                             };
+                         } else if (i == 1) {
+                             docType = "Miscellaneous";
+                             var docs = {
+                                 lblDocType: "Miscellaneous"
+                             };
+                         } else {
+                             docType = $(".lblDocType_" + i).text();
+                             var docs = {
+                                 lblDocType: $(".lblDocType_" + i).text()
+                             };
+                         }
+
+                         docData.push(docs);
+                         formData.append("DeliveryOut_Guid", $("#hdnShipmentId").val());
+                         //formData.append("document_type", $(".PODFilenew")["" + i + ""].attributes[2].nodeValue);
+                         formData.append("document_type", docType);
+                         formData.append("files", fileUpload[i].files[0]);
+                         formData.append("remarks", $("#ExptxtDocRemarks").val());
+                     }
+                     var docTypes = JSON.stringify(docData);
+                     formData.append("docTypes", docTypes);
+                     $.ajax({
+                         url : "@Url.Action("UploadPODFiles", "Delivery")",
+                         type: "POST",
+                         dataType: "json",
+                         contentType: false, // Not to set any content header
+                         processData: false, // Not to process data
+                         data: formData,
+                         async: false,
+                         success: function (result) {
+                             debugger
+                             //bind document details
+                             $.ajax({
+                                 url: "@Url.Action("GetDirectDeliveryShipDoc", "Shipment")",
+                                 type: "POST",
+                                 data: { shipmentId: $("#hdnShipmentId").val() },
+                                 dataType: "json",
+                                 success: function (response) {
+                                     console.log('GetDirectDeliveryShipDoc', response);
+                                     var a = JSON.parse(response[0]);
+                                     console.log('a', a);
+                                     $("#PODDocGrid_StatusExp").data("kendoGrid").dataSource.data(a);
+                                     $("#PODDocGrid_StatusExp").data("kendoGrid").refresh();
+                                     alert('File Uploaded Successfully');
+                                 },
+                                 error: function (response) {
+                                 }
+                             });
+                         },
+                         error: function (err) {
+                             alert(err.statusText);
+                         }
+                     });
+                 }
+    });
+</script>
+

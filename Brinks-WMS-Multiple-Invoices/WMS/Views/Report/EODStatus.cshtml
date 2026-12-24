@@ -1,0 +1,24 @@
+﻿
+@{
+    Layout = null;
+}
+
+
+<div class="row form-group" id="divupload4">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.BranchListModel>()
+                                                        .Name("BranchListGrid")
+                                                        .Columns(columns =>
+                                                        {
+                                                            columns.Bound(p => p.BranchName).Title("Branch Name");
+                                                            columns.Bound(p => p.InventoryDate).Title("Inventory Date");
+                                                        })
+                                                        .Scrollable()
+                                                        .PersistSelection(true)
+                                                        .HtmlAttributes(new { style = "height:350px; width:500px;" })
+                                                        .DataSource(dataSource => dataSource
+                                                        .Ajax()
+                                                    ))
+    </div>
+</div>
+

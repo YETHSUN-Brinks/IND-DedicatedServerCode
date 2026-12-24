@@ -1,0 +1,256 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    @*<link href="~/Content/kendo/2018.1.221/kendo.fiori.min.css" rel="stylesheet" />*@
+    <script type="text/javascript">
+        function onChildVTGridEdit(e) {
+            debugger
+            if (e.model.transfer_qty > e.model.available_qty) {
+                e.preventDefault();
+                e.model.transfer_qty=0
+                alert("The Transfer Qty cannot be greater than Available Qty.");
+                return false;
+            }
+            if (e.model.transfer_weight > e.model.available_weight) {
+                e.preventDefault();
+                e.model.transfer_weight = 0
+                alert("The Transfer Weight cannot be greater than Available Weight.");
+                return false;
+            }
+            if (e.model.transfer_qty > e.model.shipment_available_qty) {
+                e.preventDefault();
+                e.model.transfer_qty = 0
+                alert("The Transfer Qty cannot be greater than Available Qty.");
+                return false;
+            }
+            if (e.model.transfer_weight > e.model.shipment_available_weight) {
+                e.preventDefault();
+                e.model.transfer_weight = 0
+                alert("The Transfer Weight cannot be greater than Available Weight.");
+                return false;
+            }
+            var myVTChildModal_grd_RO = $("#myVTChildModal_grd_RO").data("kendoGrid").dataSource.data();
+            var myVTChildModal_grd_Ship = $("#myVTChildModal_grd_Ship").data("kendoGrid").dataSource.data();
+
+            var TotalQty = 0;
+            var TotalWeight = 0;
+
+            $.each(myVTChildModal_grd_RO, function (i, row) {
+                TotalQty = parseInt(parseInt(TotalQty) + parseInt(row.transfer_qty));
+                TotalWeight = parseFloat(parseFloat(TotalWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });
+
+            $.each(myVTChildModal_grd_Ship, function (i, row) {
+                TotalQty = parseInt(parseInt(TotalQty) + parseInt(row.transfer_qty));
+                TotalWeight = parseFloat(parseFloat(TotalWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });            
+
+            $("#myVTChildModalTransQty").val(TotalQty);
+            $("#myVTChildModalTransWt").val(TotalWeight);
+
+        }
+        function onChildVTGridDataBound(e) {
+            debugger
+            var myVTChildModal_grd_RO = $("#myVTChildModal_grd_RO").data("kendoGrid").dataSource.data();
+            var myVTChildModal_grd_Ship = $("#myVTChildModal_grd_Ship").data("kendoGrid").dataSource.data();
+
+            var TotalQty = 0;
+            var TotalWeight = 0;
+
+            $.each(myVTChildModal_grd_RO, function (i, row) {
+                TotalQty = parseInt(parseInt(TotalQty) + parseInt(row.transfer_qty));
+                TotalWeight = parseFloat(parseFloat(TotalWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });
+
+            $.each(myVTChildModal_grd_Ship, function (i, row) {
+                TotalQty = parseInt(parseInt(TotalQty) + parseInt(row.transfer_qty));
+                TotalWeight = parseFloat(parseFloat(TotalWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });
+
+            $("#myVTChildModalTransQty").val(TotalQty);
+            $("#myVTChildModalTransWt").val(TotalWeight);
+        }
+    </script>
+</head>
+<div class="row">
+    <div class="col-sm-12">
+        @(
+            Html.Kendo().Grid<ShipmentModel.VaultTransfer.VaultTransferROData>()
+            .Name("myVTChildModal_grd_RO")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.RO_Guid).Visible(false);
+                columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                columns.Bound(p => p.mawbno).Visible(false);
+                columns.Bound(p => p.referenceno);
+                columns.Bound(p => p.releaseqty);
+                columns.Bound(p => p.releaseweight);
+                columns.Bound(p => p.available_qty);
+                columns.Bound(p => p.available_weight);
+                columns.Bound(p => p.transfer_qty).HtmlAttributes(new { style = "background-color: antiquewhite;" });
+                columns.Bound(p => p.transfer_weight).Format("{0:n4}").HtmlAttributes(new { style = "background-color: antiquewhite;" });
+            })
+            .ToolBar(toolbar =>
+            {
+            toolbar.Template(@<text>
+                    RELEASE ORDER
+                </text>);
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .HtmlAttributes(new { style = "height:250px;width: 98%;" })
+            .Editable(editable => editable.Mode(GridEditMode.InCell))
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(5)
+            .ServerOperation(false)
+            .Read(read => read.Action("GetRoDataForTransfer", "Transfer", new { ShipmentId = @ViewData["ShipmentId"], TransferId = @ViewData["TransferId"] }))
+            .Model(model =>
+            {
+                model.Id(p => p.RO_Guid);
+                model.Field(p => p.mawbno).Editable(false);
+                model.Field(p => p.referenceno).Editable(false);
+                model.Field(p => p.releaseqty).Editable(false);
+                model.Field(p => p.releaseweight).Editable(false);
+                model.Field(p => p.available_qty).Editable(false);
+                model.Field(p => p.available_weight).Editable(false);
+            })
+            )
+            .Events(events =>
+            {
+                events.CellClose("onChildVTGridEdit");
+                events.DataBound("onChildVTGridDataBound");
+            })
+            .AutoBind(false)
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+<br /><br />
+<h4> Shipment Details</h4>
+<div class="row">   
+    <div class="col-sm-12">
+        @(
+            Html.Kendo().Grid<ShipmentModel.VaultTransfer.VaultTransferShipData>()
+            .Name("myVTChildModal_grd_Ship")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                columns.Bound(p => p.mawbno).Visible(false);
+                columns.Bound(p => p.shipment_net_qty);
+                columns.Bound(p => p.shipment_net_weight);
+                columns.Bound(p => p.shipment_available_qty);
+                columns.Bound(p => p.shipment_available_weight);
+                columns.Bound(p => p.transfer_qty).HtmlAttributes(new { style = "background-color: antiquewhite;" });
+                columns.Bound(p => p.transfer_weight).Format("{0:n4}").HtmlAttributes(new { style = "background-color: antiquewhite;" });
+            })
+           .Scrollable()
+           .HtmlAttributes(new { style = "height:60px;width: 98%;" })
+           .Editable(editable => editable.Mode(GridEditMode.InCell))
+           .DataSource(dataSource => dataSource
+           .Ajax()
+           .PageSize(5)
+           .ServerOperation(false)
+           .Read(read => read.Action("GetShipDataForTransfer", "Transfer", new { ShipmentId = @ViewData["ShipmentId"], TransferId = @ViewData["TransferId"] }))
+           .Model(model =>
+           {
+               model.Id(p => p.shipmentid_Guid);
+               model.Field(p => p.mawbno).Editable(false);
+               model.Field(p => p.shipment_net_qty).Editable(false);
+               model.Field(p => p.shipment_net_weight).Editable(false);
+               model.Field(p => p.shipment_available_qty).Editable(false);
+               model.Field(p => p.shipment_available_weight).Editable(false);
+           })
+           )
+           .Events(events =>
+           {
+               events.CellClose("onChildVTGridEdit");
+               events.DataBound("onChildVTGridDataBound");
+           })
+           .AutoBind(false)
+           .Resizable(resize => resize.Columns(true))
+           .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+<br /><br />
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-1 form-group">
+            <label class="control-label" style="width:100%"> Transfer Qty <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="myVTChildModalTransQty" type="text" disabled="disabled" class="form-control" style="height: 10%;" />
+        </div>
+        <div class="col-sm-1">
+        </div>
+        <div class="col-sm-1 form-group">
+            <label class="control-label" style="width:100%"> Transfer Wt <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="myVTChildModalTransWt" type="text" disabled="disabled" class="form-control" style="height: 10%;" />
+        </div>
+        <div class="col-sm-2" style="text-align: right;">
+            <button type="button" id="btnSubmitVTChildModal" class="btn btn-primary">Submit</button>
+        </div>
+    </div>
+</div>
+<h6></h6>
+<div class="row" style="text-align: center;">
+   
+</div>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        debugger
+        var ShipmentId = "@ViewData["ShipmentId"]";
+        var TransferId = "@ViewData["TransferId"]";
+        if (ShipmentId != "00000000-0000-0000-0000-000000000000") {
+            var myVTChildModal_grd_RO = $("#myVTChildModal_grd_RO").data("kendoGrid");
+            myVTChildModal_grd_RO.dataSource.read();
+
+            var myVTChildModal_grd_Ship = $("#myVTChildModal_grd_Ship").data("kendoGrid");
+            myVTChildModal_grd_Ship.dataSource.read();
+            
+        }
+    });
+
+    $("#btnSubmitVTChildModal").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            VTChildModalRO = $("#myVTChildModal_grd_RO").data("kendoGrid").dataSource.data();
+            VTChildModalhip = $("#myVTChildModal_grd_Ship").data("kendoGrid").dataSource.data();                
+
+            var RoQty = 0;
+            var RoWeight = 0;
+            var ShipQty = 0;
+            var ShipWeight = 0;
+
+            $.each(VTChildModalRO, function (i, row) {
+                RoQty = parseInt(parseInt(RoQty) + parseInt(row.transfer_qty));
+                RoWeight = parseFloat(parseFloat(RoWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });
+
+            $.each(VTChildModalhip, function (i, row) {
+                ShipQty = parseInt(parseInt(ShipQty) + parseInt(row.transfer_qty));
+                ShipWeight = parseFloat(parseFloat(ShipWeight) + parseFloat(row.transfer_weight)).toFixed(4);
+            });
+                
+
+            $("#hdnShipqty").val(ShipQty);
+            $("#hdnShipweight").val(ShipWeight);
+            $("#hdnRoqty").val(RoQty);
+            $("#hdnRoweight").val(RoWeight);
+
+            $("#transfer_qty").val($("#myVTChildModalTransQty").val());
+            $("#transfer_weight").val($("#myVTChildModalTransWt").val());
+            $("#myVTChildModal").data("kendoWindow").close();
+
+            
+        }
+    });
+</script>

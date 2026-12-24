@@ -1,0 +1,445 @@
+﻿
+@{
+    ViewBag.Title = "Flight Index";
+}
+
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    }
+
+        function hidePageLoadingSpinner1(i) {
+            
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1500);
+            }
+        }
+
+
+     function CascadingdropdownFROMAirport() {
+        
+        var fromairport_guid = $("#ddlFromairportSearch").val();
+        
+        $.ajax({
+            url: "@Url.Action("GetFromCityList", "Flight")",
+            type: "POST",
+            data: { airport_guid: fromairport_guid },
+            dataType: "json",
+            success: function (response) {
+                
+
+                $("#ddlFromcitysearch").data('kendoDropDownList').setDataSource(response)
+
+                
+            },
+            error: function (response) {
+                
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                
+            }
+        });
+    }
+
+    function CascadingdropdownTOAirport() {
+        
+        var toairport_guid = $("#ddlToairportsearch").val();
+        
+        $.ajax({
+            url: "@Url.Action("GetToCityList", "Flight")",
+            type: "POST",
+            data: { airport_guid: toairport_guid },
+            dataType: "json",
+            success: function (response) {
+                
+                $("#ddlTocitysearch").data('kendoDropDownList').setDataSource(response)
+            },
+            error: function (response) {
+                
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                
+            }
+        });
+    }
+
+
+
+
+        function fnbtnNewFlight() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+                
+                $.ajax({
+                    url: '@Url.Action("FlightCreation", "Flight")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+                        
+                        $('#myFlightModalMan .modal-body').html(data);
+                        $("#myFlightModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenFlight() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridFlightDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.FlightGuid;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("FlightCreation", "Flight")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            
+                            $('#myFlightModalMan .modal-body').html(data);
+                            $("#myFlightModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myFlightModalManClose").click(function () {
+                
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridFlightDetails').data('kendoGrid').dataSource.read();
+                    $('#gridFlightDetails').data('kendoGrid').refresh();
+                    $("#myFlightModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnFlightsearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var flightnoSerach = $("#txtFlightnumsearch").val();
+                    var fromairportSearch = $("#ddlFromairportSearch").val();
+                    var toairportSearch = $("#ddlToairportsearch").val();
+                    var fromcitySearch = $("#ddlFromcitysearch").val();
+                    var tocitySearch = $("#ddlTocitysearch").val();
+
+                    var Details = {
+                        FlightNo: flightnoSerach,
+                        fromAirport: fromairportSearch,
+                        toAirport: toairportSearch,
+                        fromCity: fromcitySearch,
+                        toCity: tocitySearch,
+
+                    }
+                    
+                    if (flightnoSerach == "" && fromairportSearch == "" && toairportSearch == "" && fromcitySearch == "" && tocitySearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchFlightDetails", "Flight")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                
+                                var entityGrid = $("#gridFlightDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                ////var data = JSON.parse(response);
+                                //var dataList = [];
+                                //if (response.Data.length != 0) {
+                                //    for (var i = 0; i < response.Data.length; i++) {
+                                //        var d = response.Data[i];
+                                //        d.executiondate = new Date(response.Data[i].executiondate.match(/\d+/)[0] * 1);
+                                //        dataList.push(d);
+                                //    }
+                                //}
+                                //else {
+                                //    dataList.push(response.Data);
+                                //}
+                                //entityGrid.dataSource.data(dataList);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                
+                            },
+                        });
+                    }
+                }
+            });
+        });
+
+
+
+
+</script>
+
+
+<div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+            .Name("panelbar")
+            .TemplateId("panelbar-template")
+            .Items(panelbar =>
+            {
+                panelbar.Add().Text("Flight Details-Search Details")
+    .Expanded(false)
+    .Content(@<div>
+        <div class="row col-sm-12">
+            <br />
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Flight No :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> From AirPort :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> To AirPort :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> From City :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> To city :</label>
+                </div>
+            </div>
+        </div>
+        <div class="row col-sm-12">
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <input id="txtFlightnumsearch" type="text" style=" height :15px" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlFromairportSearch")
+                        .DataTextField("name")
+                        .OptionLabel("--Select From AirPort--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .Events(e => e.Change("CascadingdropdownFROMAirport"))
+                        .DataSource(source =>
+                        {
+                                    source.Read(read =>
+                        {
+                                    read.Action("GetFromAirportList", "Flight");
+
+                                })
+                        .ServerFiltering(false);
+                                })
+                    )
+
+                </div>
+                <div class="col-sm-2 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlToairportsearch")
+                        .DataTextField("name")
+                        .OptionLabel("--Select To AirPort--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .Events(e => e.Change("CascadingdropdownTOAirport"))
+                        .DataSource(source =>
+                        {
+                                    source.Read(read =>
+                        {
+                                    read.Action("GetToAirportList", "Flight");
+
+                                })
+                        .ServerFiltering(false);
+                                })
+                    )
+
+                </div>
+                <div class="col-sm-2 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlFromcitysearch")
+                        .DataTextField("name")
+                        .OptionLabel("--Select From City--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                                    source.Read(read =>
+                        {
+                                    read.Action("GetFromCityList", "Flight");
+
+                                })
+                        .ServerFiltering(false);
+                                })
+                    )
+
+                </div>
+                <div class="col-sm-2 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlTocitysearch")
+                        .DataTextField("name")
+                        .OptionLabel("--Select To City--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                                    source.Read(read =>
+                        {
+                                    read.Action("GetToCityList", "Flight");
+
+                                })
+                        .ServerFiltering(false);
+                                })
+                    )
+
+                </div>
+            </div>
+
+            <div class="row col-sm-12">
+                <div class="form-group">
+
+                    <div class="col-sm-2 form-group">
+                        <button type="button" class="btn btn-primary" id="btnFlightsearchDetail">Search</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    );
+            })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewFlight" onclick="return fnbtnNewFlight();" class="btn btn-primary" data-toggle="modal">
+                    Add Flight
+                </button>
+
+                <button id="btnOpenFlight" type="button" class="btn btn-primary" onclick="return fnbtnOpenFlight();">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.FlightViewModel>()
+                                                                                                                                                                                                .Name("gridFlightDetails")
+                                                                                                                                                                                                .Columns(columns =>
+                                                                                                                                                                                                {
+                                                                                                                                                                                                    columns.Bound(p => p.FlightGuid).Filterable(false).Width(80).Visible(false);
+                                                                                                                                                                                                    columns.Bound(p => p.FlightNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                                    columns.Bound(p => p.FromAirport).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                                    columns.Bound(p => p.ToAirport).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                                    columns.Bound(p => p.FromCity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                                                    columns.Bound(p => p.ToCity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                                                                                                                                                                                                })
+                                                                                                                                                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                                                                                                                                            .NoRecords()
+                                                                                                                                                                            .Sortable()
+                                                                                                                                                                            .Scrollable()
+                                                                                                                                                                            .Events(events =>
+                                                                                                                                                                            {
+                                                                                                                                                                                //events.databound("grid_databound");
+                                                                                                                                                                                //events.detailexpand("ongroupexpand");
+                                                                                                                                                                            })
+                                                                                                                                                                            .Selectable(selectable => selectable
+                                                                                                                                                            .Mode(GridSelectionMode.Single))
+                                                                                                                                                            .PersistSelection(true)
+                                                                                                                                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                                                                                            .HtmlAttributes(new { style = "height:700px;" })
+                                                                                                                                                            .DataSource(dataSource => dataSource
+                                                                                                                                                            .Ajax()
+                                                                                                                                                            .ServerOperation(false)
+                                                                                                                                                            .PageSize(10)
+                                                                                                                                                             //.Read(read => read.Action("Shiptrack_Read", "Shipment"))
+                                                                                                                                                             .Read(read => read.Action("FlightBind", "Flight"))
+                                                                                                                                                            // .Model(model => model.Id(p => p.shipmentid))
+                                                                                                                                                            )
+                                                                                                                                                            .ColumnMenu()
+                                                                                                                                                            .Resizable(resize => resize.Columns(true))
+                                                                                                                                                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="myFlightModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myFlightModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myFlightModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+

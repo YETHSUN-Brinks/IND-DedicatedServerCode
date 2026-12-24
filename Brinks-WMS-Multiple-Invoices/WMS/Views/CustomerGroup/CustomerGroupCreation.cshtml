@@ -1,0 +1,165 @@
+﻿
+@{
+    ViewBag.Title = "Customer Group Creation";
+    Layout = null;
+}
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Customer Group Code <span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCustomerGroupCodeInp" type="text" class="form-control">
+                </div>
+            </div>
+            
+        </div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Customer Group Name <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCustomerGroupNameInp" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btnInsUpdCustomerGroup" class="btn btn-primary">Save</button>
+                <button type="Button" id="btnCloseCustomerGroup" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').css("display", "");
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').css("display", "none");
+            }, 1500);
+        }
+    }
+        
+    $(document).ready(function () {
+        $("#btnCloseCustomerGroup").click(function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridCustomerGroupDetails').data('kendoGrid').dataSource.read();
+                $('#gridCustomerGroupDetails').data('kendoGrid').refresh();
+                $("#customerGroupModal").modal('hide');
+            }
+        });
+
+        $("#btnInsUpdCustomerGroup").click(function () {
+            var count = 0;
+
+            /*Check Validations*/
+            /*Customer group Name*/
+
+            if (($("#txtCustomerGroupNameInp").val() == "")) {
+                document.getElementById("txtCustomerGroupNameInp").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCustomerGroupNameInp").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                GUID:"@ViewBag.response",
+                Customer_Group_Code: $("#txtCustomerGroupCodeInp").val(),
+                Customer_Group_Name: $("#txtCustomerGroupNameInp").val(),
+            }
+            
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCustomerGroupMaster", "CustomerGroup")",
+                dataType: "json",
+                data: { customerGroupModelObj: details },
+                success: function (response) {
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        $('#gridCustomerGroupDetails').data('kendoGrid').dataSource.read();
+                        $('#gridCustomerGroupDetails').data('kendoGrid').refresh();
+                        $("#customerGroupModal").modal('hide');
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("GetCustomerGroupMasterDetail", "CustomerGroup")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    $("#txtCustomerGroupCodeInp").val(response.Customer_Group_Code);
+                    $("#txtCustomerGroupNameInp").val(response.Customer_Group_Name);
+                },
+                error: function () {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            });
+        }
+    });
+</script>

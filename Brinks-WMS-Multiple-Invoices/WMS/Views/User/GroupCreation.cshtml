@@ -1,0 +1,150 @@
+﻿
+@{
+    Layout = null;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="row">
+            <input type="hidden" id="hdnGroupId" />
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Group Name<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtGroupName1" type="text" class="form-control">
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Remarks:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtRemarks" type="text" class="form-control">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+     
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12 form-group" style="text-align: center;">
+                    <button type="Button" id="btn_SaveGroup" class="btn btn-primary">Save</button>
+
+                    <button type="Button" id="btn_GroupClose" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $("#btn_GroupClose").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            $('#gridGroupDetails').data('kendoGrid').dataSource.read();
+            $('#gridGroupDetails').data('kendoGrid').refresh();
+            $("#myGroupModalMan").modal('hide');
+        }
+    });
+
+    $("#btn_SaveGroup").click(function () {
+        debugger
+        
+        var GroupName = $("#txtGroupName1").val();
+        var GroupId = $("#hdnGroupId").val();
+        var Remarks = $("#txtRemarks").val();
+       
+        var Details =
+        {
+                GroupName: GroupName,
+                GroupId: GroupId,
+                Remarks: Remarks
+        }
+        debugger
+        if (GroupName != "") {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertGroup", "User")",
+                dataType: "json",
+                data: { obj: Details},
+                success: function (response) {
+                    debugger
+                    if (response.ReturnValue == 0) {
+                        $("#hdnGroupId").val(response.ReturnID);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else if (response.ReturnValue == -2) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Duplicate Group Name Cannot Be Inserted. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                },
+                error: function (response) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please Fill All The Mandatory Details. </small>",
+                customClass: 'swal-wide',
+                html: true
+
+            });
+            return false;
+        }
+    });
+    
+    $(document).ready(function () {
+         var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getGroupDetailsData", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger
+                    var GroupData = JSON.parse(response[0]);
+                    $("#hdnGroupId").val(GroupData[0].GroupId);
+                    $("#txtGroupName1").val(GroupData[0].GroupName);
+                    $("#txtRemarks").val(GroupData[0].Remarks);
+                   
+                },
+                error: function (response) {
+
+                    alert("Contact To Admin");
+                }
+
+            });
+         }
+    });
+</script>

@@ -1,0 +1,612 @@
+﻿
+@{
+    ViewBag.Title = "DOTNumber";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var CountryId = "IND";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+    <style type="text/css">
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+
+        .k-panelbar .k-content {
+            background-color: #fff !important;
+        }
+    </style>
+    <script type="text/javascript">
+
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+        }
+        function hidePageLoadingSpinner1(i) {
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1000);
+            }
+        }
+        function gridDOTList_dataBound(e) {
+            var gridSelect = $("#gridDOTList").data("kendoGrid");
+            for (var i = 0; i < gridSelect.columns.length; i++) {
+                if (gridSelect.columns[i].field == 'mawbno') {
+
+                }
+                else {
+                    gridSelect.autoFitColumn(i);
+
+                }
+
+            }
+        }
+        $(document).ready(function () {
+
+            $("#btnAddDOT").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $("#DOTNewModal").modal('show');
+                    $("#DOTNewModal .modal-title").text("Add DOT Number");
+                    $("#DOTNewModal .modal-body").load("DOTNumberCreation", "Transfer");
+                }
+            });
+
+            $("#btnOpenDOT").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridDOTList").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    if (selectedItem != null) {
+                        var id = selectedItem.DOT_HeaderGuid;
+                        $("#DOTNewModal").modal('show');
+                        $("#DOTNewModal .modal-title").text("Open DOT Details");
+                        $("#DOTNewModal .modal-body").load("DOTNumberCreation/" + id + "");
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                    }
+                }
+            });
+
+            $("#btnCloseModel").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);
+                    $('#gridDOTList').data('kendoGrid').dataSource.read();
+                    $('#gridDOTList').data('kendoGrid').refresh();
+                    $("#DOTNewModal").modal('hide');
+                    /*$('#hdnShipper').val('');*/
+                    $('#ddlConsignee').val('');
+                    $('#txtmwab').val('');
+                    $('#txtinvoiceno').val('');
+                    $('#txtDOTNumber').val('');
+                    $('#MovementFromDate').val('');
+                    $('#MovementToDate').val('');
+                    $('#DOTFromDate').val('');
+                    $('#DOTToDate').val('');
+                    //location.reload();
+                    LoadGridData();
+                }
+            });
+            $("#btnApproveDOT").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridDOTList").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    //console.log(selectedItem);
+                    if (selectedItem != null) {
+                        var status = selectedItem.Status;
+                        var id = selectedItem.DOT_HeaderGuid;
+                        if (status == "Approved" || status == "Cancelled") {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> This DOT has been already " + status + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        $("#DOTNewModal").modal('show');
+                        $("#DOTNewModal .modal-title").text("Approve DOT Details");
+                        $("#DOTNewModal .modal-body").load("DOTNumberCreation/?id=" + id + "&actionname=approve");
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                    }
+                }
+            });
+            $("#btnCancelDOT").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridDOTList").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    //console.log(selectedItem);
+                    if (selectedItem != null) {
+                        var status = selectedItem.Status;
+                        var id = selectedItem.DOT_HeaderGuid;
+                        if (status == "Approved" || status == "Cancelled") {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> This DOT has been already " + status + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        $("#DOTNewModal").modal('show');
+                        $("#DOTNewModal .modal-title").text("Cancel DOT Details");
+                        $("#DOTNewModal .modal-body").load("DOTNumberCreation/?id=" + id + "&actionname=cancel");
+
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                    }
+                }
+            });
+
+            $("#btnsearch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var MawbSearch = $("#txtmwab").val();
+                    //if ($("#txtConsignee").val() == "") {
+                    //    $("#hdnConsignee").val('');
+                    //}
+                    var Consigneesearch = $("#ddlConsignee").val();
+                    var MovementFromDatesearch = $("#MovementFromDate").val();
+                    var MovementToDatesearch = $("#MovementToDate").val();
+                    var invoicenosearch = $("#txtinvoiceno").val();
+                    var DOTFromDateSearch = $("#DOTFromDate").val();
+                    var DOTToDateSearch = $("#DOTToDate").val();
+                    var DOTSearch = $("#txtDOTNumber").val();
+                    var BranchSearchDOT = $("#ddlBranchDOT").val();
+                    var Details = {
+                        DOTNumber: DOTSearch,
+                        ConsigneeGuidstr: Consigneesearch,
+                        Mawbno: MawbSearch,
+                        MovementDateFrom: MovementFromDatesearch,
+                        MovementDateTo: MovementToDatesearch,
+                        DOTDateFrom: DOTFromDateSearch,
+                        DOTDateTo: DOTToDateSearch,
+                        InvoiceNo: invoicenosearch,
+                        BranchId: BranchSearchDOT
+                    }
+                    //console.log('SearchPendingDOTDetails', Details);
+                    //if (Consigneesearch == "") {
+                    //    swal({
+                    //        title: "<small style=\"color: #000000;\">  Please select any one consignee </small>",
+                    //        //end
+                    //        customClass: 'swal-wide',
+                    //        html: true
+                    //    });
+                    //}
+                    //else {
+                    showPageLoadingSpinner1();
+                    $.ajax({
+                        url: "./SearchDOTMainList",
+                        type: "POST",
+                        data: { obj: Details },
+                        dataType: "json",
+                        success: function (response) {
+
+                            var entityGrid = $("#gridDOTList").data("kendoGrid");
+                            console.log(response);
+                            var dataList = [];
+                            if (response.length != 0) {
+                                for (var i = 0; i < response.length; i++) {
+                                    var d = response[i];
+                                    try {
+                                        d.MovementDate = new Date(response[i].MovementDate.match(/\d+/)[0] * 1);
+                                    } catch (err) {
+
+                                    }
+                                    dataList.push(d);
+                                }
+                            }
+                            else {
+                                //dataList.push(response);
+                            }
+                            entityGrid.dataSource.data(dataList);
+                            hidePageLoadingSpinner1(true);
+
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner1(true);
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        },
+                    });
+                    /*}*/
+                }
+            });
+            $("#btnExport").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var parentGrid = $("#gridDOTList").data("kendoGrid");
+                    parentGrid.saveAsExcel();
+                }
+            });
+        });
+    </script>
+</head>
+<body>
+    <form>
+        <div class="row">
+            <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+                @(Html.Kendo().TabStrip()
+                        .Name("tabstrip")
+                        .Items(tabstrip =>
+                        {
+                            tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                            tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                            tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                            tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                            tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                            tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                        })
+                        .SelectedIndex(5)
+                )
+            </div>
+            <div>
+                @(Html.Kendo().PanelBar()
+                        .Name("panelbar")
+                        .TemplateId("panelbar-template")
+                        .Items(panelbar =>
+                        {
+                            panelbar.Add().Text("DOT Number - Search Details")
+                            .Expanded(false)
+                            .Content(@<div>
+                                <div class="row col-sm-12">
+                                    <br />
+                                    <div class="form-group">
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Branch :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Invoice No :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> DOT Number :</label>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="row col-sm-12">
+                                    <div class="form-group">
+                                        <div class="col-sm-2 form-group">
+                                            @(Html.Kendo().DropDownList()
+                                                        .Name("ddlBranchDOT")
+                                                        .OptionLabel("--Select Branch--")
+                                                        .DataTextField("branchname")
+                                                        .DataValueField("branchid")
+                                                        .HtmlAttributes(new { style = "width:100%" })
+                                                        .Filter("contains")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetBranch", "Transfer");
+
+                                                            })
+                                                        .ServerFiltering(false);
+                                                        })
+                                            )
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            @*<input id="txtConsignee" type="text" style=" height:15px" class="form-control">
+            <input type="hidden" id="hdnConsignee" />*@
+                                            @(
+                                            Html.Kendo().DropDownList()
+                                            .Name("ddlConsignee")
+                                            .OptionLabel("--Select Consignee--")
+                                            .DataTextField("Name")
+                                            .DataValueField("Guid")
+                                            .HtmlAttributes(new { style = "width:100%; " })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                        {
+                                                                                    read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                                                                })
+                                                    .ServerFiltering(false);
+                                            })
+                                            )
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <input id="txtmwab" type="text" style=" height:20px" class="form-control">
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <input id="txtinvoiceno" type="text" style=" height:20px" class="form-control">
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <input id="txtDOTNumber" type="text" style=" height:20px" class="form-control">
+                                        </div>
+
+                                    </div>
+                                </div>
+                                <div class="row col-sm-12">
+                                    <div class="form-group">
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> Movement Date From :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> To :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> DOT Date From :</label>
+                                        </div>
+                                        <div class="col-sm-2 form-group">
+                                            <label style="display: inline-block;width: 180px;text-align:left"> To :</label>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="row col-sm-12">
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DatePicker().Name("MovementFromDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                        )
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DatePicker().Name("MovementToDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                        )
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DatePicker().Name("DOTFromDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                        )
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DatePicker().Name("DOTToDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                        )
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <button type="button" class="btn btn-primary" id="btnsearch">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+                            );
+                        })
+                )
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            @{
+                if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" class="btn btn-primary" data-toggle="modal" id="btnAddDOT">
+                        Add DOT
+                    </button>
+                } }
+            @{
+                if (ViewContext.Controller.HasPermission("VIEW"))
+                {
+                    <button type="button" id="btnOpenDOT" class="btn btn-primary">
+                        Open Detail
+                    </button>
+                } }
+            @{
+                if (ViewContext.Controller.HasPermission("APPROVE"))
+                {
+                    <button type="button" id="btnApproveDOT" class="btn btn-primary">
+                        Approve DOT
+                    </button>
+                } }
+            @{
+                if (ViewContext.Controller.HasPermission("CANCEL"))
+                {
+                    <button type="button" id="btnCancelDOT" class="btn btn-primary">
+                        Cancel DOT
+                    </button>
+                } }
+            <button type="button" id="btnExport" class="btn btn-success" title="Export to excel" style="text-align:right; float:right">
+                <i class="fa fa-file-excel-o" aria-hidden="true"></i>
+            </button>
+        </div>
+        <br />
+        <div class="row">
+            <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+            @*<table class="display table table-bordered " id="tblVaultTransfer" cellspacing="0" width="100%"></table>*@
+            @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.DOTNumberMainListModel>()
+                    .Name("gridDOTList")
+                    .Columns(columns =>
+                    {
+
+
+                        columns.Bound(p => p.DOT_HeaderGuid).Filterable(false).Width(120).Visible(false);
+                        columns.Bound(p => p.DOTNumber).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("DOT Number").Width(180);
+                        columns.Bound(p => p.Quantity).Title("Quantity");
+                        columns.Bound(p => p.Weight).Title("Weight");
+                        columns.Bound(p => p.MovementDate).Format("{0:dd-MM-yyyy}").Width(120).Title("Movement Date");
+                        columns.Bound(p => p.Status).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Status");
+                        columns.Bound(p => p.mawbno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("MawbNo").Width(180);
+                        columns.Bound(p => p.invoiceno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Invoice No").Width(180);
+                        columns.Bound(p => p.ShipperName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Shipper Name");
+                        columns.Bound(p => p.ConsigneeName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(200).Title("Consignee Name");
+                        columns.Bound(p => p.FromBranch).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("From Branch");
+                        columns.Bound(p => p.ToBranch).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("ToBranch");
+                        columns.Bound(p => p.MovementType).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Movement Type");
+                        columns.Bound(p => p.TotalCharge).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Total Charge");
+
+                    })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                            .Sortable()
+                            .Scrollable()
+                            .Selectable(selectable => selectable
+                            .Mode(GridSelectionMode.Single))
+                            .PersistSelection(true)
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:500px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(20)
+                            //.Read(read => read.Action("DOTNumberDetails_Read", "Transfer"))
+                            .ServerOperation(false)
+                            )
+                            .AutoBind(false)
+                            .Events(events => events.DataBound("gridDOTList_dataBound"))
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+        @*<div id="AddDOTDetailsWindow" style="display:none">
+                @Html.Action("DOTNumberCreation", "Transfer")
+            </div>
+            <div id="UpdateDOTDetailsWindow" style="display:none">
+                @Html.Action("UpdateDOTDetails", "Transfer")
+            </div>*@
+        <div id="OpenShipper" style="display:none;">
+            @Html.Partial("_ShipperDetails")
+        </div>
+        <div id="ConsigneeWindow" style="display:none;">
+            @Html.Partial("_ConsigneeDetails")
+        </div>
+        <div id="DOTNewModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="btnCloseModel" class="close">&times;</button>
+                        <h4 class="modal-title">Add DOT Number</h4>
+                    </div>
+                    <div class="modal-body">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        function LoadGridData() {
+            $("#txtmwab").val('');
+            $("#ddlConsignee").val('');
+            $("#MovementFromDate").val('');
+            $("#MovementToDate").val('');
+            $("#txtinvoiceno").val('');
+            $("#DOTFromDate").val('');
+            $("#DOTToDate").val('');
+            $("#txtDOTNumber").val('');
+            $("#ddlBranchDOT").val('');
+            var MawbSearch = $("#txtmwab").val();
+            var Consigneesearch = $("#ddlConsignee").val();
+            var MovementFromDatesearch = $("#MovementFromDate").val();
+            var MovementToDatesearch = $("#MovementToDate").val();
+            var invoicenosearch = $("#txtinvoiceno").val();
+            var DOTFromDateSearch = $("#DOTFromDate").val();
+            var DOTToDateSearch = $("#DOTToDate").val();
+            var DOTSearch = $("#txtDOTNumber").val();
+            var BranchSearchDOT = $("#ddlBranchDOT").val();
+            var Details = {
+                DOTNumber: DOTSearch,
+                ConsigneeGuidstr: Consigneesearch,
+                Mawbno: MawbSearch,
+                MovementDateFrom: MovementFromDatesearch,
+                MovementDateTo: MovementToDatesearch,
+                DOTDateFrom: DOTFromDateSearch,
+                DOTDateTo: DOTToDateSearch,
+                InvoiceNo: invoicenosearch,
+                BranchId: BranchSearchDOT
+            }
+            //console.log('SearchPendingDOTDetails', Details);
+            showPageLoadingSpinner1();
+            $.ajax({
+                url: "./SearchDOTMainList",
+                type: "POST",
+                data: { obj: Details },
+                dataType: "json",
+                success: function (response) {
+                    var entityGrid = $("#gridDOTList").data("kendoGrid");
+                    //console.log(response);
+                    var dataList = [];
+                    if (response.length != 0) {
+                        for (var i = 0; i < response.length; i++) {
+                            var d = response[i];
+                            try {
+                                d.MovementDate = new Date(response[i].MovementDate.match(/\d+/)[0] * 1);
+                            } catch (err) {
+
+                            }
+                            dataList.push(d);
+                        }
+                    }
+                    else {
+                        //dataList.push(response);
+                    }
+                    entityGrid.dataSource.data(dataList);
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    hidePageLoadingSpinner1(true);
+                },
+            });
+        }
+
+
+        $(document).ready(function () {
+            showPageLoadingSpinner();
+            var myCreateWindow = $("#OpenShipper");
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myConsigneeWindow = $("#ConsigneeWindow");
+            myConsigneeWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+            LoadGridData();
+            
+            hidePageLoadingSpinner();
+
+        });
+    </script>
+
+</body>
+

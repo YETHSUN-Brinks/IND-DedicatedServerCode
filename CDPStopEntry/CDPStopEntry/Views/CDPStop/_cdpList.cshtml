@@ -1,0 +1,107 @@
+﻿@model List<CDPStopEntry.Models.cdpList>
+
+
+
+<div id="table-scroll" class="table-scroll tablescroll">
+
+    <table id="maintable" class="table main-table" style="padding: 0px 0px 1.2em;">
+        <thead>
+
+            <tr>
+                <th class="hdndisplayData">cdpid</th>
+                <th class="hdndisplayData">branchid</th>
+                <th>Branch</th>
+                <th>Stop Id</th>
+                <th>Cust Stop Id</th>
+                <th>Dep Slip No</th>
+                <th>StopName</th>
+                <th>Added On</th>
+                <th>Slip Amt</th>
+                <th>Phy Amt</th>
+                @*<th>Disc</th>
+                    <th>TYpe</th>*@
+                <th>Pickup Date</th>
+                <th>Entry From</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyFinalizeDetails">
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td class="hdndisplayData">@item.cdpid</td>
+                    <td class="hdndisplayData">@item.branchid</td>
+                    <td class="branchclass">@item.branch</td>
+                    <td>@item.stopid</td>
+                    <td>@item.custstopid</td>
+                    <td>@item.depslipno</td>
+                    <td>@item.stopname</td>
+                    <td>@item.addedon</td>
+                    <td>@item.slipAmt</td>
+                    <td>@item.PhyAmt</td>
+                    @*<td>@item.disc</td>
+                        <td>@item.stoptype</td>*@
+                    <td>@item.pickupDate</td>
+                    <td>@item.entryfrom</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+
+
+<script>
+
+
+    $(document).ready(function () {
+        var aoColumnDefs = [
+            { "aTargets": [0], "bSortable": false },
+            { "aTargets": [1], "bSortable": false },
+            { "aTargets": [2], "bSortable": true },
+            { "aTargets": [3], "bSortable": true },
+            { "aTargets": [4], "bSortable": true },
+            { "aTargets": [5], "bSortable": true },
+            { "aTargets": [6], "bSortable": true },
+            { "aTargets": [7], "bSortable": true },
+            { "aTargets": [8], "bSortable": true },
+            { "aTargets": [9], "bSortable": true },
+            { "aTargets": [10], "bSortable": true },
+            { "aTargets": [11], "bSortable": true }
+        ];
+
+
+        $("#maintable").dataTable({
+            "bPaginate": true,
+            "bLengthChange": true,
+            "bFilter": true,
+            //"aoColumnDefs": aoColumnDefs
+        });
+    });
+
+    var aa = "";
+    $(document).ready(function () {
+        $('#tbodyFinalizeDetails > tr').dblclick(function () {
+
+            aa = $(this).closest("tr");
+
+
+            $('.branchclass').each(function () {
+                $(this).parent().removeClass("highlight");
+            });
+            aa.addClass("highlight");
+
+            var cdpid = aa.find("td:eq(0)").text().trim();
+            var branchid = aa.find("td:eq(1)").text().trim();
+            var pickupdate = aa.find("td:eq(10)").text().trim();
+            //alert(cdpid);
+            //alert(branchid);
+            //alert(pickupdate);
+            $('#hdnCDPId').val(cdpid);
+            $('#hdnBranchId').val(branchid);
+            $('#hdnPickUpDate').val(pickupdate);
+
+        });
+    })
+
+
+</script>

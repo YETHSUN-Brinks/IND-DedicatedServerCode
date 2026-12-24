@@ -1,0 +1,120 @@
+﻿@{
+    ViewBag.Title = "Home";
+}
+<head>
+</head>
+<body>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('.carousel').carousel({
+                interval: 5000
+            })
+        });
+    </script>
+    <form>
+        <div class="row">
+            <header id="myCarousel" class="carousel slide">
+                <ol class="carousel-indicators">
+                    <li data-target="#myCarousel" data-slide-to="0" class="active"></li>
+                    <li data-target="#myCarousel" data-slide-to="1"></li>
+                    <li data-target="#myCarousel" data-slide-to="2"></li>
+                </ol>
+                <div class="carousel-inner">
+                    <div class="item active">
+                        <img src="~/Content/Images/HomeBanner.jpg" alt="Home Banner" class="fill">
+                    </div>
+                    <div class="item">
+                        <img src="~/Content/Images/HomeBanner.jpg" alt="Home Banner" class="fill">
+                    </div>
+                    <div class="item">
+                        <img src="~/Content/Images/HomeBanner.jpg" alt="Home Banner" class="fill">
+                    </div>
+                </div>
+                <a class="left carousel-control" href="#myCarousel" data-slide="prev">
+                    <span class="icon-prev"></span>
+                </a>
+                <a class="right carousel-control" href="#myCarousel" data-slide="next">
+                    <span class="icon-next"></span>
+                </a>
+            </header>
+            <div class="container">
+                <div class="page-head">
+                    <div class="container">
+                        <div class="page-title">
+                            <h1 id="pageTitle"></h1><div>
+                                <div id="jsquickmessage" style="display: none;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-content">
+                    <div class="container">
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <h1 class="page-header">
+                                        Our Values
+                                    </h1>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4><i class="fa fa-fw fa-check"></i> Accountability</h4>
+                                        </div>
+                                        <div class="panel-body pd">
+                                            <p>We take ownership of the results we deliver every day.</p>
+                                            <ul>
+                                                <li>Take calculated risks.</li>
+                                                <li>Challenge the status quo.</li>
+                                                <li>Try something new.</li>
+                                                <li>Measure your work.</li>
+                                                <li>Deliver on your priorities.</li>
+                                                <li>Exceed expectations.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4><i class="fa fa-fw fa-gift"></i> Customer Focus</h4>
+                                        </div>
+                                        <div class="panel-body pd">
+                                            <p>Every action we take should make the customer experience better. Service excellence starts with you.</p>
+                                            <ul>
+                                                <li>Know your customers.</li>
+                                                <li>Listen to your customers.</li>
+                                                <li>Anticipate customer needs.</li>
+                                                <li>Deliver outstanding service.</li>
+                                                <li>Share ideas for improvement. </li>
+                                            </ul>
+
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-4">
+                                    <div class="panel panel-default">
+                                        <div class="panel-heading">
+                                            <h4><i class="fa fa-fw fa-compass"></i> Trust</h4>
+                                        </div>
+                                        <div class="panel-body pd">
+                                            <p>We demonstrate ethics, integrity and respect in everything we do.</p>
+                                            <ul>
+                                                <li>Assure safety of our people and the valuables we protect.</li>
+                                                <li>Speak openly and work together. </li>
+                                                <li>Value and respect diversity.</li>
+                                                <li>Build our skills.</li>
+                                                <li>Teach your co-workers.</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</body>

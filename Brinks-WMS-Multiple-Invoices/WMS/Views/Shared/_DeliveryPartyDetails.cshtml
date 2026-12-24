@@ -1,0 +1,107 @@
+﻿@{
+    Layout = null;
+}
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <link href="~/Content/Custom.css" rel="stylesheet" />
+    <link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />*@
+
+
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+    OnSelect = function (e) {
+        debugger;
+        var data = this.dataItem(this.select());
+
+        var txtDelivery = $("#txtDelivery");
+        var hdnDelivery = $("#hdnDelivery");
+
+        $("#DeliveryPartyWindow").data("kendoWindow").close();
+        txtDelivery.val(data.CustomerFullName);//IMP
+        hdnDelivery.val(data.GUID);//IMP
+
+        ///To bind AuthorizationUser List in Delivery order
+        debugger;
+         $.ajax({
+            url: "@Url.Action("GetAuthorization_DeliveryCustomer", "Delivery")",
+            type: "POST",
+            data: { deliveryGuid: data.GUID },
+            dataType: "json",
+
+            success: function (response) {
+                debugger;
+                var delivery_type = [];
+                var data = response;
+                for (var i = 0; i < data.length; i++) {
+                    var obj = { authorizperson_Guid: data[i].authorizperson_Guid, personname: data[i].personname };
+                    delivery_type.push(obj);
+                }
+                var A_Guid = $("#ddlauthorize").data("kendoDropDownList");
+                A_Guid.dataSource.data(delivery_type);
+                debugger;
+
+
+            },
+            error: function (response) {
+                debugger;
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                debugger;
+            }
+
+        });
+
+      
+    }
+</script>
+
+<div class="row">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+            .Name("DeliveryPartyList")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.GUID).Visible(false).Width(80);
+                columns.Bound(p => p.CustomerFullName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.CustomerCodeExternalReference).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.CustomerAddress).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.CitryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.sitecode).Width(200).Visible(false).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.MasterCountryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                columns.Bound(p => p.CustomerEmail).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.TelephoneNo);
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+            .Sortable()
+            .Scrollable()
+            // .Groupable()
+
+            .Selectable(selectable => selectable
+            .Mode(GridSelectionMode.Single))
+            .PersistSelection(false)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:400px;" })
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(5)
+            .Read(read => read.Action("GetConsigneeList_Reader", "Shipment"))
+
+            //.Model(model => model.Id(p => p.ShipperID))
+            )
+            .Events(events => events.Change("OnSelect"))
+/// .Events(events => events.Change("onchange"))
+.ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>

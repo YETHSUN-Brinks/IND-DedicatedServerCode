@@ -1,0 +1,108 @@
+﻿
+@{
+    Layout = null;
+}
+<script>
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+    }
+    function hidePageLoadingSpinner1(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 500);
+        }
+    }
+
+   
+</script>
+<div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.ReleaseOrderDocument>()
+                                            .Name("DODocGrid")
+                                            .Columns(columns =>
+                                            {
+                                            //columns.Bound(p => p.Document_Guid).Visible(false).Filterable(false);
+                                            columns.Bound(p => p.document_type);
+                                            columns.Bound(p => p.filename);
+                                            columns.Bound(p => p.remarks);
+                                            columns.Bound("").ClientTemplate(
+                                            "<a href='" +
+                                            Url.Action("RODownload", "Delivery") +
+                                            "?filename=#=path#'" +
+                                            ">Download</a>"
+                                            ).Title("Download");
+                                                @*columns.Template(@<text>@Html.ActionLink("RODownload", "Delivery", new { })</text>).Title("Download");*@
+                                            })
+                                            .Pageable(p => p.PageSizes(new List<object>
+                                            { 5, 10, 20, 100 }))
+                                            .Sortable()
+                                            .Scrollable()
+                                            // .Groupable()
+                                            .PersistSelection(true)
+                                            .HtmlAttributes(new { style = "height:400px;" })
+                        //.DataSource(dataSource => dataSource
+                        //.Ajax()
+                        //.PageSize(5)
+                        //.Read(read => read.Action("MyRoSearch_Read", "Delivery"))
+                        //)
+        )
+    </div>
+</div>
+<script>
+    $(document).ready(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            var entityGrid = $("#grdDeliveryOut").data("kendoGrid");
+            var cancelItem = entityGrid.dataItem(entityGrid.select());
+            var id = "@ViewBag.DO_Guid";
+            if (id == null)
+            {
+                id = cancelItem.deliveryorder_Guid;
+            }
+
+
+            if (id != "") {
+                $.ajax({
+                    url: "@Url.Action("GetDODocuments", "Delivery")",
+                    type: "POST",
+                    data: { DO_Guid: id },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    async: true,
+                    success: function (response) {
+                        if (response.message == "Exception") {
+                            swal({
+                                title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            hidePageLoadingSpinner1(true);
+                            return false;
+                        }
+                        else{
+                        var RODOCGrid = $("#DODocGrid").data("kendoGrid");
+                        var RODocGriddata = JSON.parse(response[0]);
+                        RODOCGrid.dataSource.data(RODocGriddata);
+                        }
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (err) {
+                        hidePageLoadingSpinner1(true);
+                        alert(err.statusText);
+                    }
+                })
+            }
+            else {
+                var RODOCGrid = $("#DODocGrid").data("kendoGrid");
+                RODOCGrid.dataSource.read();
+                hidePageLoadingSpinner1(true);
+            }
+        }
+    });
+</script>
+

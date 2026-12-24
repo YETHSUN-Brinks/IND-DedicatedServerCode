@@ -1,0 +1,250 @@
+﻿
+
+@{
+    ViewBag.Title = "Note Issuing Bank Creation";
+    Layout = null;
+}
+
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationCode" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Name<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationName" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Description<span style="color:red">*</span> </label>
+                </div>
+
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationDescription" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Currency<span style="color:red">*</span>:</label>
+                </div>
+
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlCurrency")
+.OptionLabel("--Select Currency--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                {
+                                                                                            read.Action("GetCurrencyList", "Commodity");
+
+                                                                                        })
+                                                                                                .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+
+
+                <div>
+                    <label id="Guid" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuid" />
+                </div>
+                <div>
+                    <label id="GuidCurrency" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuidCurrency" />
+                </div>
+
+
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_SaveNoteIssuingBank" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_CloseNoteIssuingBank" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#btn_CloseNoteIssuingBank").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridNoteIssuingBank').data('kendoGrid').dataSource.read();
+                $('#gridNoteIssuingBank').data('kendoGrid').refresh();
+                $("#myNoteIssuingBankModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_SaveNoteIssuingBank").click(function () {
+            debugger;
+            var count = 0;
+
+            var checkSession = funCheckSession();
+
+            if (($("#txtCreationCode").val() == "")) {
+                document.getElementById("txtCreationCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationCode").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationName").val() == "")) {
+                document.getElementById("txtCreationName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationName").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationDescription").val() == "")) {
+                document.getElementById("txtCreationDescription").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationDescription").style.border = "1px solid #cccccc";
+            }
+
+
+            if ($("#ddlCurrency").val() == "") {
+                $('#ddlCurrency').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCurrency').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                Code: $("#txtCreationCode").val(),
+                Name: $("#txtCreationName").val(),
+                Description: $("#txtCreationDescription").val(),
+                Currency_Guid: $("#ddlCurrency").val(),               
+                Currency: $("#ddlCurrency").data('kendoDropDownList').text(),
+                guid: $("#hdnGuid").val(),
+
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertNoteIssuingBankData", "Commodity")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getNoteIssuingBankDetails", "Commodity")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+                    $("#GuidCurrency").val(response[0].Guid);
+                    $("#txtCreationCode").val(response[0].Code);
+                    $("#txtCreationName").val(response[0].Name);
+                    $("#txtCreationDescription").val(response[0].Description);
+                    $("#ddlCurrency").data('kendoDropDownList').value(response[0].Currency_Guid);
+
+                   debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+    });
+</script>
+
+

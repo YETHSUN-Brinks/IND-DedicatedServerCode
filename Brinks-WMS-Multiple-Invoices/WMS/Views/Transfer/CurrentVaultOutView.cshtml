@@ -1,0 +1,763 @@
+﻿@model ShipmentModel.Delivery.DeliveryOutModel
+
+@{
+    ViewBag.Title = "Generated EOD Process"; 
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    var VTOpenstatusid = TempData["VTOpenstatusid"];
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <script>
+
+            function gridVaultgrid_dataBound(e) {
+                var gridSelect = $("#Vaultgrid").data("kendoGrid");
+                for (var i = 0; i < gridSelect.columns.length; i++) {
+                    //if (gridSelect.columns[i].field == 'mawbno' ) {
+
+                    //}
+                    //else {
+                    //    gridSelect.autoFitColumn(i);
+                    //}
+                    debugger
+                    gridSelect.autoFitColumn(i);
+                }
+            }
+        </script>
+        <form>
+            <h4>End Of Day Process</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block; width: 200px; text-align: right; padding-top: 3px;">EOD Date <span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DatePicker().Name("VaulInFromDate").Format("d-M-yyyy"))
+                        </div>
+
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right;padding-top:3px;"> Branch Name<span style="color:red"> *</span>:</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                            <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                                Generate
+                            </button>
+
+                            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                            <button type="button" id="back" class="btn btn-primary animateErrorIcon" onclick="history.back()">
+                            @*<button type="button" id="back" class="btn btn-primary animateErrorIcon" onclick="url: '/WMS_Merge_For_Live/EOD/EODProcess'">*@
+                                @*<button type="button" id="back" class="btn btn-primary animateErrorIcon" onclick="location.href='@Url.Action("EOD", "EODProcess")'">*@
+                                @*<button type="button" id="back" class="btn btn-primary animateErrorIcon" onclick="@Url.Action("EODProcess","EOD")">*@
+
+                                Back
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+
+                <div class="row">
+                    <div class="row col-sm-12">
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block; width: 200px; text-align: right; padding-top:20px; "> Branch Name</label>
+
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+
+                                <input style="display: inline-block;width: 200px;text-align:right" id="selectedBranch" type="text" class="form-control" readonly>
+                                <input type="hidden" class="form-control" readonly id="selectedBranchID">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block; width: 200px; text-align: right; padding-top: 5px;"> EOD Date</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+                                <input style="display: inline-block;width: 200px;text-align:right" id="selectedEOD" type="text" class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                            <button type="button" id="exportToExcel" class="btn btn-primary animateErrorIcon">
+                                Export To Excel
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12" id="gridView">
+                    @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.CurrentVaultTransferListModel>().Name("Vaultgrid")
+
+                                                .Columns(columns =>
+                                                {
+                                                    columns.Bound(p => p.shipmentid).Filterable(false).Visible(false);
+
+                                                    columns.Bound(p => p.mawbno).Title("MawbNo").Width(180);
+                                                    columns.Bound(p => p.Invoiceno).Title("Invoiceno").Width(180);
+                                                    columns.Bound(p => p.commodity).Title("Commodity").Width(180);
+                                                    columns.Group(group => group
+                                                       .Title("Vault Opening Bal")
+                                                       .Columns(info =>
+                                                       {
+                                                           info.Bound(p => p.RO_QTY_Today).Width(100).Title("Qty");
+                                                           info.Bound(p => p.RO_Weight_Today).Width(100).Title("Weight");
+                                                       })
+                                                   );
+                                                    @*Added by Priyanka*@
+                                                columns.Group(group => group
+                                           .Title("Shipment")
+                                           .Columns(info =>
+                                           {
+                                               info.Bound(p => p.shipment_Bal_Qty).Width(100).Title("Qty");
+                                               info.Bound(p => p.shipment_Bal_Weight).Width(100).Title("Weight");
+                                           })
+                                       );
+
+                                                columns.Group(group => group
+                                               .Title("Todays")
+                                               .Title("Todays")
+                                               .Columns(info =>
+                                               {
+
+                                                   info.Group(group1 => group1
+                                                      .Title("DO")
+                                                      .Columns(info1 =>
+                                                      {
+                                                          info1.Bound(p => p.DOQty_Todays).Width(100).Title("Qty");
+                                                          info1.Bound(p => p.DOWT_Todays).Width(100).Title("Weight");
+                                                      })
+                                                  );
+                                                   info.Group(group1 => group1
+                                                     .Title("RO")
+                                                     .Columns(info1 =>
+                                                     {
+                                                         info1.Bound(p => p.RO_QTY_Today).Width(100).Title("Qty");
+                                                         info1.Bound(p => p.RO_Weight_Today).Width(100).Title("Weight");
+                                                     })
+                                                 );
+                                                   info.Group(group1 => group1
+                                                      .Title("Deliveries")
+                                                      .Columns(info1 =>
+                                                      {
+                                                          info1.Bound(p => p.NoofWindowdeliveries_Todays).Width(100).Title("Window");
+                                                          info1.Bound(p => p.NoofDoorDeliveries_Todays).Width(100).Title("Door");
+                                                          info1.Bound(p => p.Noofdeliveries_Todays).Width(100).Title("Total");
+                                                      })
+                                                  );
+                                                   info.Group(group1 => group1
+                                                      .Title("Vault Transfer")
+                                                      .Columns(info1 =>
+                                                      {
+                                                          info1.Bound(p => p.VTQtyVaultOut_Todays).Width(100).Title("Qty");
+                                                          info1.Bound(p => p.VTWTVaultOut_Todays).Width(100).Title("Weight");
+                                                      })
+                                                  );
+
+
+                                               })
+                                           );
+                                                columns.Group(group => group
+                                                   .Title("vault In")
+                                                   .Columns(info =>
+                                                   {
+                                                       info.Bound(p => p.VaultInQty_Today).Width(100).Title("Qty");
+                                                       info.Bound(p => p.VaultInWeight_Today).Width(100).Title("Weight");
+                                                   })
+                                               );
+
+                                                columns.Group(group => group
+                                                 .Title("Vault Closing Bal")
+                                                 .Columns(info =>
+                                                 {
+                                                     info.Bound(p => p.balVaultQty).Width(100).Title("Qty");
+                                                     info.Bound(p => p.balVaultWT).Width(100).Title("Weight");
+                                                 })
+                                             );
+                                                columns.Group(group => group
+                                                   .Title("Shipper Balance")
+                                                   .Columns(info =>
+                                                   {
+                                                       info.Bound(p => p.balShipperQty).Width(100).Title("Qty");
+                                                       info.Bound(p => p.balShipperWt).Width(100).Title("Weight");
+                                                   })
+                                               );
+                                                columns.Group(group => group
+                                                  .Title("Consignee Balance")
+                                                  .Columns(info =>
+                                                  {
+                                                      info.Bound(p => p.balConsigneeQty).Width(100).Title("Qty");
+                                                      info.Bound(p => p.balConsigneeWt).Width(100).Title("Weight");
+                                                  })
+                                               );
+                                                columns.Group(group => group
+                                                 .Title("Transfer/OB Intransit")
+                                                 .Columns(info =>
+                                                 {
+                                                     info.Bound(p => p.Intransit_Qty_VT_OB).Width(100).Title("Qty");
+                                                     info.Bound(p => p.Intransit_Weight_VT_OB).Width(100).Title("Weight");
+                                                 })
+                                               );
+
+                                                columns.Group(group => group
+                                              .Title("DO InTransit")
+                                              .Columns(info =>
+                                              {
+                                                  info.Bound(p => p.Intransit_Qty_DO).Width(100).Title("Qty");
+                                                  info.Bound(p => p.Intransit_Weight_DO).Width(100).Title("Weight");
+                                              })
+                                            );
+
+                                                columns.Bound(p => p.shippername).Width(180).Title("Shipper Name");
+                                                columns.Bound(p => p.consigneename).Width(180).Title("Consignee Name");
+                                                columns.Bound(p => p.branchname).Width(180).Title("branchname");
+                                                columns.Bound(p => p.REPORTDATE).Width(180).Title("REPORTDATE");
+                                                columns.Bound(p => p.vaultindate).Width(180).Title("vaultindate");
+                                                    //columns.Bound(p => p.balVaultQty).Width(180).Title("balVaultQty");
+                                                    //columns.Bound(p => p.balVaultWT).Width(180).Title("balVaultWT");
+
+                                                })
+
+                                        //.ToolBar(toolbar => toolbar.Create())
+                                        // .Editable(editable => editable.Mode(GridEditMode.PopUp))
+                                        //.Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                        .Sortable()
+                                        .Scrollable()
+                                        .NoRecords()
+                                        .Selectable(selectable => selectable
+                                        .Mode(GridSelectionMode.Single))
+                                        .PersistSelection(true)
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        //.ClientDetailTemplateId("TrackVaultTrasnfer")
+                                        .HtmlAttributes(new { style = "height:500px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .ServerOperation(false)
+                                        // .Read(read => read.Action("VaultOut_Read", "Transfer", new { @statusid = VTOpenstatusid }))
+                                        )
+                                        //.Events(events =>
+                                        //{
+                                        //    events.DataBound("gridVaultgrid_dataBound");
+
+                                        //})
+
+                                        .ColumnMenu()
+                                        .Resizable(resize => resize.Columns(true))
+                                        .Reorderable(reorder => reorder.Columns(true))
+                    )
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+        <div class="row" style="margin:50px 50px 50px 0px;float:right;">
+            <div class="col-sm-12">
+                <div class="form-group">
+                    <div class="col-sm-3 form-group">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="clearData" class="btn btn-primary animateErrorIcon">
+                            Clear
+                        </button>
+                    </div>
+
+                    <div class="col-sm-3 form-group" style="margin:0px 0px 0px 10px;">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="completeEOD" class="btn btn-primary animateErrorIcon">
+                            Complete EOD
+                        </button>
+                    </div>
+                    @*Added by Priyanka*@
+                    <div class="col-sm-3 form-group" style="margin:0px 0px 0px 10px;">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="blankEOD" class="btn btn-primary animateErrorIcon">
+                            Blank EOD
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#VaulInFromDate").kendoDatePicker({
+            format: "d-M-yyyy",
+            disableDates: function (date) {
+                return date > new Date();
+            }
+        });
+
+        $("#blankEOD").hide();
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnViewReport").click(function () {
+            //var checkSession = funCheckSession();
+           // if (checkSession == 'false') {
+            var entityGrid = $("#Vaultgrid").data("kendoGrid");
+            var dataList = [];
+            entityGrid.dataSource.data(dataList);
+
+            var BranchId = $("#hdnBranch").val();
+            var BranchName = $("#txtBranch").val();
+            $("#selectedBranch").val(BranchName);
+            $("#selectedBranchID").val(BranchId);
+            var VaulInFromDate = $("#VaulInFromDate").val();
+            $("#selectedEOD").val(VaulInFromDate);
+
+
+                if (VaulInFromDate == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select inventory date. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                } else if(BranchId == 0) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select a branch. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                } else {
+                    var d = new Date();
+                   // alert(VaulInFromDate);
+
+                    var tempDate = d.getDate() + '-' + (d.getMonth() + 1) + '-' + d.getFullYear();
+                    //var tempDate = "06/04/2022";
+                    console.log(VaulInFromDate);
+                   // alert(d);
+                    var VaulInFromDate1 = new Date(VaulInFromDate);
+                    var currentDate = new Date(tempDate);
+                    if (VaulInFromDate1 > currentDate) {
+
+
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please do not select EOD date greater than today. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                   else {
+
+
+                        var Details = {
+
+                            Branchid: BranchId,
+                            TransferFromVault: VaulInFromDate
+                        }
+                        //alert(BranchId);
+                        //alert(VaulInFromDate);
+                       showPageLoadingSpinner();
+                        $.ajax({
+                            url: '@Url.Action("GetCurrentVaultList", "Transfer")',
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+
+                               // var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                                var data = JSON.parse(response);
+                                
+                                console.log(data);
+                                var dataList1 = [];
+                                if (response.length != 0) {
+                                    for (var i = 0; i < data.length; i++) {
+
+                                        var d = data[i];
+                                       // d.TransferDate = convertISTDate(new Date(data[i].TransferDate));
+
+                                        dataList1.push(d);
+                                    }
+                                }
+                                else {
+                                    dataList1.push(response);
+                                }
+                                @* Added by Priyanka *@
+                                if (response == "[]") {
+                                    debugger;
+                                    $("#completeEOD").hide();
+                                    $("#blankEOD").show();
+                                    alert("Generate Blank EOD");
+                                }
+                                entityGrid.dataSource.data(dataList1);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+
+                                //var r = jQuery.parseJSON(response.responseText);
+                                //alert("Message: " + r.Message);
+                                //alert("StackTrace: " + r.StackTrace);
+                                //alert("ExceptionType: " + r.ExceptionType);
+
+                            },
+                        });
+                }//inner else
+            }//outer else
+        });
+    });
+
+    $("#completeEOD").click(function () {
+        var BranchId = $("#selectedBranchID").val();
+        var BranchName = $("#selectedBranch").val();
+        var EodDate = $("#selectedEOD").val();
+        var pckentityGrid = $("#Vaultgrid").data("kendoGrid");
+        var pckentitydata = pckentityGrid.dataSource.data();
+        if (pckentitydata.length != 0) {
+            var pckList = [];
+            $.each(pckentitydata, function (i, row) {
+                var pckdetails = {
+                    shipmentid: row.shipmentid,
+                    mawbno: row.mawbno,
+                    commodity: row.commodity,
+                    DOQty_Todays: row.DOQty_Todays,
+                    DOWT_Todays: row.DOWT_Todays,
+                    Noofdeliveries_Todays: row.Noofdeliveries_Todays,
+                    NoofWindowdeliveries_Todays: row.NoofWindowdeliveries_Todays,
+                    NoofDoorDeliveries_Todays: row.NoofDoorDeliveries_Todays,
+                    VTQtyVaultOut_Todays: row.VTQtyVaultOut_Todays,
+                    VTWTVaultOut_Todays: row.VTWTVaultOut_Todays,
+                    balShipperQty: row.balShipperQty,
+                    balShipperWt: row.balShipperWt,
+                    balConsigneeQty: row.balConsigneeQty,
+                    balConsigneeWt: row.balConsigneeWt,
+                    balVaultQty: row.balVaultQty,
+                    balVaultWT: row.balVaultWT,
+                    shippername: row.shippername,
+                    consigneename: row.consigneename,
+                    eodDate: EodDate,
+                    Intransit_Qty_VT_OB: row.Intransit_Qty_VT_OB,
+                    Intransit_Weight_VT_OB: row.Intransit_Weight_VT_OB,
+                    Intransit_Qty_DO: row.Intransit_Qty_DO,
+                    Intransit_Weight_DO: row.Intransit_Weight_DO,
+                    Invoiceno: row.Invoiceno,
+                    VaultInQty_Today: row.VaultInQty_Today,
+                    VaultInWeight_Today: row.VaultInWeight_Today,
+                    RO_QTY_Today: row.RO_QTY_Today,
+                    RO_Weight_Today: row.RO_Weight_Today,
+                    Vault_Opening_Bal_Qty: row.Vault_Opening_Bal_Qty,
+                    Vault_Opening_Bal_Weight: row.Vault_Opening_Bal_Weight,
+                    RO_QTY_Today: row.RO_QTY_Today,
+                    RO_Weight_Today: row.RO_Weight_Today,
+                    Vault_Opening_Bal_Qty: row.Vault_Opening_Bal_Qty,
+                    Vault_Opening_Bal_Weight: row.Vault_Opening_Bal_Weight,
+                    //BALVAULTQTY: row.BALVAULTQTY,
+                    //BALVAULTWT: row.BALVAULTWT,
+                    
+                    
+                    
+
+             
+
+
+
+                 
+
+
+
+                }
+                debugger;
+                pckList.push(pckdetails);
+            });
+
+             var formData = new FormData();
+        formData.append("data", JSON.stringify(pckList));
+        formData.append("branchid", BranchId);
+        formData.append("branchname", BranchName);
+        formData.append("eoddate", EodDate);
+       // alert(grid1);
+
+         $.ajax({
+            url: '@Url.Action("InsertCurrentVaultList", "Transfer")',
+            type: 'POST',
+             dataType: "json",
+             contentType: false,
+             processData: false,
+             data: formData,
+             async: true,
+
+            cache: false,
+            type: "POST",
+
+             success: function (data) {
+                 console.log(data);
+                 if (data.message == "Exception") {
+                     swal({
+                         title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                         customClass: 'swal-wide',
+                         html: true
+                     });
+                     hidePageLoadingSpinner1(true);
+                     return false;
+                 } else {
+                   
+                     if (data['ReturnStatus'] == 'Success') {
+                         var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                         var dataList = [];
+                         entityGrid.dataSource.data(dataList);
+                     }
+                     swal({
+                         title: "<small style=\"color: #000000;\">" + data['Retmessage'] + " </small>",
+                         customClass: 'swal-wide',
+                         html: true
+                     });
+
+
+                     //if (data['ReturnStatus'] == 'Success') {
+                     //    var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                     //    var dataList = [];
+                     //    entityGrid.dataSource.data(dataList);
+                     //}
+                     //swal({
+                     //    title: "<small style=\"color: #000000;\">" + data['message'] + " </small>",
+                     //    customClass: 'swal-wide',
+                     //    html: true
+                     //});
+
+
+
+                 }//outer else
+            }//success
+        });
+        } else {
+            swal({
+                title: "<small style=\"color: #000000;\">Please generate EOD first. </small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+        }
+
+    });
+
+        //blank EOD button click 10-03-2023 Priyanka
+
+        $("#blankEOD").click(function () {
+        var BranchId = $("#selectedBranchID").val();
+        var BranchName = $("#selectedBranch").val();
+        var EodDate = $("#selectedEOD").val();
+        var pckentityGrid = $("#Vaultgrid").data("kendoGrid");
+        var pckentitydata = pckentityGrid.dataSource.data();
+        //if (pckentitydata.length != 0) {
+            var pckList = [];
+            $.each(pckentitydata, function (i, row) {
+                var pckdetails = {
+                    shipmentid: row.shipmentid,
+                    mawbno: row.mawbno,
+                    commodity: row.commodity,
+                    DOQty_Todays: row.DOQty_Todays,
+                    DOWT_Todays: row.DOWT_Todays,
+                    Noofdeliveries_Todays: row.Noofdeliveries_Todays,
+                    NoofWindowdeliveries_Todays: row.NoofWindowdeliveries_Todays,
+                    NoofDoorDeliveries_Todays: row.NoofDoorDeliveries_Todays,
+                    VTQtyVaultOut_Todays: row.VTQtyVaultOut_Todays,
+                    VTWTVaultOut_Todays: row.VTWTVaultOut_Todays,
+                    balShipperQty: row.balShipperQty,
+                    balShipperWt: row.balShipperWt,
+                    balConsigneeQty: row.balConsigneeQty,
+                    balConsigneeWt: row.balConsigneeWt,
+                    balVaultQty: row.balVaultQty,
+                    balVaultWT: row.balVaultWT,
+                    shippername: row.shippername,
+                    consigneename: row.consigneename,
+                    eodDate: EodDate,
+                    Intransit_Qty_VT_OB: row.Intransit_Qty_VT_OB,
+                    Intransit_Weight_VT_OB: row.Intransit_Weight_VT_OB,
+                    Intransit_Qty_DO: row.Intransit_Qty_DO,
+                    Intransit_Weight_DO: row.Intransit_Weight_DO,
+                    Invoiceno: row.Invoiceno,
+                    VaultInQty_Today: row.VaultInQty_Today,
+                    VaultInWeight_Today: row.VaultInWeight_Today,
+                    RO_QTY_Today: row.RO_QTY_Today,
+                    RO_Weight_Today: row.RO_Weight_Today,
+                    Vault_Opening_Bal_Qty: row.Vault_Opening_Bal_Qty,
+                    Vault_Opening_Bal_Weight: row.Vault_Opening_Bal_Weight,
+                    RO_QTY_Today: row.RO_QTY_Today,
+                    RO_Weight_Today: row.RO_Weight_Today,
+                    Vault_Opening_Bal_Qty: row.Vault_Opening_Bal_Qty,
+                    Vault_Opening_Bal_Weight: row.Vault_Opening_Bal_Weight,
+                    shipment_Bal_Qty: row.shipment_Bal_Qty,
+                    shipment_Bal_Weight: row.shipment_Bal_Weight,
+
+                }
+                debugger;
+                pckList.push(pckdetails);
+            });
+
+             var formData = new FormData();
+        formData.append("data", JSON.stringify(pckList));
+        formData.append("branchid", BranchId);
+        formData.append("branchname", BranchName);
+        formData.append("eoddate", EodDate);
+
+         $.ajax({
+            url: '@Url.Action("InsertblankCurrentVaultList", "Transfer")',
+            type: 'POST',
+             dataType: "json",
+             contentType: false,
+             processData: false,
+             data: formData,
+             async: true,
+
+            cache: false,
+            type: "POST",
+
+             success: function (data) {
+                 console.log(data);
+                 if (data.message == "Exception") {
+                     swal({
+                         title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                         customClass: 'swal-wide',
+                         html: true
+                     });
+                     hidePageLoadingSpinner1(true);
+                     return false;
+                 } else {
+                   
+                     if (data['ReturnStatus'] == 'Success') {
+                         var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                         var dataList = [];
+                         entityGrid.dataSource.data(dataList);
+                     }
+                     swal({
+                         title: "<small style=\"color: #000000;\">" + data['Retmessage'] + " </small>",
+                         customClass: 'swal-wide',
+                         html: true
+                     });
+
+                 }//outer else
+            }//success
+        });
+        //} else {
+        //    swal({
+        //        title: "<small style=\"color: #000000;\">Please generate EOD first. </small>",
+        //        customClass: 'swal-wide',
+        //        html: true
+        //    });
+        //}
+
+    });
+
+    $("#clearData").click(function () {
+        var entityGrid = $("#Vaultgrid").data("kendoGrid");
+        var dataList = [];
+        entityGrid.dataSource.data(dataList);
+
+        $("#selectedBranchID").val("");
+        $("#selectedBranch").val("");
+        $("#selectedEOD").val("");
+
+        $("#hdnBranch").val("");
+        $("#txtBranch").val("");
+        $("#VaulInFromDate").val("");
+
+    });
+
+    $("#exportToExcel").click(function (e) {
+        var grid = $("#Vaultgrid").data("kendoGrid");
+        var griddata = grid.dataSource.data();
+        if (griddata.length == 0) {
+            swal({
+                title: "<small style=\"color: #000000;\">No data found to export </small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+        } else {
+            grid.saveAsExcel();
+        }
+
+    });
+
+
+    $(document).on('click', '#back', function () {
+        //parent.history.back();
+        //e.preventDefault();
+        window.history.back();
+
+    });
+
+</script>

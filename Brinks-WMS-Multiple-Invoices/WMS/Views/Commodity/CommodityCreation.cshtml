@@ -1,0 +1,575 @@
+﻿
+
+@{
+    ViewBag.Title = "Commodity Creation";
+    Layout = null;
+}
+
+<script type="text/javascript">
+    
+    //$('#ddlCommodityGroup').on('change', function () {
+    //    debugger;
+    //    //alert(this.text)
+    //    //alert(this.value)
+    //    var value1 = $("#ddlCommodityGroup").data('kendoDropDownList').text();
+    //    $(".lblgroup").text(value1);
+    //    if ($('.lblgroup').text().indexOf("Gold") >= 0) {
+    //        $("#Currency").show();
+    //        $("#FaceValue").show();
+    //        $("#EstimatedValue").show();
+    //        $("#Assay").show();
+    //        $("#Refiner").show();
+    //        $("#UOM").show();
+    //        $("#Weight").show();
+    //        $("#Denomination").hide();
+    //        $("#Height").hide();
+    //        $("#Width").hide();
+    //    }  
+    //    else if ($('.lblgroup').text().indexOf("Silver") >= 0){
+    //        $("#Currency").show();
+    //        $("#FaceValue").show();
+    //        $("#EstimatedValue").show();
+    //        $("#UOM").show();
+    //        $("#Weight").show();
+    //        $("#Denomination").hide();
+    //        $("#Refiner").hide();
+            
+    //    }
+    //});
+
+
+    function CascadingdropdownCommodity() {
+        
+        //$("#test").hide();
+        //$("#test").show();
+        debugger;
+        var CommodityGroup_Guid = $("#ddlCommodityGroup").val();
+        debugger;
+        $.ajax({
+            url: "@Url.Action("GetNewCommodityTypelist", "Commodity")",
+            type: "POST",
+            data: { commoditygroup_Guid: CommodityGroup_Guid },
+            dataType: "json",
+            success: function (response) {
+                debugger;
+
+                $("#ddlCommodityType").data('kendoDropDownList').setDataSource(response)
+
+                debugger;
+            },
+            error: function (response) {
+                debugger;
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                debugger;
+            }
+        });
+    }
+
+
+</script>
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group" onchange="">
+                    <label class="control-label">Group<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlCommodityGroup")
+.OptionLabel("--Select Commodity Group--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.Events(e => e.Change("CascadingdropdownCommodity"))
+
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                {
+                                                                                                                                            read.Action("GetCommodityGrouplist", "Commodity");
+
+                                                                                                                                        })
+                                                                                                                                                .ServerFiltering(false);
+})
+                    )
+
+                </div>
+                <label class="lblgroup" style="visibility:hidden"></label>
+                <input type="hidden" id="hdngroup" />
+              
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Description<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtDescriptionCreation" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Code<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCodeCreation" type="text" class="form-control">
+                </div>
+
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Type<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlCommodityType")
+.DataTextField("name")
+.OptionLabel("--Select Commodity Type--")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                        {
+                                                                                                                                                    read.Action("GetNewCommodityTypelist", "Commodity");
+
+                                                                                                                                                })
+                                                                                                                                                        .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Global Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+.Name("ddlGlobalCommodity")
+.OptionLabel("--Select Global Code--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                        {
+                                                                                                                                                    read.Action("GetGlobalCommoditylist", "Commodity");
+
+                                                                                                                                                })
+                                                                                                                                                        .ServerFiltering(false);
+})
+                    )
+
+                </div>
+
+                <div id="test" >
+                <br />
+                <div id="Currency">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Currency<span style="color:red">*</span>:</label>
+                    </div>
+                    <br />
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+.Name("ddlCurrency")
+.OptionLabel("--Select Currency--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                            {
+                                                                                                                                                                    read.Action("GetCurrencyList", "Commodity");
+
+                                                                                                                                                                })
+                                                                                                                                                                            .ServerFiltering(false);
+})
+                        )
+
+                    </div>
+                </div>
+                <div id="Denomination">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Denomination<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+.Name("ddlDenomination")
+.OptionLabel("--Select Denomination--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                            {
+                                                                                                                                                                    read.Action("GetDenominationList", "Commodity");
+
+                                                                                                                                                                })
+                                                                                                                                                                            .ServerFiltering(false);
+})
+                        )
+
+                    </div>
+                </div>
+                <div id="FaceValue">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Face Value<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtFaceValue" type="text" class="form-control">
+                    </div>
+                </div>
+                <div id="Estimatedvalue">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Estimated Value<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtEstimatedValue" type="text" class="form-control">
+                    </div>
+                </div>
+                <div id="Assay">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Assay<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtAssay" type="text" class="form-control">
+                    </div>
+                </div>
+                <div id="UOM">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">UOM <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+.Name("ddlUOM")
+.OptionLabel("--Select UOM--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                            {
+                                                                                                                                                                    read.Action("GetCommodityBaseUOMList", "Commodity");
+
+                                                                                                                                                                })
+                                                                                                                                                                            .ServerFiltering(false);
+})
+                        )
+
+                    </div>
+                </div>
+                <div id="Refiner">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Refiner <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+.Name("ddlRefiner")
+.OptionLabel("--Select Refiner--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                            {
+                                                                                                                                                                    read.Action("GetRefinerylist", "Commodity");
+
+                                                                                                                                                                })
+                                                                                                                                                                            .ServerFiltering(false);
+})
+                        )
+
+                    </div>
+                </div>
+                <div id="Weight">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Weight<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtWeight" type="text" class="form-control">
+                    </div>
+                </div>
+                <div id="Height">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Height(Cm.)<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtHeight" type="text" class="form-control">
+                    </div>
+                </div>
+                <div id="Width">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Width(Cm.)<span style="color:red"></span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtWidth" type="text" class="form-control">
+                    </div>
+                </div>
+                </Div>
+            </div>
+
+                <label id="Guid" style="display:none;"></label>
+                <input type="hidden" id="hdnGuid" />
+            </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-12 form-group" style="text-align:center">
+                <button type="Button" id="btn_Save" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    
+
+
+    $(document).ready(function () {
+
+        $("#test").hide();
+        $('#ddlCommodityGroup').on('change', function () {
+
+            $("#test").show();
+            debugger;
+            //alert(this.text)
+            //alert(this.value)
+            var value1 = $("#ddlCommodityGroup").data('kendoDropDownList').text();
+            $(".lblgroup").text(value1);
+            if ($('.lblgroup').text().indexOf("Gold") >= 0) {
+                $("#Currency").show();
+                $("#FaceValue").show();
+                $("#EstimatedValue").show();
+                $("#Assay").show();
+                $("#Refiner").show();
+                $("#UOM").show();
+                $("#Weight").show();
+                $("#Denomination").hide();
+                $("#Height").hide();
+                $("#Width").hide();
+            }
+            else if ($('.lblgroup').text().indexOf("Silver") >= 0) {
+                $("#Currency").show();
+                $("#FaceValue").show();
+                $("#EstimatedValue").show();
+                $("#UOM").show();
+                $("#Weight").show();
+                $("#Denomination").hide();
+                $("#Refiner").hide();
+
+            }
+        });
+
+        $("#btn_Close").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridCommodity').data('kendoGrid').dataSource.read();
+                $('#gridCommodity').data('kendoGrid').refresh();
+                $("#myCommodityModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_Save").click(function () {
+            debugger;
+            var count = 0;
+            var checkSession = funCheckSession();
+
+
+            if ($("#ddlCommodityGroup").val() == "") {
+                $('#ddlCommodityGroup').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCommodityGroup').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlCommodityType").val() == "") {
+                $('#ddlCommodityType').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCommodityType').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+
+            //if (($("#txtCodeCreation").val() == "")) {
+
+            //    document.getElementById("txtCodeCreation").style.border = "1px solid red";
+            //    count = count + 1;
+            //}
+            //else {
+            //    document.getElementById("txtCodeCreation").style.border = "1px solid #cccccc";
+            //}
+
+            if ($("#ddlGlobalCommodity").val() == "") {
+                $('#ddlGlobalCommodity').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlGlobalCommodity').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                CommodityGroup_Guid: $("#ddlCommodityGroup").val(),
+                CommodityType_Guid: $("#ddlCommodityType").val(),
+                GlobalCommodity_Guid: $("#ddlGlobalCommodity").val(),
+                Currency_Guid: $("#ddlCurrency").val(),
+                Denomination_Guid: $("#ddlDenomination").val(),
+                UOM_Guid: $("#ddlUOM").val(),
+                Refinery_Guid: $("#ddlRefiner").val(),
+                Description: $("#txtDescriptionCreation").val(),
+                Code: $("#txtCodeCreation").val(),
+                FaceValue: $("#txtFaceValue").val(),
+                EstimatedValue: $("#EstimatedValue").val(),
+                Weight: $("#txtWeight").val(),
+                Height: $("#txtHeight").val(),
+                Width: $("#txtWidth").val(),
+                Assay: $("#txtAssay").val(),
+                guid: $("#hdnGuid").val(),
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCommodityData", "Commodity")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+
+                        $('#gridCommodity').data('kendoGrid').dataSource.read();
+                        $('#gridCommodity').data('kendoGrid').refresh();
+                        $("#myCommodityModalMan").modal('hide');
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getCommodityDetails", "Commodity")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+                    $("#hdnGuid").val(response[0].guid);
+                    $("#ddlCommodityGroup").data('kendoDropDownList').value(response[0].CommodityGroup_Guid);
+                    $("#ddlCommodityType").data('kendoDropDownList').value(response[0].CommodityType_Guid);
+                    $("#ddlGlobalCommodity").data('kendoDropDownList').value(response[0].GlobalCommodity_Guid);
+                    $("#ddlCurrency").data('kendoDropDownList').value(response[0].Currency_Guid);
+                    $("#ddlDenomination").data('kendoDropDownList').value(response[0].Denomination_Guid);
+                    $("#ddlUOM").data('kendoDropDownList').value(response[0].UOM_Guid);
+                    $("#ddlRefiner").data('kendoDropDownList').value(response[0].Refiner_Guid);
+                    $("#txtDescriptionCreation").val(response[0].description);
+                    $("#txtCodeCreation").val(response[0].Code);
+                    $("#txtFaceValue").val(response[0].FaceValue);
+                    $("#EstimatedValue").val(response[0].EstimatedValue);
+                    $("#txtWeight").val(response[0].Weight);
+                    $("#txtHeight").val(response[0].Height);
+                    $("#txtWidth").val(response[0].Width);
+                    $("#txtAssay").val(response[0].Width);
+
+                    debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+
+
+    });
+        //alert("Contact To Admin");
+
+</script>
+
+
+       
+

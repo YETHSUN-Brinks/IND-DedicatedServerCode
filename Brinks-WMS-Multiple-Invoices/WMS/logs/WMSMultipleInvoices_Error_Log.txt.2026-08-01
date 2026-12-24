@@ -1,0 +1,10 @@
+ERROR 2026-08-01 11:41:56 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-01 11:43:33 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-01 11:56:25 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-01 12:08:33 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-01 03:29:56 Error : Value cannot be null.
+Parameter name: value
+ERROR 2026-08-01 03:49:53 Error : Object reference not set to an instance of an object.
+ERROR 2026-08-01 03:49:57 Error : Object reference not set to an instance of an object.
+ERROR 2026-08-01 03:50:02 Error : Object reference not set to an instance of an object.
+ERROR 2026-08-01 04:38:30 Error : The source contains no DataRows.

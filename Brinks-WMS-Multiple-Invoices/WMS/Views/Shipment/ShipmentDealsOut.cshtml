@@ -1,0 +1,919 @@
+﻿
+@{
+    ViewBag.Title = "ShipmentDeals";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<head>
+    <style type="text/css">
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<script type="text/javascript">
+    function toJSDate(dateTime) {
+        if (dateTime != '') {
+            debugger;
+            //var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime.split("-");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[1] - 1, date[0]);
+        }
+
+    }
+
+    function addPageLoadParameter() {
+        return {
+            Action: "PageLoad"
+        };
+    }
+
+    function openDetailModal(dealId) {
+        $("#AddNewDealModal .modal-body").empty();
+        $("#AddNewDealModal").modal('show');
+        $("#AddNewDealModal .modal-title").text("Deal Details");
+        $("#AddNewDealModal .modal-body").load("ShipmentDealCreation", { dealId: dealId });
+    }
+    $(document).ready(function () {
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var data = [
+            { text: "--Select Status--", value: "0" },
+            { text: "Save as Draft", value: "12" },
+            { text: "Submit Request", value: "13" },
+            { text: "Approved", value: "14" },
+            { text: "Cancelled", value: "15" }
+        ];
+
+        // Initialize the Kendo DropDownList
+        $("#ddlStatus").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: data
+        });
+
+
+        $("#btnOpenDetailmodel").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#grdDealOutGrid").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    debugger;
+                    var DealId = selectedItem.DealId;
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: '@Url.Action("ShipmentDealOutCreation", "Shipment")',
+                            data: { DealId: DealId },
+                            cache: false,
+                            type: "POST",
+                            dataType: "html",
+                            success: function (data) {
+                                $('#AddNewDealModal .modal-body').html(data);
+                                $("#AddNewDealModal").modal('show');
+                                hidePageLoadingSpinner();
+                            }
+                        });
+
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+
+        });
+
+        $("#btnNewdealout").click(function () {
+             var checkSession = funCheckSession();
+             if (checkSession == 'false') {
+                 ;
+                 var route = '@Url.Action("ShipmentDealOutCreation", "Shipment")';
+                 $("#AddNewDealModal").modal('show');
+                 $("#AddNewDealModal .modal-title").text("New Request - Deal Out");
+                 $('#AddNewDealModal .modal-body').load(route);
+
+             }
+
+        });
+
+        $("#btnDealOutDocument").click(function () {
+              var checkSession = funCheckSession();
+              if (checkSession == 'false') {
+                  // Get selected item from grid
+                  var DO_selectitem = $("#grdDealOutGrid").data("kendoGrid");
+                  var selectedRows = DO_selectitem.select();
+
+                  // Check if any row is selected
+                  if (selectedRows.length === 0) {
+                      swal({
+                          title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                          customClass: 'swal-wide',
+                          html: true
+                      });
+                      return false;
+                  }
+
+                  showPageLoadingSpinner();
+
+                  var DO_item = DO_selectitem.dataItem(selectedRows);
+                  var DealOutId = DO_item.DealId;
+                  var DealOutRefNo = DO_item.RefNo;
+
+                  if (DO_item != null) {
+                      // Convert status to lowercase and trim for consistent comparison
+                      var currentStatus = (DO_item.statusid || '').toLowerCase().trim();
+                      var restrictedStatuses = ['cancel', 'save as draft', 'requested'];
+
+                      // Check if current status is in restricted list
+                      if (restrictedStatuses.includes(currentStatus)) {
+                          hidePageLoadingSpinner(true);
+                          swal({
+                              title: "<small style=\"color: #000000;\"> Deal Document not available for this status </small>",
+                              customClass: 'swal-wide',
+                              html: true
+                          });
+                          return false;
+                      }
+
+                      var ViewDealOutDocument = $("#ViewDealOutDocument");
+                      ViewDealOutDocument.kendoWindow({
+                          modal: true,
+                          width: "45%",
+                          height: "70%",
+                          title: "Deal Document",
+                          content: {
+                              url: "@Url.Action("DealDocDO", "Report")",
+                              data: { DealOutId: DealOutId, DealOutRefNo: DealOutRefNo }
+                          },
+                          visible: false,
+                          actions: ["Close"],
+                          refresh: function() {
+                              hidePageLoadingSpinner(true);
+                          }
+                      });
+
+                      selectedItem = null;
+                      if (selectedItem === null) {
+                          ViewDealOutDocument.data("kendoWindow").center().open();
+                      }
+                  }
+              }
+        });
+
+
+        $("#FromDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+        $("#ToDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+
+        $("#btndosearch").click(function ()
+        {
+                  var checkSession = funCheckSession();
+
+                      if (checkSession == 'false') {
+
+                      var CustodianId = $("#ddlcustodian").val();
+                      var MutualDundId = $("#ddlmutualfund").val();
+                      var AuthorizepartyId = $("#ddlauthorizedparty").val();
+                      var CommodityId = $("#ddlcommodity").val();
+                      var BranchId = $("#hdnBranch").val();
+                      var StatusId = $("#ddlStatus").val();
+                      var Action = "Search";
+                      var fromDatePicker = $("#FromDate").data("kendoDatePicker");
+                      var toDatePicker = $("#ToDate").data("kendoDatePicker");
+
+                          // Get the selected dates (will be null if not selected)
+                          var FromDate = fromDatePicker.value() ? kendo.toString(fromDatePicker.value(), "dd-MM-yyyy") : null;
+                          var ToDate = toDatePicker.value() ? kendo.toString(toDatePicker.value(), "dd-MM-yyyy") : null;
+
+
+                      var Details =
+                      {
+                          custodianid: CustodianId,
+                          mutualfunid: MutualDundId,
+                          authorizePartyID: AuthorizepartyId,
+                          commodityID: CommodityId,
+                          branchid: BranchId,
+                          statusid: StatusId,
+                          FromDate: FromDate,
+                          Todate: ToDate,
+                          Action: Action
+                      };
+
+                      var DealInFromDate = toJSDate($("#FromDate").val());
+                      var DealInToDate = toJSDate($("#ToDate").val());
+
+                      if (DealInFromDate > DealInToDate) {
+                          swal({
+                              title: "<small style=\"color: #000000;\"> From date should not be greater than the To date  \" * \". </small>",
+                              customClass: 'swal-wide',
+                              html: true
+                          });
+                      }
+                      else {
+                          // To calculate the time difference of two dates
+                          var Difference_In_Time = DealInToDate.getTime() - DealInFromDate.getTime();
+
+                          // To calculate the no. of days between two dates
+                          var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+
+                          //if (Difference_In_Days > 31) {
+                          //    swal({
+                          //        title: "<small style=\"color: #000000;\">From date and To date should not exceed 31 days.   \" * \". </small>",
+                          //        customClass: 'swal-wide',
+                          //        html: true
+                          //    });
+                          //    return false;
+                          //}
+                          showPageLoadingSpinner();
+                          $.ajax({
+                              /**/
+                              url: "@Url.Action("SearchDealOutDetails", "QRCodeGeneration")",
+                              /**/
+                              type: "POST",
+                              data: { obj: Details },
+                              dataType: "json",
+                              success: function (response) {
+                                  hidePageLoadingSpinner();
+                                  var dogrid = $("#grdDealOutGrid").data("kendoGrid");
+                                  //var data = JSON.parse(response);
+                                  var dataList = [];
+
+                                  if (response.Data.length != 0) {
+                                      for (var i = 0; i < response.Data.length; i++) {
+                                          var d = response.Data[i];
+                                          d.dealoutdate = new Date(response.Data[i].DealDate.match(/\d+/)[0] * 1);
+                                          dataList.push(d);
+                                      }
+                                  }
+                                  else {
+                                      dataList.push(response.Data);
+                                  }
+                                  dogrid.dataSource.data(dataList);
+                              },
+                              error: function (response)
+                              {
+                                  hidePageLoadingSpinner();
+                                  swal({
+                                      title: "<small style=\"color: #000000;\"> Error. </small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+
+                              },
+                          });
+                      }
+                  }
+         });
+
+    });
+    function gridDealsDetails_dataBound(e) {
+        var gridSelect = $("#grdDealOutGrid").data("kendoGrid");
+        for (var i = 0; i < gridSelect.columns.length; i++) {
+            gridSelect.autoFitColumn(i);
+        }
+    }
+    @*function gridDealsDetails(e) {
+        var entityGrid = $("#grdDealOutGrid").data("kendoGrid");
+        var selectedItem = entityGrid.dataItem(entityGrid.select());
+        $.ajax({
+            url: "@Url.Action("ChildDealsRead", "Shipment")",
+            type: "POST",
+            data: {},
+            dataType: "json",
+            success: function (response) {
+                var invoiceList = response;
+            }
+        });
+    }*@
+
+    function OpenShipmentNewDeal() {
+        $("#AddNewDealModal .modal-body").empty();
+        $("#AddNewDealModal").modal('show');
+        $("#AddNewDealModal .modal-title").text("New Deal");
+        $("#AddNewDealModal .modal-body").load("ShipmentDealCreation", "Shipment");
+    }
+    $(window).load(function () {
+        $("#tabstrip-3").removeClass("k-content");
+    });
+    function OpenPalletWindow(ShipmentDealGuid, Custodian, MF, AuthorizedParty, Commodity) {
+    $("#ViewPalletDetails_Window").kendoWindow({
+            modal: true,
+            width: "800px",
+            scrollable: true,
+            title: "Shipment - Pallet Details",
+            visible: false,
+            content: {
+                url: "@Url.Action("ShipmentDeal_PalletDetails", "QRCodeGeneration")",
+                data: { 'Custodian': Custodian, 'MF': MF, 'AP': AuthorizedParty, 'Commodity': Commodity }
+            },
+            actions: [
+                "Close"
+            ],
+        });
+    $("#ViewPalletDetails_Window").data("kendoWindow").center().open();
+    $("#ViewPalletDetails_Window").data("kendoWindow").title("Shipment - Pallet Details");
+}
+function OpenRackWindow(ShipmentDealGuid, Custodian, MF, AuthorizedParty, Commodity) {
+    $("#ViewRackDetails_Window").kendoWindow({
+            modal: true,
+            width: "800px",
+            scrollable: true,
+            title: "Shipment - Rack Details",
+            visible: false,
+            content: {
+                url: "@Url.Action("ShipmentDeal_RackDetails", "QRCodeGeneration")",
+                data: {'Custodian': Custodian, 'MF': MF,'AP': AuthorizedParty, 'Commodity': Commodity}
+            },
+            actions: [
+                "Close"
+            ],
+        });
+    $("#ViewRackDetails_Window").data("kendoWindow").center().open();
+    $("#ViewRackDetails_Window").data("kendoWindow").title("Shipment - Rack Details");
+}
+function OpenBarNumbersWindow(ShipmentDealGuid, Custodian, MF, AuthorizedParty, Commodity) {
+    $("#ViewBarNumbers_Window").kendoWindow({
+            modal: true,
+            width: "1200px",
+            scrollable: true,
+            title: "Shipment - Bar Details",
+            visible: false,
+            content: {
+                url: "@Url.Action("ShipmentDeal_BarNoDetails", "QRCodeGeneration")",
+                data: { 'Custodian': Custodian, 'MF': MF, 'AP': AuthorizedParty, 'Commodity': Commodity }
+            },
+            actions: [
+                "Close"
+            ],
+            //close: OnCloseSelectDODetails_Window
+        });
+    $("#ViewBarNumbers_Window").data("kendoWindow").center().open();
+    $("#ViewBarNumbers_Window").data("kendoWindow").title("Shipment - Bar Details");
+    }
+
+    function approvedDealOut() {
+      var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+          var entityGrid = $("#grdDealOutGrid").data("kendoGrid");
+          var approvedItem = entityGrid.dataItem(entityGrid.select());
+          if (approvedItem != null) {
+              swal({
+                  title: "<small style=\"color: #000000;\"> Are you sure want to approved? </small>",
+                  showCancelButton: true,
+                  confirmButtonClass: "btn-danger",
+                  confirmButtonText: "Yes!",
+                  closeOnConfirm: false,
+                  customClass: 'swal-wide',
+                  html: true
+              },
+
+              function (isConfirm) {
+                  if (isConfirm) {
+                      $.ajax({
+                          url: "@Url.Action("DealOutapproved", "QRCodeGeneration")",
+                          type: "POST",
+                          data: { shipmentdealoutid: approvedItem.shipmentdealoutid, dealoutID: approvedItem.DealId, qty: approvedItem.RemainingQty, weight: approvedItem.RemainingWeight  },
+                          dataType: "json",
+                          success: function (response) {
+                              if (response.status === "Exception" || response.status === "Failed") {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\">" + response.message + "</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                                  entityGrid.dataSource.read();
+                              }
+                              else {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\"> " + response.message +"</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                              }
+                          },
+                          error: function (response) {
+                              swal({
+                                  title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                  customClass: 'swal-wide',
+                                  html: true
+                              });
+                          },
+                      });
+                  }
+              });
+          }
+          else {
+              swal({
+                  title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                  customClass: 'swal-wide',
+                  html: true
+
+              });
+          }
+      }
+  }
+
+    function cancelDealOut() {
+    var checkSession = funCheckSession();
+      if (checkSession == 'false') {
+          debugger;
+        var entityGrid = $("#grdDealOutGrid").data("kendoGrid");
+        var approvedItem = entityGrid.dataItem(entityGrid.select());
+        if (approvedItem != null) {
+            swal({
+                title: "<small style=\"color: #000000;\"> Are you sure want to cancel Deal out? </small>",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes!",
+                closeOnConfirm: false,
+                customClass: 'swal-wide',
+                html: true
+            },
+
+            function (isConfirm) {
+                if (isConfirm) {
+                    $.ajax({
+                        url: "@Url.Action("DealOutCancel", "QRCodeGeneration")",
+                        type: "POST",
+                        data: { shipmentdealoutid: approvedItem.shipmentdealoutid, dealoutID: approvedItem.DealId, qty: approvedItem.RemainingQty, weight: approvedItem.RemainingWeight  },
+                        dataType: "json",
+                        success: function (response) {
+                            if (response.status === "Exception" || response.status === "Failed") {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response.message + "</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                entityGrid.dataSource.read();
+                            }
+                            else {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> " + response.message +"</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            }
+                        },
+                        error: function (response) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        },
+                    });
+                }
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                customClass: 'swal-wide',
+                html: true
+
+            });
+        }
+    }
+}
+
+  function completerollbackshipment() {
+      var checkSession = funCheckSession();
+      if (checkSession == 'false') {
+          var entityGrid = $("#gridshipcreation").data("kendoGrid");
+          var rollItem = entityGrid.dataItem(entityGrid.select());
+          if (rollItem != null) {
+              swal({
+                  title: "<small style=\"color: #000000;\"> Are you sure want to rollback? </small>",
+                  showCancelButton: true,
+                  confirmButtonClass: "btn-danger",
+                  confirmButtonText: "Yes",
+                  closeOnConfirm: false,
+                  customClass: 'swal-wide',
+                  html: true
+              },
+              function (isConfirm) {
+                  if (isConfirm) {
+                      if (rollItem.InBound_OutBound == "Out Bound" || rollItem.InBound_OutBound == "Direct Delivery") {
+                          $.ajax({
+                              url: "@Url.Action("CompleteShipmentRollBackOB", "Shipment")",
+                              type: "POST",
+                              data:
+                              {
+                                  shipment_id: rollItem.shipmentid,
+                                  fromstatusid: rollItem.statusid
+                              },
+                              dataType: "json",
+                              success: function (response) {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                                  entityGrid.dataSource.read();
+                              },
+                              error: function (response) {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                              },
+                          });
+                      } else {
+                          $.ajax({
+                              url: "@Url.Action("CompleteShipmentRollBack", "Shipment")",
+                              type: "POST",
+                              data:
+                              {
+                                  shipment_id: rollItem.shipmentid,
+                                  fromstatusid: rollItem.statusid
+                              },
+                              dataType: "json",
+                              success: function (response) {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                                  entityGrid.dataSource.read();
+                              },
+                              error: function (response) {
+                                  swal({
+                                      title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                      customClass: 'swal-wide',
+                                      html: true
+                                  });
+                              },
+                          });
+                      }
+                  }
+              });
+          }
+          else {
+              swal({
+                  title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                  customClass: 'swal-wide',
+                  html: true
+              });
+          }
+      }
+  }
+</script>
+<div class="row">
+    <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+        @(
+                                            Html.Kendo().TabStrip()
+                                            .Name("tabstrip")
+                                            .Items(tabstrip =>
+                                            {
+                                                tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                                                tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                                                tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                                                tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                                                tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                                                tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                                            })
+                                            .SelectedIndex(2)
+        )
+    </div>
+    @(Html.Kendo().PanelBar()
+          .Name("panelbar")
+          .TemplateId("panelbar-template")
+          .Items(panelbar =>
+          {
+              panelbar.Add().Text("ETF Deals Out- Search Details")
+              .Expanded(false).Content(
+           @<div>
+                <div class="row col-sm-12">
+                    <br />
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Custodian :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Mutual Fund :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Authorized Party :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Commodity :</label>
+                        </div>
+                         <div class="col-sm-2 form-group">
+                         <label style="display: inline-block;width: 180px;text-align:left"> Branch :</label>
+                     </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                                   .Name("ddlcustodian")
+                                   .OptionLabel("--Select Custodian--")
+                                   .DataTextField("Custodian_Name")
+                                   .DataValueField("Guid")
+                                   //.DataValueField("Custodian_Code")
+                                   .HtmlAttributes(new { style = "width:100%" })
+                                   .Filter("contains")
+                                   .DataSource(source =>
+                                   {
+                                     source.Read(read =>
+                                     {
+                                         read.Action("GetCustodian", "Shipment");
+                                     })
+                                     .ServerFiltering(false);
+                                   })
+                                )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                                   .Name("ddlmutualfund")
+                                   .OptionLabel("--Select MutualFund--")
+                                   .DataTextField("MutualFund_Name")
+                                  // .DataValueField("MutualFund_Code")
+                                   .DataValueField("guid")
+                                   .HtmlAttributes(new { style = "width:100%" })
+                                   .Filter("contains")
+                                   .DataSource(source =>
+                                   {
+                                       source.Read(read =>
+                                       {
+                                           read.Action("GetMutualFund", "Shipment");
+                                       })
+                                       .ServerFiltering(false);
+                                   })
+                                )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                                   .Name("ddlauthorizedparty")
+                                   .OptionLabel("--Select Authorized Party--")
+                                   .DataTextField("Customer_Name")
+                                   .DataValueField("guid")
+                                   //.DataValueField("Customer_Code")
+                                   .HtmlAttributes(new { style = "width:100%" })
+                                   .Filter("contains")
+                                   .DataSource(source =>
+                                   {
+                                       source.Read(read =>
+                                       {
+                                           read.Action("GetAuParty", "Shipment");
+                                       })
+                                       .ServerFiltering(false);
+                                   })
+                                )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                                   .Name("ddlcommodity")
+                                   .OptionLabel("--Select Commodity--")
+                                   .DataTextField("Name")
+                                   .DataValueField("guid")
+                                   .HtmlAttributes(new { style = "width:100%" })
+                                   .Filter("contains")
+                                   .DataSource(source =>
+                                   {
+                                       source.Read(read =>
+                                       {
+                                           read.Action("GetCommoList", "Shipment");
+                                       })
+                                       .ServerFiltering(false);
+                                   })
+                                )
+                        </div>
+                         <div class="col-sm-2 form-group">
+                               <div class="input-group">
+                                    <input id="txtBranch" type="text" class="form-control">
+                                    <input type="hidden" id="hdnBranch" />
+                                    <span class="input-group-btn">
+                                        <button id="btnBranch" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                      </div>
+                    </div>
+                </div>
+                 <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left">From Date :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> To Date :</label>
+                        </div>
+                    </div>
+                </div>
+                    <div class="row col-sm-12">
+                            <div class="form-group">
+                                   <div class="col-sm-2 form-group">
+                                            <div id="ddlStatus" style="width:100%"></div>
+                                        </div>
+
+                                <div class="col-sm-2 form-group">
+                                     @(Html.Kendo().DatePicker().Name("FromDate").Format("dd-MM-yyyy").Value("").DateInput(true)
+                                     )
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                     @(Html.Kendo().DatePicker().Name("ToDate").Format("dd-MM-yyyy").Value("").DateInput(true)
+                                     )
+                                </div>
+                                 <div class="col-sm-2 form-group">
+                                     <button type="button" class="btn btn-primary" id="btndosearch">Search</button>
+                                 </div>
+                            </div>
+                    </div>
+         </div>
+
+           );
+        })
+    )
+</div>
+
+<div class="row" style="padding-top:2px">
+    <div class="col-sm-12">
+        <div class="col-sm-2">
+            <button type="button" id="btnNewdealout" class="btn btn-primary" data-toggle="modal">
+                New Deal
+            </button>
+        </div>
+        <div class="col-sm-4" style="left:-9%">
+            <button type="button" id="btnOpenDetailmodel" class="btn btn-primary" data-toggle="modal">
+                Open Detail
+            </button>
+        </div>
+        <div class="col-sm-4" style="left:-34%">
+            <button type="button" id="btnDealOutDocument" class="btn btn-primary" data-toggle="modal">
+                Deal Document
+            </button>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="padding-top:5px;">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.ShipmentDealOutModel>()
+            .Name("grdDealOutGrid")
+            .Columns(columns =>
+            {
+                // columns.Template(t => { }).Title(string.Empty).Width(40).ClientTemplate("<button type='button' onclick=\"OpenShipmentNewDeal()\" class='btn btn-primary btn-xs' title='Add New Deal'><i class='fa fa-plus'></i></button>");
+                columns.Bound(p => p.DealId).Filterable(false).Visible(false);
+                columns.Bound(p => p.shipmentdealoutid).Filterable(false).Visible(false);
+                columns.Bound(p => p.Mutualfundname).Title("Mutual Fund Name").Width(180).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.branch).Title("Branch Name").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.commodityname).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.Authorizepartyname).Title("Authorize Party Name").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.RemainingQty).Title("Qty").Width(50);
+                columns.Bound(p => p.RemainingWeight).Title("Weight").Width(120);
+                columns.Bound(p => p.DealDate).Title("Deal In Date").Width(120).Format("{0:dd-MM-yyyy}");
+                columns.Bound(p => p.statusid).Title("Status").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.CustodianName).Title("Custodian Name").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                columns.Bound(p => p.RefNo).Title("Reference Number").Width(120);
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .NoRecords()
+            .Sortable()
+            .Scrollable()
+            .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+            .PersistSelection(true)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:500px;" })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .ServerOperation(false)
+                .PageSize(10)
+                .Read(read => read.Action("SearchDealoutDetails", "QRCodeGeneration").Data("addPageLoadParameter"))
+            )
+            .ToolBar(toolbar =>
+            {
+                toolbar.Template(@<text>
+                    <div class="refreshBtnContainer">
+                        <a class="k-pager-cancel k-link k-button" title="Approved DealOut" id="btnapproved" onclick="return approvedDealOut();"><span class="fa fa-check"></span></a>
+                          @*<a class="k-pager-cancel k-link k-button" title="Cancel DealOut" id="btncancel" onclick="return cancelDealOut();"><span class="fa fa-close"></span></a>*@
+                        @*<a class="k-pager-rollback k-link k-button" title="RollBack DealOut" id="btnRollBack" onclick="return rollbackDealOut();"><span class="fa fa-undo"></span></a>*@
+                    </div>
+                </text>);
+            })
+        )
+        <script id="childtemplateDeals" type="text/x-kendo-template">
+            @(Html.Kendo().Grid<ShipmentModel.ShipmentDealDetailModel>()
+                .Name("DealsDetail#=ShipmentDealGuid#")
+                .Columns(columns =>
+                {
+                    // Your existing columns
+                })
+                .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .Read(read => read.Action("ChildDealsRead", "Shipment"))
+                    .Update(update => update.Action("EditingInlineDeal_Update", "Shipment"))
+                    .Destroy(destroy => destroy.Action("EditingInlineDeal_Destroy", "Shipment"))
+                    .Model(model =>
+                    {
+                        model.Id(p => p.DealId);
+                    })
+                )
+                .Resizable(resize => resize.Columns(true))
+                .Events(events => { })
+                .Pageable()
+                .Sortable()
+                .ToClientTemplate()
+            )
+        </script>
+    </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        function checkPermissions() {
+            const hasApprovePermission = @Html.Raw(Json.Encode(ViewContext.Controller.HasPermission("APPROVE")));
+            const hasCancelPermission = @Html.Raw(Json.Encode(ViewContext.Controller.HasPermission("CANCEL")));
+            @*const hasRollbackPermission = @Html.Raw(Json.Encode(ViewContext.Controller.HasPermission("ROLLBACK")));*@
+
+            document.getElementById('btnapproved').disabled = !hasApprovePermission;
+            //document.getElementById('btnShipmentcancel').disabled = !hasCancelPermission;
+            //document.getElementById('btnRollBack').disabled = !hasRollbackPermission;
+        }
+
+        checkPermissions();
+    });
+</script>
+
+<style>
+    .k-button:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+</style>
+
+
+<div id="AddNewDealModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" id="btnDealclose" class="close btnDealClose" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">New Deal</h4>
+            </div>
+            <div class="modal-body">
+                @*@Html.Action("ReleaseROCreation", "Transfer")*@
+            </div>
+        </div>
+    </div>
+</div>
+<div id="OpenBranch" style="display:none;">
+    @Html.Partial("_BranchDetails")
+</div>
+<div id="ViewDealOutDocument" style="display:none"></div>
+<div id="ViewBarNumbers_Window" style="display:none">
+</div>
+<div id="ViewPalletDetails_Window" style="display:none">
+</div>
+<div id="ViewRackDetails_Window" style="display:none">
+</div>
+

@@ -1,0 +1,148 @@
+﻿@{
+    ViewBag.Title = "UserMaster";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var tableCommodity = $("#tblDeliveryoutRequest").DataTable({
+            scrollY: 300,
+            "scrollX": true
+        });
+
+        $('#tblDeliveryoutRequest tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                tableCommodity.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+
+            $('#btnRemoveLine').click(function () {
+                tableCommodity.row('.selected').remove().draw(false);
+            });
+        });
+    });
+</script>
+
+<div class="col-sm-12">
+    <!-- View Render -->
+
+    <h4>User Master</h4>
+    <hr />
+
+
+    <div class="row">
+        <div class="col-sm-12 form-group">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myShipmentModal">
+               New Requset
+            </button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myOpenDetailModal">
+               View Details
+            </button>
+            
+
+        </div>
+    </div>
+
+    @* <div class="col-md-4">
+             <div class="form-group">
+                 <label for="ddStatus" class="col-md-3 control-label ng-binding">Status</label>
+                 <div class="col-md-9">
+                     <select class="form-control" id="ddStatus" ng-model="DeliveryOutViewModel.txtStatusSearch">
+                         <option value="" class="ng-binding">-- Select all --</option>
+                         <!-- ngRepeat: StatusList in StatusList -->
+                         <option value="V,X,Y">Cancelled</option>
+                         <option value="C">Closed</option>
+                         <option value="F">Request Finalized</option>
+                         <option value="Q">Requested</option>
+                     </select>
+                 </div>
+             </div>
+         </div>
+
+        <div class="col-md-4">
+             <div class="input-group" style="padding-bottom: 5px; text-align:right;">
+                 <input type="text" class="form-control" id="txtSearch" placeholder="Search..." aq-textbox-enter="GetItemListAll()" autocomplete="off">
+                 <span class="input-group-btn">
+                     <button class="btn btn-default" type="button" data-ng-click="GetItemListAll()"><i class="glyphicon glyphicon-search"></i></button>
+                     <button class="btn btn-default" type="button" ng-click="GetItemListRefresh()"><i class="glyphicon glyphicon-refresh"></i></button>
+                     <button class="btn btn-default dropdown-toggle" type="button" id="dropdownMenu2" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                         <span class="fa fa-gear" aria-hidden="true"></span>
+                         <span class="caret"></span>
+                     </button>
+                     <ul class="dropdown-menu dropdown-menu-right">
+                         <li ng-click="btnCustomizeGrdMasterList_Click()"><a href="javascript:void(0);" class="ng-binding">Customize Columns</a></li>
+                     </ul>
+                 </span>
+             </div>
+         </div>*@
+
+
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered" id="tblDeliveryoutRequest" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+
+                    <th>Customer</th>
+                    <th>User name</th>
+                    <th>E-Mail</th>
+                    <th>Site</th>
+                   
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Customer</td>
+                    <td>User name</td>
+                    <td>E-Mail</td>
+                    <td>Site</td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@*<div style="height: 0px;"></div>
+    </div>*@
+<div id="myShipmentModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">New Request</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("NewUserReq", "User")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myOpenDetailModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">View Details</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("ViewUserDetails", "User")
+            </div>
+        </div>
+
+    </div>
+</div>

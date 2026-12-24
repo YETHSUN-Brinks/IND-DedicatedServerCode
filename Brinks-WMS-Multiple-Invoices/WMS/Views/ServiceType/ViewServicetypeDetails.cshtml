@@ -1,0 +1,123 @@
+﻿@model ShipmentModel.Shipment
+@{
+    ViewBag.Title = "ViewServicetypeDetails";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var tableCommodity = $("#tblCommodity").DataTable();
+
+        $('#tblCommodity tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                tableCommodity.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+
+            $('#btnRemoveLine').click(function () {
+                tableCommodity.row('.selected').remove().draw(false);
+            });
+        });
+
+        $('.ddlSelect').selectize();
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @*<button type="button" class="btn btn-primary"> Void</button>*@
+        <button type="button" class="btn btn-primary"> Save</button>
+
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+    </div>
+</div>
+
+<br /><br />
+<div class="tab-content">
+    <div id="shipment" class="tab-pane fade in active">
+
+        <div class="row">
+            <div class="form-group">
+
+                <label for="txtUserName" class="col-md-2 control-label required ng-binding">Service Types <span style="color:red">*</span></label>
+
+                <div class="col-md-4">
+                    <input type="text" readonly="readonly" value="By Air" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtUserName" ng-model="tblMasterUser.UserName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+                </div>
+
+            </div>
+            </div>
+        <br/>
+        <div class="row">
+            <div class="form-group">
+
+
+                <label for="txtCompany" class="col-md-2 control-label ng-binding">Remark :</label>
+
+                <div class="col-md-4">
+                    <textarea class="form-control ng-pristine ng-untouched ng-valid aq-readonly" readonly="readonly" valu="By air line" id="txtAdress" ng-model="tblMasterUser.Address" aq-readonly=""></textarea>
+                </div>
+            </div>
+            </div>
+        <br />
+        <div class="row">
+            <div class="form-group">
+
+                <label for="txtUserName" class="col-md-2 control-label required ng-binding">Created User :</label>
+
+                <div class="col-md-4">
+                    Hedin Bengal
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <label for="txtUserName" class="col-md-2 control-label required ng-binding">Created On :</label>
+
+                <div class="col-md-4">
+                    22/1/2017
+                </div>
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            <div class="form-group">
+
+                <label for="txtUserName" class="col-md-2 control-label required ng-binding">Modified User :</label>
+
+                <div class="col-md-4">
+                    Hedin Bengal
+                </div>
+            </div>
+
+            <div class="form-group">
+
+                <label for="txtUserName" class="col-md-2 control-label required ng-binding">Modified On :</label>
+
+                <div class="col-md-4">
+                    22/1/2017
+                </div>
+            </div>
+        </div>
+        </div>
+
+
+</div>
+
+
+
+
+
+
+

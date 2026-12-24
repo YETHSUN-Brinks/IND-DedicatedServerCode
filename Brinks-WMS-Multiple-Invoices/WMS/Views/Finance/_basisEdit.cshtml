@@ -1,0 +1,239 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    <style>        
+    </style>
+</head>
+<body>
+    <div class="top-content">
+        <div class="container">
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Desc :</label>
+                </div>
+                <div class="col-sm-6 form-group">
+                    <input id="txtDesc" type="text" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Distributed by :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch32sss")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranch", "Transfer");
+
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Basis :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch1")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranch", "Transfer");
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Calculation :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch2")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranch", "Transfer");
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Rate :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtRate" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Category :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch3")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranch", "Transfer");
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Base Amt :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtBaseAmt" type="text" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Min Amt :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtMinAmt" type="text" class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">LVP :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch4")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%; border: 1px solid #cccccc;", @class = "form-inline" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranch", "Transfer");
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Included:</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtIncluded" type="text" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Max Amt :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtMaxAmt" type="text" class="form-control" />
+                </div>
+            </div>           
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label">Description :</label>
+                </div>
+                <div class="col-sm-6 form-group">
+                    <input id="txtDescription" type="text" class="form-control" />
+                </div>
+            </div>
+            <hr class="hrline" />
+            <h4 class="headertext">Condition</h4>
+            <div class="row col-sm-12" style="text-align:left">
+                @(Html.Kendo().Grid<ShipmentModel.Finance.RuleDetails>()
+                                .Name("GrdRulesCreationNEW")
+                                .Columns(columns =>
+                                {
+                                    columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); command.Destroy().Text(" "); }).Title("ACTION").Width(80);
+                                    columns.Bound(p => p.RULE_ID).Visible(false).Filterable(false);
+                                    columns.Bound(p => p.No).Title("#");
+                                    columns.ForeignKey(p => p.VARIABLE1, (System.Collections.IEnumerable)ViewBag.BarType, "Guid", "Code").Title("Variable 1");
+                                    columns.ForeignKey(p => p.CONDITION, (System.Collections.IEnumerable)ViewBag.NetWeightType, "Guid", "Code").Title("Condition");
+                                    columns.Bound(p => p.VARIABLE2).Title("Variable 2");
+                                })
+                                .ToolBar(c => c.Create().Text(" "))
+                                .Editable(editable => editable.Mode(GridEditMode.InLine))
+                                .Events(events =>
+                                {
+                                    events.Edit("onGrdRulesCreationNEW_Edit");
+                                    events.DataBound("onGrdRulesCreationNEW_dataBound");
+                                    events.Cancel("onGrdRulesCreationNEW_Cancel");
+                                    // events.Save("onGrdRulesCreationNEW_Save");
+                                })
+                                .Sortable()
+                                .Scrollable()
+                                .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                                .PersistSelection(true)
+                                .Filterable(f => f.Mode(GridFilterMode.Row))
+                                .HtmlAttributes(new { style = "height:400px;" })
+                                .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .PageSize(20)
+                                .ServerOperation(false)
+                                .Model(model =>
+                                {
+                                    model.Id<Guid>(p => p.RULE_ID);
+                                })
+                                .Create(create => create.Action("MyPackinglist_Create", "Shipment"))
+                                .Read(read => read.Action("GrdRulesCreationNEW_Read", "Finance"))
+                                .Update(update => update.Action("MyPackinglist_Create", "Shipment"))
+                                .Destroy(destroy => destroy.Action("MyPackinglist_Create", "Shipment"))
+                                )
+                                .ColumnMenu()
+                                .Resizable(resize => resize.Columns(true))
+                                .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+        </div>
+    </div>
+</body>
+<script type="text/javascript">
+    function onGrdRulesCreationNEW_Edit(e) {
+        debugger
+        $("#GrdRulesCreationNEW .k-grid-update").removeClass("k-button k-button-icontext k-primary");
+        $("#GrdRulesCreationNEW .k-grid-cancel").removeClass("k-button k-button-icontext");
+    }
+    function onGrdRulesCreationNEW_dataBound() {
+        $("#GrdRulesCreationNEW .k-grid-edit").removeClass("k-button k-button-icontext").addClass("k-grid-edit");
+        $("#GrdRulesCreationNEW .k-grid-delete").removeClass("k-button k-button-icontext").addClass("k-grid-delete");
+
+    }
+    function onGrdRulesCreationNEW_Cancel() {
+        $("#GrdRulesCreationNEW .k-grid-edit").removeClass("k-button k-button-icontext").addClass("k-grid-edit");
+        $("#GrdRulesCreationNEW .k-grid-delete").removeClass("k-button k-button-icontext").addClass("k-grid-delete");
+        this.cancelChanges();
+    }
+
+    function onGrdRulesCreationNEW_Save(e) {
+
+    }
+</script>

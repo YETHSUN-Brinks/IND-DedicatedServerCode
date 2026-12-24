@@ -1,0 +1,868 @@
+﻿@model ShipmentModel.ClubShipmentModel
+@{
+    Layout = null;
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+
+<style>
+    .swal-wideconfirm {
+        width: 500px !important;
+        height: 350px !important;
+    }
+
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+
+        .swal-wideconfirmP table {
+            width: 100%;
+        }
+
+    .k-grid .k-button.custom-delete-btn,
+    .k-grid .k-button.custom-delete-btn:hover,
+    .k-grid .k-button.custom-delete-btn:focus,
+    .k-grid .k-button.custom-delete-btn:active {
+        background: none !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        min-width: 24px !important;
+        width: 24px !important;
+        height: 24px !important;
+    }
+
+        .k-grid .k-button.custom-delete-btn::before {
+            content: "\1F5D1";
+            font-family: "Segoe UI Symbol", "Apple Color Emoji", "Segoe UI Emoji", Arial, sans-serif;
+            font-size: 18px;
+            color: red;
+            display: inline-block;
+            width: 100%;
+            height: 100%;
+            line-height: 24px;
+            text-align: center;
+        }
+</style>
+<script type="text/javascript">
+
+    function toJSDate(dateTime) {
+        if (dateTime != '') {
+            debugger;
+            //var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime.split("-");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[1] - 1, date[0]);
+        }
+
+    }
+
+    function refreshGridsClub() {
+
+        var grdRackDetails = $("#grdClubbedMovemetListing").data("kendoGrid");
+
+        if (grdRackDetails) {
+            grdRackDetails.dataSource.read();
+        }
+
+    }
+
+  function onDeleteClubClick(e) {
+    e.preventDefault();
+    var grid = $("#grdClubbedMovement").data("kendoGrid");
+    var dataItem = grid.dataItem($(e.currentTarget).closest("tr"));
+
+    swal({
+        title: "<small style=\"color: #000000;\">Are you sure you want to delete this record?</small>",
+        showCancelButton: true,
+        confirmButtonClass: "btn-danger",
+        confirmButtonText: "Yes!",
+        closeOnConfirm: false,
+        customClass: 'swal-wide',
+        html: true
+    },
+    function (isConfirm) {
+        if (isConfirm) {
+            var formData = new FormData();
+            formData.append("clubmovementdetailid", dataItem.clubmovementdetailid);
+            formData.append("clubmovementheaderid", dataItem.clubmovementheaderid);
+
+            $.ajax({
+                url: "@Url.Action("DeleteClubMovement", "Shipment")",
+                type: "POST",
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                data: formData,
+                success: function (response) {
+                    console.log(response);
+                    if (response.retStatus === "Failed") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else if (response.retStatus === "Success") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        }, function() {
+
+                            var formData = new FormData();
+                            formData.append("clubmovementheaderid", dataItem.clubmovementheaderid);
+
+                            $.ajax({
+                                url: "@Url.Action("ClubbedMovement", "Shipment")",
+                                type: "POST",
+                                dataType: "json",
+                                contentType: false,
+                                processData: false,
+                                data: formData,
+                                success: function (response) {
+                                    console.log("AfterUpdate", response);
+                                    var CMgrid = $("#grdClubbedMovement").data("kendoGrid");
+                                    var dataList = [];
+
+                                    if (response.Data.length != 0) {
+                                        for (var i = 0; i < response.Data.length; i++) {
+                                            var d = response.Data[i];
+                                            dataList.push(d);
+                                        }
+                                    }
+                                    CMgrid.dataSource.data(dataList);
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">Error.</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                }
+                            });
+                        });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error during AJAX request:", status, error);
+                    swal({
+                        title: "<small style=\"color: #000000;\">An error occurred while deleting the Invoice.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            });
+        }
+    });
+}
+
+    $(document).ready(function () {
+
+        $("#grdClubShipment").show();
+        $("#grdClubbedMovement").show();
+        $("#btnClbShip").show();
+
+
+
+        var data = [
+            { text: "ALL", value: "ALL" },
+            { text: "Invoice", value: "INVOICE" },
+            { text: "DO", value: "DO" }
+        ];
+
+        $("#ddType").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: data
+        });
+
+
+        var autoCheckboxSelectionEnabled = true;
+
+        $("#grdClubShipment").on("input", "input.k-input", function () {
+            autoCheckboxSelectionEnabled = false;
+        });
+
+        $("#grdClubShipment").on("click", "input[type='checkbox']", function (e) {
+            if (!autoCheckboxSelectionEnabled) {
+                e.preventDefault();
+            }
+        });
+
+        $("#btnClbShip").click(function () {
+
+            var count = 0;
+
+            if ($("#txtremarks").val() == "") {
+                document.getElementById("txtremarks").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtremarks").style.border = "1px solid #cccccc";
+            }
+
+            if (count >= 1) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Select the * Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var grid = $("#grdClubShipment").data("kendoGrid");
+            var selectedRows = grid.select();
+            var selectedIds = [];
+
+            $.each(selectedRows, function (index, item) {
+                var dataItem = grid.dataItem(item);
+                selectedIds.push({
+                    ShipmentGuid: dataItem.shipmentId,
+                    Shipment_Do: dataItem.Type
+                });
+            });
+
+            console.log(selectedIds);
+
+            var CustomerGrid = $("#hdnshipperGuid").val();
+            var BillToCustomer = $("#hdnBillingCustGuid").val();
+            var branchid = $("#ddCSBranch").val();
+            var ShipmentDatePicker = $("#CSShipmentDate").val();
+            var remarks = $("#txtremarks").val();
+            var type = $("#ddType").val();
+            debugger
+            var clubmovementheaderid = $("#clubmovementheaderid").val();
+            console.log("Club Button Client", CustomerGrid);
+            if (clubmovementheaderid != '') {
+
+                     var formData = new FormData();
+                             formData.append("clubmovementheaderid_edit", clubmovementheaderid);
+                                 formData.append("DeliverOrderIDForClubShipment", JSON.stringify(selectedIds));
+                                 formData.append("branchId", branchid);
+                                 formData.append("BillToCustomer", BillToCustomer);
+                                 formData.append("customer_group_guid", CustomerGrid);
+                                 formData.append("movementdate", ShipmentDatePicker);
+                                 formData.append("remarks", remarks);
+                                 formData.append("add_edit", "EDIT");
+
+                                 $.ajax({
+                                     url: "@Url.Action("UpdateClubShipMovement", "Shipment")",
+                                     type: "POST",
+                                     dataType: "json",
+                                     contentType: false, // Not to set any content header
+                                     processData: false, // Not to process data
+                                     data: formData,
+                                     beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                                     success: function (response) {
+                                         console.log(response);
+                                         if (response.ReturnStatus == "Failed") {
+                                             $('#ajaxLoaderDiv2').hide();
+                                             swal({
+                                                 title: "<small style=\"color: #000000;\">" + response.Retmessage + " </small>",
+                                                 customClass: 'swal-wide',
+                                                 html: true
+                                             });
+                                         }
+                                         else {
+
+                                             if (response.ReturnStatus == "Success") {
+                                                 $('#ajaxLoaderDiv2').hide();
+                                                 refreshGridsClub();
+                                                 swal({
+                                                     title: "<small style=\"color: #000000;\">" + response.Retmessage + " </small>",
+                                                     customClass: 'swal-wide',
+                                                     html: true
+                                                 });
+
+                                                 $("#txtremarks").val("");
+
+                                                 var formData = new FormData();
+                                                 formData.append("clubmovementheaderid", clubmovementheaderid);
+
+                                                       $.ajax({
+                                                     url: "@Url.Action("ClubbedMovement", "Shipment")",
+                                                     type: "POST",
+                                                     dataType: "json",
+                                                     contentType: false, // Not to set any content header
+                                                     processData: false, // Not to process data
+                                                           data: formData,
+                                                  success: function (response) {
+                                                         debugger
+                                                         console.log("AfterUpdate",response);
+                                                         var dogrid = $("#grdClubbedMovement").data("kendoGrid");
+                                                      var dataList = [];
+
+                                                      if (response.Data.length != 0) {
+                                                          for (var i = 0; i < response.Data.length; i++) {
+                                                              var d = response.Data[i];
+                                                              dataList.push(d);
+                                                          }
+                                                      }
+                                                      dogrid.dataSource.data(dataList);
+                                                  },
+                                                  error: function (response) {
+                                                      swal({
+                                                          title: "<small style=\"color: #000000;\">Error.</small>",
+                                                          customClass: 'swal-wide',
+                                                          html: true
+                                                      });
+                                                  },
+                                             });
+                                                 var Details = {
+                                                     ShipperCustGuid: CustomerGrid,
+                                                     BillToCustGuid: BillToCustomer,
+                                                     BranchId: branchid,
+                                                     ShipmentDate: ShipmentDatePicker,
+                                                     Type: type
+                                                 };
+                                                 performSearch(Details);
+
+                                             }
+                                         }
+                                     },
+                                 });
+                }
+            else
+            {
+
+                var formData = new FormData();
+                formData.append("clubmovementheaderid_edit", '');
+                formData.append("DeliverOrderIDForClubShipment", JSON.stringify(selectedIds));
+                formData.append("branchId", branchid);
+                formData.append("BillToCustomer", BillToCustomer);
+                formData.append("customer_group_guid", CustomerGrid);
+                formData.append("movementdate", ShipmentDatePicker);
+                formData.append("remarks", remarks);
+                formData.append("add_edit", "ADD");
+
+                $.ajax({
+                    url: "@Url.Action("InsertClubShipMovement", "Shipment")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                    success: function (response) {
+                        console.log(response);
+                        if (response.ReturnStatus == "Failed") {
+                            $('#ajaxLoaderDiv2').hide();
+                            swal({
+                                title: "<small style=\"color: #000000;\">" + response.Retmessage + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                        else {
+
+                            if (response.ReturnStatus == "Success") {
+                                $("#clubmovementheaderid").val(response.clubmovementheaderid);
+                                $('#ajaxLoaderDiv2').hide();
+                                refreshGridsClub();
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response.Retmessage + " </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                $("#txtremarks").val("");
+/*                                $("#ddCSBillngCustomer").data("kendoDropDownList").enable(false);*/
+                                $("#ddCSBranch").data("kendoDropDownList").enable(false);
+                                $("#CSShipmentDate").data("kendoDatePicker").enable(false);
+
+                                var formData = new FormData();
+                                formData.append("clubmovementheaderid", response.clubmovementheaderid);
+
+                                         $.ajax({
+                                                url: "@Url.Action("ClubbedMovement", "Shipment")",
+                                                type: "POST",
+                                                dataType: "json",
+                                                contentType: false, // Not to set any content header
+                                                processData: false, // Not to process data
+                                             data: formData,
+                                             success: function (response) {
+                                                    debugger
+                                                 console.log("AfterInsert", response);
+                                                debugger
+                                                    var dogrid = $("#grdClubbedMovement").data("kendoGrid");
+                                                 var dataList = [];
+
+                                                 if (response.Data.length != 0) {
+                                                     for (var i = 0; i < response.Data.length; i++) {
+                                                         var d = response.Data[i];
+                                                         dataList.push(d);
+                                                     }
+                                                 }
+                                                 dogrid.dataSource.data(dataList);
+
+                                             },
+                                             error: function (response) {
+                                                 swal({
+                                                     title: "<small style=\"color: #000000;\">Error.</small>",
+                                                     customClass: 'swal-wide',
+                                                     html: true
+                                                 });
+                                             },
+                                         });
+                                var Details = {
+                                    ShipperCustGuid: CustomerGrid,
+                                    BillToCustGuid: BillToCustomer,
+                                    BranchId: branchid,
+                                    ShipmentDate: ShipmentDatePicker,
+                                    Type: type
+                                };
+                                console.log("Insert Search Parameter ", JSON.stringify(Details));
+                                performSearch(Details);
+
+                            }
+                        }
+                    },
+                });
+            }
+        });
+
+
+        $("#txtCSRequester").click(function () {
+            $("#ClientWindowCS").kendoWindow({
+                modal: true,
+                width: "1000px",
+                scrollable: true,
+                title: "Client List",
+                visible: false,
+                content: {
+                    url: "@Url.Action("clientDetailsCS", "Shipment")",
+                    data: {}
+                },
+                actions: [
+                    "Close"
+                ],
+                //close: OnCloseSelectDODetails_Window
+            });
+            $("#ClientWindowCS").data("kendoWindow").center().open();
+            $("#ClientWindowCS").data("kendoWindow").title("Client List");
+        });
+
+        $("#txtCSBillRequester").click(function () {
+            $("#ClientWindowBillingCust").kendoWindow({
+                modal: true,
+                width: "1000px",
+                scrollable: true,
+                title: "Client List",
+                visible: false,
+                content: {
+                    url: "@Url.Action("clientDetailsCSForBillingCust", "Shipment")",
+                    data: {}
+                },
+                actions: [
+                    "Close"
+                ],
+                //close: OnCloseSelectDODetails_Window
+            });
+            $("#ClientWindowBillingCust").data("kendoWindow").center().open();
+            $("#ClientWindowBillingCust").data("kendoWindow").title("Client List");
+        });
+
+        $("#FromDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+        $("#ToDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+
+        $("#btnClubSearch").click(function () {
+
+
+                                        var checkSession = funCheckSession();
+
+                              if (checkSession == 'false') {
+                                  var CustomerGrid = $("#hdnshipperGuid").val();
+                                  var BillToCustomer = $("#hdnBillingCustGuid").val();
+                                  var branchid = $("#ddCSBranch").val();
+                                  var ShipmentDatePicker = $("#CSShipmentDate").data("kendoDatePicker");
+                                  var type = $("#ddType").val();
+                                  var count = 0;
+                                  console.log("DatePicker Value:", ShipmentDatePicker.value());
+                                  //if ($("#ddCSBillngCustomer").val() == "") {
+                                  //    $('#ddCSBillngCustomer').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                                  //    count = count + 1;
+                                  //}
+                                  //else {
+                                  //    $('#ddCSBillngCustomer').data("kendoDropDownList").wrapper.css("border", "none");
+                                  //}
+                                  if ($("#txtCSBillRequester").val() == "") {
+                                      document.getElementById("txtCSBillRequester").style.border = "1px solid red";
+                                      count = count + 1;
+                                  }
+                                  else {
+                                      document.getElementById("txtCSBillRequester").style.border = "1px solid #cccccc";
+                                  }
+
+                                  if ($("#ddCSBranch").val() == "") {
+                                      $('#ddCSBranch').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                                      count = count + 1;
+                                  }
+                                  else {
+                                      $('#ddCSBranch').data("kendoDropDownList").wrapper.css("border", "none");
+                                  }
+
+                                  if ($("#txtCSRequester").val() == "") {
+                                      document.getElementById("txtCSRequester").style.border = "1px solid red";
+                                      count = count + 1;
+                                  }
+                                  else {
+                                      document.getElementById("txtCSRequester").style.border = "1px solid #cccccc";
+                                  }
+                                  if ($("#CSShipmentDate").val() == "") {
+                                      document.getElementById("CSShipmentDate").style.border = "1px solid red";
+                                      count = count + 1;
+                                  }
+                                  else {
+                                      document.getElementById("CSShipmentDate").style.border = "1px solid #cccccc";
+                                  }
+                                  debugger
+
+                                  if (count >= 1) {
+                                      swal({
+                                          title: "<small style=\"color: #000000;\">Select the * Field.</small>",
+                                          customClass: 'swal-wide',
+                                          html: true
+                                      });
+                                  }
+                                  console.log("hdnBillingCustGuid", hdnBillingCustGuid);
+                                  // Get the selected dates (will be null if not selected)
+                                  var ShipDate = ShipmentDatePicker.value() ? kendo.toString(ShipmentDatePicker.value(), "dd-MM-yyyy") : null;
+
+                                  var Details = {
+                                      ShipperCustGuid: CustomerGrid,
+                                      BillToCustGuid: BillToCustomer,
+                                      BranchId: branchid,
+                                      ShipmentDate: ShipDate,
+                                      Type:type
+
+                                  };
+                                  console.log("Search Details:", Details);
+                                  performSearch(Details);
+                              }
+                           });
+
+                        function performSearch(Details) {
+                            showPageLoadingSpinner();
+                            $.ajax({
+                                url: "@Url.Action("SearchClubShipmentDetails", "Shipment")",
+                                type: "POST",
+                                data: { obj: Details },
+                                dataType: "json",
+                                success: function (response) {
+                                    hidePageLoadingSpinner();
+                                    var dogrid = $("#grdClubShipment").data("kendoGrid");
+                                    var dataList = [];
+                                    debugger
+                                    if (response.Data.length != 0) {
+                                        for (var i = 0; i < response.Data.length; i++) {
+                                            var d = response.Data[i];
+                                            dataList.push(d);
+                                        }
+                                    }
+
+                                    dogrid.dataSource.data(dataList);
+                                },
+                                error: function (response) {
+                                    hidePageLoadingSpinner();
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">Error.</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            });
+                        }
+
+
+    });
+</script>
+
+<div class="row">
+    @Html.HiddenFor(c => c.clubmovementheaderid)
+    <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="row col-sm-12">
+        <br />
+        <div class="form-group">
+            <div class="col-sm-2 form-group" @*style="left:1%*@>
+                <label style="display: inline-block;width: 180px;text-align:left"> Billing Customer Name<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:2%*@>
+                <label style="display: inline-block;width: 180px;text-align:left">Client Name<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:3%*@>
+                <label style="display: inline-block;width: 180px;text-align:left">Branch<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:4%*@>
+                <label style="display: inline-block;width: 180px;text-align:left">Shipment Date<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:5%*@>
+                <label style="display: inline-block;width: 180px;text-align:left">Type:</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row col-sm-12">
+        <div class="form-group">
+            <div class="col-sm-2 form-group" @*style="left:1%*@>
+                @*@(Html.Kendo().DropDownList()
+                         .Name("ddCSBillngCustomer")
+                         .OptionLabel("--Select Customer--")
+                         .DataTextField("name")
+                         .DataValueField("guid")
+                         //.HtmlAttributes(new { style = "width:40%" })
+                         .Filter("contains")
+                         .HtmlAttributes(new { style = "width:100%" })
+                         .DataSource(source =>
+                         {
+                             source.Read(read =>
+                             {
+                                 read.Action("GetCustomerGroupList", "Customer");
+
+                             })
+
+                      .ServerFiltering(false);
+
+                         })
+                    )*@
+
+                <input id="txtCSBillRequester" @*ng-model="Shipment.txtRequester"*@ type="text" class="form-control">
+                <input type="hidden" id="hdnBillingCustGuid" @*ng-model="shipment.shipper_customer_id"*@ />
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:2%*@>
+                <input id="txtCSRequester" @*ng-model="Shipment.txtRequester"*@ type="text" class="form-control">
+                <input type="hidden" id="hdnshipperGuid" @*ng-model="shipment.shipper_customer_id"*@ />
+                @*<span class="input-group-btn">
+                        <button id="btnCSRequesterSearch" class="btn btn-default" type="button">
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>
+                    </span>*@
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:3%*@>
+                @(Html.Kendo().DropDownList()
+                                                                                                                                  .Name("ddCSBranch")
+                                                                                                                                  .OptionLabel("--Select Branch--")
+                                                                                                                                  .DataTextField("branchname")
+                                                                                                                                  .DataValueField("branchid")
+                                                                                                                                  .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                                  .Filter("contains")
+                                                                                                                                  .DataSource(source =>
+                                                                                                                                      {
+                                                                                                                                           source.Read(read =>
+                                                                                                                                               {
+                                                                                                                                                 read.Action("GetBranch", "Transfer");
+
+                                                                                                                                           })
+                                                                                                                                               .ServerFiltering(false);
+                                                                                                                                  })
+             )
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:4%*@>
+                @(Html.Kendo().DatePicker().Name("CSShipmentDate").Format("dd-MM-yyyy")
+                                                              .HtmlAttributes(new { style = "width: 100%" })
+      )
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:5%*@>
+                <div id="ddType" style="width:100%"></div>
+            </div>
+            <div class="col-sm-2 form-group" @*style="left:5%*@>
+                <button type="button" class="btn btn-primary" id="btnClubSearch">Search</button>
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row col-sm-12">
+        <div class="form-group">
+            <div class="col-sm-2 form-group" style="left:1%">
+                <button type="button" class="btn btn-primary" id="btnClbShip">Club Shipment</button>
+            </div>
+            <div class="col-sm-3 form-group" style="left: -10%; margin-top: 10px">
+                <label class="control-label"> Remarks <span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-4 form-group" style="left:-23%">
+                <input type="text" class="form-control" id="txtremarks" style="width: 300px; margin-top: 3px" />
+            </div>
+        </div>
+    </div>
+    <br />
+
+    <div class="col-sm-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.ClubShipGrid>()
+    .Name("grdClubShipment")
+    .Columns(columns =>
+    {
+        columns.Select().Width(50);
+        columns.Bound(p => p.shipmentId).Visible(false);
+        columns.Bound(p => p.DocketNo).Title("Docket Number");
+        columns.Bound(p => p.InvoiceDate).Title("Invoice Date").Format("{0:dd-MM-yyyy}").EditorTemplateName("Date")
+    .ClientTemplate("#= kendo.toString(kendo.parseDate(InvoiceDate), 'dd-MM-yyyy') #");
+        columns.Bound(p => p.InvoiceNo).Title("Invoice Number");
+        columns.Bound(p => p.noofpackages).Title("No Of Packages");
+        columns.Bound(p => p.NetWeight).Title("Net Weight");
+        columns.Bound(p => p.Commodity);
+        columns.Bound(p => p.TypeOfDelivery).Title("Type Of delivery");
+        columns.Bound(p => p.CustomerFullName).Title("Customer Full Name");
+        columns.Bound(p => p.billToCustomer).Title("Bill To Customer");
+        columns.Bound(p => p.branchName).Title("Branch Name");
+        columns.Bound(p => p.Type).Title("Type");
+    })
+    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+    .NoRecords()
+    .Sortable()
+    .Scrollable()
+    .PersistSelection(true)
+    .Filterable(f => f.Mode(GridFilterMode.Row))
+    .HtmlAttributes(new { style = "height:300px;" })
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .ServerOperation(false)
+        .PageSize(10)
+        .Model(model => {
+            model.Id(m => m.shipmentId);
+        })
+    )
+    .Resizable(resize => resize.Columns(true))
+)
+
+    </div>
+    <br />
+    <h4 style="left:1%"><b>Clubbed Movement</b></h4>
+    <br />
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.ClubShipGrid>()
+                .Name("grdClubbedMovement")
+                .Columns(columns =>
+                {
+                    columns.Command(command => command.Custom("Delete").Text(" ").Click("onDeleteClubClick").HtmlAttributes(new { @class = "custom-delete-btn" })).Width(80);
+                    columns.Bound(p => p.clubmovementdetailid).Visible(false);
+                    columns.Bound(p => p.clubmovementheaderid).Visible(false);
+                    columns.Bound(p => p.shipmentId).Visible(false);
+                    columns.Bound(p => p.DocketNo).Title("Docket Number");
+                    columns.Bound(p => p.InvoiceDate).Title("Invoice Date").Format("{0:dd-MM-yyyy}").EditorTemplateName("Date")
+                .ClientTemplate("#= kendo.toString(kendo.parseDate(InvoiceDate), 'dd-MM-yyyy') #");
+                    columns.Bound(p => p.InvoiceNo).Title("Invoice Number");
+                    columns.Bound(p => p.noofpackages).Title("No Of Packages");
+                    columns.Bound(p => p.NetWeight).Title("Net Weight");
+                    columns.Bound(p => p.Commodity);
+                    columns.Bound(p => p.TypeOfDelivery).Title("Type Of delivery");
+                    columns.Bound(p => p.CustomerFullName).Title("Customer Full Name");
+                    columns.Bound(p => p.billToCustomer).Title("Bill To Customer");
+                    columns.Bound(p => p.branchName).Title("Branch Name");
+                    columns.Bound(p => p.Type).Title("Type");
+                })
+                                           .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+    .NoRecords()
+    .Sortable()
+    .Scrollable()
+    .PersistSelection(true)
+    //.Filterable(f => f.Mode(GridFilterMode.Row))
+    .HtmlAttributes(new { style = "height:400px;" })
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .ServerOperation(false)
+        .PageSize(10)
+        .Model(model => {
+            model.Id(m => m.shipmentId);
+        })
+    )
+    .Resizable(resize => resize.Columns(true))
+)
+
+    </div>
+</div>
+
+<script>
+    var Id = "@ViewBag.clubHeaderId";
+
+    $(document).ready(function () {
+
+                if (Id!='') {
+                    var OpenformData = new FormData();
+                    OpenformData.append("clubmovementheaderid", Id);
+
+                    $.ajax({
+                        url: "@Url.Action("ClubbedMovement", "Shipment")",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: false,
+                        processData: false,
+                        data: OpenformData,
+                        beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                        success: function (response) {
+                            $('#ajaxLoaderDiv2').hide();
+                            var CMgrid = $("#grdClubbedMovement").data("kendoGrid");
+                            if (CMgrid) {
+                                var dataSource = new kendo.data.DataSource({
+                                    data: response.Data
+                                });
+                                CMgrid.setDataSource(dataSource);
+                                CMgrid.refresh();
+
+                                        $.ajax({
+                                            url: "@Url.Action("GetClubbedShipHeaderDataEdit", "Shipment")",
+                                            type: "POST",
+                                            data: { clubmovementheaderid: Id },
+                                            dataType: "json",
+                                            success: function (response) {
+
+                                                if (response.message == "Exception") {
+
+                                                    swal({
+                                                        title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                                        customClass: 'swal-wide',
+                                                        html: true
+                                                    });
+                                                    return false;
+                                                }
+                                                else {
+                                                    debugger
+                                                    var Header = JSON.parse(response[0]);
+                                               /*     $("#ddCSBillngCustomer").data('kendoDropDownList').value(Header[0].BillCust);*/
+                                                    $("#ddCSBranch").data('kendoDropDownList').value(Header[0].branchid);
+                                                    var shipmentDatePicker = $("#CSShipmentDate").data("kendoDatePicker");
+                                                    shipmentDatePicker.value(Header[0].invoicedate);
+                                                    $("#txtCSBillRequester").val(Header[0].Customer_Group_Name);
+                                                    $("#hdnBillingCustGuid").val(Header[0].BillCust);
+                                                    $("#clubmovementheaderid").val(Id);
+
+                                  /*                  $("#ddCSBillngCustomer").data("kendoDropDownList").enable(false);*/
+                                                    $("#ddCSBranch").data("kendoDropDownList").enable(false);
+                                                    $("#CSShipmentDate").data("kendoDatePicker").enable(false);
+                                                    $('#ajaxLoaderDiv2').hide();
+                                                }
+                                            },
+                                            error: function (data) {
+
+                                            }
+                                        });
+                            }
+                        },
+                        error: function (response) {
+                            $('#ajaxLoaderDiv2').hide();
+                            swal({
+                                title: "<small style=\"color: #000000;\">Error occurred</small>",
+                                text: "Failed to load grid data",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                    });
+
+
+                }
+    });
+</script>
+<div id="ClientWindowCS">
+    @*@Html.Partial("ClientClubShipment")*@
+</div>
+<div id="ClientWindowBillingCust">
+</div>

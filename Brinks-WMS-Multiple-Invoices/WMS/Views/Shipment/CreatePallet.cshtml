@@ -1,0 +1,206 @@
+﻿<div class="row">
+    <div class="col-sm-12">
+
+        <div class="col-sm-2 form-group" style="left: -3%; transform: translateY(10px);">
+            <label class="control-label">Last Pallet No :</label>
+        </div>
+        <div class="col-sm-2 form-group" style="left:-15%;transform: translateY(10px);">
+            <label class="control-label" id="lblLastPallet"></label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="col-sm-2 form-group" style="left: -3%; transform: translateY(10px);">
+            <label class="control-label">Pallet No <span style="color:red">*</span> :</label>
+        </div>
+        <div class="col-sm-2 form-group" style="left:-3%;transform: translateY(-5px);">
+            <input type="text" id="txtPalletNO" class="form-control" placeholder="Pallet No" />
+        </div>
+
+        <div class="col-sm-2 form-group" style="left: -3%; transform: translateY(10px);">
+            <label class="control-label">Max Capacity <span style="color:red">*</span> :</label>
+        </div>
+        <div class="col-sm-2 form-group" style="left:-3%;transform: translateY(-5px);">
+            <input type="text" id="txtMaxCapacity" class="form-control" placeholder="Max Capacity" min="1" max="50" />
+        </div>
+    </div>
+</div>
+
+<div class="f1-buttons" style="right:70%;">
+    <button class="btn btn-primary" id="btnOk">
+        Ok
+    </button>
+    <button class="btn btn-primary" id="btnAddNewPallet" disabled>
+        Add new pallet
+    </button>
+</div>
+
+<script>
+    function getShipmentId() {
+        debugger
+        var rawData = window.parent.Headerdata;
+
+        if (rawData && rawData.length > 0) {
+            return rawData[0].ETFShipmentID;
+        }
+        console.log("rawData[0].ETFShipmentID", rawData[0].ETFShipmentID);
+
+        return null;
+    }
+
+    var dealId = "@ViewBag.DealId";
+
+    $(document).ready(function () {
+
+        $("#btnAddNewPallet").click(function () {
+
+            $("#txtPalletNO").val('');
+            $("#txtMaxCapacity").val('');
+
+
+            $("#txtPalletNO").focus();
+
+            $("#btnOk").prop("disabled", false);
+            $("#btnAddNewPallet").prop("disabled", true);
+        });
+
+       $("#btnOk").click(function () {
+
+    var palletNo = $("#txtPalletNO").val().trim();
+    var maxCapacity = $("#txtMaxCapacity").val().trim();
+
+
+    if (!palletNo) {
+        alert("Pallet No is required");
+        return;
+    }
+
+    if (!maxCapacity) {
+        alert("Max Capacity is required");
+        return;
+    }
+
+    if (parseInt(maxCapacity) > 50) {
+        alert("Max Capacity cannot be greater than 50");
+        return;
+           }
+           var EtfShipmentID = getShipmentId();
+
+           var formData = new FormData();
+           formData.append("ETFShipmentID", EtfShipmentID);
+           formData.append("PalletNo", palletNo);
+           formData.append("MaxCapacity", maxCapacity);
+
+
+
+    $.ajax({
+        url: "@Url.Action("CreatePallet", "QRCodeGeneration")",
+        type: "POST",
+        data: formData,
+        processData: false,
+        contentType: false,
+        success: function (res) {
+            console.log("res new", res);
+            if (res.retStatus === "Success") {
+
+
+                $("#lblLastPallet").text(res.data.palletno);
+
+                $.ajax({
+                    url: "@Url.Action("SilverHeader_ETF", "QRCodeGeneration")",
+                    type: "POST",
+                    data: { DealId: dealId },
+                    dataType: "json",
+                    beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                    success: function (response) {
+                        $('#ajaxLoaderDiv2').hide();
+                        console.log("Raw response:", response);
+
+                        if (response.message == "Exception") {
+                            swal({
+                                title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        } else {
+                            debugger
+                            var silverHeader = response.Data;      // Header info
+                            var SilverGrid = response.SilverGrid;  // Grid data
+                            var palletValues = response.PalletStatus;
+                            var LastPallet = response.lastPallet;
+                            window.palletGlobalData = palletValues;
+                            window.LastpalletGlobalData = LastPallet;
+                            var palletData = response.PalletStatus.map(function (item) {
+                                return {
+                                    PalletId: item.palletid,
+                                    PalletNo: item.palletno,
+                                    MaxCapacity: item.BoxCapacity,
+                                    AvailableCapacity: item.RemainingCapacity
+                                };
+                            });
+
+                            $("#ddlPalletNo").kendoDropDownList({
+                                dataTextField: "PalletNo",
+                                dataValueField: "PalletId",
+                                dataSource: palletData,
+                                optionLabel: "Select Pallet No",
+                                change: onPalletChange
+                            });
+
+                            function onPalletChange(e) {
+                                var selectedItem = this.dataItem();
+
+                                console.log("Selected Pallet:", selectedItem);
+
+
+                                var palletNo = selectedItem.PalletNo;
+                                var maxCap = selectedItem.MaxCapacity;
+                                var available = selectedItem.AvailableCapacity;
+
+
+                                $("#lblMaxCap").text(maxCap);
+                                $("#lblAvalCap").text(available);
+                            }
+                        }
+                    },
+                });
+
+
+                alert(res.retMessage);
+                $("#btnAddNewPallet").prop("disabled", false);
+                $("#btnOk").prop("disabled", true);
+
+
+                //var CreateWindow = $("#ViewcreatepalletWindow").data("kendoWindow");
+                //if (CreateWindow) {
+                //    CreateWindow.close();
+                //}
+
+            } else {
+                alert(res.retMessage);
+            }
+        },
+        error: function () {
+            alert("Error while saving pallet");
+        }
+    });
+
+});
+
+
+
+        var rawData = window.parent.LastpalletGlobalData;
+        debugger
+        if (rawData && rawData.length > 0) {
+            var palletNo = rawData[0].palletno;
+            var EtfShipmentID = rawData[0].EtfShipmentID;
+
+            $("#lblLastPallet").text(palletNo);
+        } else {
+            $("#lblLastPallet").text("No Pallet Found");
+        }
+    });
+</script>

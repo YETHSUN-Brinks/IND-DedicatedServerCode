@@ -1,0 +1,843 @@
+﻿@model ShipmentModel.Shipment
+
+@{
+    Layout = null;
+}
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: auto !important;
+    }
+</style>
+<script type="text/javascript">
+    //$(document).ready(function () {
+    //    debugger
+    //})
+
+    </script>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Save As Draft :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBSaveDraftStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Requested :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBRequestedStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBRequestedStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Open :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBOpenStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBOpenStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Custom Clearance :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBCusrClrdStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBCusrClrdStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Vault Out from FTWZ  :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBVaultOutSriStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBVaultOutSriStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group"  id="DOBVaultOut"  name="DOBVaultOut" style="display:none">
+    <div class="col-sm-12">
+
+        <div class="col-sm-4 form-group">
+            <input type="radio" name="Vault-Out" value="true"> <label>By Air</label>
+            <input type="radio" name="Vault-Out" value="false"> <label>By Road</label>
+        </div>
+        <div class="col-sm-5">
+            <input type="text" id="txtDOBTruckNumber" name="txtDOBTruckNumber" placeholder="Truck Number" class="form-control" style="display:none"/><br />
+            <input type="text" id="txtDOBAWBNumber" name="txtDOBAWBNumber" placeholder="AWB Number" class="form-control" style="display:none"/>
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">In-Transit :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBInTranStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBInTranStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Delivered :</label>
+        <div class="col-sm-5">
+            @(Html.Kendo().DateTimePicker()
+                        .Name("DOBDeliveredStatusDate").Format("dd-MM-yyyy HH:mm")
+                        .Events(e => e.Change("ChngMaxMinDtDOB"))
+                        .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+        </div>
+        <input type="checkbox" id="chkDOBDeliveredStatusDate" class="checkbox" />
+    </div>
+</div>
+<div class="row form-group" id="doutdivupload1">
+    <div class="col-sm-12">
+        <span class="lblDocType_0" style="display:none">POD Upload</span>
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">POD Upload : <span style="color:red">*</span></label>
+        </div>
+        <div class="col-sm-4">
+            <input type="file" id="file1" class="form-control PODFileUploadDOB" docType="POD">
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="doutdivupload2">
+    <div class="col-sm-12">
+        <span class="lblDocType_1" style="display:none">Miscellaneous</span>
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Miscellaneous :</label>
+        </div>
+        <div class="col-sm-4">
+            <input type="file" class="form-control PODFileUploadDOB" docType="MISC">
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="doutdivupload3">
+    <div class="col-sm-12">
+        <div class="col-sm-3">
+            <label style="text-align:right;display:inline;">Remarks :</label>
+        </div>
+        <div class="col-sm-4">
+            <textarea style="height:20px" cols="3" id="douttxtDocRemarksnew" class="form-control"></textarea>
+        </div>
+        <div class="col-sm-3">
+            @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                {
+                    <div class="col-sm-12 form-group">
+                        <button type="button" id="doutbtnPODUploadnew" class="btn btn-primary">Upload</button>
+                    </div>
+                }}
+        </div>
+    </div>
+</div>
+<div class="row form-group" id="divupload4">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryOutDocument>()
+                        .Name("PODDocGridDOB")
+                        .Columns(columns =>
+                        {
+                            columns.Bound(p => p.document_type).Title("DOCUMENT TYPE");
+                            columns.Bound(p => p.filename).Title("FILENAME");
+                            columns.Bound(p => p.remarks).Title("REMARKS");
+                            columns.Bound("").ClientTemplate(
+                                            "<a href='" +
+                                            Url.Action("PODDownloadForDeliveryOut", "Delivery") +
+                                            "?filename=#=filename#&path=#=path#'" +
+                                            ">Download</a>"
+                                        ).Title("Download");
+                        })
+                        //.Sortable()
+                        .Scrollable()
+                        .Resizable(resize => resize.Columns(true))
+                        // .Groupable()
+                        .PersistSelection(true)
+                        .HtmlAttributes(new { style = "height:150px; width:500px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                    ))
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label class="control-label col-sm-3">Remark :</label>
+        <div class="col-sm-5">
+            <textarea id="txtDOBShipStatusRemark" class="form-control" style="height: 34px;"></textarea>
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-6 form-group">
+            @{ if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                {
+                    <button type="button" id="btnDOBRollBack" class="btn btn-primary">RollBack</button>
+                }}
+            <input type="hidden" id="hdnShipmentId" />
+            <button type="button" id="btnDOBSave" class="btn btn-primary">Save</button>
+            <button type="button" id="btnDOBClosed" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label id="lblTrackingStatusMsgDOB" class="control-label col-sm-12" style="font-style:italic; display:none;"></label>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+              
+        $('#btnDOBClosed').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var item = '';
+                statusDetailsOutBound(item);
+                $("#txtDOBShipStatusRemark").val(null);
+                $("#customstatuswindowDOB").data("kendoWindow").close();
+
+            }
+        });
+
+        $('#btnDOBRollBack').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                if ($("#hdnLastStatusId").val() == 2) {
+                    return false;
+                }
+                else if ($("#hdnLastStatusId").val() == 3) {
+                    if (confirm('Are you Sure You Want to Rollback Status from REQUESTED To SAVE AS DRAFT?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }
+
+                else if ($("#hdnLastStatusId").val() == 4) {
+                    if (confirm('Are you Sure You Want to Rollback Status from OPEN To REQUESTED?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }
+
+                else if ($("#hdnLastStatusId").val() == 7) {
+                    if (confirm('Are you Sure You Want to Rollback Status from CUSTOM CLEARED To OPEN?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }
+
+                else if ($("#hdnLastStatusId").val() == 57) {
+                    if (confirm('Are you Sure You Want to Rollback Status from VAULT OUT FROM FTWZ To CUSTOM CLEARED?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }
+                else if ($("#hdnLastStatusId").val() == 8) {
+                    if (confirm('Are you Sure You Want to Rollback Status from IN-TRANSIT To VAULT OUT FROM FTWZ?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }
+                else if ($("#hdnLastStatusId").val() == 63) {
+                    if (confirm('Are you Sure You Want to Rollback Status from Delivered?')) {
+                        RollBack()
+                    } else {
+                        return false;
+                    }
+                }               
+            }
+        });
+
+        function RollBack() {
+            var shipmentId = $("#hdnShipmentId").val();
+            var txtDOBShipStatusRemark = null;
+            txtDOBShipStatusRemark = 'Roll Backed - ' + $("#txtDOBShipStatusRemark").val();
+             $.ajax({
+                type: "POST",
+                url: "@Url.Action("RollBackTrackingStatusDOB", "Shipment")",
+                data: { shipmentId: shipmentId, statusid: $("#hdnCurrentStatusId").val(), remark: txtDOBShipStatusRemark },
+                dataType: "json",
+                error: function (response) {
+                   alert('Contact To Admin');
+                },
+                success: function (response) {
+                    var item = '';
+                    statusDetailsOutBound(item);
+                    $("#btnDOBRollBack").prop('disabled', 'disabled');
+                    alert(response);
+                }
+
+            });
+        }
+
+        $('#btnDOBSave').click(function () {
+            debugger
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var DOBSaveDraftStatusDate = toJSDate($("#DOBSaveDraftStatusDate").val());
+                var DOBRequestedStatusDate = toJSDate($("#DOBRequestedStatusDate").val());
+                var DOBOpenStatusDate = toJSDate($("#DOBOpenStatusDate").val());
+                var DOBCusrClrdStatusDate = toJSDate($("#DOBCusrClrdStatusDate").val());
+                var DOBVaultOutSriStatusDate = toJSDate($("#DOBVaultOutSriStatusDate").val());
+                var DOBInTranStatusDate = toJSDate($("#DOBInTranStatusDate").val());
+                var DOBDeliveredStatusDate = toJSDate($("#DOBDeliveredStatusDate").val());
+
+                var txtDOBShipStatusRemark = null;
+                txtDOBShipStatusRemark = $("#txtDOBShipStatusRemark").val();
+                var count = 0;
+                if ($("#DOBSaveDraftStatusDate").val() != '') {
+                    count = count + 1;
+                }
+                if ($("#DOBRequestedStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '') {
+                        alert("All Dates Above Requested Date Must be entered.");
+                        return false;
+                    }
+                    else if (DOBRequestedStatusDate < DOBSaveDraftStatusDate) {
+                        alert("Requested Date Cannot be Smaller than Save As Draft Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if ($("#DOBOpenStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '' || $("#DOBRequestedStatusDate").val() == '') {
+                        alert("All Dates Above Open Must be entered.");
+                        return false;
+                    }
+                    else if (DOBOpenStatusDate < DOBRequestedStatusDate) {
+                        alert("Open Date Cannot be Smaller than Requested Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if ($("#DOBCusrClrdStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '' || $("#DOBRequestedStatusDate").val() == '' || $("#DOBOpenStatusDate").val() == '') {
+                        alert("All Dates Above Custom cleared Must be entered.");
+                        return false;
+                    }
+                    else if (DOBCusrClrdStatusDate < DOBOpenStatusDate) {
+                        alert("Custom cleared Date Cannot be Smaller than Open Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if ($("#DOBVaultOutSriStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '' || $("#DOBRequestedStatusDate").val() == '' || $("#DOBOpenStatusDate").val() == '' || $("#DOBCusrClrdStatusDate").val() == '') {
+                        alert("All Dates Above Vault Out from FTWZ Must be entered.");
+                        return false;
+                    }
+                    else if (DOBVaultOutSriStatusDate < CusrClrdStatusDate) {
+                        alert("Vault Out from FTWZ Date Cannot be Smaller than Custom cleared Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if ($("#DOBInTranStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '' || $("#DOBRequestedStatusDate").val() == '' || $("#DOBOpenStatusDate").val() == '' || $("#DOBCusrClrdStatusDate").val() == '' || $("#DOBVaultOutSriStatusDate").val() == '') {
+                        alert("All Dates Above In-Transit Must be entered.");
+                        return false;
+                    }
+                    else if (DOBInTranStatusDate < DOBVaultOutSriStatusDate) {
+                        alert("In-transit Date Cannot be Smaller than Vault Out from FTWZ Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }
+                if ($("#DOBDeliveredStatusDate").val() != '') {
+                    if ($("#DOBSaveDraftStatusDate").val() == '' || $("#DOBRequestedStatusDate").val() == '' || $("#DOBOpenStatusDate").val() == '' || $("#DOBCusrClrdStatusDate").val() == '' || $("#DOBVaultOutSriStatusDate").val() == '' || $("#DOBInTranStatusDate").val() == '') {
+                        alert("All Dates Above Arrive at Branch Must be entered.");
+                        return false;
+                    }
+                    else if (DOBDeliveredStatusDate < DOBInTranStatusDate) {
+                        alert("Arrive at Branch Date Cannot be Smaller than In-Transit Date.");
+                        return false;
+                    }
+                    count = count + 1;
+                }                
+               
+                if (count == 0 && (txtDOBShipStatusRemark == "" || txtDOBShipStatusRemark == null)) {
+                    alert('Please Enter any 1 Date or Remark');
+                    return false;
+                }
+                var statusList = [];
+                var shipmentid = $("#hdnShipmentId").val();
+                if ($("#DOBSaveDraftStatusDate").val() != '') {
+                    var list = {
+                        status: 2,
+                        StatusDatenew: $("#DOBSaveDraftStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBRequestedStatusDate").val() != '') {
+                    var list = {
+                        status: 3,
+                        StatusDatenew: $("#DOBRequestedStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBOpenStatusDate").val() != '') {
+                    var list = {
+                        status: 4,
+                        StatusDatenew: $("#DOBOpenStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBCusrClrdStatusDate").val() != '') {
+                    var list = {
+                        status: 7,
+                        StatusDatenew: $("#DOBCusrClrdStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBVaultOutSriStatusDate").val() != '') {
+                    var list = {
+                        status: 57,
+                        StatusDatenew: $("#DOBVaultOutSriStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBInTranStatusDate").val() != '') {
+                    var list = {
+                        status: 8,
+                        StatusDatenew: $("#DOBInTranStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBDeliveredStatusDate").val() != '') {
+                    var list = {
+                        status: 63,
+                        StatusDatenew: $("#DOBDeliveredStatusDate").val()
+                    };
+                    statusList.push(list);
+                }
+                if ($("#DOBDeliveredStatusDate").val() != '') {
+                    var PODDocGrid = $("#PODDocGridDOB").data("kendoGrid").dataSource.data();
+                    if (PODDocGrid.length != 0) {
+                        var flag = true;
+                        $.each(PODDocGrid, function (i, row) {
+                            if (row.document_type == 'POD Upload') {
+                                flag = false;
+                            }
+                        });
+                        if (flag == true) {
+                            alert('Upload POD Document');
+                            return false;
+                        }
+
+                    } else {
+                        alert('Upload POD Document');
+                        return false;
+                    }
+                }
+              
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("InsertTrackingStatus", "Shipment")",
+                    data: {
+                        status: statusList, shipmentid: shipmentid, statusid: $("#hdnCurrentStatusId").val(), Remark: txtDOBShipStatusRemark,
+                        VaultOut: $("input[name='Vault-Out']:checked").val(), OBTruckNumber: $("#txtDOBTruckNumber").val(), OBAWBNumber: $("#txtDOBAWBNumber").val() },
+                    dataType: "json",
+                    error: function (response) {
+                        debugger
+                        alert('Contact To Admin', response);
+                    },
+                    success: function (response) {
+                        $('#lblTrackingStatusMsgDOB').text('Saved successfully');
+                        $('#lblTrackingStatusMsgDOB').show();
+                        //$("#btnDOBSave").prop('disabled', 'disabled');
+                        //$('#gridshipcreation').data('kendoGrid').dataSource.read();
+                        //$('#gridshipcreation').data('kendoGrid').refresh();
+                    }
+                });
+            }
+        });
+    });
+    function toJSDate(dateTime) {
+        if (dateTime!=''){
+            var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = "";
+            var date = "";
+            try {
+                if (dateTime[0].indexOf("/") != -1) {
+                    date = dateTime[0].split("/");
+                } else {
+                    date = dateTime[0].split("-");
+                }
+            } catch (exception) {
+                date = dateTime[0].split("/");
+            }
+            var time = dateTime[1].split(":");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[1], date[0] - 1, time[0], time[1]);
+        }
+    }
+
+    $("#chkDOBRequestedStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            if (DOBRequestedStatusDate.value() == null) {
+                alert("Please Select In Requested Date.");
+                $('#chkIBRequestedStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valchkDOBRequestedStatusDate = new Date(chkDOBRequestedStatusDate.value());
+                DOBSaveDraftStatusDate.value(valchkDOBRequestedStatusDatee);
+            }
+        }
+    });
+
+    $("#chkDOBOpenStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+            if (DOBOpenStatusDate.value() == null) {
+                alert("Please Select In Open Date.");
+                $('#chkDOBOpenStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBRequestedStatusDate.value() == null) {
+                var valDOBOpenStatusDate = new Date(DOBOpenStatusDate.value());
+                DOBRequestedStatusDate.value(valDOBOpenStatusDate);
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valDOBOpenStatusDate = new Date(DOBOpenStatusDate.value());
+                DOBSaveDraftStatusDate.value(valDOBOpenStatusDate);
+            }
+        }
+    });
+
+    $("#chkDOBCusrClrdStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+            var DOBCusrClrdStatusDate = $("#DOBCusrClrdStatusDate").data("kendoDateTimePicker");
+            if (DOBCusrClrdStatusDate.value() == null) {
+                alert("Please Select In Custom Cleared Date.");
+                $('#chkDOBCusrClrdStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valDOBCusrClrdStatusDate = new Date(DOBCusrClrdStatusDate.value());
+                DOBSaveDraftStatusDate.value(valDOBCusrClrdStatusDate);
+            }
+            if (DOBRequestedStatusDate.value() == null) {
+                var valDOBCusrClrdStatusDate = new Date(DOBCusrClrdStatusDate.value());
+                DOBRequestedStatusDate.value(valDOBCusrClrdStatusDate);
+            }
+            if (DOBOpenStatusDate.value() == null) {
+                var valDOBCusrClrdStatusDate = new Date(DOBCusrClrdStatusDate.value());
+                DOBOpenStatusDate.value(valDOBCusrClrdStatusDate);
+            }
+        }
+    });
+
+    $("#chkDOBVaultOutSriStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+            var DOBCusrClrdStatusDate = $("#DOBCusrClrdStatusDate").data("kendoDateTimePicker");
+            var DOBVaultOutSriStatusDate = $("#DOBVaultOutSriStatusDate").data("kendoDateTimePicker");
+            if (DOBVaultOutSriStatusDate.value() == null) {
+                alert("Please Select In Vault Out from FTWZ Date.");
+                $('#chkDOBVaultOutSriStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valDOBVaultOutSriStatusDate = new Date(DOBVaultOutSriStatusDate.value());
+                DOBSaveDraftStatusDate.value(valDOBVaultOutSriStatusDate);
+            }
+            if (DOBRequestedStatusDate.value() == null) {
+                var valDOBVaultOutSriStatusDate = new Date(DOBVaultOutSriStatusDate.value());
+                DOBRequestedStatusDate.value(valDOBVaultOutSriStatusDate);
+            }
+            if (DOBOpenStatusDate.value() == null) {
+                var valDOBVaultOutSriStatusDate = new Date(DOBVaultOutSriStatusDate.value());
+                DOBOpenStatusDate.value(valDOBVaultOutSriStatusDate);
+            }
+            if (DOBCusrClrdStatusDate.value() == null) {
+                var valDOBVaultOutSriStatusDate = new Date(DOBVaultOutSriStatusDate.value());
+                DOBCusrClrdStatusDate.value(valDOBVaultOutSriStatusDate);
+            }
+        }
+    });
+
+    $("#chkDOBInTranStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+            var DOBCusrClrdStatusDate = $("#DOBCusrClrdStatusDate").data("kendoDateTimePicker");
+            var DOBVaultOutSriStatusDate = $("#DOBVaultOutSriStatusDate").data("kendoDateTimePicker");
+            var DOBInTranStatusDate = $("#DOBInTranStatusDate").data("kendoDateTimePicker");
+            if (DOBInTranStatusDate.value() == null) {
+                alert("Please Select In-Transit Date.");
+                $('#chkDOBInTranStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+                DOBSaveDraftStatusDate.value(valDOBInTranStatusDate);
+            }
+            if (DOBRequestedStatusDate.value() == null) {
+                var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+                DOBRequestedStatusDate.value(valDOBInTranStatusDate);
+            }
+            if (DOBOpenStatusDate.value() == null) {
+                var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+                DOBOpenStatusDate.value(valDOBInTranStatusDate);
+            }
+            if (DOBCusrClrdStatusDate.value() == null) {
+                var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+                DOBCusrClrdStatusDate.value(valDOBInTranStatusDate);
+            }
+            if (DOBVaultOutSriStatusDate.value() == null) {
+                var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+                DOBVaultOutSriStatusDate.value(valDOBInTranStatusDate);
+            }
+        }
+    });
+
+    $("#chkDOBDeliveredStatusDate").change(function () {
+        if (this.checked) {
+            var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+            var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+            var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+            var DOBCusrClrdStatusDate = $("#DOBCusrClrdStatusDate").data("kendoDateTimePicker");
+            var DOBVaultOutSriStatusDate = $("#DOBVaultOutSriStatusDate").data("kendoDateTimePicker");
+            var DOBInTranStatusDate = $("#DOBInTranStatusDate").data("kendoDateTimePicker");
+            var DOBDeliveredStatusDate = $("#DOBDeliveredStatusDate").data("kendoDateTimePicker");
+            if (DOBDeliveredStatusDate.value() == null) {
+                alert("Please Select Arrive At Branch Date.");
+                $('#chkDOBDeliveredStatusDate').prop('checked', false);
+                return false;
+            }
+            if (DOBSaveDraftStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBSaveDraftStatusDate.value(valDOBDeliveredStatusDate);
+            }
+            if (DOBRequestedStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBRequestedStatusDate.value(valDOBDeliveredStatusDate);
+            }
+            if (DOBOpenStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBOpenStatusDate.value(valDOBDeliveredStatusDate);
+            }
+            if (DOBCusrClrdStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBCusrClrdStatusDate.value(valDOBDeliveredStatusDate);
+            }
+            if (DOBVaultOutSriStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBVaultOutSriStatusDate.value(valDOBDeliveredStatusDate);
+            }
+            if (DOBInTranStatusDate.value() == null) {
+                var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+                DOBInTranStatusDate.value(valDOBDeliveredStatusDate);
+            }
+        }
+    });
+    
+    function ChngMaxMinDtDOB() {
+        debugger;
+        var DOBSaveDraftStatusDate = $("#DOBSaveDraftStatusDate").data("kendoDateTimePicker");
+        var DOBRequestedStatusDate = $("#DOBRequestedStatusDate").data("kendoDateTimePicker");
+        var DOBOpenStatusDate = $("#DOBOpenStatusDate").data("kendoDateTimePicker");
+        var DOBCusrClrdStatusDate = $("#DOBCusrClrdStatusDate").data("kendoDateTimePicker");
+        var DOBVaultOutSriStatusDate = $("#DOBVaultOutSriStatusDate").data("kendoDateTimePicker");
+        var DOBInTranStatusDate = $("#DOBInTranStatusDate").data("kendoDateTimePicker");
+        var DOBDeliveredStatusDate = $("#DOBDeliveredStatusDate").data("kendoDateTimePicker");
+       
+        if (DOBSaveDraftStatusDate.value() != null) {
+            var valDOBSaveDraftStatusDate = new Date(DOBSaveDraftStatusDate.value());
+            DOBRequestedStatusDate.min(valDOBSaveDraftStatusDate);
+        }
+
+        if (DOBRequestedStatusDate.value() != null) {
+            var valDOBRequestedStatusDate = new Date(DOBRequestedStatusDate.value());
+            DOBOpenStatusDate.min(valDOBRequestedStatusDate);
+            DOBSaveDraftStatusDate.max(valDOBRequestedStatusDate);
+        }
+
+        if (DOBOpenStatusDate.value() != null) {
+            var valDOBOpenStatusDate = new Date(DOBOpenStatusDate.value());
+            DOBCusrClrdStatusDate.min(valDOBOpenStatusDate);
+            DOBRequestedStatusDate.max(valDOBOpenStatusDate);
+        }
+
+        if (DOBCusrClrdStatusDate.value() != null) {
+            var valDOBCusrClrdStatusDate = new Date(DOBCusrClrdStatusDate.value());
+            DOBVaultOutSriStatusDate.min(valDOBCusrClrdStatusDate);
+            DOBOpenStatusDate.max(valDOBCusrClrdStatusDate);
+        }
+
+        if (DOBVaultOutSriStatusDate.value() != null) {
+            debugger
+            var valDOBVaultOutSriStatusDate = new Date(DOBVaultOutSriStatusDate.value());
+            DOBInTranStatusDate.min(valDOBVaultOutSriStatusDate);
+            DOBCusrClrdStatusDate.max(valDOBVaultOutSriStatusDate);
+            //alert("DOBVaultOut");
+            $("#txtDOBTruckNumber").val('');
+            $("#txtDOBAWBNumber").val('');
+            $("#DOBVaultOut").show();
+        }
+
+        if (DOBInTranStatusDate.value() != null) {
+            var valDOBInTranStatusDate = new Date(DOBInTranStatusDate.value());
+            DOBDeliveredStatusDate.min(valDOBInTranStatusDate);
+            DOBVaultOutSriStatusDate.max(valDOBInTranStatusDate);
+        }
+
+        if (DOBDeliveredStatusDate.value() != null) {
+            var valDOBDeliveredStatusDate = new Date(DOBDeliveredStatusDate.value());
+            DOBInTranStatusDate.max(valDOBDeliveredStatusDate);
+        }
+       
+    }
+
+    $('input[type=radio][name=Vault-Out]').change(function () {
+
+        if (this.value == "true") {
+            //alert("By Air");
+            $("#txtDOBTruckNumber").show();
+            $("#txtDOBAWBNumber").show();
+            $("#txtDOBTruckNumber").val('');
+            $("#txtDOBAWBNumber").val('');
+        }
+        else {
+            //alert("By Road");
+            $("#txtDOBTruckNumber").val('');
+            $("#txtDOBAWBNumber").val('');
+            $("#txtDOBTruckNumber").show();
+            $("#txtDOBAWBNumber").hide();
+          
+        }
+
+    });
+
+
+    
+
+    $('#doutbtnPODUploadnew').click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var fileUpload = $(".PODFileUploadDOB");
+            console.log(fileUpload);
+            if (fileUpload[0].files.length == 0) {
+                alert("Please select POD  document");
+                return false;
+            }
+            // Create FormData object
+            var formData = new FormData();
+            var count = 0;
+            var docData = [];
+            var docType = "";
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < fileUpload.length; i++) {
+                if (fileUpload[i].files.length == 0) {
+                    count++;
+                }
+                if (i == 0) {
+                    docType = "POD Upload";
+                    var docs = {
+                        lblDocType: "POD Upload"
+                    };
+                } else if (i == 1) {
+                    docType = "Miscellaneous";
+                    var docs = {
+                        lblDocType: "Miscellaneous"
+                    };
+                } else {
+                    docType = $(".lblDocType_" + i).text();
+                    var docs = {
+                        lblDocType: $(".lblDocType_" + i).text()
+                    };
+                }
+
+                docData.push(docs);
+                formData.append("DeliveryOut_Guid", $("#hdnShipmentId").val());
+                //formData.append("document_type", $(".PODFilenew")["" + i + ""].attributes[2].nodeValue);
+                formData.append("document_type", docType);
+                formData.append("files", fileUpload[i].files[0]);
+                formData.append("remarks", $("#douttxtDocRemarksnew").val());
+            }
+            var docTypes = JSON.stringify(docData);
+            formData.append("docTypes", docTypes);
+            $.ajax({
+                url : "@Url.Action("UploadPODFiles", "Delivery")",
+                type: "POST",
+                dataType: "json",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                async: false,
+                success: function (result) {
+                    debugger
+                    //bind document details
+                    $.ajax({
+                        url: "@Url.Action("GetDirectDeliveryShipDoc", "Shipment")",
+                        type: "POST",
+                        data: { shipmentId: $("#hdnShipmentId").val() },
+                        dataType: "json",
+                        success: function (response) {
+                            console.log('GetDirectDeliveryShipDoc', response);
+                            var a = JSON.parse(response[0]);
+                            console.log('a', a);
+                            $("#PODDocGridDOB").data("kendoGrid").dataSource.data(a);
+                            $("#PODDocGridDOB").data("kendoGrid").refresh();
+                            alert('File Uploaded Successfully');
+                        },
+                        error: function (response) {
+                        }
+                    });
+                    //var PODDocGridDOB = $("#PODDocGridDOB").data("kendoGrid");
+                    //var PODDocGridDOBdata = JSON.parse(result);
+                    //console.log('PODDocGridDOBdata', PODDocGridDOBdata);
+                    //$("#PODDocGridDOB").data("kendoGrid").dataSource.data(PODDocGridDOBdata);
+                    //$("#PODDocGridDOB").data("kendoGrid").refresh();
+                    //alert('File Uploaded Successfully');
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+
+
+</script>

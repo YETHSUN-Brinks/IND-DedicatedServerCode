@@ -1,0 +1,235 @@
+﻿@{
+    ViewBag.Title = "Brinks Site Creation";
+    Layout = null;
+}
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Country<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlCreationCountry")
+                        .DataTextField("name")
+                        .OptionLabel("--Select Country--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .Events(e => e.Change("fnGetCitiesByCountry"))
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetCountrylist", "Storage");
+                            })
+                            .ServerFiltering(false);
+                        })
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">City<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlCreationCity")
+                        .DataTextField("name")
+                        .OptionLabel("--Select City--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .AutoBind(false)
+                        .Enable(false)
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Address<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationAddress" type="text" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Site Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationSiteName" type="text" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Site Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationSiteCode" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_Save" class="btn btn-primary">Save</button>
+                <button type="Button" id="btn_CloseBrinksSite" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').css("display", "");
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').css("display", "none");
+            }, 1500);
+        }
+    }
+
+    $(document).ready(function () {
+
+        $("#btn_CloseBrinksSite").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridBrinksSite').data('kendoGrid').dataSource.read();
+                $('#gridBrinksSite').data('kendoGrid').refresh();
+                $("#myBrinksSiteModalManBody").modal('hide');
+            }
+        });
+        $("#btn_Save").click(function () {
+            var count = 0;
+            if ($("#ddlCreationCountry").val() == "") {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlCreationCity").val() == "") {
+                $('#ddlCreationCity').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCreationCity').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (($("#txtCreationAddress").val() == "")) {
+                document.getElementById("txtCreationAddress").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationAddress").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationSiteName").val() == "")) {
+                document.getElementById("txtCreationSiteName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationSiteName").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationSiteCode").val() == "")) {
+                document.getElementById("txtCreationSiteCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationSiteCode").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var details = {
+                guid: "@ViewBag.response",
+                Country: $("#ddlCreationCountry").data("kendoDropDownList").text(),
+                City: $("#ddlCreationCity").data("kendoDropDownList").text(),
+                Address: $("#txtCreationAddress").val(),
+                Site: $("#txtCreationSiteName").val(),
+                Sitecode: $("#txtCreationSiteCode").val()
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertSiteData", "Storage")",
+                dataType: "json",
+                data: { siteModel: details },
+                success: function (response) {
+                    var errorMessage = "";
+                    if (response == "0") {
+                        errorMessage = "Data Updated Successfully";
+                        $('#gridBrinksSite').data('kendoGrid').dataSource.read();
+                        $('#gridBrinksSite').data('kendoGrid').refresh();
+                        $("#myBrinksSiteModalMan").modal('hide');
+                    }
+                    else if (response == "-2") {
+                        errorMessage = "Duplicate Values";
+                    }
+                    else {
+                        errorMessage = "Contact To Admin";
+                    }
+                    if (errorMessage != "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + errorMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                },
+            });
+        });
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+          //  debugger;
+            $.ajax({
+                url: "@Url.Action("GetBrinksSiteDetails", "Storage")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                    // console.log(response);
+                    if (response.length>0) {
+                        $("#ddlCreationCountry").data('kendoDropDownList').value(response[0].Country_Guid);
+                        $("#ddlCreationCity").data('kendoDropDownList').setDataSource(response[0].CityList);
+                        $("#ddlCreationCity").data('kendoDropDownList').value(response[0].CityGuid);
+                        $("#ddlCreationCity").data('kendoDropDownList').enable(true);
+                        $("#txtCreationAddress").val(response[0].Address);
+                        $("#txtCreationSiteName").val(response[0].Site);
+                        $("#txtCreationSiteCode").val(response[0].Sitecode);
+                    }
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    hidePageLoadingSpinner1(true);
+                }
+
+            });
+        }
+    });
+</script>

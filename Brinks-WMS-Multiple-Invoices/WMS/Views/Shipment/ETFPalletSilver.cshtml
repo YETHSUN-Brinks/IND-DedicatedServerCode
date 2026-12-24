@@ -1,0 +1,1491 @@
+﻿@model ShipmentModel.ETFSilverModel
+@{
+    ViewBag.Title = "ETFPalletSilver";
+    Layout = null;
+}
+<style>
+    .s4 {
+        display: none;
+    }
+
+        .s4.active {
+            display: block;
+        }
+
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .s4 {
+        overflow-x: hidden;
+    }
+
+    .link-label {
+        color: #007bff;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+        .link-label:hover {
+            color: #0056b3;
+        }
+</style>
+
+<html>
+<body>
+    <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <section class="s4 active">
+        @Html.HiddenFor(c => c.IsThisNewPallet)
+        @Html.HiddenFor(c => c.Action)
+        @Html.HiddenFor(c => c.PalletId)
+        @Html.HiddenFor(c => c.isAllBarsAssignedToPallet)
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Custodian :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblCustodian"></label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">MF :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblMF"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">Deal reference no :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label id="lblDealRefNo"> </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Deal Date :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblDealDate"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Qty :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblQty"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">Weight:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label id="lblWeight"> </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Authorize party:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblAP"></label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Brinks reference no:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblBrinkRefNo"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">DO No:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label id="lblDONo"> </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Creator:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblCreator"></label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Approver:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblApprover"></label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label link-label" onclick="OpenpalletWindow();" style="cursor:pointer;">
+                        Pallet No:
+                    </label>
+                </div>
+
+                @*<div class="col-sm-2 form-group" style="left:-3%">
+                        <label id="lblPalletNo"></label>
+                    </div>*@
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <input id="ddlPalletNo" style="width:100%;" />
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Max capacity:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label id="lblMaxCap"> </label>
+                    @*<input type="text" id="txtMaxCapacity" class="form-control col-sm-2" style="transform: translateY(-6px); height: 30px;" />*@
+
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">Available Capacity:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label id="lblAvalCap"> </label>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <div class="col-sm-6 form-group" style="left:1%">
+                <button type="button" class="btn btn-primary" id="BtnPakSilUpload">Upload</button>
+            </div>
+
+            <div class="col-sm-6" style="left:-22%">
+                <button type="button" class="btn btn-info" id="btnExportToExcel">Export To Excel</button>
+            </div>
+
+            <div class="col-sm-6" style="left:-8%; transform: translateY(-35px);">
+                <input id="ddlPaletNo" style="width:140px; height:36px;" />
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-5" style="transform: translateY(-12px);">
+                    @(Html.Kendo().Grid<ShipmentModel.SilverPalletBarMoved>()
+                        .Name("grdLefBarlist")
+                        .Columns(columns =>
+                        {
+                            columns.Select().Width(50);
+                            columns.Bound(p => p.ETFPackingListID).Visible(false);
+                            columns.Bound(p => p.barno).Width(100).Title("Bar No.");
+                            columns.Bound(p => p.weight).Width(100);
+                            columns.Bound(p => p.brandname).Width(100);
+                            columns.Bound(p => p.palletno).Width(100);
+                            columns.Bound(p => p.palletid).Width(100).Visible(false);
+                        })
+                        .Pageable(p =>
+                        p.PageSizes(new List<object> { 5, 10, 20, 50 })
+                        )
+                     .Sortable()
+                      .Scrollable()
+                      .PersistSelection(false)
+                      .Filterable(f => f.Mode(GridFilterMode.Row))
+                      .HtmlAttributes(new { style = "height:330px;" })
+                      .DataSource(dataSource => dataSource
+                      .Ajax()
+                      .PageSize(10)
+                      .ServerOperation(false)
+                        .Model(model =>
+                        {
+                            model.Id<Guid>(p => p.ETFPackingListID);
+                        })
+                        //    .Read(read => read.Action("SilvePalletBarLeftList", "Shipment"))
+                        )
+                        //.Events(ev => ev.Change("on_GrideSelectedValue"))
+                        .ColumnMenu()
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+                                                                    )
+                </div>
+                <div class="col-sm-1" style="padding:2% 0 0 4%;">
+
+                    <center>
+                        <div class="row form-group" style="margin-top:20px;">
+                            <button type="button" class="btn btn-primary PSBarMoveButton" onclick="APMove()">
+                                <span class="glyphicon glyphicon-arrow-right"></span>
+                            </button>
+                        </div>
+
+                        <div class="row form-group">
+                            <button type="button" class="btn btn-primary PSBarMoveButton" onclick="APReverse()">
+                                <span class="glyphicon glyphicon-arrow-left"></span>
+                            </button>
+                        </div>
+                    </center>
+
+                </div>
+                <div class="col-sm-5" style="right:-4%; transform: translateY(-12px);">
+                    @(Html.Kendo().Grid<ShipmentModel.SilverPalletBarMoved>()
+                            .Name("grdRightBarlist")
+                              .Columns(columns =>
+                              {
+                                  columns.Select().Width(50);
+                                  columns.Bound(p => p.ETFPackingListID).Visible(false);
+                                  columns.Bound(p => p.barno).Width(100).Title("Bar No.");
+                                  columns.Bound(p => p.weight).Width(100);
+                                  columns.Bound(p => p.brandname).Width(100);
+                                  columns.Bound(p => p.palletno).Width(100);
+                                  columns.Bound(p => p.palletid).Width(100).Visible(false);
+                              })
+                                   .Pageable(p =>
+                                   p.PageSizes(new List<object> { 5, 10, 20, 50 })
+                                   )
+                                .Sortable()
+                                 .Scrollable()
+                                 .PersistSelection(false)
+                                 .Filterable(f => f.Mode(GridFilterMode.Row))
+                                 .HtmlAttributes(new { style = "height:330px;" })
+                                 .DataSource(dataSource => dataSource
+                                 .Ajax()
+                                 .PageSize(10)
+                                 .ServerOperation(false)
+                                   .Model(model =>
+                                   {
+                                       model.Id<Guid>(p => p.ETFPackingListID);
+                                   })
+                                   //    .Read(read => read.Action("SilvePalletBarLeftList", "Shipment"))
+                                   )
+                                   //.Events(ev => ev.Change("on_GrideSelectedValue"))
+                                   .ColumnMenu()
+                                   .Resizable(resize => resize.Columns(true))
+                                   .Reorderable(reorder => reorder.Columns(true))
+                                                                               )
+                </div>
+            </div>
+        </div>
+        <div class="f1-buttons">
+            <button class="btn btn-primary" id="btnAssignCreateNewPallet">
+                Next
+            </button>
+            <button class="btn btn-primary" id="btnCreateNewPallet">
+                Create New Pallet
+            </button>
+            <button class="btn btn-primary" id="btnNextVerify">Next and Verify</button>
+        </div>
+
+    </section>
+
+    @*<section class="s4">
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group" style="left:-1%">
+                        <label class="control-label">Pallet No:</label>
+                    </div>
+                    <div class="col-sm-2 form-group" style="left:-5%">
+                        <label id="lblPalletNo">6 </label>
+                    </div>
+
+                    <div class="col-sm-2 form-group" style="left:-3%">
+                        <label class="control-label">Max capacity:</label>
+                    </div>
+                    <div class="col-sm-2 form-group" style="left:-7%">
+                        <input type="text" id="txtMaxCapacity" class="form-control col-sm-2" style="transform: translateY(-6px);" />
+                    </div>
+
+                    <div class="col-sm-2 form-group" style="left:-2%">
+                        <label class="control-label">Available Capacity:</label>
+                    </div>
+                    <div class="col-sm-2 form-group" style="left:-6%">
+                        <label id="lblAvalCap"> 0 </label>
+                    </div>
+                </div>
+            </div>
+            <br />
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-6 form-group" style="left:0.5%">
+                        <button type="button" class="btn btn-primary" id="BtnUpload">Upload</button>
+                    </div>
+
+                    <div class="col-sm-6" style="left:-22%">
+                        <button type="button" class="btn btn-info" id="btnExpToExcel">Export To Excel</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-5">
+                        @(Html.Kendo().Grid<ShipmentModel.SilverPalletBarMoved>()
+                            .Name("grdLfBarlist")
+                            .Columns(columns =>
+                            {
+                                columns.Select().Width(50);
+                                columns.Bound(p => p.BarNo).Width(100).Title("Bar No.");
+                                columns.Bound(p => p.Weight).Width(100);
+                                columns.Bound(p => p.Brand).Width(100);
+                            })
+                            .Pageable(p =>
+                            p.PageSizes(new List<object> { 5, 10, 20 })
+                            )
+                            .Sortable()
+                            .Scrollable()
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:400px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(20)
+                            .ServerOperation(false)
+                            .Model(model =>
+                            {
+                                model.Id<string>(p => p.BarNo);
+                            })
+                            .Read(read => read.Action("VerifyETFtBarLeftList", "Shipment"))
+                            )
+                            //.Events(ev => ev.Change("on_GrideSelectedValue"))
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+                                                                        )
+                    </div>
+                    <div class="col-sm-1" style="padding:8% 0 0 4%;">
+                        <center>
+                            <div class="row form-group">
+                                <button type="button" class="btn btn-primary PSBarMoveButton" onclick="AssignPMove()">
+                                    <span class="glyphicon glyphicon-arrow-right"></span>
+                                </button>
+                            </div>
+                            <div class="row form-group">
+                                <button type="button" class="btn btn-primary PSBarMoveButton" onclick="AssignPReverse()">
+                                    <span class="glyphicon glyphicon-arrow-left"></span>
+                                </button>
+                            </div>
+                        </center>
+                    </div>
+                    <div class="col-sm-5" style="right:-4%">
+                        @(Html.Kendo().Grid<ShipmentModel.SilverPalletBarMoved>()
+                                .Name("grdRtBarlist")
+                                .Columns(columns =>
+                                {
+                                    columns.Select().Width(50);
+                                    columns.Bound(p => p.BarNo).Width(100).Title("Bar No.");
+                                    columns.Bound(p => p.Weight).Width(100);
+                                    columns.Bound(p => p.Brand).Width(100);
+                                })
+                                .Pageable(p =>
+                                p.PageSizes(new List<object> { 5, 10, 20 })
+                                )
+                                .Sortable()
+                                .Scrollable()
+                                .Filterable(f => f.Mode(GridFilterMode.Row))
+                                .HtmlAttributes(new { style = "height:400px;" })
+                                .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .PageSize(20)
+                                .ServerOperation(false)
+                                .Model(model =>
+                                {
+                                    model.Id<string>(p => p.BarNo);
+                                })
+                             //   .Read(read => read.Action("SilvePalletBarRightList", "Shipment"))
+                                )
+                                //.Events(ev => ev.Change("on_GrideSelectedValue"))
+                                .ColumnMenu()
+                                .Resizable(resize => resize.Columns(true))
+                                .Reorderable(reorder => reorder.Columns(true))
+                                                                            )
+                    </div>
+                </div>
+            </div>
+
+            <br />
+            <br />
+
+            <div class="f1-buttons">
+                <button class="btn btn-previous" id="preBtn">Previous</button>
+                <button class="btn btn-primary" id="btnNextVerify">Next and Verify</button>
+            </div>
+        </section>*@
+
+    <section class="s4">
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Custodian :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblCustodian1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">MF :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblMF1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">Deal reference no :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label id="lblDealRefNo1">  </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Deal Date :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblDealDate1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Qty :</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblQty1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">Weight:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label id="lblWeight1">  </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Authorize party:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblAP1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Brinks reference no:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblBrinkRefNo1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-2%">
+                    <label class="control-label">DO No:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label id="lblDONo1">  </label>
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Creator:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblCreator1"> </label>
+                </div>
+
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Approver:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left:-7%">
+                    <label id="lblApprover1"> </label>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group" style="left:-3%">
+                    <label class="control-label">Remarks:</label>
+                </div>
+                <div class="col-sm-2 form-group" style="left: -7%; transform: translateY(-6px);">
+                    <input type="text" id="txtRemarks" class="form-control col-sm-2" />
+
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2" style="right:-89%">
+                    <button type="button" class="btn btn-info" id="btnExToExcel">Export To Excel</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="row" style="padding-top:5px;">
+            <div class="col-sm-12">
+                @(Html.Kendo().Grid<ShipmentModel.ETFPalletSilveGrd>()
+                   .Name("grdconfirmbarsilver")
+                   .Columns(columns =>
+                   {
+                       columns.Bound(p => p.barno).Title("Bar No").Width(80);
+                       columns.Bound(p => p.Palletno).Width(120).Title("Pallet No"); ;
+                       columns.Bound(p => p.weight).Width(120);
+
+                   })
+                             .Pageable(p =>
+                       p.PageSizes(new List<object> { 5, 10, 20, 50 })
+                       )
+                    .Sortable()
+                     .Scrollable()
+                     .PersistSelection(false)
+                     .Filterable(f => f.Mode(GridFilterMode.Row))
+                     .HtmlAttributes(new { style = "height:330px;" })
+                     .DataSource(dataSource => dataSource
+                     .Ajax()
+                     .PageSize(10)
+                     .ServerOperation(false)
+                       .Model(model =>
+                       {
+                           model.Id<string>(p => p.barno);
+                       })
+
+                       )
+                     .AutoBind(false)
+                       .ColumnMenu()
+                       .Resizable(resize => resize.Columns(true))
+                       .Reorderable(reorder => reorder.Columns(true))
+                                                                   )
+            </div>
+        </div>
+        <br />
+        <br />
+        <div class="f1-buttons">
+            @*<button class="btn btn-previous" id="prevbtn">Previous</button>*@
+            <button class="btn btn-primary" id="btnConfirm">Confirm</button>
+            <button class="btn btn-primary" id="btnReject">Reject</button>
+        </div>
+
+    </section>
+
+</body>
+</html>
+
+<div id="PalletPopUp"></div>
+
+<script type="text/javascript">
+
+    //document.getElementById('txtMaxCapacity').addEventListener('input', function (e) {
+    //    let value = parseInt(e.target.value);
+
+    //    // If value exceeds 40, set it to 40
+    //    if (value > 40) {
+    //        e.target.value = 40;
+    //    }
+
+    //    // If value is less than 1, set it to 1 (optional)
+    //    if (value < 1 && e.target.value !== '') {
+    //        e.target.value = 1;
+    //    }
+    //});
+
+    // Global variables to store data for both grids
+    var leftGridData = [];
+    var rightGridData = [];
+
+    // Function to move selected records from left grid to right grid
+    //function APMove() {
+    //    var leftGrid = $("#grdLefBarlist").data("kendoGrid");
+    //    var rightGrid = $("#grdRightBarlist").data("kendoGrid");
+
+    //    // Get selected items from left grid
+    //    var selectedItems = getSelectedItems(leftGrid);
+
+    //    if (selectedItems.length === 0) {
+    //        swal({
+    //            title: "<small style=\"color: #000000;\">Please select at least one record to move!</small>",
+    //            customClass: 'swal-wide',
+    //            html: true
+    //        });
+    //        return;
+    //    }
+
+    //    // Remove selected items from left grid
+    //    removeItemsFromGrid(leftGrid, selectedItems);
+
+    //    // Add selected items to right grid
+    //    addItemsToGrid(rightGrid, selectedItems);
+    //}
+    function APMove() {
+
+        var leftGrid = $("#grdLefBarlist").data("kendoGrid");
+        var rightGrid = $("#grdRightBarlist").data("kendoGrid");
+
+        var ddlPallet = $("#ddlPaletNo").data("kendoDropDownList");
+
+        if (!ddlPallet) {
+            return;
+        }
+
+        var palletId = ddlPallet.value();
+        var palletDataItem = ddlPallet.dataItem();
+
+        if (!palletId || !palletDataItem) {
+            swal({
+                title: "<small style='color:#000000;'>Please select Pallet No first!</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return;
+        }
+
+        var selectedItems = getSelectedItems(leftGrid);
+
+        if (selectedItems.length === 0) {
+            swal({
+                title: "<small style='color:#000000;'>Please select at least one record to move!</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return;
+        }
+
+        var availableCapacity = parseInt(palletDataItem.AvailableCapacity || 0);
+
+        var rightGridData = rightGrid.dataSource.data();
+
+        var alreadyMovedCount = 0;
+
+        for (var i = 0; i < rightGridData.length; i++) {
+            if (rightGridData[i].palletid == palletId) {
+                alreadyMovedCount++;
+            }
+        }
+
+        var totalAfterMove = alreadyMovedCount + selectedItems.length;
+
+        if (totalAfterMove > availableCapacity) {
+
+            swal({
+                title: "<small style='color:#000000;'>Exceeds pallet capacity! Remaining: "
+                    + (availableCapacity - alreadyMovedCount) +
+                    "</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+
+            return;
+        }
+
+        // Get Pallet No from DropDownList
+        var palletNo = palletDataItem.PalletNo;
+
+        // Set pallet information for every selected bar
+        for (var i = 0; i < selectedItems.length; i++) {
+
+            selectedItems[i].palletid = palletId;
+            selectedItems[i].palletno = palletNo;
+        }
+
+        console.log("Pallet ID:", palletId);
+        console.log("Pallet No:", palletNo);
+        console.log("Items being moved:", selectedItems);
+
+        // Remove from left
+        removeItemsFromGrid(leftGrid, selectedItems);
+
+        // Add to right
+        addItemsToGrid(rightGrid, selectedItems);
+
+        var remainingCapacity =
+            availableCapacity - (alreadyMovedCount + selectedItems.length);
+
+        $("#lblAvalCap").text(remainingCapacity);
+    }
+
+
+    function APReverse() {
+
+        var leftGrid = $("#grdLefBarlist").data("kendoGrid");
+        var rightGrid = $("#grdRightBarlist").data("kendoGrid");
+
+        var selectedItems = getSelectedItems(rightGrid);
+
+        if (selectedItems.length === 0) {
+            swal({
+                title: "<small style='color:#000000;'>Please select at least one record to move!</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return;
+        }
+
+        for (var i = 0; i < selectedItems.length; i++) {
+            selectedItems[i].palletid = null;
+            selectedItems[i].palletno = null;
+        }
+
+
+        removeItemsFromGrid(rightGrid, selectedItems);
+        addItemsToGrid(leftGrid, selectedItems);
+    }
+
+
+
+    function getSelectedItems(grid) {
+
+        var selectedItems = [];
+        var selectedRows = grid.select();
+
+        selectedRows.each(function (index, row) {
+
+            var dataItem = grid.dataItem(row);
+
+            selectedItems.push({
+                ETFPackingListID: dataItem.ETFPackingListID,
+                barno: dataItem.barno,
+                weight: dataItem.weight,
+                brandname: dataItem.brandname,
+
+                // These will be overwritten in APMove()
+                palletid: dataItem.palletid || null,
+                palletno: dataItem.palletno || null
+            });
+        });
+
+        return selectedItems;
+    }
+
+
+
+
+    function removeItemsFromGrid(grid, items) {
+
+        var dataSource = grid.dataSource;
+        var dataItems = dataSource.data();
+        var removedIndexes = [];
+
+        for (var i = 0; i < dataItems.length; i++) {
+            for (var j = 0; j < items.length; j++) {
+                if (dataItems[i].barno === items[j].barno) {
+                    removedIndexes.push(i);
+                    break;
+                }
+            }
+        }
+
+        removedIndexes.sort(function (a, b) { return b - a; });
+
+        for (var i = 0; i < removedIndexes.length; i++) {
+            dataSource.remove(dataItems[removedIndexes[i]]);
+        }
+
+        dataSource.sync();
+    }
+
+
+
+    function addItemsToGrid(grid, items) {
+
+        var dataSource = grid.dataSource;
+        var existingData = dataSource.data();
+
+        for (var i = 0; i < items.length; i++) {
+
+            var isDuplicate = false;
+
+            for (var j = 0; j < existingData.length; j++) {
+                if (existingData[j].ETFPackingListID === items[i].ETFPackingListID) {
+                    isDuplicate = true;
+                    break;
+                }
+            }
+
+            if (!isDuplicate) {
+                dataSource.add(items[i]);
+            }
+        }
+
+        dataSource.sync();
+    }
+
+    function OpenpalletWindow() {
+
+    var palletWindow = $("#PalletPopUp");
+
+    palletWindow.kendoWindow({
+        modal: true,
+        width: "55%",
+        height: "60%",
+        title: "Pallet Details",
+        content: {
+            url: "@Url.Action("PalletWindow", "Shipment")"
+        },
+        visible: false,
+        actions: ["Close"]
+    });
+
+    var selectedItem = null;
+
+    if (selectedItem === null) {
+        palletWindow.data("kendoWindow").center().open();
+    }
+
+    }
+
+
+    $(document).ready(function () {
+
+        //var pallet2Data = [
+        //    { PalletNo: "1" },
+        //    { PalletNo: "2" },
+        //    { PalletNo: "3" }
+        //];
+
+        //$("#ddlPaletNo").kendoDropDownList({
+        //    dataTextField: "PalletNo",
+        //    dataValueField: "PalletNo",
+        //    dataSource: pallet2Data,
+        //    optionLabel: "Select Pallet No"
+        //});
+
+
+
+        $("#btnCreateNewPallet").click(function () {
+            var CreatePalletwindow = $("#ViewcreatepalletWindow");
+
+            CreatePalletwindow.kendoWindow({
+                modal: true,
+                width: "65%",
+                height: "30%",
+                title: "Create Pallet",
+                content: {
+            url: "@Url.Action("CreatePallet", "Shipment")" + "?dealId=" + dealId
+        },
+                visible: false,
+                actions: ["Close"]
+            });
+
+            var selectedItem = null;
+
+            if (selectedItem === null) {
+                CreatePalletwindow.data("kendoWindow").center().open();
+            }
+        });
+
+        $("#btnNextVerify").hide();
+
+        var dealId = "@ViewBag.DealId";
+        var ETFShipID = "@ViewBag.ETFShipID";
+        var Status = "@ViewBag.Status";
+
+        if (Status == "Approved") {
+            $("#btnConfirm").hide();
+            $("#btnReject").hide();
+        }
+
+        if (dealId != '') {
+            $.ajax({
+                url: "@Url.Action("SilverHeader_ETF", "QRCodeGeneration")",
+                type: "POST",
+                data: { DealId: dealId },
+                dataType: "json",
+                beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                success: function (response) {
+                    $('#ajaxLoaderDiv2').hide();
+                    console.log("Raw response:", response);
+
+                    if (response.message == "Exception") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        return false;
+                    } else {
+                        debugger
+                        var silverHeader = response.Data;      // Header info
+                        var SilverGrid = response.SilverGrid;  // Grid data
+                        var palletValues = response.PalletStatus;
+                        var LastPallet = response.lastPallet;
+                        var DealOutBars = response.DealOutBars;
+                        window.palletGlobalData = palletValues;
+                        window.LastpalletGlobalData = LastPallet;
+                        window.Headerdata = silverHeader;
+                        var palletData = response.PalletStatus.map(function (item) {
+                            return {
+                                PalletId: item.palletid,
+                                PalletNo: item.palletno,
+                                MaxCapacity: item.BoxCapacity,
+                                AvailableCapacity: item.RemainingCapacity
+                            };
+                        });
+
+                        $("#ddlPalletNo").kendoDropDownList({
+                            dataTextField: "PalletNo",
+                            dataValueField: "PalletId",
+                            dataSource: palletData,
+                            optionLabel: "Select Pallet No",
+                            change: onPalletChange
+                        });
+                        $("#ddlPaletNo").kendoDropDownList({
+                            dataTextField: "PalletNo",
+                            dataValueField: "PalletId",
+                            dataSource: palletData,
+                            optionLabel: "Select Pallet No"
+                        });
+
+                        function onPalletChange(e) {
+                            var selectedItem = this.dataItem();
+
+                            console.log("Selected Pallet:", selectedItem);
+
+
+                            var palletNo = selectedItem.PalletNo;
+                            var maxCap = selectedItem.MaxCapacity;
+                            var available = selectedItem.AvailableCapacity;
+
+
+                            $("#lblMaxCap").text(maxCap);
+                            $("#lblAvalCap").text(available);
+                        }
+
+                        $("#lblCustodian").text(silverHeader[0].custodian);
+                        $("#lblMF").text(silverHeader[0].mf);
+                        $("#lblDealRefNo").text(silverHeader[0].dealreferenceno);
+                        $("#lblDealDate").text(silverHeader[0].dealdate);
+                        $("#lblQty").text(silverHeader[0].qty);
+                        $("#lblWeight").text(silverHeader[0].weight);
+                        $("#lblBrinkRefNo").text(silverHeader[0].brinksrefno);
+                        $("#lblAP").text(silverHeader[0].authorizepartyname);
+                        $("#lblDONo").text(silverHeader[0].donumber);
+                        $("#lblCreator").text(silverHeader[0].creator);
+                        $("#lblApprover").text(silverHeader[0].approver);
+                        $("#lblPalletNo").text(silverHeader[0].palletno);
+                        $("#lblMaxCap").text(silverHeader[0].maxcapacity);
+                        $("#lblAvalCap").text(silverHeader[0].availablecapacity);
+                        $("#isAllBarsAssignedToPallet").val(silverHeader[0].isAllBarsAssignedToPallet);
+
+                        if ($("#isAllBarsAssignedToPallet").val() == "YES") {
+                            var current = $(".s4.active");
+                            var next = current.next(".s4");
+
+                                      $("#lblCustodian1").text(silverHeader[0].custodian);
+                                      $("#lblMF1").text(silverHeader[0].mf);
+                                      $("#lblDealRefNo1").text(silverHeader[0].dealreferenceno);
+                                      $("#lblDealDate1").text(silverHeader[0].dealdate);
+                                      $("#lblQty1").text(silverHeader[0].qty);
+                                      $("#lblWeight1").text(silverHeader[0].weight);
+                                      $("#lblBrinkRefNo1").text(silverHeader[0].brinksrefno);
+                                      $("#lblAP1").text(silverHeader[0].authorizepartyname);
+                                      $("#lblDONo1").text(silverHeader[0].donumber);
+                                      $("#lblCreator1").text(silverHeader[0].creator);
+                                      $("#lblApprover1").text(silverHeader[0].approver);
+
+                                     $.ajax({
+                                         url: "@Url.Action("GetConfirmBarDetail_ETF_Silver", "QRCodeGeneration")",
+                                         type: "POST",
+                                         data: { DealId: dealId },
+                                         dataType: "json",
+                                         beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                                           success: function (response) {
+                                               $('#ajaxLoaderDiv2').hide();
+                                              debugger
+                                               var Grid = response;
+                                               console.log("Grid", Grid)
+                                               var SilverLeftpackingListGrid = $("#grdconfirmbarsilver").data("kendoGrid");
+                                               SilverLeftpackingListGrid.dataSource.data(Grid);
+                                         }
+                                     });
+
+
+                            if (next.length) {
+                                current.removeClass("active").fadeOut(400, function () {
+                                    next.addClass("active").fadeIn(400, function () {
+                                        $('html, body').animate({
+                                            scrollTop: next.offset().top - 20
+                                        }, 500);
+                                    });
+                                });
+                            }
+
+
+                        }
+
+                        $("#PalletId").val(silverHeader[0].palletid);
+
+                        $("#IsThisNewPallet").val(silverHeader[0].isThisNewPallet);
+                        if ($("#IsThisNewPallet").val() == "YES") {
+                            $("#lblMaxCap").show();
+                            $("#txtMaxCapacity").show();
+                            $("#txtMaxCapacity").on('input', function () {
+                                var maxCapacity = $(this).val();
+                                $("#lblAvalCap").text(maxCapacity);
+                            });
+                        }
+                        else {
+                            $("#lblMaxCap").show();
+                            $("#txtMaxCapacity").hide();
+                        }
+                        $("#Action").val(silverHeader[0].action);
+
+                        var SilverLeftpackingListGrid = $("#grdLefBarlist").data("kendoGrid");
+                        var RightGridBars = $("#grdRightBarlist").data("kendoGrid");
+                        //SilverLeftpackingListGrid.dataSource.data(SilverGrid);
+
+                        console.log("SilverGrid:", SilverGrid);
+                        console.log("DealOutBars:", DealOutBars);
+
+                        if (SilverGrid && SilverGrid.length > 0) {
+                            try {
+                                var transformedData = SilverGrid.map(function (item) {
+                                    return {
+                                        ETFPackingListID: item.ETFPackingListID,
+                                        barno: item.barno,
+                                        weight: item.weight,
+                                        brandname: item.brandname
+
+                                    };
+                                });
+
+                             $("#grdLefBarlist").data("kendoGrid")
+    .setDataSource(new kendo.data.DataSource({ data: SilverGrid }));
+
+                            } catch (error) {
+                                console.error("Error in data transformation or binding:", error);
+                            }
+                        } else {
+                            console.warn("DealInPackingList is empty or undefined");
+                        }
+
+                        if (DealOutBars && DealOutBars.length > 0) {
+                            try {
+                                var transformedData = DealOutBars.map(function (item) {
+                                    return {
+                                        ETFPackingListID: item.ETFPackingListID,
+                                        barno: item.barno,
+                                        weight: item.weight,
+                                        brandname: item.brandname,
+                                        palletno: item.palletno,
+                                        palletid: item.palletid
+
+                                    };
+                                });
+
+                                $("#grdRightBarlist").data("kendoGrid")
+                                    .setDataSource(new kendo.data.DataSource({ data: transformedData }));
+                            } catch (error) {
+                                console.error("Error in data transformation or binding:", error);
+                            }
+                        } else {
+                            console.warn("DealInPackingList is empty or undefined");
+                        }
+
+
+                    }
+                },
+            });
+
+        }
+
+        // Initialize left grid data
+        var leftGrid = $("#grdLefBarlist").data("kendoGrid");
+        leftGrid.bind("dataBound", function () {
+            leftGridData = this.dataSource.data().toJSON();
+        });
+
+        // Initialize right grid data
+        var rightGrid = $("#grdRightBarlist").data("kendoGrid");
+        rightGrid.bind("dataBound", function () {
+            rightGridData = this.dataSource.data().toJSON();
+        });
+
+        $("#btnConfirm").click(function () {
+            var remarks = $("#txtRemarks").val().trim();
+
+            var formData = new FormData();
+            formData.append("DealInId", dealId);
+            formData.append("Reject_Approve", "approve");
+            formData.append("Rejected_Remarks", remarks);
+
+            swal({
+                title: "<small style=\"color: #000000;\">Are you sure you want to Confirm this record?</small>",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes!",
+                closeOnConfirm: false,
+                customClass: 'swal-wide',
+                html: true
+            },
+                function (isConfirm) {
+                    if (isConfirm) {
+
+               $.ajax({
+                       url: "@Url.Action("RejectApproverDealInSilver", "QRCodeGeneration")",
+                       type: "POST",
+                       data: formData,
+                       processData: false,
+                       contentType: false,
+                   dataType: "json",
+                   beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                   success: function (response) {
+                       $('#ajaxLoaderDiv2').hide();
+                           swal({
+                               title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                               customClass: 'swal-wide',
+                               html: true
+                           });
+                           $("#btnConfirm").prop('disabled', true);
+                           $("#btnReject").prop('disabled', true);
+                       },
+                   error: function (response) {
+                       $('#ajaxLoaderDiv2').hide();
+                           swal({
+                               title: "<small style=\"color: #000000;\">Contact To Admin</small>",
+                               customClass: 'swal-wide',
+                               html: true
+                           });
+                       },
+               });
+                    }
+                });
+        });
+
+       $("#btnReject").click(function () {
+            var remarks = $("#txtRemarks").val().trim();
+            if (!remarks) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please enter remarks.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            }
+            var formData = new FormData();
+            formData.append("DealInId", dealId);
+            formData.append("Reject_Approve", "reject");
+            formData.append("Rejected_Remarks", remarks);
+
+            swal({
+                title: "<small style=\"color: #000000;\">Are you sure you want to reject this record?</small>",
+                showCancelButton: true,
+                confirmButtonClass: "btn-danger",
+                confirmButtonText: "Yes!",
+                closeOnConfirm: false,
+                customClass: 'swal-wide',
+                html: true
+            },
+        function (isConfirm) {
+         if (isConfirm) {
+               $.ajax({
+                       url: "@Url.Action("RejectApproverDealInSilver", "QRCodeGeneration")",
+                       type: "POST",
+                       data: formData,
+                       processData: false,
+                       contentType: false,
+                   dataType: "json",
+                   beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                   success: function (response) {
+                       $('#ajaxLoaderDiv2').hide();
+                           swal({
+                               title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                               customClass: 'swal-wide',
+                               html: true
+                           });
+                       $("#btnConfirm").prop('disabled', true);
+                       $("#btnReject").prop('disabled', true);
+                       },
+                   error: function (response) {
+                       $('#ajaxLoaderDiv2').hide();
+                           swal({
+                               title: "<small style=\"color: #000000;\">Contact To Admin</small>",
+                               customClass: 'swal-wide',
+                               html: true
+                           });
+                       },
+               });
+           }
+         });
+       });
+
+        $("#btnNextVerify").click(function () {
+            var current = $(".s4.active");
+            var next = current.next(".s4");
+
+            if (next.length) {
+                current.removeClass("active").fadeOut(400, function () {
+                    next.addClass("active").fadeIn(400, function () {
+                        $('html, body').animate({
+                            scrollTop: next.offset().top - 20
+                        }, 500);
+                    });
+                });
+            }
+        });
+
+        $("#btnAssignCreateNewPallet").click(function () {
+            var grid = $("#grdRightBarlist").data("kendoGrid");
+            var totalBars = grid.dataSource.view().length;
+            var gridLeft = $("#grdLefBarlist").data("kendoGrid");
+            var totalBarsLeftGrid = gridLeft.dataSource.view().length;
+
+            if (totalBarsLeftGrid != 0) {
+                swal({
+                    title: "<small style='color: #000000;'>Please assign pallet to all bars.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            if (totalBars === 0) {
+                swal({
+                    title: "<small style='color: #000000;'>Please select bars.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var grid = $("#grdRightBarlist").data("kendoGrid");
+            var data = grid.dataSource.data();
+            var packingList = [];
+
+            $.each(data, function (index, item) {
+                packingList.push({
+                    ETFpackinglistid: item.ETFPackingListID,
+                    BarNo: item.barno,
+                    palletno: item.palletno,
+                    palletid: item.palletid
+                });
+            });
+
+            var formData = new FormData();
+            formData.append("PalletAllocation", JSON.stringify(packingList));
+            formData.append("DealInId", dealId);
+            formData.append("ETFShipmentId", ETFShipID);
+            formData.append("Action", $("#Action").val());
+
+              $.ajax({
+                  url: "@Url.Action("ETF_Silver_InsertAssignPallet", "QRCodeGeneration")",
+                  type: "POST",
+                  dataType: "json",
+                  contentType: false, // Not to set any content header
+                  processData: false, // Not to process data
+                  data: formData,
+                  beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                  success: function (response) {
+    debugger
+                      console.log(response);
+                      if (response.retStatus == "Failed") {
+                          $('#ajaxLoaderDiv2').hide();
+                          swal({
+                              title: "<small style=\"color: #000000;\">" + response.retMessage + " </small>",
+                              customClass: 'swal-wide',
+                              html: true
+                          });
+                      }
+                      else {
+                          debugger
+                          if (response.retStatus == "Success") {
+                              $('#ajaxLoaderDiv2').hide();
+                              swal({
+                                  title: "<small style=\"color: #000000;\">" + response.retMessage + " </small>",
+                                  customClass: 'swal-wide',
+                                  html: true
+                              });
+
+                              $.ajax({
+                                  url: "@Url.Action("SilverHeader_ETF", "QRCodeGeneration")",
+                                  type: "POST",
+                                  data: { DealId: dealId },
+                                  dataType: "json",
+                                  beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                                  success: function (response) {
+                                      $('#ajaxLoaderDiv2').hide();
+                                      console.log("Raw response:", response);
+
+                                      if (response.message == "Exception") {
+                                          swal({
+                                              title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                              customClass: 'swal-wide',
+                                              html: true
+                                          });
+                                          return false;
+                                      } else {
+
+                                          var silverHeader = response.Data;      // Header info
+                                          var SilverGrid = response.SilverGrid;  // Grid data
+                                          debugger
+
+                                              var current = $(".s4.active");
+                                              var next = current.next(".s4");
+
+                                                      $("#lblCustodian1").text(silverHeader[0].custodian);
+                                                      $("#lblMF1").text(silverHeader[0].mf);
+                                                      $("#lblDealRefNo1").text(silverHeader[0].dealreferenceno);
+                                                      $("#lblDealDate1").text(silverHeader[0].dealdate);
+                                                      $("#lblQty1").text(silverHeader[0].qty);
+                                                      $("#lblWeight1").text(silverHeader[0].weight);
+                                                      $("#lblBrinkRefNo1").text(silverHeader[0].brinksrefno);
+                                                      $("#lblAP1").text(silverHeader[0].authorizepartyname);
+                                                      $("#lblDONo1").text(silverHeader[0].donumber);
+                                                      $("#lblCreator1").text(silverHeader[0].creator);
+                                                      $("#lblApprover1").text(silverHeader[0].approver);
+
+
+                                                $.ajax({
+                                                         url: "@Url.Action("GetConfirmBarDetail_ETF_Silver", "QRCodeGeneration")",
+                                                         type: "POST",
+                                                         data: { DealId: dealId },
+                                                         dataType: "json",
+                                                         beforeSend: function () { $('#ajaxLoaderDiv2').show(); },
+                                                           success: function (response) {
+                                                               $('#ajaxLoaderDiv2').hide();
+                                                              debugger
+                                                               var Grid = response;
+                                                               console.log("Grid", Grid)
+                                                               var SilverLeftpackingListGrid = $("#grdconfirmbarsilver").data("kendoGrid");
+                                                               SilverLeftpackingListGrid.dataSource.data(Grid);
+                                                         }
+                                                     });
+
+                                              if (next.length) {
+                                                  current.removeClass("active").fadeOut(400, function () {
+                                                      next.addClass("active").fadeIn(400, function () {
+                                                          $('html, body').animate({
+                                                              scrollTop: next.offset().top - 20
+                                                          }, 500);
+                                                      });
+                                                  });
+                                              }
+
+
+                                          var SilverLeftpackingListGrid = $("#grdLefBarlist").data("kendoGrid");
+                                          SilverLeftpackingListGrid.dataSource.data(SilverGrid);
+                                      }
+                                  },
+                              });
+                          }
+                      }
+                  },
+              });
+
+        });
+
+        $("#btnExportToExcel").click(function (e) {
+            var grid = $("#grdLefBarlist").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+
+        $("#btnExToExcel").click(function (e) {
+            var grid = $("#grdLfBarlist").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+        $("#btnExpToExcel").click(function (e) {
+            var grid = $("#grdRtBarlist").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+
+                grid.saveAsExcel();
+
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+        $("#BtnPakSilUpload,#BtnUpload").click(function () {
+            $("#ViewUploadPalletSilverBarWindow").kendoWindow({
+                    modal: true,
+                    width: "1000px",
+                    scrollable: true,
+                    title: "Upload Bars",
+                    visible: false,
+                    content: {
+                        url: "@Url.Action("PincodeUpld", "Shipment")" + "?dealId=" + dealId,
+
+                    },
+                    actions: [
+                        "Close"
+                    ],
+                    //close: OnCloseSelectDODetails_Window
+                });
+            $("#ViewUploadPalletSilverBarWindow").data("kendoWindow").center().open();
+            $("#ViewUploadPalletSilverBarWindow").data("kendoWindow").title("Upload Bars");
+        });
+    });
+</script>
+<div id="ViewUploadPalletSilverBarWindow">
+</div>
+<div id="ViewcreatepalletWindow">
+</div>

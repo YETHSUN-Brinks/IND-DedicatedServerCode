@@ -1,0 +1,406 @@
+﻿@using ShipmentModel
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WMS- @ViewBag.Title</title>
+    <link href="~/Content/Images/favicon.ico" rel="icon" />
+    <link href="~/Content/Site.css" rel="stylesheet" type="text/css" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    @*<link href="~/Content/bootstrap.min.css" rel="stylesheet" type="text/css" />*@
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+    @*<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />*@
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />
+    <link href="~/Content/progress-wizard.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/bootstrap-table-expandable.css">
+    <link href="~/Content/kendo/2018.1.221/kendo.common.min.css" rel="stylesheet" />
+    <link href="~/Content/ProcessTracker/form-elements.css" rel="stylesheet" />
+    <link href="~/Content/SWAL/sweetalert.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.common-material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.mobile.min.css" rel="stylesheet" />
+    <link href="~/Content/Custom.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <script src="~/Scripts/jquery-ui.js"></script>
+    <script src="~/Scripts/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+    <script src="~/Scripts/processTracker/jquery.backstretch.js"></script>
+    <script src="~/Scripts/processTracker/retina-1.1.0.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/angular.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/jszip.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.all.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.aspnetmvc.min.js"></script>
+    <script src="~/Scripts/SWAL/sweetalert.min.js"></script>
+    <script src="~/Scripts/CustomScript/CommonScripts.js"></script>
+    <script src="~/Scripts/CustomScript/xlsx.full.min.js"></script>
+    <script src="~/Scripts/CustomScript/filesaver.js"></script>
+    <style type="text/css">
+	 #WmsHeadername {
+     letter-spacing: .05em;
+     /*text-transform: uppercase;*/
+     color: #003380;
+     font-size: x-large;
+     font-weight: bolder;
+     padding-top: 20px;
+     /*padding-left: 534px;*/
+     TEXT-ALIGN: CENTER;
+ }
+    </style>
+</head>
+<body>
+    @*----Add Dynamic Menu Here----*@
+    <nav class="navbar fixed-top" style="background-color: #e7e7e7; margin-bottom:0px;">
+        <div id="headerProject" class="row" style="background-color: #FFFFFF; color: #353637; margin: 0 0 0 0;">
+            <div id="logoProject" class="col-md-4 col-xs-12" style="margin: 0px;">
+                <div>
+                    @*<img src="~/Content/Images/logo1.png" style="width:120px;height:55px;" />*@
+                    <img src="~/Content/Images/Brinks.png" style="width:120px;height:55px;" />
+                </div>
+            </div>
+            <div class="col-md-4  col-xs-12" style="text-align: center;">
+     <span id="WmsHeadername">WMS @System.Web.Configuration.WebConfigurationManager.AppSettings["WMSTitle"] v 1.0 </span>
+ </div>
+            <div id="accountProfile" class="col-md-4 col-xs-12" style="text-align: right;">
+                <ul class="nav navbar-right" style="margin-top: -14px;">
+                    <li class="dropdown toggle" style="margin-top: 22px;">
+                        <a href="#" class="dropdown-toggle headerBar" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="true" style="padding-top: 5px; padding-bottom: 5px;">
+                            <span class="fa-stack">
+                                <i class="fa fa-circle fa-stack-2x"></i>
+                                <i class="fa fa-user fa-stack-1x fa-inverse"></i>
+                            </span>
+                            <span style="margin: 0px; padding: 0px 5px 0px 5px">@SessionParam.User_Name&nbsp;(@SessionParam.Employeer_Name) - @SessionParam.User_Country</span>
+                            <span class="fa fa-caret-down" style="padding-right: 5px"></span>
+                        </a>
+                        <ul class="dropdown-menu" style="width: 220px;text-align: left;">
+                            <li><a href="#">Profile</a></li>
+                            <li><a href="#">Change Password</a></li>
+                            <li><a href="@Url.Action("Logout", "Login")">Sign Out</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="container-fluid" id="navigation">
+            <div class="collapse navbar-collapse js-navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li class="dropdown">
+                        <a href="@Url.Action("Index", "Home")" onclick="showPageLoadingSpinner()"><span class="fa fa-home"></span> Home</a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="@Url.Action("ReleaseManagementIndex", "ReleaseManagement")" id="ReleaseManagementIndex" onclick="Check(this)">
+                            <span class="fa fa-search">
+                            </span> Release Management
+                        </a>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <span>
+                                <img src="~/Content/Images/delivery-truck-with-packages-behind.png" />
+                            </span> Shipment Management
+                        </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("ShipmentCreation", "Shipment")" id="ShipmentCreation" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Network</a></li>
+                            @*<li><a href="@Url.Action("ShipmentCreationDomestic", "Shipment")" id="ShipmentCreationDomestic" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Domestic</a></li>*@
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span> Domestic</a>
+                                <ul class="dropdown-menu" style="left:100%">
+                                    <li> <a href="@Url.Action("ShipmentCreationDomestic", "Shipment")" id="ShipmentCreationDomestic" onclick="Check(this)"><span class="fa fa-angle-right"></span>Shipment Creation</a></li>
+                                    <li class="dropdown-submenu">
+                                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                                            <span class="fa fa-angle-right"></span> Shipment Creation Richemont
+                                        </a>
+                                        <ul class="dropdown-menu" style="left:100%">
+                                            <li>
+                                                <a href="@Url.Action("ShipmentCreationRechemont", "RichemontShipment")"
+                                                   id="ShipmentCreationrichemont"
+                                                   onclick="Check(this)">
+                                                    <span class="fa fa-angle-right"></span> Richemont Creation
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <a href="@Url.Action("ShipmentRichemontReport", "RichemontShipment")"
+                                                   id="RichemontReport"
+                                                   onclick="Check(this)">
+                                                    <span class="fa fa-angle-right"></span> Report
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </li>
+                                    <li> <a href="@Url.Action("DomesticClubShipment", "Shipment")" id="DomesticClubShipment" onclick="Check(this)"><span class="fa fa-angle-right"></span>Add Club Shipment Movement</a></li>
+                                </ul>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span> ETF</a>
+                                <ul class="dropdown-menu" style="left:100%">
+                                    <li><a href="@Url.Action("ShipmentDeals", "Shipment")" id="ShipmentCreationDeals"><span class="fa fa-angle-right"></span>   Deals In</a></li>
+                                    <li><a href="@Url.Action("ShipmentDealsOut", "Shipment")" id="ShipmentDealsOut"><span class="fa fa-angle-right"></span>  Deals Out</a></li>
+                                    <li><a href="@Url.Action("ViewRack_pallet", "Shipment")" id="ViewRack_pallet" onclick="Check(this)"><span class="fa fa-angle-right"></span>   View Racks/Pallets</a></li>
+                                    <li><a href="@Url.Action("GenerateQRCodeETF", "Shipment")" id="GenerateQRCodeETF"><span class="fa fa-angle-right"></span> Generate QR Code</a></li>
+                                    <li><a href="@Url.Action("SendReport_ETF", "Shipment")" id="SendReportETF"><span class="fa fa-angle-right"></span> Send Report</a></li>
+
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+
+
+                    <li class="divider"></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown">
+                            <span>
+                                <img src="~/Content/Images/package-transport-for-delivery.png" />
+                            </span> Delivery Management <span class="caret"></span>
+                        </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("ReleaseOrder", "Delivery")" id="ReleaseOrder" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Release Order</a></li>
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>  Delivery Order</a>
+                                <ul class="dropdown-menu" style="left:100%">
+                                    <li><a href="@Url.Action("DeliveryIndex", "Delivery")" id="DeliveryIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Delivery Order</a></li>
+                                    <li><a href="@Url.Action("DeliveryIndexRichemont", "Delivery")" id="DeliveryIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Delivery Order Richemont</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="@Url.Action("DeliveryOut", "Delivery")" id="DeliveryOut" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Delivery Out</a></li>
+                        </ul>
+                    </li>
+                    <li class="divider"></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-send"></span> Transfer Management <span class="caret"></span></a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("VaultOut", "Transfer")" id="VaultOut" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Vault Transfer </a></li>
+                            <li><a href="@Url.Action("OwnerShip", "Transfer")" id="OwnerShip" onclick="Check(this)"><span class="fa fa-angle-right"></span>   OwnerShip Transfer </a></li>
+                            @*<li><a href="@Url.Action("DOTNumber", "Transfer")" id="DOTNumber" onclick="Check(this)"><span class="fa fa-angle-right"></span>   DOT Number </a></li>*@
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span> DOT</a>
+                                <ul class="dropdown-menu" style="left:100%">
+                                    <li><a href="@Url.Action("DOTNumber", "Transfer")" id="DOTNumber" onclick="Check(this)"><span class="fa fa-angle-right"></span>   DOT Number </a></li>
+                                    <li><a href="@Url.Action("DOTReport", "Report")" id="DOTNumber" onclick="Check(this)"><span class="fa fa-angle-right"></span>   DOT Report </a></li>
+
+                                </ul>
+                            </li>
+
+                        </ul>
+                    </li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-database"></span> Inventory Management <span class="caret"></span></a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("InventorySearch", "Inventory")" onclick="Check(this)"><span class="fa fa-angle-right"></span>Inventory Search</a></li>
+                            @*<li><a href="@Url.Action("CurrentVaultOutView", "Transfer")" onclick="Check(this)"><span class="fa fa-angle-right"></span>EOD Process</a></li>*@
+                            <li><a href="@Url.Action("EODProcess", "EOD")" onclick="Check(this)"><span class="fa fa-angle-right"></span>EOD Process</a></li>
+
+                        </ul>
+                    </li>
+                    @if (SessionParam.User_GroupID != "4")
+                    {
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-rupee"></span> Finance <span class="caret"></span></a>
+                            <ul class="dropdown-menu" role="menu">
+                                <li><a href="@Url.Action("Revenue", "Finance")" id="Revenue" onclick="Check(this)"><span class="fa fa-angle-right"></span> Revenue </a></li>
+                                <li><a href="@Url.Action("Batch", "Finance")" id="Batch" onclick="Check(this)"><span class="fa fa-angle-right"></span> Batch </a></li>
+                                <li><a href="@Url.Action("Invoice", "Finance")" id="Invoice" onclick="Check(this)"><span class="fa fa-angle-right"></span> Invoice </a></li>
+                                <li><a href="@Url.Action("ARExtract", "Finance")" id="ARExtract" onclick="Check(this)"><span class="fa fa-angle-right"></span> A/R Extract </a></li>
+                                <li><a href="@Url.Action("AccountingPeriod", "Finance")" id="ARExtract" onclick="Check(this)"><span class="fa fa-angle-right"></span> Accounting Period </a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown">
+                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-user"></span> Admin<span class="caret"></span></a>
+                            <ul class="dropdown-menu multi-level" style="left:-20%">
+                                <li class="dropdown-submenu">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Standard Table</a>
+                                    <ul class="dropdown-menu" style="left:-125%">
+                                        <li class="dropdown-submenu">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Customer Management</a>
+                                            <ul class="dropdown-menu" style="left:-75%">
+                                                <li><a href="@Url.Action("CustomerGroupIndex", "CustomerGroup")"><span class="fa fa-angle-right"></span>   Customer Group</a></li>
+                                                <li><a href="@Url.Action("CustomerIndex", "Customer")"><span class="fa fa-angle-right"></span>   Customer </a></li>
+                                                <li><a href="#" onclick="showPageLoadingSpinner()"><span class="fa fa-angle-right"></span>   Customer Type</a></li>
+                                                <li><a href="@Url.Action("AuthorizePersonIndex", "Customer")"><span class="fa fa-angle-right"></span> Authorize Person</a></li>
+                                                <li><a href="@Url.Action("CustomerMasterIndex", "Customer")"><span class="fa fa-angle-right"></span> Customer Master</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Commodity Management</a>
+                                            <ul class="dropdown-menu" style="left:-75%">
+                                                <li><a href="@Url.Action("CommodityIndex", "Commodity")"><span class="fa fa-angle-right"></span> Commodity</a></li>
+                                                <li><a href="@Url.Action("CommodityUOMIndex", "Commodity")"><span class="fa fa-angle-right"></span> Commodity UOM</a></li>
+                                                @*  <li><a href="@Url.Action("CommodityWeightType", "Commodity")"><span class="fa fa-angle-right"></span>   Weight Type</a></li>*@
+                                                <li><a href="@Url.Action("CommodityGroupIndex", "Commodity")"><span class="fa fa-angle-right"></span> Commodity Group</a></li>
+                                                <li><a href="@Url.Action("CommodityTypeIndex", "Commodity")"><span class="fa fa-angle-right"></span> Commodity Type</a></li>
+                                                <li><a href="@Url.Action("CurrencyIndex", "Commodity")"><span class="fa fa-angle-right"></span> Currency </a></li>
+                                                <li><a href="@Url.Action("DenominationIndex", "Commodity")"><span class="fa fa-angle-right"></span> Denomination </a></li>
+                                                <li><a href="@Url.Action("NoteIssuingBankIndex", "Commodity")"><span class="fa fa-angle-right"></span> Note Issuing Bank </a></li>
+                                                <li><a href="@Url.Action("NoteSeriesIndex", "Commodity")"><span class="fa fa-angle-right"></span> Note Series </a></li>
+                                                <li><a href="@Url.Action("PackageTypeIndex", "Commodity")"><span class="fa fa-angle-right"></span> Package Type </a></li>
+                                                <li><a href="@Url.Action("RefineryIndex", "Commodity")"><span class="fa fa-angle-right"></span> Refinery </a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Storage Manangement</a>
+                                            <ul class="dropdown-menu" style="left:-75%">
+                                                <li><a href="@Url.Action("BrinksSiteIndex", "Storage")"><span class="fa fa-angle-right"></span> Brink's Site</a></li>
+                                                <li><a href="@Url.Action("VaultIndex", "Storage")"><span class="fa fa-angle-right"></span>  Vault</a></li>
+                                                <li><a href="@Url.Action("AreaIndex", "Storage")"><span class="fa fa-angle-right"></span> Area</a></li>
+                                                <li><a href="@Url.Action("PositionIndex", "Storage")"><span class="fa fa-angle-right"></span> Position</a></li>
+                                                <li><a href="@Url.Action("StackIndex", "Storage")"><span class="fa fa-angle-right"></span> Stack</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown-submenu">
+                                            <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Country Manangement</a>
+                                            <ul class="dropdown-menu" style="left:-75%">
+                                                <li><a href="@Url.Action("CountryIndex", "Country")"><span class="fa fa-angle-right"></span>   Country</a></li>
+                                                <li><a href="@Url.Action("StateIndex", "Country")"><span class="fa fa-angle-right"></span>   State</a></li>
+                                                <li><a href="@Url.Action("CityIndex", "Country")"><span class="fa fa-angle-right"></span>   City</a></li>
+                                            </ul>
+                                        </li>
+                                        @*<li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   Tax Manangement</a>
+                                <ul class="dropdown-menu" style="left:-75%">
+                                    <li><a href="#"><span class="fa fa-angle-right"></span>   Tax Master</a></li>
+                                </ul>
+                            </li>*@
+                                        @* <li><a href="@Url.Action("ServiceType", "ServiceType")"><span class="fa fa-angle-right"></span>   Service Type</a></li>*@
+                                        <li><a href="@Url.Action("FlightIndex", "Flight")"><span class="fa fa-angle-right"></span> Flight </a></li>
+                                        @*<li><a href="@Url.Action("Index", "Transport")"><span class="fa fa-angle-right"></span>   Transport</a></li>*@
+                                        @*<li><a href="#"><span class="fa fa-angle-right"></span>   Courier Master</a></li>
+                            <li><a href="#"><span class="fa fa-angle-right"></span>   Charges Master</a></li>*@
+                                        <li><a href="@Url.Action("Rules", "Finance")" id="Rules" onclick="Check(this)"><span class="fa fa-angle-right"></span> Rules Management </a></li>
+                                        <li><a href="@Url.Action("EmailMappingList", "EmailMapping")" onclick="Check(this)" id="EmailMappingList"><span class="fa fa-angle-right"></span> Email Mapping </a></li>
+                                    </ul>
+                                </li>
+                                <li class="dropdown-submenu">
+                                    <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>   User Management</a>
+                                    <ul class="dropdown-menu" style="left:-128%">
+                                        <li><a href="@Url.Action("UserIndex", "User")" id="UserIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   User Master</a></li>
+                                        <li><a href="@Url.Action("CustomerUserIndex", "User")" id="UserIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Customer User Master</a></li>
+                                        <li><a href="@Url.Action("PageIndex", "User")" id="PageIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Page Master</a></li>
+                                        <li><a href="@Url.Action("PermissionIndex", "User")" id="PermissionIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Permission Master</a></li>
+                                        <li><a href="@Url.Action("GroupIndex", "User")" id="GroupIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Group Master</a></li>
+                                        <li><a href="@Url.Action("GroupPermissionIndex", "User")" id="GroupPermissionIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>   Group Access Permission</a></li>
+                                        <li><a href="@Url.Action("ColomnPermissionIndex", "User")" id="ColomnPermissionIndex"><span class="fa fa-angle-right"></span>   Colomn Access Permission</a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-file"></span> Report<span class="caret"></span></a>
+                        <ul class="dropdown-menu">
+                            <li>
+                                <a href="@Url.Action("DeliveryChallanReport", "Report")" id="DeliveryChallanReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Delivery Challan Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("ConsigneeReport", "Report")" id="ConsigneeReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Consignee Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("ShipperReport", "Report")" id="ShipperReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Shipper Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("AdminReport", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Compliance Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("FTWZReport", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  FTWZ Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("StockRegistrationReport", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Branch AURAM Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("DailyStockRegisterReport", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span>  Daily Stock Register Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("EODReport", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span> EOD Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("StockMovement_Report", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span> Stock Movement Report</a>
+                            </li>
+                            <li>
+                                <a href="@Url.Action("ShipmentReleaseAndNoc_Report", "Report")" id="AdminReport" onclick="Check(this)"><span class="fa fa-angle-right"></span> Shipment Release & NOC. Report</a>
+                            </li>
+                            <li class="dropdown-submenu">
+                                <a href="#" class="dropdown-toggle" data-toggle="dropdown"><span class="fa fa-angle-right"></span>  ETF</a>
+                                <ul class="dropdown-menu" style="left:-72%">
+                                    <li><a href="@Url.Action("ETFInventoryPurchase", "Report")" id="UserIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span> Barwise Stock Report</a></li>
+                                    <li><a href="@Url.Action("ETFInventoryPurchasesale", "Report")" id="UserIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>Purchase Sales Report</a></li>
+                                    <li><a href="@Url.Action("ETFInventory_Report", "Report")" id="UserIndex" onclick="Check(this)"><span class="fa fa-angle-right"></span>Inventory Report</a></li>
+
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <div id='ajaxLoaderDiv' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="body-content">
+        @RenderBody()
+        @{
+            var trclass = ViewBag.Error != null ? "" : "hide";
+        }
+        <div class="alert alert-warning @trclass">
+            @ViewBag.Error
+        </div>
+        <footer class="footer">
+            <div class="content-wrapper">
+                <div class="text-center">
+                    <p>Copyright &copy; Brinks India Private Limited Version 1.0 29/06/2018</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script src="~/Scripts/kendo.modernizr.custom.js"></script>
+    <script src="~/Scripts/bootstrap-table-expandable.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.datepicker.min.js"></script>
+    <script>
+            $(document).ready(function () {
+                $(".datepicker").kendoDatePicker();
+            });
+            function showPageLoadingSpinner() {
+                $('#ajaxLoaderDiv').show();
+            }
+
+            function hidePageLoadingSpinner() {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv').hide();
+                }, 1000);
+            }
+            function funCheckSession() {
+                var result = 'false';
+                $.ajax({
+                    type: "GET",
+                    url: "@Url.Action("SessionExpired", "Login")",
+                    async: false,
+                    success: function (response) {
+                        if (response == 'true') {
+                            window.location.reload();
+                            result = 'true';
+                        }
+                        else {
+                            result = 'false';
+                        }
+                    },
+                });
+                return result;
+            }
+            function Check(elem) {
+                debugger;
+                showPageLoadingSpinner();
+                var pageName = $(elem).attr("id");
+                 var groupid = @SessionParam.User_GroupID;
+                 $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("SessionParameter", "Common")",
+                    data: { groupid: groupid, pageName: pageName},
+                    dataType: "json",
+                    success: function (response) {
+
+                    }
+                });
+            }
+    </script>
+</body>
+</html>

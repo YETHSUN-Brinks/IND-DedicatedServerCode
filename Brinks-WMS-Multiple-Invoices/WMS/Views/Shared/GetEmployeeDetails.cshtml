@@ -1,0 +1,195 @@
+﻿
+@{
+    Layout = null;
+}
+
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <link href="~/Content/Custom.css" rel="stylesheet" />
+    <link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />*@
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+
+
+
+    Grid_OnRowSelect = function (e) {
+       
+        // Shipper Details start
+
+        var shipperName = $("#txtRequester");
+        var hdnCust1Id = $("#hdnCust1Id");
+        var hdnCust1Code = $("#hdnCust1Code");
+
+        var data = this.dataItem(this.select());
+
+        shipperName.val(data.employeename);//IMP
+        hdnCust1Id.val(data.employeeid);//IMP
+        hdnCust1Code.val(data.employeecode);//IMP
+
+
+        try {
+            $("#OpenShipper").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+        try {
+            $("#CreateWindow").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+    }
+
+    //function onchange(arg) {
+    // var grid = $("#ship").data("KendoGrid");
+    // var selectitem = grid.dataItem(grid.select());
+    // alert("Your Item is"+selectitem.ShipperName+"Ther");
+    //}
+    //function onChange(arg) {
+    // var selected = $.map(this.select(), function (item) {
+    // alert( $(item).text());
+    // });
+</script>
+
+@*<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Customer Name</div>
+
+        <div class="col-md-2 form-group">Customer Code</div>
+        <div class="col-md-2 from-group">
+            Country
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtcustomer1" type="text" />
+            </div>
+        </div>
+
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                                                        .Name("ddlCustomerCode")
+                                                        .OptionLabel("--Select Customer Code--")
+                                                        .DataTextField("Customer_Group_Code")
+                                                        .DataValueField("Guid")
+                                                        //.HtmlAttributes(new { style = "width:40%" })
+                                                        .Filter("contains")
+
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetCustomerCodeList", "Shipment");
+
+                                                            })
+                                                     .ServerFiltering(false);
+
+                                                        })
+            )
+        </div>
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                                                        .Name("ddlCountry1")
+                                                        .OptionLabel("--Select Country--")
+                                                        .DataTextField("Name")
+                                                        .DataValueField("Guid")
+                                                        //.HtmlAttributes(new { style = "width:40%" })
+                                                        .Filter("contains")
+
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetCountryList", "Shipment");
+
+                                                            })
+                                                     .ServerFiltering(false);
+
+                                                        })
+            )
+        </div>
+
+        <div class="col-md-1 from-group">
+            <button type="button" class="btn btn-primary" id="btnCustomersearch1">Search</button>
+        </div>
+
+    </div>
+
+</div>*@
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.EmployeeModel>()
+                         .Name("EmployeesDetails")
+                         .Columns(columns =>
+                         {
+                             columns.Bound(p => p.employeeid).Visible(false).Width(80);
+                             columns.Bound(p => p.employeecode).Visible(false).Width(80);
+                             columns.Bound(p => p.employeename).Width(150).Title("Employee Name").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                         })
+                         .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                         .Sortable()
+                         .Scrollable()
+                         // .Groupable()
+
+                         .Selectable(selectable => selectable
+                         .Mode(GridSelectionMode.Single))
+                         .PersistSelection(false)
+                         .Filterable(f => f.Mode(GridFilterMode.Row))
+                         .HtmlAttributes(new { style = "height:400px;" })
+                         .DataSource(dataSource => dataSource
+                         .Ajax()
+                         .PageSize(5)
+                         .ServerOperation(false)
+                         //.Read(read => read.Action("GetEmployeesDetails", "Delivery"))
+
+                         //.Model(model => model.Id(p => p.ShipperID))
+                         )
+                         .Events(events => events.Change("Grid_OnRowSelect"))
+/// .Events(events => events.Change("onchange"))
+.ColumnMenu()
+                         .Resizable(resize => resize.Columns(true))
+                         .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        var entityGrid = $("#grdDeliveryOut").data("kendoGrid");
+        var selectedItem = entityGrid.dataItem(entityGrid.select());
+        if (selectedItem != null) {
+            var branch = selectedItem.branchid;
+            $.ajax({
+                url: "@Url.Action("GetEmployeesDetails", "Delivery")",
+                type: "POST",
+                data: { branchId: branch },
+                dataType: "json",
+                success: function (response) {
+
+                    debugger
+                    var entityGrid = $("#EmployeesDetails").data("kendoGrid");
+                    var data = JSON.parse(response);
+                    entityGrid.dataSource.data(data);
+                    console.log("EmployeesDetails ",data);
+                },
+                error: function (response) {
+                    alert('Error');
+                    debugger;
+                },
+            });
+        }
+    });
+</script>

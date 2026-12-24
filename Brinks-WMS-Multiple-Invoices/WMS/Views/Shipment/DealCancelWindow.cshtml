@@ -1,0 +1,256 @@
+﻿
+@{
+    Layout = null;
+    var DealList = ViewBag.DealLsit as List<string>;
+}
+
+<style type="text/css">
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+
+        .swal-wideconfirmP table {
+            width: 100%;
+        }
+
+    .sweet-overlay {
+        z-index: 100000 !important;
+    }
+
+    .sweet-alert {
+        z-index: 100001 !important;
+    }
+</style>
+
+
+<html>
+<body>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-10%">
+                <label class="control-label"> Branch:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-8%">
+                <label id="lblbranch" style="font-weight: normal;"> @DealList[8] </label>
+            </div>
+
+            <div class="col-sm-2 form-group" style="left:-12%">
+                <label class="control-label"> MF:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-10%">
+                <label id="lblMF" style="font-weight: normal;"> @DealList[2] </label>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-10%">
+                <label class="control-label"> Commodity:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-8%">
+                <label id="lblCommodity" style="font-weight: normal;"> @DealList[3] </label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:-12%">
+                <label class="control-label"> Sub Commoidty:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-10%">
+                <label id="lblDealNo" style="font-weight: normal;"> @DealList[9] </label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-10%">
+                <label class="control-label">Custodian:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-8%">
+                <label id="lblCust" style="font-weight: normal;"> @DealList[1] </label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:-12%">
+                <label class="control-label"> Deal No:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-10%">
+                <label id="lblDealNo" style="font-weight: normal;"> @DealList[4] </label>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+
+            <div class="col-sm-2 form-group" style="left:-10%">
+                <label class="control-label"> Deal Qty:</label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-8%">
+                <label id="lbldealqty" style="font-weight: normal;">@DealList[6] </label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:-12%">
+                <label class="control-label">  Deal Weight: </label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-10%">
+                <label id="lblDealWeight" style="font-weight: normal;">@DealList[7]</label>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-10%">
+                <label class="control-label">  Deal Date: </label>
+            </div>
+            <div class="col-sm-3 form-group" style="left:-8%">
+                <label id="lblDealDate" style="font-weight: normal;">@DealList[5]</label>
+            </div>
+        </div>
+    </div>
+    <br />
+    <br />
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label"> Reason:<span style="color:red">*</span></label>
+            </div>
+            <div class="col-sm-4 form-group" style="left: 6%; margin-top: -10px;">
+                @(Html.Kendo().DropDownList()
+                     .Name("ddlCancelRejectReason")
+                     .OptionLabel("--Select Reason--")
+                     .DataTextField("reason")
+                     .DataValueField("reasonid")
+                     .HtmlAttributes(new { style = "width:100%" })
+                     .Filter("contains")
+                     .DataSource(source =>
+                     {
+                         source.Read(read =>
+                         {
+                             read.Action("GetCancelRejectReason", "Shipment");
+                         })
+                         .ServerFiltering(false);
+                     })
+                  )
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label"> Remarks:<span style="color:red">*</span></label>
+            </div>
+            <div class="col-sm-4 form-group" style="left:6%">
+                <input type="text" id="txtCancelRemarks" class="form-control" onkeypress="return event.charCode !== 32" style="width:90%" />
+            </div>
+        </div>
+    </div>
+
+    <br />
+    <br />
+
+    <div class="row" style="padding-top:2px">
+        <div class="col-sm-12">
+            <div class="col-sm-2" style="left:32%">
+                <button type="button" id="btnCancel" class="btn btn-primary" onclick="return CancelDealRecord();">
+                    Submit
+                </button>
+            </div>
+            <div class="col-sm-4" style="left:23%">
+                <button type="button" id="btnCancelClose" class="btn btn-primary">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+<script type="text/javascript">
+
+    function CancelDealRecord() {
+
+        var reason = $("#ddlCancelRejectReason").val();
+        var remarks = $("#txtCancelRemarks").val().trim();
+
+        if (!reason || reason === "" || reason === "0") {
+            swal({
+                title: "<small style=\"color: #000000;\">Please select a reason.</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return;
+        }
+
+        if (!remarks) {
+            swal({
+                title: "<small style=\"color: #000000;\">Please enter remarks.</small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return;
+        }
+
+          swal({
+              title: "<small style=\"color: #000000;\">Are you sure you want to cancel this record?</small>",
+              showCancelButton: true,
+              confirmButtonClass: "btn-danger",
+              confirmButtonText: "Yes!",
+              closeOnConfirm: false,
+              customClass: 'swal-wide',
+              html: true
+          },
+          function (isConfirm) {
+              if (isConfirm) {
+                  var cancelGrid1 = $("#DealsGrid").data("kendoGrid");
+                  var cancelItem1 = cancelGrid1.dataItem(cancelGrid1.select());
+                       var formData = new FormData();
+                     formData.append("DealInId", cancelItem1.DealInId);
+                     formData.append("ETFShipmentId", cancelItem1.ETFShipmentID);
+                     formData.append("StatusId", 10);
+                     formData.append("ActionButton", "LISTING CANCELL BUTTON");
+                     formData.append("reasonid", reason);
+                     formData.append("remarks", remarks);
+
+                     $.ajax({
+                         url: "@Url.Action("CancelDealIn", "QRCodeGeneration")",
+                         type: "POST",
+                         data: formData,
+                         processData: false,
+                         contentType: false,
+                         dataType: "json",
+                         success: function (response) {
+                             swal({
+                                 title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                                 customClass: 'swal-wide',
+                                 html: true
+                             });
+                             cancelGrid1.dataSource.read();
+                             $("#btnCancel").prop('disabled', true);
+                         },
+                         error: function (response) {
+                             swal({
+                                 title: "<small style=\"color: #000000;\">Contact To Admin</small>",
+                                 customClass: 'swal-wide',
+                                 html: true
+                             });
+                         },
+                     });
+
+              }
+          });
+    }
+
+    $(function () {
+        $("#btnCancelClose").on("click", function () {
+            $("#ViewCancelPopUp").data("kendoWindow").close();
+        });
+
+    });
+</script>
+
+
+

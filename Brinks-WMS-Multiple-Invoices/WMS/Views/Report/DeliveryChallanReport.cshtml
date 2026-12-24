@@ -1,0 +1,433 @@
+﻿@model ShipmentModel.Delivery.DeliveryOutModel
+
+@{
+    ViewBag.Title = "DeliveryChallanReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+    .k-grid tbody tr {
+        height: 30px;
+    }
+    .modal-body {
+        overflow-y:unset;
+        /*max-height:unset;*/
+    }
+    a {
+        color:black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>Delivery Challan Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipper Name :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtShipper" type="text" class="form-control">
+                                <input type="hidden" id="hdnShipper" />
+                                <span class="input-group-btn">
+                                    <button id="btnShipper" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Consignee Name :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtConsignee" type="text" class="form-control">
+                                <input type="hidden" id="hdnConsignee" />
+                                <span class="input-group-btn">
+                                    <button id="btnConsignee" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Delivery Party :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtDelivery" type="text" class="form-control">
+                                <input type="hidden" id="hdnDelivery" />
+                                <span class="input-group-btn">
+                                    <button id="btnDelivery" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Delivery Order Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    From:
+                                </span>
+                                @(Html.Kendo().DatePicker().Name("DelOrderFromDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                )
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    To:
+                                </span>
+                                @(Html.Kendo().DatePicker().Name("DelOrderToDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Delivery Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    From:
+                                </span>
+                                @(Html.Kendo().DatePicker().Name("DelFromDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                )
+                            </div>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <span class="input-group-btn">
+                                    To:
+                                </span>
+                                @(Html.Kendo().DatePicker().Name("DelToDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+                                )
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 200px;text-align:right"> MAWB#/BL No :</label>
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        <input id="txtMawbNo" type="text" class="form-control" />
+                    </div>
+                    <div class="col-sm-1 form-group">
+                    </div>
+                    <div class="col-sm-2 form-group">
+                    </div>
+                    <div class="col-sm-1 form-group">
+                    </div>
+                    <div class="col-sm-1 form-group">
+                        <button type="button" id="btnViewDeliveryOrders" class="btn btn-primary">
+                            View Delivery Orders
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+
+                <div class="col-sm-12 form-group">
+                    <div class="form-group">
+                        @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryReport>()
+                                        .Name("gridDeliveryOrders")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Command(command => command.Custom("View Delivery Order").Click("showDetails")).Width(250);
+                                            columns.Bound(p => p.deliveryorder_Guid).Filterable(false).Width(80).Visible(false);
+                                            columns.Bound(p => p.branchname).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.mawbno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.ShipperName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(250);
+                                            columns.Bound(p => p.ConsigneeName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(260);
+                                            columns.Bound(p => p.DeliveryPartyName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.do_date).Format("{0:dd-MM-yyyy}");
+                                            columns.Bound(p => p.do_number).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.deliverydate).Format("{0:dd-MM-yyyy}");
+                                            columns.Bound(p => p.deliveryorderqty);
+                                            columns.Bound(p => p.deliveryorderweight);
+                                            columns.Bound(p => p.commodity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.mawbdate).Format("{0:dd-MM-yyyy}");
+                                            columns.Bound(p => p.DeliveryType).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        })
+                                        .Pageable(p => p.PageSizes(new List<object>
+                                        { 5, 10, 20, 100 }))
+                                        .NoRecords()
+                                        .Sortable()
+                                        .Scrollable()
+                                        .Events(events =>
+                                        {
+                                            events.DataBound("grid_dataBound");
+                                        })
+                                        .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                                        .PersistSelection(true)
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:700px;" })
+                                        .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .ServerOperation(false)
+                                            .PageSize(10)
+                                            .Read(read => read.Action("SearchDelivery_Order", "Report", new { @branchid = "", @shipper_customer_guid = "", @consignee_customer_guid = "", @deliveryparty_guid = "", @deliveryorderDate_From = "", @deliveryorderDate_To = "", @deliverydate_From = "", @deliverydate_To = "", @mawbno = "" }))
+                                            .Model(model => model.Id(p => p.deliveryorder_Guid))
+                                        )
+                                        .ColumnMenu()
+                                        .Resizable(resize => resize.Columns(true))
+                                        .Reorderable(reorder => reorder.Columns(true))
+                        )
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="CreateWindow" style="display:none;">
+        @Html.Partial("TEST1")
+    </div>
+    <div id="ConsigneeWindow" style="display:none;">
+        @Html.Partial("_ConsigneeDetails")
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+    <div id="DeliveryPartyWindow" style="display:none;">
+        @Html.Partial("_DeliveryPartyDetails")
+    </div>
+    <div id="SSRReoprtModal" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:800px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button id="btnModalClose" type="button" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">Delivery Challan Report</h4>
+                </div>
+                <div class="modal-body">
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+  
+    function grid_dataBound(e) {
+        var grid = $("#gridDeliveryOrders").data("kendoGrid");
+        for (var i = 0; i < grid.columns.length; i++) {
+            if (grid.columns[i].field == 'ShipperName' || grid.columns[i].field == 'ConsigneeName' || grid.columns[i].field == 'deliveryorder_Guid') {
+
+            }
+            else {
+                grid.autoFitColumn(i);
+            }
+        }
+    }
+
+    function showDetails(e) {
+        var dataItem = this.dataItem($(e.currentTarget).closest("tr"));
+        $("#SSRReoprtModal").modal('show');
+        $('#SSRReoprtModal .modal-body').load("DeliverySSRReport/" + dataItem.deliveryorder_Guid + "");
+    }
+
+    $(document).ready(function () {
+        var myCreateWindow = $("#CreateWindow");
+        $("#txtShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        myCreateWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Customer List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var OpenConsigneeWindow = $("#ConsigneeWindow");
+        $("#txtConsignee").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenConsigneeWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnConsignee").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenConsigneeWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenConsigneeWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Consignee List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var OpenDeliveryPartyWindow = $("#DeliveryPartyWindow");
+        $("#txtDelivery").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenDeliveryPartyWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnDelivery").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenDeliveryPartyWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenDeliveryPartyWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Delivery Party Window List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        $("#btnViewDeliveryOrders").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var branchid = $("#hdnBranch").val();
+                var shipper_customer_guid = $("#hdnShipper").val();
+                var consignee_customer_guid = $("#hdnConsignee").val();
+                var deliveryparty_guid = $("#hdnDelivery").val();
+                var deliveryorderDate_From = $("#DelOrderFromDate").val();
+                var deliveryorderDate_To = $("#DelOrderToDate").val();
+                var deliverydate_From = $("#DelFromDate").val();
+                var deliverydate_To = $("#DelToDate").val();
+                var mawbno = $("#txtmwab").val();
+                if (branchid == "" || deliverydate_From == "" || deliverydate_To == "") {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select Branch, Delivery From Date, Delibvery to Date. </small>",
+                        //end
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: "@Url.Action("SearchDelivery_Order", "Report")",
+                        type: "POST",
+                        data: {
+                            branchid: branchid, shipper_customer_guid: shipper_customer_guid, consignee_customer_guid: consignee_customer_guid,
+                            deliveryparty_guid: deliveryparty_guid, deliveryorderDate_From: deliveryorderDate_From, deliveryorderDate_To: deliveryorderDate_To,
+                            deliverydate_From: deliverydate_From, deliverydate_To: deliverydate_To, mawbno: mawbno
+                        },
+                        dataType: "json",
+                        success: function (response) {
+                            hidePageLoadingSpinner();
+                            debugger
+                            var entityGrid = $("#gridDeliveryOrders").data("kendoGrid");
+                            //var data = JSON.parse(response);
+                            var dataList = [];
+                            if (response.Data.length != 0) {
+                                for (var i = 0; i < response.Data.length; i++) {
+                                    var d = response.Data[i];
+                                    d.do_date = new Date(response.Data[i].do_date.match(/\d+/)[0] * 1);
+                                    d.deliverydate = new Date(response.Data[i].deliverydate.match(/\d+/)[0] * 1);
+                                    d.mawbdate = new Date(response.Data[i].mawbdate.match(/\d+/)[0] * 1);
+                                    dataList.push(d);
+                                }
+                            }
+                            else {
+                                dataList.push(response.Data);
+                            }
+                            entityGrid.dataSource.data(dataList);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            debugger;
+                        },
+                    });
+                }
+            }
+        });
+    });
+</script>
+

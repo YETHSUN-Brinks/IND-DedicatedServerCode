@@ -1,0 +1,411 @@
+﻿@*@{
+        ViewBag.Title = "PodDocument";
+    }
+
+    <h2>PodDocument</h2>*@
+
+@*@{
+        ViewBag.Title = "PodDocument";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }*@
+
+@*<h2>PodDocument</h2>*@
+
+@model ShipmentModel.Shipment
+
+@{
+    Layout = null;
+}
+
+
+
+
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<div><input type="hidden" id="modeoftran" /></div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Shipper Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <div id="div_txttrnsfer" class="input-group">
+                <input id="shipper" readonly type="text" class="form-control">
+                <input type="hidden" id="hdntrnsfer" />
+
+            </div>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Consignee Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<div id="div_txttrnsfer" class="input-group">
+                    <input id="consignee" type="text" class="form-control">
+                    <input type="hidden" id="" />
+
+                </div>*@
+            <input id="consignee" readonly type="text" maxlength="10" class="form-control" />
+        </div>
+    </div>
+</div>
+<div class="row">
+
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> MAWB :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <div id="div_txttrnsfer" class="input-group">
+                <input id="mawbno" readonly type="text" class="form-control">
+                <input type="hidden" id="" />
+
+            </div>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Branch Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<div id="div_txttrnsfer" class="input-group">
+                    <input id="branch" type="text" class="form-control">
+                    <input type="hidden" id="" />
+
+                </div>*@
+
+
+            <input id="branch" readonly type="text" maxlength="10" class="form-control" />
+        </div>
+    </div>
+</div>
+<div class="row">
+
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Delivery Qty <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <input id="transfer_qty" readonly type="text" maxlength="10" class="form-control" />
+            @* @Html.EditorFor(c => c.transfer_qty, new { htmlAttributes = new { @class = "form-control" } })*@
+            @*<input type="text" class="form-control" />*@
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Delivery Weight <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <input id="transfer_weight" readonly type="text" maxlength="10" class="form-control" />
+            @*  @Html.EditorFor(c => c.transfer_weight, new { htmlAttributes = new { @class = "form-control" } })*@
+        </div>
+    </div>
+</div>
+<div class="row">
+
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Delivery Date <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @(Html.Kendo().DatePicker().Name("deliverydateOnShp").Format("dd-MM-yyyy")
+        .HtmlAttributes(new { style = "width: 100%" })
+            )
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Do ref No :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <div id="div_txttrnsfer" class="input-group">
+                <input id="refno" readonly type="text" class="form-control">
+                <input type="hidden" id="" />
+
+            </div>
+        </div>
+    </div>
+</div>
+<br />
+<br />
+
+<div class="row form-group" id="doutdivupload1">
+    <div class="col-sm-12">
+        <span class="lblDocType_0" style="display:none">POD Upload</span>
+        <div class="control-label col-sm-3">
+
+            <label style="text-align:right;display:inline;">POD Upload : <span style="color:red">*</span></label>
+        </div>
+        <div class="col-sm-4">
+            <input type="file" id="fileinboundPODDoc" class="form-control PODFilenew" docType="POD">
+        </div>
+
+        <div class="col-sm-2" style="padding-left:22px;">
+            @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                {
+
+                    <button type="button" id="doutbtnPODUploadFile" class="btn btn-primary">Upload</button>
+
+                }}
+        </div>
+
+    </div>
+</div>
+
+<div class="row form-group" id="divupload4">
+    <div class="col-sm-12" style=" margin-left:55px;">
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryOutDocument>()
+                                                                                                        .Name("PODDocGridDO")
+
+                                                                                                        .Columns(columns =>
+                                                                                                        {
+                                                                                                            columns.Bound(p => p.document_type).Title("DOCUMENT TYPE");
+                                                                                                            columns.Bound(p => p.filename).Title("FILENAME");
+                                                                                                            columns.Bound(p => p.remarks).Title("REMARKS");
+                                                                                                            columns.Bound("").ClientTemplate(
+                                                                                                                            "<a href='" +
+                                                                                                                            Url.Action("PODDownloadForDeliveryOut", "Delivery") +
+                                                                                                                            "?filename=#=filename#&path=#=path#'" +
+                                                                                                                            ">Download</a>"
+                                                                                                                        ).Title("Download");
+                                                                                                        })
+                                                                                                        //.Events(events =>
+                                                                                                        //{
+                                                                                                        //    //events.DataBound("grid_dataBound");
+                                                                                                        //    //events.DetailExpand("doutonGroupExpand");
+                                                                                                        //})
+                                                                                                        .Sortable()
+                                                                                                        .Scrollable()
+                                                                                                        // .Groupable()
+                                                                                                        .PersistSelection(true)
+                                                                                                        .AutoBind(false)
+                                                                                                        .HtmlAttributes(new { style = "height:150px; width:500px;" })
+                                                                                                        .DataSource(dataSource => dataSource
+                                                                                                        .Ajax()
+
+
+
+
+                                                                                                    //.Read(read => read.Action("GetDeliveryOutDocument", "Delivery", new {deliveryOutId = @ViewBag.id }))
+
+                                                                                                    ))
+    </div>
+</div>
+
+
+
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-3 form-group">
+
+        </div>
+        <div class="col-sm-2 form-group">
+            @*@{ if (ViewContext.Controller.HasPermission("ROLLBACK"))
+            {
+                <button type="button" id="btnIBRollBack" class="btn btn-primary">RollBack</button>
+            }}*@
+            <input type="hidden" id="hdndeliveryid" />
+            @*<button type="button" id="btnDOSave" class="btn btn-primary">Save</button>*@
+            <button type="button" id="btnIBClosed" class="btn btn-primary">Close</button>
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12">
+        <label id="lblTrackingStatusMsgIB" class="control-label col-sm-12" style="font-style:italic; display:none;"></label>
+    </div>
+</div>
+
+
+
+<script type="text/javascript">
+
+
+
+
+    //$(document).ready(function () {
+    //    $('#btnIBClosed').click(function () {
+    //        var checkSession = funCheckSession();
+    //        if (checkSession == 'false') {
+    //            debugger;
+
+    //            //$("#customstatuswindowIB").data("kendoWindow").close();
+    //            Window.close();
+    //        }
+    //    });
+    ////}
+    $(document).ready(function () {
+        debugger
+        var do_selectitem = $("#grddodetails").data("kendoGrid");
+        var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+        $("#transfer_qty").val(do_item.deliveryorderqty)
+        $("#transfer_weight").val(do_item.deliveryorderweight)
+
+        $("#deliverydateOnShp").val($.datepicker.formatDate("dd-MM-yy", do_item.deliverydate));
+        //var Ddate = do_item.deliverydate.Format("dd-MM-yyyy")
+        //console.log(Ddate);
+        //$("#deliverydateOnShp").val(Ddate)
+        $("#refno").val(do_item.doreferenceno)
+        $("#branch").val(do_item.branchname)
+        $("#mawbno").val(do_item.mawbno)
+        $("#consignee").val(do_item.ConsigneeName)
+        $("#shipper").val(do_item.ShipperName)
+
+
+        var item2 = "@ViewBag.id";
+                $.ajax({
+                    url: "@Url.Action("GetDeliveredDODocument", "Delivery")",
+                    type: "POST",
+                    //async: false,
+                    data: { deliveryOutId: item2 },
+                    beforeSend: function () { /*showPageLoadingSpinner() */},
+                    dataType: "json",
+                    success: function (result) {
+                        debugger;
+                        if (result.length > 0) {
+                            var PODDocGrid = $("#PODDocGridDO").data("kendoGrid");
+                            PODDocGrid.dataSource.data(result);
+                            PODDocGrid.refresh();
+                            //hidePageLoadingSpinner(true)
+                        }
+
+                    },
+                    error: function (err) {
+                        //hidePageLoadingSpinner(true)
+                        alert(err.statusText);
+                    }
+                });
+        });
+
+
+    $('#doutbtnPODUploadFile').click(function () {
+        debugger
+         var id = "@ViewBag.id";
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var fileUpload = $("#fileinboundPODDoc");
+            if (fileUpload[0].files.length == 0) {
+                alert("Please select POD  document");
+                return false;
+            }
+            // Create FormData object
+            var formData = new FormData();
+            var count = 0;
+            var docData = [];
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < fileUpload.length; i++) {
+                //if (fileUpload[i].files.length == 0) {
+                //    count++;
+                //}
+                if (i == 0) {
+                    docType = "POD Upload After Delivered";
+                    var docs = {
+                        lblDocType: "POD Upload After Delivered"
+                    };
+                //}
+                }
+                docData.push(docs);
+
+                formData.append("DeliveryOut_Guid", id);
+                formData.append("document_type", $(".PODFilenew")["" + i + ""].attributes[2].nodeValue);
+                formData.append("files", fileUpload[i].files[0]);
+                formData.append("remarks", $("#douttxtDocRemarksnew").val());
+            }
+            var docTypes = JSON.stringify(docData);
+            formData.append("docTypes", docTypes);
+            //if (count > 1) {
+            //    swal({
+            //        title: "<small style=\"color: #000000;\"> All * fields are mandatory</small>",
+            //        customClass: 'swal-wide',
+            //        html: true
+
+            //    });
+            //    return false;
+            //}
+            $.ajax({
+                url : "@Url.Action("UploadPODFiles", "Delivery")",
+                type: "POST",
+                dataType: "json",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                async: false,
+                success: function (result) {
+                    debugger
+                    //bind document details
+                    //AnithaByval Jun2023 - Get POD document
+                    //var PODDocGrid = $("#PODDocGridDO").data("kendoGrid");
+                    //var PODDocGriddata = JSON.parse(result);
+                    //PODDocGrid.dataSource.data(PODDocGriddata);
+                                    $.ajax({
+                    url: "@Url.Action("GetDeliveredDODocument", "Delivery")",
+                    type: "POST",
+                    //async: false,
+                    data: { deliveryOutId: id },
+                    beforeSend: function () { /*showPageLoadingSpinner() */},
+                    dataType: "json",
+                    success: function (result) {
+                        debugger;
+                        if (result.length > 0) {
+                            var PODDocGrid = $("#PODDocGridDO").data("kendoGrid");
+                            PODDocGrid.dataSource.data(result);
+                            PODDocGrid.refresh();
+                            //hidePageLoadingSpinner(true)
+                        }
+
+                    },
+                    error: function (err) {
+                        //hidePageLoadingSpinner(true)
+                        alert(err.statusText);
+                    }
+                });
+                    alert('File Uploaded Successfully');
+                },
+                error: function (err) {
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+
+            $('#btnDOSave').click(function () {
+
+
+
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var PODDocGridnewdata = $("#PODDocGridDO").data("kendoGrid");
+                    if (PODDocGridnewdata.dataSource.data().length == 0 && $("#hdnShipstatusId").val() == 4) {
+                        alert(" please uploded file ");
+                    } else {
+                        (PODDocGridnewdata.dataSource.data().length > 0 && $("#hdnShipstatusId").val() == 4)
+                        alert("  uploded file Successfully ");
+
+                        $('#lblTrackingStatusMsgIB').text('Saved successfully');
+                        $('#lblTrackingStatusMsgIB').show();
+                    }
+                }
+            });
+
+            $('#btnIBClosed').click(function () {
+
+             $('#mydoModal').modal('hide');
+
+            });
+
+
+
+            $('#btnIBRollBack').click(function () {
+                //alert('hi');
+                $("#btnIBRollBack").prop('disabled', 'disabled');
+            });
+
+
+
+</script>
+
+

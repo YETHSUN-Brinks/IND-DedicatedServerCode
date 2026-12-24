@@ -1,0 +1,485 @@
+﻿
+
+@{
+    Layout = null;
+}
+
+<style>
+    .s4 {
+        display: none;
+    }
+
+        .s4.active {
+            display: block;
+        }
+
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .s4 {
+        overflow-x: hidden;
+    }
+
+    .link-label {
+        color: #007bff;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+        .link-label:hover {
+            color: #0056b3;
+        }
+</style>
+
+<script>
+    function filterCustodians() {
+        return {
+            branchId: $("#ddlBranchAdd").val()
+        };
+    }
+
+    function getCommodityData() {
+
+        return {
+            CustodianId: $("#ddlCustodianAdd").data("kendoDropDownList").value(),
+            branchId: $("#ddlBranchAdd").data("kendoDropDownList").value(),
+            mutualfundId: $("#ddlMutualFundAdd").data("kendoDropDownList").value()
+        };
+    }
+
+    function get_SubCommodityData() {
+
+        return {
+            commodityGroup_Guid: $("#ddlCommodityAdd").data("kendoDropDownList").value()
+        };
+    }
+
+    function setDropdownsReadOnly() {
+        var custodianDropDown = $("#ddlCustodianAdd").data("kendoDropDownList");
+        var mutualFundDropDown = $("#ddlMutualFundAdd").data("kendoDropDownList");
+
+        if (custodianDropDown) {
+            custodianDropDown.readonly(true);
+            // custodianDropDown.wrapper.addClass("k-state-disabled");
+        }
+
+        if (mutualFundDropDown) {
+            mutualFundDropDown.readonly(true);
+            // mutualFundDropDown.wrapper.addClass("k-state-disabled");
+        }
+    }
+
+    function onBranchChange() {
+
+        var branchId = $("#ddlBranchAdd").data("kendoDropDownList").value();
+        var custodianDropDown = $("#ddlCustodianAdd").data("kendoDropDownList");
+        var mutualFundDropDown = $("#ddlMutualFundAdd").data("kendoDropDownList");
+        //var commodityDropDown = $("#ddlCommodity").data("kendoDropDownList");
+
+            if (custodianDropDown) {
+                custodianDropDown.enable(true);
+                custodianDropDown.dataSource.read();
+            }
+
+            //if (mutualFundDropDown) {
+            //    mutualFundDropDown.value(""); // Clear the mutual fund selection
+            //    mutualFundDropDown.enable(false); // Disable the mutual fund dropdown
+            //}
+
+            //if (commodityDropDown) {
+            //    commodityDropDown.value(""); // Clear the commodity selection
+            //}
+
+    }
+
+    function onCustodianChange() {
+
+            updateMutualFundDropdown();
+    }
+
+    function onCommodityChange() {
+
+            updateSubCommodityDropdown();
+    }
+
+    function updateCommodityDropdown() {
+        debugger
+        var branchid = $("#ddlBranchAdd").data("kendoDropDownList").value();
+        var custodianId = $("#ddlCustodianAdd").data("kendoDropDownList").value();
+        var mutualfundId = $("#ddlMutualFundAdd").data("kendoDropDownList").value();
+        var CommodityDropdown = $("#ddlCommodityAdd").data("kendoDropDownList");
+
+            if (CommodityDropdown) {
+                if (branchid && custodianId && mutualfundId) {
+                    CommodityDropdown.enable(true);
+                    CommodityDropdown.dataSource.read();
+                } else {
+                    CommodityDropdown.value(""); // Clear the mutual fund selection
+                    CommodityDropdown.enable(false); // Disable the mutual fund dropdown
+                }
+            }
+    }
+
+    function updateSubCommodityDropdown() {
+        debugger
+        var branchid = $("#ddlBranchAdd").data("kendoDropDownList").value();
+        var custodianId = $("#ddlCustodianAdd").data("kendoDropDownList").value();
+        var MumutualfundId = $("#ddlMutualFundAdd").data("kendoDropDownList").value();
+        var commodityGroup_Guid = $("#ddlCommodityAdd").data("kendoDropDownList").value();
+        var SubCommodityDropdown = $("#ddlSubCommodityAdd").data("kendoDropDownList");
+
+            if (SubCommodityDropdown) {
+                if (branchid && custodianId && MumutualfundId && commodityGroup_Guid) {
+                    SubCommodityDropdown.enable(true);
+                    SubCommodityDropdown.dataSource.read();
+                } else {
+                    SubCommodityDropdown.value(""); // Clear the mutual fund selection
+                    SubCommodityDropdown.enable(false); // Disable the mutual fund dropdown
+                }
+            }
+    }
+
+    function updateMutualFundDropdown() {
+        debugger
+        var branchId = $("#ddlBranchAdd").data("kendoDropDownList").value();
+        var custodianId = $("#ddlCustodianAdd").data("kendoDropDownList").value();
+        var commodityId = $("#ddlCommodityAdd").data("kendoDropDownList").value();
+        var mutualFundDropDown = $("#ddlMutualFundAdd").data("kendoDropDownList");
+
+            if (mutualFundDropDown) {
+                if (custodianId && branchId) {
+                    mutualFundDropDown.enable(true);
+                    mutualFundDropDown.dataSource.read();
+                } else {
+                    mutualFundDropDown.value(""); // Clear the mutual fund selection
+                    mutualFundDropDown.enable(false); // Disable the mutual fund dropdown
+                }
+            }
+    }
+
+
+    function getMutualFundData() {
+        var commodityDropDown = $("#ddlCommodityAdd").data("kendoDropDownList");
+        var commodityId = commodityDropDown && commodityDropDown.value() ? commodityDropDown.value() : null;
+        return {
+            CustodianId: $("#ddlCustodianAdd").data("kendoDropDownList").value(),
+            branchId: $("#ddlBranchAdd").data("kendoDropDownList").value(),
+            Commodityid: commodityId
+        };
+    }
+
+    function onMutualFundChange() {
+            updateCommodityDropdown();
+;
+    }
+
+    $(document).ready(function () {
+
+        $("#btnAddShipmentNew").click(function () {
+
+
+            if ($("#ddlBranchAdd").val() == "") {
+                $('#ddlBranchAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlBranchAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlMutualFundAdd").val() == "") {
+                $('#ddlMutualFundAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlMutualFundAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlCustodianAdd").val() == "") {
+                $('#ddlCustodianAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCustodianAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlCommodityAdd").val() == "") {
+                $('#ddlCommodityAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCommodityAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlSubCommodityAdd").val() == "") {
+                $('#ddlSubCommodityAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlSubCommodityAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            var formData = new FormData();
+            formData.append("Brnachid", $("#ddlBranchAdd").val());
+            formData.append("MF", $("#ddlMutualFundAdd").val());
+            formData.append("Custodian", $("#ddlCustodianAdd").val());
+            formData.append("Commodity", $("#ddlCommodityAdd").val());
+            formData.append("SubCommodity", $("#ddlSubCommodityAdd").val());
+
+            $.ajax({
+                url: "@Url.Action("CreateETFshipment", "QRCodeGeneration")",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    if (response.retStatus == "0") {
+                        alert(response.retMessage);
+                        return false;
+                    }
+                    else if (response.retStatus == "1") {
+                        alert(response.retMessage);
+                        return false;
+                    } else
+                        (response.retStatus == "-1")
+                    {
+                        //swal({
+                        //    title: "<small style=\"color: #000000;\">" + response.retMessage + " </small>",
+                        //    customClass: 'swal-wide',
+                        //    html: true
+                        //});
+                        alert(response.retMessage);
+                        return false;
+                    }
+                },
+                error: function () {
+                    alert("Contact to admin");
+                }
+            });
+
+        });
+
+        $("#btnDisable").click(function () {
+
+
+            if ($("#ddlBranchAdd").val() == "") {
+                $('#ddlBranchAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlBranchAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlMutualFundAdd").val() == "") {
+                $('#ddlMutualFundAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlMutualFundAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlCustodianAdd").val() == "") {
+                $('#ddlCustodianAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCustodianAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlCommodityAdd").val() == "") {
+                $('#ddlCommodityAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCommodityAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+            if ($("#ddlSubCommodityAdd").val() == "") {
+                $('#ddlSubCommodityAdd').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlSubCommodityAdd').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            var formData = new FormData();
+            formData.append("Brnachid", $("#ddlBranchAdd").val());
+            formData.append("MF", $("#ddlMutualFundAdd").val());
+            formData.append("Custodian", $("#ddlCustodianAdd").val());
+            formData.append("Commodity", $("#ddlCommodityAdd").val());
+            formData.append("SubCommodity", $("#ddlSubCommodityAdd").val());
+
+            $.ajax({
+                url: "@Url.Action("DisableETFShipment", "QRCodeGeneration")",
+                type: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success: function (response) {
+
+                    if (response.retStatus == "0") {
+                        alert(response.retMessage);
+                        return false;
+                    }
+                    else if (response.retStatus == "1") {
+                        alert(response.retMessage);
+                        return false;
+                    } else
+                        (response.retStatus == "-1")
+                    {
+                        //swal({
+                        //    title: "<small style=\"color: #000000;\">" + response.retMessage + " </small>",
+                        //    customClass: 'swal-wide',
+                        //    html: true
+                        //});
+                        alert(response.retMessage);
+                        return false;
+                    }
+                },
+                error: function () {
+                    alert("Contact to admin");
+                }
+            });
+
+        });
+    });
+
+</script>
+<div class="row">
+    <div class="col-sm-2 form-group">
+        <label class="control-label"> Branch <span style="color:red">*</span>: </label>
+    </div>
+    <div class="col-sm-2 form-group">
+
+        @(Html.Kendo().DropDownList()
+                        .Name("ddlBranchAdd")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchName")
+                        .DataValueField("BranchId")
+                        .Filter("contains")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetBranchsQRETF", "QRCodeGeneration");
+                            })
+                            .ServerFiltering(false);
+                        })
+                        .Events(e => e.Change("onBranchChange"))
+                    )
+    </div>
+
+    <div class="col-sm-2 form-group">
+        <label class="control-label"> Custodian<span style="color:red">*</span> :</label>
+    </div>
+    <div class="col-sm-2 form-group">
+        @(Html.Kendo().DropDownList()
+         .Name("ddlCustodianAdd")
+         .OptionLabel("--Select Custodian--")
+         .DataTextField("Custodian_Name")
+         .DataValueField("Guid")
+         //.DataValueField("Custodian_Code")
+         .HtmlAttributes(new { style = "width:100%" })
+         .Filter("contains")
+         .DataSource(source =>
+         {
+           source.Read(read =>
+           {
+               read.Action("GetCustDetails", "QRCodeGeneration");
+           })
+           .ServerFiltering(false);
+         })
+      )
+
+    </div>
+
+
+</div>
+<div class="row">
+
+    <div class="col-sm-2 form-group">
+        <label class="control-label"> Mutual Fund <span style="color:red">*</span>: </label>
+    </div>
+    <div class="col-sm-2 form-group">
+        @(Html.Kendo().DropDownList()
+          .Name("ddlMutualFundAdd")
+          .OptionLabel("--Select MutualFund--")
+          .DataTextField("MutualFund_Name")
+         // .DataValueField("MutualFund_Code")
+          .DataValueField("guid")
+          .HtmlAttributes(new { style = "width:100%" })
+          .Filter("contains")
+          .DataSource(source =>
+          {
+              source.Read(read =>
+              {
+                  read.Action("QRMutualFund", "QRCodeGeneration");
+              })
+              .ServerFiltering(false);
+          })
+       )
+
+    </div>
+
+    <div class="col-sm-2 form-group">
+        <label class="control-label"> Commodity <span style="color:red">*</span>:</label>
+    </div>
+    <div class="col-sm-2 form-group">
+
+        @(Html.Kendo().DropDownList()
+        .Name("ddlCommodityAdd")
+        .OptionLabel("--Select Commodity--")
+        .DataTextField("Name")
+        .DataValueField("guid")
+        .HtmlAttributes(new { style = "width:100%" })
+        .Filter("contains")
+        .DataSource(source =>
+        {
+            source.Read(read =>
+            {
+                read.Action("GetCommoList", "QRCodeGeneration");
+            })
+            .ServerFiltering(false);
+        })
+     )
+    </div>
+
+
+</div>
+
+<div class="row">
+
+
+    <div class="col-sm-2 form-group">
+        <label class="control-label"> Sub Commodity <span style="color:red">*</span>: </label>
+    </div>
+    <div class="col-sm-2 form-group">
+
+        @(Html.Kendo().DropDownList()
+                          .Name("ddlSubCommodityAdd")
+                          .OptionLabel("--Select Sub Commodity--")
+                          .DataTextField("SubCommodity")
+                          .DataValueField("SubCommodity_Guid")
+                          .Filter("contains")
+                          .HtmlAttributes(new { style = "width:100%" })
+                          .DataSource(source =>
+                          {
+                              source.Read(read =>
+                              {
+                                  read.Action("GetSubCommodityETF", "QRCodeGeneration")
+                                      .Data("get_SubCommodityData");
+                              })
+                              .ServerFiltering(true);
+                          })
+                          .Enable(false)
+                          .AutoBind(false)
+                            .CascadeFrom("ddlCommodityAdd")
+
+                      )
+    </div>
+</div>
+<div class="f1-buttons">
+    <button class="btn btn-primary" id="btnDisable">
+        Disable
+    </button>
+    <button class="btn btn-primary" id="btnAddShipmentNew">
+        Add Shipment
+    </button>
+</div>

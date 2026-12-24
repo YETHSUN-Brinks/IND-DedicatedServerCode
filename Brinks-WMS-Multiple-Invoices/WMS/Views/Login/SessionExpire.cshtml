@@ -1,0 +1,64 @@
+﻿
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <meta name="viewport" content="width=device-width" />
+    <style type="text/css">
+        #WmsHeader {
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: #003380;
+            font-size: x-large;
+            font-weight: bolder;
+            padding-top: 20px;
+            /*padding-left: 534px;*/
+            TEXT-ALIGN: CENTER;
+        }
+
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: lightgray;
+            /*color: white;*/
+            text-align: center;
+        }
+
+        iframe {
+            width: 60%;
+            height: 870px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <div id="logoProject" class="col-md-4 col-xs-12" style="margin: 0px;">
+
+            <div style="vertical-align: middle; padding-top: 10px; padding-bottom: 10px;">
+                <img src="~/Content/Images/brinks_logo.png" style="width:44px;height:38px;" /><span id="WmsHeader">WMS</span>
+            </div>
+        </div>
+        <div class="col-md-4  col-xs-12" style="text-align: center;">
+        </div>
+        <div class="col-md-4  col-xs-12" style="text-align: center;">
+        </div>
+    </div>
+    <div class="container">
+        <div class="row">
+            <h2>Session Expired</h2>
+        </div>
+    </div>
+    <div class="row">
+        <h4>Your being timed out due to inactivity.</h4>
+    </div>
+    <div class="row">
+        <h4>Click Here for <a href="@Url.Action("Logout", "Login")">Login</a></h4>
+    </div>
+</body>
+</html>

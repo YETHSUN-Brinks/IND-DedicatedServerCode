@@ -1,0 +1,232 @@
+﻿@model ShipmentModel.ShipmentDealDetailModel
+
+@{
+    ViewBag.Title = "ETFinventoryPurchase";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .k-grid tbody tr {
+        height: 30px;
+    }
+
+    .modal-body {
+        overflow-y: unset;
+        /*max-height:unset;*/
+    }
+
+    a {
+        color: black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>ETF Purchase Sales Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlBranch")
+                            .OptionLabel("--Select Branch--")
+                            .DataTextField("branchname")
+                            .DataValueField("branchid")
+
+                            .Filter("contains")
+                            .HtmlAttributes(new { style = "width:100%" })
+                         .DataSource(source =>
+                         {
+                             source.Read(read =>
+                             {
+                                 read.Action("GetBranch", "Transfer");
+                             })
+                             .ServerFiltering(false);
+                         })
+                         )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Custodian Name :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlCustodian")
+                            .OptionLabel("--Select Custodian--")
+                            .DataTextField("Custodian_Name")
+                            .DataValueField("guid")
+                            .Filter("contains")
+                            .HtmlAttributes(new { style = "width:100%" })
+
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                {
+                                    read.Action("GetCustodian", "Shipment");
+                                })
+                                .ServerFiltering(false);
+                            })
+                        )
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Mutual Fund Name :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlMutualFund")
+                            .OptionLabel("--Select Mutual Fund--")
+                            .DataTextField("MutualFund_Name")
+                            .DataValueField("MutualFund_Code")
+                            .Filter("contains")
+                            .HtmlAttributes(new { style = "width:100%" })
+
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                {
+                                    read.Action("GetMutualFund", "Shipment");
+                                })
+                                .ServerFiltering(false);
+                            })
+                        )
+
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Report Type :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div id="ddlreporttype" style="width:100%"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> From Date :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+
+                            @(Html.Kendo().DatePicker().Name("ETFfromdateP").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+)
+
+                        </div>
+                        <div class="col-sm-1 form-group"></div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> To Date :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+
+                            @(Html.Kendo().DatePicker().Name("ETFtodateP").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+)
+
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-1 form-group">
+                        </div>
+
+                        <div class="col-sm-2 form-group">
+                            <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                                View Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+
+</body>
+</html>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var data = [
+            { text: "--ALL--", value: "ALL" },
+            { text: "Purchase", value: "Purchase" },
+            { text: "Sales", value: "Sales" }
+
+        ];
+
+        $("#ddlreporttype").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: data
+        });
+        $("#btnViewReport").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#SSRReoprt').show();
+                var branchid = $("#ddlBranch").val();
+                var Custodian_guid = $("#ddlCustodian").val();
+                var Mutualfund_guid = $("#ddlMutualFund").val();
+                var ETFdate_From = $("#ETFfromdateP").val();
+                var ETFdate_To = $("#ETFtodateP").val();
+                var reporttype = $("#ddlreporttype").val();
+                var selectedMutualFund = $("#ddlMutualFund").data("kendoDropDownList").text();
+                var selectedCustodian = $("#ddlCustodian").data("kendoDropDownList").text();
+
+                if (branchid == "" || ETFdate_From == "" || Mutualfund_guid == "" || Custodian_guid == "" || ETFdate_To == "" || reporttype == "") {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select Branch,  From Date,  To Date. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+               else {
+                    $.ajax({
+                         url: '@Url.Action("SearchETFPurchaseSaleInventory", "Report")',
+                             data: {
+                                 branchid: branchid, Custodian_guid: Custodian_guid, Mutualfund_guid: Mutualfund_guid, ETFdate_From: ETFdate_From, ETFdate_To: ETFdate_To, reporttype: reporttype, selectedMutualFund: selectedMutualFund, selectedCustodian: selectedCustodian
+                             },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            $('#SSRReoprt').html(data);
+                            $('#BottomHeaderDiv').show();
+                        },
+                        error: function (data) {
+                        }
+                    });
+                }
+            }
+        });
+    });
+</script>
+

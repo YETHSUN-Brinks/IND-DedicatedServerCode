@@ -1,0 +1,29 @@
+﻿
+@{
+    ViewBag.Title = "ReportTransferChallan";
+    Layout = null;
+}
+@using ReportViewerForMvc;
+
+<!DOCTYPE html>
+@*<style>
+        .textarea {
+            width: 1000px;
+            height: 1000px;
+        }
+    </style>*@
+<html>
+
+<body>
+
+    <h2>Report</h2>
+  
+    <iframe id="" src="~/ReportViewerWebForm.aspx" style="height: 500px; width:100%;border-style: solid;">
+        @if (ViewBag.ReportViewer != null)
+        {
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
+        }
+    </iframe>
+</body>
+</html>
+

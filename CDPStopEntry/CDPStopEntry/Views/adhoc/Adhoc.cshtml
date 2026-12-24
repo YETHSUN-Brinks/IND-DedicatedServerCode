@@ -1,0 +1,1397 @@
+﻿@model CDPStopEntry.Models.adhocPage
+@using CDPStopEntry.Models
+@{
+    //Layout = null;
+    ViewBag.Title = "Adhoc";
+    string cdpSiteURL = @System.Configuration.ConfigurationManager.AppSettings["cdpSiteURL"].ToString();
+    var permissions = ViewBag.Permissions as PermissionsModel;
+}
+
+
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script type="text/javascript" src="~/Scripts/jquery-1.12.4.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery-ui.js"></script>
+<link href="~/Content/assest/css/style.css" rel="stylesheet" />
+<script src="~/Content/assest/js/jquery-clockpicker.min.js"></script>
+<script src="~/Scripts/cdpList.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+@*<script src="~/Scripts/jquery.dataTables.min.js"></script>
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />*@
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.4/css/jquery.dataTables.min.css">
+<script src="https://cdn.datatables.net/1.13.4/js/jquery.dataTables.min.js"></script>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $(".menuLink").removeClass("active");
+        $("#cdpStop").addClass("active");
+        $("#MBC_NAV").removeClass("show");
+    });
+    $(function () {
+        $(".datepicker").datepicker({ dateFormat: 'dd-mm-yy' });
+        $('.clockpicker').clockpicker();
+    });
+</script>
+<style type="text/css">
+    ul.gallery {
+        margin-left: 3vw;
+        margin-right: 3vw;
+    }
+
+    .table td, .table th {
+        padding: 0.1em 0.41em !important;
+    }
+
+    .form-control[readonly] {
+        z-index: 0;
+    }
+
+    .zoom {
+        -webkit-transition: all 0.35s ease-in-out;
+        -moz-transition: all 0.35s ease-in-out;
+        transition: all 0.35s ease-in-out;
+        cursor: -webkit-zoom-in;
+        cursor: -moz-zoom-in;
+        cursor: zoom-in;
+    }
+
+    /*capture time
+        deposite slip amount*/
+
+    .img-thumbnail .product-overlay {
+        width: 90%;
+        height: 90%;
+        position: absolute;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        top: 5%;
+        left: -100%;
+        transition-duration: 0.4s;
+        -webkit-transition: left 0.5s ease-in-out;
+    }
+
+    .zoom:hover,
+    .zoom:active,
+    .zoom:focus {
+        -ms-transform: scale(1.2);
+        -moz-transform: scale(1.5);
+        -webkit-transform: scale(1.5);
+        -o-transform: scale(1.5);
+        transform: scale(1.5);
+        position: relative;
+        z-index: 0;
+    }
+
+
+    .img-thumbnail {
+        display: inline-block;
+        height: 70px;
+        width: 70px;
+        padding: 4px;
+        line-height: 1.42857143;
+        background-color: #fff;
+        border: 1px solid #afadad;
+        border-radius: 4px;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out;
+    }
+
+    .imgthumbnail {
+        display: inline-block;
+        height: 400px;
+        width: 400px;
+        padding: 4px;
+        line-height: 1.42857143;
+        background-color: #fff;
+        border: 1px solid #afadad;
+        border-radius: 4px;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out;
+    }
+
+    .table-scroll {
+        position: relative;
+        width: 100%;
+        z-index: 0 !important;
+        padding: .1em 0 .3em;
+        margin: unset;
+        overflow: auto;
+        height: 350px;
+    }
+
+    .tablescroll {
+        min-height: 500px !important;
+        max-height: 500px !important;
+        height: 500px !important;
+    }
+
+    .table-scroll table {
+        width: 100%;
+        /*min-width: 1080px;*/
+        margin: auto;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table-wrap {
+        position: relative;
+    }
+
+    .table-scroll th,
+    .table-scroll td {
+        padding: 2px 5px;
+        font-size: 1em !important;
+        vertical-align: top;
+    }
+
+    .table-scroll1 th,
+    .table-scroll1 td {
+        font-size: .9em !important;
+        vertical-align: top;
+    }
+
+    .table-scroll thead {
+        /*background: linear-gradient( 120deg,#d3d3d3,#ababab) !important;*/
+        background: #75a0cb;
+        color: #000;
+    }
+
+        .table-scroll thead th {
+            /*background: #333;
+        color: #fff;*/
+            position: -webkit-sticky;
+            position: sticky;
+            background: #75a0cb !important;
+            top: 0;
+        }
+
+    .table-scroll1 thead {
+        /*background: linear-gradient( 120deg,#d3d3d3,#ababab) !important;*/
+        background: #75a0cb;
+        color: #000;
+    }
+
+        .table-scroll1 thead th {
+            /*background: #333;
+        color: #fff;*/
+            position: -webkit-sticky;
+            background: #75a0cb !important;
+            position: sticky;
+            top: 0;
+        }
+
+    .table-scroll tfoot,
+    .table-scroll tfoot th,
+    .table-scroll tfoot td {
+        position: -webkit-sticky;
+        position: sticky;
+        bottom: 0;
+        font-size: 1em !important;
+        background: #666;
+        color: #fff;
+        z-index: 0;
+    }
+
+    .tblHead {
+        width: 130px !important;
+    }
+
+    .tblBox {
+        width: 100px !important;
+    }
+
+    .highlight {
+        border-bottom: 1px solid #E6C39B;
+        box-shadow: 0px 3px 5px rgb(197 181 164 / 40%);
+        transform: scale(1);
+        background-color: #ef610e63 !important;
+        border-top: 1px solid #E6C39B;
+    }
+
+    .modal {
+        z-index: 1055 !important; /* bootstrap default + safe */
+    }
+
+    .modal-backdrop {
+        z-index: 1050 !important;
+    }
+    /* Prevent text wrapping inside table cells */
+    #maintable td,
+    #maintable th {
+        white-space: nowrap; /* keep text in one line */
+    }
+
+    /* Enable horizontal scrolling */
+    #table-scroll {
+        overflow-x: auto;
+        width: 100%; /* take full width */
+    }
+
+    #maintable td:last-child a {
+        margin-right: 6px; /* spacing between icons */
+    }
+
+    .actions-sm button {
+        width: 24px; /* fixed width */
+        height: 24px; /* fixed height */
+        padding: 0; /* remove default padding */
+        display: flex; /* center icon */
+        align-items: center;
+        justify-content: center;
+        font-size: 14px; /* icon size */
+        border-radius: 4px; /* optional rounded corners */
+    }
+
+    .actions-sm i {
+        font-size: 14px; /* ensure consistent icon size */
+        line-height: 1;
+    }
+
+    td .d-flex.actions-sm {
+        gap: 0.25rem !important;
+        transform: scale(0.85);
+        transform-origin: left center;
+    }
+
+    #auditInfo {
+        background: #f8f9fa;
+        padding: 8px 12px;
+        border-radius: 5px;
+        border: 1px solid #dee2e6;
+    }
+
+    #auditModal table th {
+        background: #343a40;
+        color: #fff;
+        text-align: center;
+    }
+
+    #auditModal table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    table.dataTable thead .sorting:after {
+        content: "\f0dc"; /* font-awesome icon */
+        font-family: FontAwesome;
+    }
+    /* Fix for DataTable sort icons overlapping header text */
+    table.dataTable thead th {
+        position: relative;
+        padding-right: 25px !important; /* space for sort icon */
+        vertical-align: middle;
+        white-space: nowrap;
+    }
+
+    /* Align sorting icons to right side of the header cell */
+    table.dataTable thead .sorting:after,
+    table.dataTable thead .sorting_asc:after,
+    table.dataTable thead .sorting_desc:after {
+        position: absolute;
+        right: 8px; /* adjust space from right edge */
+        top: 50%;
+        transform: translateY(-50%);
+        opacity: 0.6;
+    }
+
+    /* Optional: make header text look clean */
+    table.dataTable thead th {
+        text-align: center;
+        background-color: #f5f5f5; /* optional */
+        font-weight: 600;
+    }
+
+        /* Optional hover color for sorting */
+        table.dataTable thead th:hover {
+            background-color: #e9ecef;
+        }
+</style>
+
+
+<div class="card card-stats goldBG">
+    <div class="card-header card-header-warning card-header-icon">
+        <h3 class="card-Head"><a href="@Url.Action(" Index","Home")">Home</a> >> Adhoc Listing &nbsp; <a title="Filter Record" id="UWflip1" class="bgBlack btn-primary btn-sm" href="#"><i class="fa fa-search"></i></a></h3>
+    </div>
+    <div class="card-body row">
+        <div class="panelSearch" id="panelSearch1">
+            <div class="box box-primary boxprimary">
+                <div class="box-body">
+                    <div class="row">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Branch</label>
+                                @Html.DropDownListFor(m => m.branchid, new SelectList(Model.branchList, "branchid", "branchname"), "--Select--", new { @class = "form-control form-control-inverse", id = "ddlBranchadhoc" })
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Bill To Customer</label>
+                                @Html.DropDownListFor(m => m.billtocustomerid, new SelectList(Model.billingcustomerList, "billtocustomerid", "billtocustomer"), "--Select--", new { @class = "form-control form-control-inverse", @onchange = "getcdpServiceCustomer()", id = "ddlcdpBillingCustomer" })
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Stop Name</label>
+                                @Html.TextBoxFor(m => m.stopName, new { @class = "form-control", autocomplete = "off", @placeholder = "Stop Name", id = "txtStopName" })
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Stop Type</label>
+                                <select id="stoptype" class="form-control">
+                                    <option value="">-- Select --</option>
+                                    <option value="Remittance">Remittance</option>
+                                    <option value="CPC">CPC</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>Status</label>
+                                <select id="ddlstatus" class="form-control">
+                                    <option value="">-- Select --</option>
+                                    <option value="Pending">Pending</option>
+                                    <option value="SaveasDraft">Save As Draft</option>
+                                    <option value="BMApproval">BM Approved</option>
+                                    <option value="HOApproval">HO Approved</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>From Date <i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                @Html.TextBoxFor(m => m.fromDate, new { @class = "datepicker form-control", autocomplete = "off", @placeholder = "Date of Pickup", id = "dtFromDate" })
+                            </div>
+                        </div>
+                        <div class="col-md-2">
+                            <div class="form-group">
+                                <label>To Date <i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                @Html.TextBoxFor(m => m.toDate, new { @class = "datepicker form-control", autocomplete = "off", @placeholder = "Date of Pickup", id = "dtToDate" })
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="box-footer">
+                    <a class="btn bgBlack btn-sm pull-right" href="#" id="SearchCDP">Search</a>
+                    <a class="btn bgBlack btn-sm pull-right" href="#" id="CloseSlide1">Close </a>
+                    <a class="btn bgBlack btn-sm pull-right" href="#" id="clearData">Clear </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <br />
+
+    <div class="modal fade" id="auditModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title">Audit Trail</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                        <span>&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+                    <!-- Info row -->
+                    <div id="auditInfo" class="row mb-3 font-weight-bold text-dark">
+                        <div class="col-sm-4"><strong>Branch:</strong> <span id="auditBranch"></span></div>
+                        <div class="col-sm-4"><strong>Stop Id:</strong> <span id="auditStopId"></span></div>
+                        <div class="col-sm-4"><strong>Bank Name:</strong> <span id="auditBank"></span></div>
+                    </div>
+
+                    <!-- Table -->
+                    <table class="table table-bordered table-hover table-striped shadow-sm" id="tblAuditTrail">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>AdhocId</th>
+                                <th>Status</th>
+                                <th>User Name</th>
+                                <th>Activity On</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="table-scroll" class="table-scroll tablescroll">
+
+        <!-- Table -->
+        <table id="maintable" class="table table-bordered table-striped table-sticky tableBox">
+            <thead>
+                <tr>
+                    <th class="hdndisplayData">cdpid</th>
+                    <th class="hdndisplayData">branchid</th>
+                    <th>Action</th>
+                    <th>Branch Name</th>
+                    <th>Stop Id</th>
+                    <th>Route No</th>
+                    <th>Transit Date</th>
+                    <th>Bank</th>
+                    <th>Amount</th>
+                    <th>Type</th>
+                    <th>Status</th>
+                    @*<th>TotalCharges</th>*@
+
+                    @*<th>From</th>
+                        <th>To</th>*@
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+            </tbody>
+        </table>
+
+
+
+
+    </div>
+    <div id="modalOverlay" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background-color:rgba(0,0,0,0.7); z-index:1000;"></div>
+
+    <div id="viewModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#fff; z-index:1001; overflow:auto; padding:40px;">
+        <div id="modalContent"></div>
+        <div style="text-align: right; margin-top: 20px;">
+            <button onclick="closeModal()" style="padding:10px 20px; font-size:16px;">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- Loader -->
+<div id="loader" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+      background:rgba(255,255,255,0.8); z-index:9999; text-align:center; padding-top:20%;">
+    <img src="~/Content/assest/images/loaderimage.gif" alt="Loading..." style="width:250px; height:250px;">
+    <p style="margin-top:15px; font-size:22px; color:#333;">Loading, please wait...</p>
+</div>
+
+
+<input type="hidden" id="hdnCDPId" class="form-control" value="" />
+<input type="hidden" id="hdndailyrunstopid" />
+<input type="hidden" id="hdnPickUpDate" class="form-control" value="" />
+
+<script src="~/Content/assest/js/sweet-alert.min.js"></script>
+<div class="loaderGIF"></div>
+
+<script type="text/javascript">
+    const PAGE_KEY = "Adhoc_Page";
+    function clearAdhocFilters() {
+        console.log("AdhocFilters: clearing");
+        sessionStorage.removeItem("Adhoc_FromDate");
+        sessionStorage.removeItem("Adhoc_ToDate");
+        sessionStorage.removeItem("Adhoc_Branch");
+        sessionStorage.removeItem("Adhoc_BillToCustomer");
+        sessionStorage.removeItem("Adhoc_StopName");
+        sessionStorage.removeItem("Adhoc_StopType");
+        sessionStorage.removeItem("Adhoc_Status");
+        sessionStorage.removeItem(PAGE_KEY);
+    }
+
+    /* normalize path (remove trailing slash, querystring and lower-case) */
+    function normalizePath(path) {
+        if (!path) return "";
+        // remove query string & hash
+        path = path.split("?")[0].split("#")[0];
+        // remove trailing slash
+        if (path.length > 1 && path.endsWith("/")) path = path.slice(0, -1);
+        return path.toLowerCase();
+    }
+
+    /* restore values into controls */
+    function restoreAdhocFilters() {
+        $('#dtFromDate').val(sessionStorage.getItem("Adhoc_FromDate") || "");
+        $('#dtToDate').val(sessionStorage.getItem("Adhoc_ToDate") || "");
+        $('#ddlBranchadhoc').val(sessionStorage.getItem("Adhoc_Branch") || "");
+        $('#ddlcdpBillingCustomer').val(sessionStorage.getItem("Adhoc_BillToCustomer") || "");
+        $('#txtStopName').val(sessionStorage.getItem("Adhoc_StopName") || "");
+        $('#stoptype').val(sessionStorage.getItem("Adhoc_StopType") || "");
+        $('#ddlstatus').val(sessionStorage.getItem("Adhoc_Status") || "");
+    }
+
+    /* check if any filter exists */
+    function anyAdhocFilterSaved() {
+        return !!(
+            sessionStorage.getItem("Adhoc_FromDate") ||
+            sessionStorage.getItem("Adhoc_ToDate") ||
+            sessionStorage.getItem("Adhoc_Branch") ||
+            sessionStorage.getItem("Adhoc_BillToCustomer") ||
+            sessionStorage.getItem("Adhoc_StopName") ||
+            sessionStorage.getItem("Adhoc_StopType") ||
+            sessionStorage.getItem("Adhoc_Status")
+        );
+    }
+    function isNumber(evt) {
+        var txt = String.fromCharCode(evt.which);
+        console.log(txt + ' : ' + evt.which);
+        if (!txt.match("[0-9.]")) {
+            return false;
+        }
+    }
+    $(document).ready(function () {
+
+        try {
+            const currentPath = normalizePath(window.location.pathname || window.location.href);
+            const savedPage = normalizePath(sessionStorage.getItem(PAGE_KEY) || "");
+
+            console.log("AdhocFilters: currentPath=", currentPath, "savedPage=", savedPage);
+
+            if (savedPage && savedPage !== currentPath) {
+                console.log("AdhocFilters: detected navigation from different page. Clearing stored filters.");
+                clearAdhocFilters();
+            }
+
+            sessionStorage.setItem(PAGE_KEY, currentPath);
+
+            restoreAdhocFilters();
+
+            if (anyAdhocFilterSaved()) {
+                console.log("AdhocFilters: found saved filters -> calling loadMainTable()");
+                if (typeof loadMainTable === "function") loadMainTable();
+                else console.warn("loadMainTable() not defined.");
+            } else {
+                console.log("AdhocFilters: no saved filters found.");
+            }
+
+
+            $('#logoutBtn, .logout, a[href*="/logout"]').off('click.adhoc').on('click.adhoc', function () {
+                console.log("AdhocFilters: logout clicked -> clearing");
+                clearAdhocFilters();
+            });
+
+            $('a').off('click.adhoc').on('click.adhoc', function (e) {
+                try {
+                    var href = $(this).attr('href') || "";
+                    if (!href) return;
+                    if (href.startsWith('#') || href.startsWith('javascript:')) return;
+
+                    var linkPath;
+                    if (href.startsWith('http') || href.startsWith('//')) {
+                        // full url
+                        var a = document.createElement('a');
+                        a.href = href;
+                        linkPath = normalizePath(a.pathname);
+                    } else {
+                        var a2 = document.createElement('a');
+                        a2.href = href;
+                        linkPath = normalizePath(a2.pathname);
+                    }
+
+                    if (linkPath && linkPath !== currentPath) {
+                        console.log("AdhocFilters: menu link navigation detected to", linkPath, "-> clearing");
+                        clearAdhocFilters();
+                    }
+                } catch (e) {
+                    console.error(e);
+                }
+            });
+
+            (function () {
+                var originalPush = history.pushState;
+                history.pushState = function () {
+                    try {
+                        var url = arguments[2] || "";
+                        var newPath = normalizePath((new URL(url, window.location.origin)).pathname);
+                        if (newPath && newPath !== currentPath) {
+                            console.log("AdhocFilters: history.pushState to", newPath, "-> clearing");
+                            clearAdhocFilters();
+                        }
+                    } catch (err) { /* ignore */ }
+                    return originalPush.apply(this, arguments);
+                };
+
+                var originalReplace = history.replaceState;
+                history.replaceState = function () {
+                    try {
+                        var url = arguments[2] || "";
+                        var newPath = normalizePath((new URL(url, window.location.origin)).pathname);
+                        if (newPath && newPath !== currentPath) {
+                            console.log("AdhocFilters: history.replaceState to", newPath, "-> clearing");
+                            clearAdhocFilters();
+                        }
+                    } catch (err) { /* ignore */ }
+                    return originalReplace.apply(this, arguments);
+                };
+
+                // popstate (back/forward)
+                window.addEventListener('popstate', function (ev) {
+                    var newPath = normalizePath(window.location.pathname);
+                    //console.log("AdhocFilters: popstate ->", newPath);
+                    if (newPath && newPath !== currentPath) {
+                        clearAdhocFilters();
+                    }
+                });
+            })();
+
+        } catch (ex) {
+            console.error("AdhocFilters: error in init", ex);
+        }
+
+        $('#dtFromDate').val(fromdate || "");
+        $('#dtToDate').val(todate || "");
+        $('#ddlBranchadhoc').val(branch || "");
+        $('#ddlcdpBillingCustomer').val(billToCustomer || "");
+        $('#txtStopName').val(stopName || "");
+
+
+
+
+
+    $(document).on('click', 'a.editDeposit', function (e) {
+        e.preventDefault();
+        var row = $(this).closest('tr');
+        var stopId = $(this).data('stopid');
+
+        var typeValue = $(this).closest('tr').find('td').eq(7).text().trim();
+
+        sessionStorage.setItem("StopId", $(this).data('stopid'));
+        sessionStorage.setItem("Branch", $(this).data('branch'));
+        sessionStorage.setItem("Bank", $(this).data('bank'));
+        sessionStorage.setItem("SolId", $(this).data('solid'));
+        const rawDate = $(this).data('transitdate');
+        sessionStorage.setItem("TransitDate", formatDate(rawDate));
+        sessionStorage.setItem("FromLoc", $(this).data('fromloc'));
+        sessionStorage.setItem("ToLoc", $(this).data('toloc'));
+        var dailyRunStopId = $(this).data('dailyrunstopid');
+        sessionStorage.setItem("dailyrunstopid", dailyRunStopId);
+        sessionStorage.setItem("cdpid", $(this).data('cdpid'));
+        sessionStorage.setItem("stop", $(this).data('stop'));
+        sessionStorage.setItem("adhoc_requestno", $(this).data('adhoc_requestno'));
+        sessionStorage.setItem("adhoc_dailyrunid", $(this).data('adhoc_dailyrunid'));
+        sessionStorage.setItem("amount", $(this).data('amount'));
+
+
+        var adhocDataEntryUrl = '@Url.Action("AdhocDataEntry", "Adhoc")';
+        var dataEntryRemittanceUrl = '@Url.Action("DataEntryRemittance", "Adhoc")';
+
+        var queryString = "?stopId=" + encodeURIComponent(stopId)
+            + "&branch=" + encodeURIComponent($(this).data('branch'))
+            + "&bank=" + encodeURIComponent($(this).data('bank'))
+            + "&solId=" + encodeURIComponent($(this).data('solid'))
+            + "&transitDate=" + encodeURIComponent(formatDate(rawDate))
+            + "&fromLoc=" + encodeURIComponent($(this).data('fromloc'))
+            + "&toLoc=" + encodeURIComponent($(this).data('toloc'))
+            + "&dailyrunstopid=" + encodeURIComponent(dailyRunStopId)
+            + "&cdpid=" + encodeURIComponent($(this).data('cdpid'))
+            + "&stop=" + encodeURIComponent($(this).data('stop'))
+            + "&adhoc_requestno=" + encodeURIComponent($(this).data('adhoc_requestno'))
+            + "&adhoc_dailyrunid=" + encodeURIComponent($(this).data('adhoc_dailyrunid'))
+            + "&amount=" + encodeURIComponent($(this).data('amount'));
+
+       if (typeValue === 'CPC') {
+                window.location.href = cdpSiteURL + adhocDataEntryUrl + queryString;
+            }
+            else if (typeValue === 'Stop') {
+                window.location.href = cdpSiteURL + dataEntryRemittanceUrl + queryString;
+            }
+            else {
+                window.location.href = cdpSiteURL + adhocDataEntryUrl + queryString;
+            }
+    });
+});
+
+    function formatDate(dateString) {
+        const parts = dateString.split(" ")[0].split("-");
+        const day = parts[0];
+        const month = parts[1];
+        const year = parts[2];
+        return `${day}-${month}-${year}`;
+    }
+
+
+
+
+    function redirectWithPost(url, data) {
+        let form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+
+        for (let key in data) {
+            if (data.hasOwnProperty(key)) {
+                let input = document.createElement("input");
+                input.type = "hidden";
+                input.name = key;
+                input.value = data[key];
+                form.appendChild(input);
+            }
+        }
+
+        document.body.appendChild(form);
+        form.submit();
+    }
+
+    $(document).on('click', '.editRow', function (e) {
+        e.preventDefault();
+        $("#loader").show();
+
+        var $btn = $(this);
+        var stopId = $btn.data('stopid') || "";
+        var branch = $btn.data('branch') || "";
+        var bank = $btn.data('bank') || "";
+        var solId = $btn.data('solid') || "";
+        var rawDate = $btn.data('transitdate') || "";
+        var fromLoc = $btn.data('fromloc') || "";
+        var toLoc = $btn.data('toloc') || "";
+        var dailyRunStopId = $btn.data('dailyrunstopid') || "";
+        var cdpid = $btn.data('cdpid') || "";
+        var stop = $btn.data('stop') || "";
+        var AdhocId = $btn.data('adhocid') || "";
+        var typeValue = $btn.data('type') || "";
+        var transitDate = rawDate ? formatDate(rawDate) : "";
+        //var adhoc_requestno = $btn.data('adhoc_requestno') || "";
+		var adhoc_requestno = $btn.data('adhoc_requestno');
+
+		if (adhoc_requestno == null || adhoc_requestno == undefined) {
+			adhoc_requestno = "";
+		}
+        var adhoc_dailyrunid = $btn.data('adhoc_dailyrunid') || "";
+        var amount = $btn.data('amount') || "";
+
+        // Store in sessionStorage
+        sessionStorage.setItem("StopId", stopId);
+        sessionStorage.setItem("Branch", branch);
+        sessionStorage.setItem("Bank", bank);
+        sessionStorage.setItem("SolId", solId);
+        sessionStorage.setItem("TransitDate", transitDate);
+        sessionStorage.setItem("FromLoc", fromLoc);
+        sessionStorage.setItem("ToLoc", toLoc);
+        sessionStorage.setItem("dailyrunstopid", dailyRunStopId);
+        sessionStorage.setItem("cdpid", cdpid);
+        sessionStorage.setItem("stop", stop);
+        sessionStorage.setItem("AdhocId", AdhocId);
+        sessionStorage.setItem("typeValue", typeValue);
+        sessionStorage.setItem("adhoc_requestno", adhoc_requestno);
+        sessionStorage.setItem("adhoc_dailyrunid", adhoc_dailyrunid);
+        sessionStorage.setItem("amount", amount);
+
+        var adhocDataEntryUrl = '/Adhoc/AdhocDataEntry';
+        var dataEntryRemittanceUrl = '/Adhoc/DataEntryRemittance';
+        var targetUrl = (typeValue === 'CPC')
+            ? cdpSiteURL + adhocDataEntryUrl
+            : (typeValue === 'Stop')
+                ? cdpSiteURL + dataEntryRemittanceUrl
+                : cdpSiteURL + adhocDataEntryUrl;
+
+
+        var postData = {
+            stopId: stopId,
+            branch: branch,
+            bank: bank,
+            solId: solId,
+            transitDate: transitDate,
+            fromLoc: fromLoc,
+            toLoc: toLoc,
+            dailyrunstopid: dailyRunStopId,
+            cdpid: cdpid,
+            stop: stop,
+            AdhocId: AdhocId,
+            typeValue: typeValue,
+            adhoc_requestno: adhoc_requestno,
+            adhoc_dailyrunid: adhoc_dailyrunid,
+            amount: amount
+        };
+
+        setTimeout(function () {
+            redirectWithPost(targetUrl, postData);
+        }, 300);
+    });
+    $(document).on('click', '.bmApproveRow', function (e) {
+        e.preventDefault();
+        $("#loader").show();
+
+        var $btn = $(this);
+        var stopId = $btn.data('stopid') || "";
+        var branch = $btn.data('branch') || "";
+        var bank = $btn.data('bank') || "";
+        var solId = $btn.data('solid') || "";
+        var rawDate = $btn.data('transitdate') || "";
+        var fromLoc = $btn.data('fromloc') || "";
+        var toLoc = $btn.data('toloc') || "";
+        var dailyRunStopId = $btn.data('dailyrunstopid') || "";
+        var cdpid = $btn.data('cdpid') || "";
+        var stop = $btn.data('stop') || "";
+        var AdhocId = $btn.data('adhocid') || "";
+        var typeValue = $btn.data('type') || "";
+        var transitDate = rawDate ? formatDate(rawDate) : "";
+        var source = "BMApproved";
+        //var adhoc_requestno = $btn.data('adhoc_requestno') || "";
+		var adhoc_requestno = $btn.data('adhoc_requestno');
+
+		if (adhoc_requestno == null || adhoc_requestno == undefined) {
+			adhoc_requestno = "";
+		}
+        var adhoc_dailyrunid = $btn.data('adhoc_dailyrunid') || "";
+        var amount = $btn.data('amount') || "";
+
+        // Save in sessionStorage
+        sessionStorage.setItem("StopId", stopId);
+        sessionStorage.setItem("Branch", branch);
+        sessionStorage.setItem("Bank", bank);
+        sessionStorage.setItem("SolId", solId);
+        sessionStorage.setItem("TransitDate", transitDate);
+        sessionStorage.setItem("FromLoc", fromLoc);
+        sessionStorage.setItem("ToLoc", toLoc);
+        sessionStorage.setItem("dailyrunstopid", dailyRunStopId);
+        sessionStorage.setItem("cdpid", cdpid);
+        sessionStorage.setItem("stop", stop);
+        sessionStorage.setItem("AdhocId", AdhocId);
+        sessionStorage.setItem("source", source);
+        sessionStorage.setItem("typeValue", typeValue);
+        sessionStorage.setItem("adhoc_requestno", adhoc_requestno);
+        sessionStorage.setItem("adhoc_dailyrunid", adhoc_dailyrunid);
+        sessionStorage.setItem("amount", amount);
+
+
+        var adhocDataEntryUrl = '/Adhoc/AdhocDataEntry';
+        var dataEntryRemittanceUrl = '/Adhoc/DataEntryRemittance';
+        var targetUrl = (typeValue === 'CPC')
+            ? cdpSiteURL + adhocDataEntryUrl
+            : (typeValue === 'Stop')
+                ? cdpSiteURL + dataEntryRemittanceUrl
+                : cdpSiteURL + adhocDataEntryUrl;
+
+
+        var postData = {
+            stopId: stopId,
+            branch: branch,
+            bank: bank,
+            solId: solId,
+            transitDate: transitDate,
+            fromLoc: fromLoc,
+            toLoc: toLoc,
+            dailyrunstopid: dailyRunStopId,
+            cdpid: cdpid,
+            stop: stop,
+            AdhocId: AdhocId,
+            source: source,
+            typeValue: typeValue,
+            adhoc_requestno: adhoc_requestno,
+            adhoc_dailyrunid: adhoc_dailyrunid,
+            amount: amount
+        };
+
+        setTimeout(function () {
+            redirectWithPost(targetUrl, postData);
+        }, 300);
+    });
+
+    $(document).on('click', '.hoApproveRow', function (e) {
+        e.preventDefault();
+        $("#loader").show();
+
+        var $btn = $(this);
+        var stopId = $btn.data('stopid') || "";
+        var branch = $btn.data('branch') || "";
+        var bank = $btn.data('bank') || "";
+        var solId = $btn.data('solid') || "";
+        var rawDate = $btn.data('transitdate') || "";
+        var fromLoc = $btn.data('fromloc') || "";
+        var toLoc = $btn.data('toloc') || "";
+        var dailyRunStopId = $btn.data('dailyrunstopid') || "";
+        var cdpid = $btn.data('cdpid') || "";
+        var stop = $btn.data('stop') || "";
+        var AdhocId = $btn.data('adhocid') || "";
+        var typeValue = $btn.data('type') || "";
+        var transitDate = rawDate ? formatDate(rawDate) : "";
+        var source = "HOApproved";
+        //var adhoc_requestno = $btn.data('adhoc_requestno') || "";
+		var adhoc_requestno = $btn.data('adhoc_requestno');
+
+		if (adhoc_requestno == null || adhoc_requestno == undefined) {
+			adhoc_requestno = "";
+		}
+        var adhoc_dailyrunid = $btn.data('adhoc_dailyrunid') || "";
+        var amount = $btn.data('amount') || "";
+
+        sessionStorage.setItem("StopId", stopId);
+        sessionStorage.setItem("Branch", branch);
+        sessionStorage.setItem("Bank", bank);
+        sessionStorage.setItem("SolId", solId);
+        sessionStorage.setItem("TransitDate", transitDate);
+        sessionStorage.setItem("FromLoc", fromLoc);
+        sessionStorage.setItem("ToLoc", toLoc);
+        sessionStorage.setItem("dailyrunstopid", dailyRunStopId);
+        sessionStorage.setItem("cdpid", cdpid);
+        sessionStorage.setItem("stop", stop);
+        sessionStorage.setItem("AdhocId", AdhocId);
+        sessionStorage.setItem("source", source);
+        sessionStorage.setItem("typeValue", typeValue);
+        sessionStorage.setItem("adhoc_requestno", adhoc_requestno);
+        sessionStorage.setItem("adhoc_dailyrunid", adhoc_dailyrunid);
+        sessionStorage.setItem("amount", amount);
+
+        var adhocDataEntryUrl = '/Adhoc/AdhocDataEntry';
+        var dataEntryRemittanceUrl = '/Adhoc/DataEntryRemittance';
+        var targetUrl = (typeValue === 'CPC')
+            ? cdpSiteURL + adhocDataEntryUrl
+            : (typeValue === 'Stop')
+                ? cdpSiteURL + dataEntryRemittanceUrl
+                : cdpSiteURL + adhocDataEntryUrl;
+
+        var postData = {
+            stopId: stopId,
+            branch: branch,
+            bank: bank,
+            solId: solId,
+            transitDate: transitDate,
+            fromLoc: fromLoc,
+            toLoc: toLoc,
+            dailyrunstopid: dailyRunStopId,
+            cdpid: cdpid,
+            stop: stop,
+            AdhocId: AdhocId,
+            source: source,
+            typeValue: typeValue,
+            adhoc_requestno: adhoc_requestno,
+            adhoc_dailyrunid: adhoc_dailyrunid,
+            amount: amount
+        };
+
+
+        setTimeout(function () {
+            redirectWithPost(targetUrl, postData);
+        }, 300);
+    });
+    $(document).on('click', '.viewRow', function (e) {
+        e.preventDefault();
+        $("#loader").show();
+
+        var $btn = $(this);
+        var stopId = $btn.data('stopid') || "";
+        var branch = $btn.data('branch') || "";
+        var bank = $btn.data('bank') || "";
+        var solId = $btn.data('solid') || "";
+        var rawDate = $btn.data('transitdate') || "";
+        var fromLoc = $btn.data('fromloc') || "";
+        var toLoc = $btn.data('toloc') || "";
+        var dailyRunStopId = $btn.data('dailyrunstopid') || "";
+        var cdpid = $btn.data('cdpid') || "";
+        var stop = $btn.data('stop') || "";
+        var AdhocId = $btn.data('adhocid') || "";
+        var typeValue = $btn.data('type') || "";
+        var transitDate = rawDate ? formatDate(rawDate) : "";
+        var source = "View";
+        //var adhoc_requestno = $btn.data('adhoc_requestno') || "";
+		var adhoc_requestno = $btn.data('adhoc_requestno');
+
+		if (adhoc_requestno == null || adhoc_requestno == undefined) {
+			adhoc_requestno = "";
+		}
+        var adhoc_dailyrunid = $btn.data('adhoc_dailyrunid') || "";
+        var amount = $btn.data('amount') || "";
+
+        sessionStorage.setItem("StopId", stopId);
+        sessionStorage.setItem("Branch", branch);
+        sessionStorage.setItem("Bank", bank);
+        sessionStorage.setItem("SolId", solId);
+        sessionStorage.setItem("TransitDate", transitDate);
+        sessionStorage.setItem("FromLoc", fromLoc);
+        sessionStorage.setItem("ToLoc", toLoc);
+        sessionStorage.setItem("dailyrunstopid", dailyRunStopId);
+        sessionStorage.setItem("cdpid", cdpid);
+        sessionStorage.setItem("stop", stop);
+        sessionStorage.setItem("AdhocId", AdhocId);
+        sessionStorage.setItem("source", source);
+        sessionStorage.setItem("typeValue", typeValue);
+        sessionStorage.setItem("adhoc_requestno", adhoc_requestno);
+        sessionStorage.setItem("adhoc_dailyrunid", adhoc_dailyrunid);
+        sessionStorage.setItem("amount", amount);
+
+        var adhocDataEntryUrl = '/Adhoc/AdhocDataEntry';
+        var dataEntryRemittanceUrl = '/Adhoc/DataEntryRemittance';
+        var targetUrl = (typeValue === 'CPC')
+            ? cdpSiteURL + adhocDataEntryUrl
+            : (typeValue === 'Stop')
+                ? cdpSiteURL + dataEntryRemittanceUrl
+                : cdpSiteURL + adhocDataEntryUrl;
+
+
+        var postData = {
+            stopId: stopId,
+            branch: branch,
+            bank: bank,
+            solId: solId,
+            transitDate: transitDate,
+            fromLoc: fromLoc,
+            toLoc: toLoc,
+            dailyrunstopid: dailyRunStopId,
+            cdpid: cdpid,
+            stop: stop,
+            AdhocId: AdhocId,
+            source: source,
+            typeValue: typeValue,
+            adhoc_requestno: adhoc_requestno,
+            adhoc_dailyrunid: adhoc_dailyrunid,
+            amount: amount
+        };
+        console.log(postData);
+
+        setTimeout(function () {
+            redirectWithPost(targetUrl, postData);
+        }, 300);
+    });
+    $(document).on('click', '.auditTrail', function (e) {
+        e.preventDefault();
+        let adhocId = $(this).data("adhocid");
+        let dailyrunstopid = $(this).data("dailyrunstopid");
+
+        let branch = $(this).data("branch");
+        let stopId = $(this).data("stopid");
+        let bank = $(this).data("bank");
+
+        $("#auditBranch").text(branch || "-");
+        $("#auditStopId").text(stopId || "-");
+        $("#auditBank").text(bank || "-");
+
+        $.ajax({
+            url: cdpSiteURL + "/Adhoc/GetAuditTrail",
+            type: "POST",
+            data: { dailyrunstopid: dailyrunstopid },
+            success: function (data) {
+                let tbody = $("#tblAuditTrail tbody");
+                tbody.empty();
+
+                if (data.length === 0) {
+                    tbody.append(`<tr><td colspan="4" class="text-center">No records found</td></tr>`);
+                } else {
+                    $.each(data, function (i, row) {
+                        tbody.append(
+                            `<tr>
+                    <td>${row.AdhocId}</td>
+                    <td>${row.Status}</td>
+                    <td>${row.ApprovedBy}</td>
+                    <td>${row.ApprovedOn}</td>
+                </tr>`
+                        );
+                    });
+                }
+
+                $("#auditModal").modal("show");
+            },
+            error: function (xhr) {
+                alert("Error loading audit trail: " + xhr.responseText);
+            }
+        });
+    });
+
+
+    $(document).on("click", "#SearchCDP", function (e) {
+        e.preventDefault();
+
+        let fromdate = $('#dtFromDate').val();
+        let todate = $('#dtToDate').val();
+        let branch = $('#ddlBranchadhoc').val();
+        let billToCustomer = $('#ddlcdpBillingCustomer').val();
+        let stopName = $('#txtStopName').val();
+        let StopType = $('#stoptype').val();
+        let Status = $('#ddlstatus').val();
+
+        sessionStorage.setItem("Adhoc_FromDate", fromdate);
+        sessionStorage.setItem("Adhoc_ToDate", todate);
+        sessionStorage.setItem("Adhoc_Branch", branch);
+        sessionStorage.setItem("Adhoc_BillToCustomer", billToCustomer);
+        sessionStorage.setItem("Adhoc_StopName", stopName);
+        sessionStorage.setItem("Adhoc_StopType", StopType);
+        sessionStorage.setItem("Adhoc_Status", Status);
+        loadMainTable();
+        $("#panelSearch1").slideToggle("show");
+    });
+        var userGroupId = "@Session["groupid"]";
+
+    const roleConfig = {
+        "45": ["addEdit", "view", "audit"],
+        "2": [ "bmApprove", "view", "audit"],
+        "113": ["hoApprove", "view", "audit"],
+        "4": ["view", "audit"]
+    };
+
+
+    const actionTemplates = {
+        addEdit: function (row) {
+            if (row.Status === "BM Approved" || row.Status === "HO Approved") {
+                return "";
+            }
+
+            let icon = row.Status === "Pending" ? "fa-plus" : "fa-edit";
+            let title = row.Status === "Pending" ? "Add Charge" : "Edit Charge";
+
+            return `
+            <a href="#" class="btn btn-sm btn-primary editRow" title="${title}"
+               data-stopid="${row.stopId}" data-branch="${row.branchName}" data-bank="${row.bankName}"
+               data-solid="${row.solId}" data-transitdate="${row.dateOfTransit}"
+               data-fromloc="${row.fromLocation}" data-toloc="${row.toLocation}" data-type="${row.type}"
+               data-dailyrunstopid="${row.dailyrunstopid}" data-cdpid="${row.cdpid}"
+               data-stop="${row.stop}" data-adhocid="${row.AdhocId}" data-adhoc_requestno="${row.adhoc_requestno}" data-adhoc_dailyrunid="${row.adhoc_dailyrunid}" data-amount="${row.amount}">
+               <i class="fa ${icon}"></i>
+            </a>`;
+        },
+
+        bmApprove: function (row) {
+            if (row.Status !== "Save As Draft") return "";
+            return `
+            <a href="#" class="btn btn-sm btn-success bmApproveRow" title="BM Approved"
+               data-stopid="${row.stopId}" data-branch="${row.branchName}" data-bank="${row.bankName}"
+               data-solid="${row.solId}" data-transitdate="${row.dateOfTransit}"
+               data-fromloc="${row.fromLocation}" data-toloc="${row.toLocation}" data-type="${row.type}"
+               data-dailyrunstopid="${row.dailyrunstopid}" data-cdpid="${row.cdpid}"
+               data-stop="${row.stop}" data-adhocid="${row.AdhocId}" data-adhoc_requestno="${row.adhoc_requestno}" data-adhoc_dailyrunid="${row.adhoc_dailyrunid}" data-amount="${row.amount}">
+               <i class="fa fa-check-circle"></i>
+            </a>`;
+        },
+
+        hoApprove: function (row) {
+            if (row.Status !== "BM Approved") return "";
+            return `
+            <a href="#" class="btn btn-sm btn-primary hoApproveRow" title="HO Approved"
+               data-stopid="${row.stopId}" data-branch="${row.branchName}" data-bank="${row.bankName}"
+               data-solid="${row.solId}" data-transitdate="${row.dateOfTransit}"
+               data-fromloc="${row.fromLocation}" data-toloc="${row.toLocation}" data-type="${row.type}"
+               data-dailyrunstopid="${row.dailyrunstopid}" data-cdpid="${row.cdpid}"
+               data-stop="${row.stop}" data-adhocid="${row.AdhocId}" data-adhoc_requestno="${row.adhoc_requestno}" data-adhoc_dailyrunid="${row.adhoc_dailyrunid}" data-amount="${row.amount}">
+               <i class="fa fa-check-circle"></i>
+            </a>`;
+        },
+
+        view: function (row) {
+            return `
+            <a href="#" class="btn btn-sm btn-info viewRow" title="View Charge"
+               data-stopid="${row.stopId}" data-branch="${row.branchName}" data-bank="${row.bankName}"
+               data-solid="${row.solId}" data-transitdate="${row.dateOfTransit}"
+               data-fromloc="${row.fromLocation}" data-toloc="${row.toLocation}" data-type="${row.type}"
+               data-dailyrunstopid="${row.dailyrunstopid}" data-cdpid="${row.cdpid}"
+               data-stop="${row.stop}" data-adhocid="${row.AdhocId}" data-adhoc_requestno="${row.adhoc_requestno}" data-adhoc_dailyrunid="${row.adhoc_dailyrunid}" data-amount="${row.amount}">
+               <i class="fa fa-eye"></i>
+            </a>`;
+        },
+
+        audit: function (row) {
+            return `
+            <a href="#" class="btn btn-sm btn-info auditTrail" title="Audit Trail"
+                data-stopid="${row.stopId}" data-branch="${row.branchName}" data-bank="${row.bankName}"
+                 data-solid="${row.solId}" data-transitdate="${row.dateOfTransit}"
+                 data-fromloc="${row.fromLocation}" data-toloc="${row.toLocation}" data-type="${row.type}"
+                 data-dailyrunstopid="${row.dailyrunstopid}" data-cdpid="${row.cdpid}"
+                 data-stop="${row.stop}" data-adhocid="${row.AdhocId}" data-adhoc_requestno="${row.adhoc_requestno}" data-adhoc_dailyrunid="${row.adhoc_dailyrunid}" data-amount="${row.amount}">
+               <i class="fa fa-scroll"></i>
+            </a>`;
+        }
+    };
+
+    function renderActions(row) {
+        const actions = roleConfig[userGroupId] || [];
+        let html = '<div class="d-inline-flex gap-2">';
+
+        actions.forEach(action => {
+            if (actionTemplates[action]) {
+                const btn = actionTemplates[action](row);
+                if (btn) html += btn;
+            }
+        });
+
+        html += '</div>';
+        return html;
+    }
+    function loadMainTable() {
+        let fromdate = $('#dtFromDate').val();
+        let todate = $('#dtToDate').val();
+
+        if ((!fromdate || !todate) && sessionStorage.getItem("TransitDate")) {
+            fromdate = sessionStorage.getItem("TransitDate");
+            todate = sessionStorage.getItem("TransitDate");
+        }
+
+        if (!fromdate || !todate) {
+            alert("Please select both From Date and To Date.");
+            return;
+        }
+
+        if ($.fn.DataTable.isDataTable('#maintable')) {
+            $('#maintable').DataTable().clear().destroy();
+        }
+         var permissions = @Html.Raw(Json.Encode(ViewBag.Permissions));
+        $('#maintable').DataTable({
+            processing: true,
+            serverSide: false,
+            scrollX: true,
+            destroy: true,
+            autoWidth: false,
+            responsive: true,
+            ajax: {
+                url: cdpSiteURL + '/Adhoc/GetAdhocBillingData',
+                type: 'GET',
+                data: function (d) {
+                    let branchid = $('#ddlBranchadhoc').val();
+                    let billtocustomer = $('#ddlcdpBillingCustomer').val();
+                    let stopname = $('#txtStopName').val();
+                    let stoptype = $('#stoptype').val();
+                    let status = $("#ddlstatus").val();
+
+                    return {
+                        branchid: branchid && branchid.trim() !== "" ? branchid : "0",
+                        billtocustomer: billtocustomer && billtocustomer.trim() !== "" ? billtocustomer : "0",
+                        stopname: stopname && stopname.trim() !== "" ? stopname : "0",
+                        fromdate: $('#dtFromDate').val(),
+                        todate: $('#dtToDate').val(),
+                        stoptype: stoptype && stoptype.trim() !== "" ? stoptype : null,
+                        status: status && status.trim() !== "" ? status : null
+                    };
+                },
+                dataSrc: '',
+            beforeSend: function () {
+                    $("#loader").show();
+                },
+                complete: function () {
+                    $("#loader").hide();
+                }
+            },
+            pageLength: 10,
+            lengthMenu: [5, 10, 25, 50],
+            ordering: true,
+            searching: true,
+
+            columns: [
+                { data: 'cdpid', visible: false },
+                { data: 'dailyrunstopid', visible: false },
+                {
+                    data: null,
+                    title: "Actions",
+                    orderable: false,
+                    render: function (data, type, row) {
+                        let actions = "";
+
+                        // Always show Audit Trail
+                        if (actionTemplates.audit) {
+                            actions += actionTemplates.audit(row);
+                        }
+
+                        // Other actions based on permissions
+                        if (permissions.IsViewAllowed && actionTemplates.view) {
+                            actions += actionTemplates.view(row);
+                        }
+                        if ((permissions.IsAddAllowed || permissions.IsEditAllowed) && actionTemplates.addEdit) {
+                            actions += actionTemplates.addEdit(row);
+                        }
+                        if (permissions.IsBOApproved && actionTemplates.bmApprove) {
+                            actions += actionTemplates.bmApprove(row);
+                        }
+                        if (permissions.IsHOApproved && actionTemplates.hoApprove) {
+                            actions += actionTemplates.hoApprove(row);
+                        }
+
+                        return `<div class="d-flex flex-wrap gap-1 actions-sm">${actions}</div>`;
+                    }
+                },
+
+                { data: 'branchName', title: 'Branch' },
+                { data: 'stopId', title: 'Stop Id' },
+                { data: 'RouteNo', title: 'RouteNo' },
+                {
+                    data: 'dateOfTransit',
+                    title: 'Transit Date',
+                    render: function (data) {
+                        return data ? formatDate(data) : '';
+                    }
+                },
+                { data: 'bankName', title: 'Bank' },
+                {
+                    data: 'amount',
+                    title: 'Amount',
+                    render: function (data) {
+                        return Number(data).toFixed(2);
+                    }
+                },
+                { data: 'displaytype', title: 'Type' },
+                { data: 'Status', title: 'Status' },
+                /*{ data: 'TotalCharges', title: 'TotalCharges' },*/
+
+                //{
+                //    data: 'fromLocation',
+                //    title: 'From',
+                //    render: function (data) {
+                //        return data && data.trim() !== "" ? data : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                //    }
+                //},
+                //{
+                //    data: 'toLocation',
+                //    title: 'To',
+                //    render: function (data) {
+                //        return data && data.trim() !== "" ? data : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+                //    }
+                //},
+                { data: 'type', visible: false },
+                { data: 'stop', visible: false },
+                { data: 'AdhocId', visible: false },
+                { data: 'ADD_EDIT', visible: false },
+                { data: 'isEditIconVisible', visible: false },
+                { data: 'isBMApprovedIconVisible', visible: false },
+                { data: 'isHOApprovedIconVisible', visible: false },
+                { data: 'adhoc_requestno', visible: false },
+                { data: 'adhoc_dailyrunid' , visible: false}
+            ]
+
+        });
+
+    }
+    function chkIsNumber(evt) {
+
+        var txt = String.fromCharCode(evt.which);
+        if (!txt.match("[0-9:]")) {
+            return false;
+        }
+    }
+    $("a#CloseSlide1").click(function () {
+        $("#panelSearch1").slideToggle("fast");
+    });
+
+    $("a#clearData").click(function () {
+        var dNow = new Date();
+        var dd = dNow.getDate();
+        var mm = dNow.getMonth() + 1;
+        var yyyy = dNow.getFullYear();
+        if (dd < 10) {
+            dd = '0' + dd;
+        }
+        if (mm < 10) {
+            mm = '0' + mm;
+        }
+        var today = dd + '-' + mm + '-' + yyyy;
+
+
+        $("#ddlBranch").val('');
+        $("#ddlBillingCustomer").val('');
+        $("#ddlCustomer").val('');
+        $("#txtStopName").val('');
+        $("#txtDepositeSlipNo").val('');
+        $("#txtScratchCardNo").val('');
+        $("#txtDateOfPickups").val('');
+        $("#ddlRouteNo").val('');
+        $("#txtDateOfPickups").val(today);
+
+    });
+
+    $("a#UWflip1").click(function () {
+        $("#panelSearch1").slideToggle("fast");
+    });
+
+
+
+</script>
+

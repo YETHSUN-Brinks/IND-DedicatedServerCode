@@ -1,0 +1,645 @@
+﻿
+@{
+    Layout = null;
+}
+
+<script type="text/javascript">
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').css("display", "");
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').css("display", "none");
+            }, 1500);
+        }
+    }
+
+    function CascadingdropdownCountryd() {
+        debugger
+        var Country_Guid = $("#ddlCountrydelivery").val();
+        //var Country_Guid = $("#ddlCountrydelivery").data("kendoDropDownList").value()
+
+
+        $("#ddlCityd").data("kendoDropDownList").setDataSource(null);
+        //
+        $.ajax({
+            url: "@Url.Action("GetStatelist", "Customer")",
+            type: "POST",
+            data: { Country_Guid: Country_Guid },
+            dataType: "json",
+            success: function (response) {
+
+                $("#ddlStated").data('kendoDropDownList').setDataSource(response)
+                var state_Guid = $('#ddlStated').val();//$("#ddlStated").data("kendoDropDownList").value();
+                if (Country_Guid == "") {
+                    $("#ddlStated").data('kendoDropDownList').enable(false);
+                    $("#ddlCityd").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlStated").data('kendoDropDownList').enable(true);
+                    $("#ddlCityd").data('kendoDropDownList').enable(true);
+                }
+
+                if (state_Guid == "") {
+                    $("#ddlCityd").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlCityd").data('kendoDropDownList').enable(true);
+                }
+
+            },
+            error: function (response) {
+
+                //swal({
+                //    title: "<small style=\"color: #000000;\"> Error. </small>",
+                //    customClass: 'swal-wide',
+                //    html: true
+                //});
+                $("#errormsg").text("Error occur.");
+            }
+        });
+    }
+
+    function CascadingdropdownStated() {
+        var State_Guid = $("#ddlStated").val();
+        //var State_Guid = $("#ddlStated").data("kendoDropDownList").value()
+        //
+        $.ajax({
+            url: "@Url.Action("GetCitylist", "Customer")",
+            type: "POST",
+            data: { State_Guid: State_Guid },
+            dataType: "json",
+            success: function (response) {
+                $("#ddlCityd").data('kendoDropDownList').setDataSource(response)
+                if (State_Guid == "") {
+                    $("#ddlCityd").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlCityd").data('kendoDropDownList').enable(true);
+                }
+            },
+            error: function (response) {
+
+                //swal({
+                //    title: "<small style=\"color: #000000;\"> Error. </small>",
+                //    customClass: 'swal-wide',
+                //    html: true
+                //});
+                $("#errormsg").text("Error occur.");
+            }
+        });
+    }
+
+
+
+
+
+    $(document).ready(function () {
+
+        //$("#ddlCountrydelivery").data('kendoDropDownList').enable(false);
+        //$("#ddlStated").data('kendoDropDownList').enable(false);
+        //$("#ddlCityd").data('kendoDropDownList').enable(false);
+
+        $("#btn_CloseCustomer").click(function () {
+
+            //
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridCustomer').data('kendoGrid').dataSource.read();
+                $('#gridCustomer').data('kendoGrid').refresh();
+                $("#myCustomerModalManBody").modal('hide');
+
+            }
+        });
+
+
+        $("#btn_SaveCustomer").click(function () {
+            //
+
+            var count = 0;
+
+            var checkSession = funCheckSession();
+            /*Check Validations*/
+            /*Customer Name*/
+
+            //if (($("#txtCustomerName21").val() == "")) {
+            //    document.getElementById("txtCustomerName21").style.border = "1px solid red";
+            //    count = count + 1;
+            //}
+            //else {
+            //    document.getElementById("txtCustomerName21").style.border = "1px solid #cccccc";
+            //}
+
+            if (($("#ddlCustomerGroup").val() == "")) {
+                var dd = $('#ddlCustomerGroup').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                var dd = $('#ddlCustomerGroup').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "none");
+            }
+
+            /*Address*/
+            if (($("#txtAAddress").val() == "")) {
+                document.getElementById("txtAAddress").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtAAddress").style.border = "1px solid #cccccc";
+            }
+
+            /*Country*/
+            if ($("#ddlCountrydelivery").val() == "") {
+                //document.getElementById("ddlCountrydelivery").style.border = "1px solid red";
+                var dd = $('#ddlCountrydelivery').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                var dd = $('#ddlCountrydelivery').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid #cccccc");
+            }
+
+            /*State*/
+            if ($("#ddlStated").val() == "") {
+                //document.getElementById("ddlCountrydelivery").style.border = "1px solid red";
+                var dd = $('#ddlStated').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                var dd = $('#ddlStated').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid #cccccc");
+            }
+
+            /*City*/
+            if ($("#ddlCityd").val() == "") {
+                //document.getElementById("ddlCountrydelivery").style.border = "1px solid red";
+                var dd = $('#ddlCityd').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                var dd = $('#ddlCityd').data("kendoDropDownList");
+                dd.wrapper.find(".k-input").css("border", "1px solid #cccccc");
+            }
+
+            if (($("#txtconsigneecustomer_id").val() == "")) {
+                document.getElementById("txtconsigneecustomer_id").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtconsigneecustomer_id").style.border = "1px solid #cccccc";
+            }
+            /*Postal Code */
+            if (($("#txtPostalCode21").val() == "")) {
+                document.getElementById("txtPostalCode21").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtPostalCode21").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtPostalCode21").val().length > 6 || $("#txtPostalCode21").val().length < 6)) {
+                document.getElementById("txtPostalCode21").style.border = "1px solid red";
+                count = count + 1;
+                $("#errormsg").text("Postal code should be 6 digits");
+                return false;
+            }
+            else {
+                document.getElementById("txtPostalCode21").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+                //swal({
+                //    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                //    customClass: 'swal-wide',
+                //    html: true
+
+                //});
+                $("#errormsg").text("Please Fill All * Required Field.");
+                return false;
+            }
+            //
+
+            var details = {
+                SiteCode: $("#txtconsigneecustomer_id").val(),
+                MasterStite_Guid: $("#hdnconsignee1").val(),
+                IscustomerUltimate: $("#IscustomerUltimate11").prop("checked"),
+                CustomerName: $("#ddlCustomerGroup").data('kendoDropDownList').text(),
+                CustomerAddress: $("#txtAAddress").val(),
+                Email: $("#txtEmail21").val(),
+                FaxNo: $("#txtFaxNo21").val(),
+                PostalCode: $("#txtPostalCode21").val(),
+                TelephoneNo: $("#txtTelePhoneNo21").val(),
+                SiteCountry: $("#lblSiteCountry12").text(),
+                //SiteName: $("#lblSiteName1").val(),
+                SiteName: $("#lblSiteName12").text(),
+                Country_Guid: $("#ddlCountrydelivery").val(), //$("#ddlCountrydelivery").data("kendoDropDownList").value(),
+                State_Guid: $("#ddlStated").val(), // $("#ddlStated").data("kendoDropDownList").value(),
+                City_Guid: $("#ddlCityd").val(), //$("#ddlStated").data("kendoDropDownList").value(),
+                CityName: $("#ddlCityd").data('kendoDropDownList').text(),
+                StateName: $("#ddlStated").data('kendoDropDownList').text(),
+                guid: $("#Guid").val(),
+                CustomerGroup_Guid: $("#ddlCustomerGroup").val(),
+                CustomerType: "Delivery Party"
+            }
+            var ddlCityvalue = $("#ddlCityd").data('kendoDropDownList').text();
+            if (ddlCityvalue == "--Select City--") {
+                details.CityName = null;
+            }
+            var ddlStatevalue = $("#ddlStated").data('kendoDropDownList').text();
+            if (ddlStatevalue == "--Select State--") {
+                details.StateName = null;
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCustomerData", "Customer")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+
+
+                    if (response == "0") {
+                        //swal({
+                        //    title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                        //    customClass: 'swal-wide',
+                        //    html: true
+
+                        //});
+
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("GetCurrentCustomerDetails", "Customer")",
+                            dataType: "json",
+                            data: { obj: details },
+                            success: function (response) {
+                                debugger
+                                var Consignee = $("#txtconsigneecustomer_id");
+                                var hdnconsigneeGuid = $("#hdnconsignee1");
+                                var deliveryuserId = $("#txtdeliveryuser");
+                                var deliveryGuid = $("#hdndeliveryuser");
+                                var txtConsignee = $("#txtConsignee");
+                                var hdnConsignee = $("#hdnConsignee1");
+                                Consignee.val(response.CustomerName);//IMP
+                                hdnconsigneeGuid.val(response.Guid);//IMP
+                                deliveryuserId.val(response.CustomerName);//IMP
+                                deliveryGuid.val(response.Guid);//IMP
+
+                                $("#MyCustomerCreation").data("kendoWindow").close();
+
+                            }
+                        });
+
+                    }
+                    else
+                        if (response == "-2") {
+
+                            //swal({
+                            //    title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                            //    customClass: 'swal-wide',
+                            //    html: true
+                            //});
+                            $("#errormsg").text("Duplicate Values.");
+                        }
+                        else {
+                            //swal({
+                            //    title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            //    customClass: 'swal-wide',
+                            //    html: true
+
+                            //});
+                            $("#errormsg").text("Contact To Admin.");
+                        }
+
+                },
+                error: function (response) {
+                    //
+
+                    //swal({
+                    //    title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                    //    customClass: 'swal-wide',
+                    //    html: true
+
+                    //});
+                    $("#errormsg").text("Error occur.");
+                },
+            });
+
+        });
+
+    });
+</script>
+
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Customer Name <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            @*<input id="txtCustomerName21" type="text" class="form-control">*@
+            @(Html.Kendo().DropDownList()
+                                                .Name("ddlCustomerGroup")
+                                                .DataTextField("name")
+                                                .OptionLabel("--Select Customer--")
+                                                .DataValueField("guid")
+                                                .HtmlAttributes(new { style = "width:100%" })
+                                                .Filter("contains")
+                                                .DataSource(source =>
+                                                {
+                                                    source.Read(read =>
+                                                    {
+                                                        read.Action("GetCustomerGroupList", "Customer");
+                                                    })
+                                                .ServerFiltering(false);
+                                                })
+            )
+        </div>
+        @*<div class="col-sm-2 form-group">
+                <label class="control-label">Customer Group<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group">
+
+                @(Html.Kendo().DropDownList()
+                                    .Name("ddlCustomerGroup")
+                                    .DataTextField("name")
+                                    .OptionLabel("--Select Customer Group--")
+                                    .DataValueField("guid")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .Enable(false)
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("GetCustomerGroupList", "Customer");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                )
+
+            </div>*@
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Address<span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <textarea class="form-control rounded-0" id="txtAAddress" rows="3"></textarea>
+        </div>
+
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Country<span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+
+            @(Html.Kendo().DropDownList()
+                                                                        .Name("ddlCountrydelivery")
+                                                                        .DataTextField("name")
+                                                                        .OptionLabel("--Select Country--")
+                                                                        .DataValueField("guid")
+                                                                        .HtmlAttributes(new { style = "width:100%" })
+                                                                        .Filter("contains")
+                                                                        .Events(e => e.Change("CascadingdropdownCountryd"))
+                                                                        .DataSource(source =>
+                                                                        {
+                                                                            source.Read(read =>
+                                                                            {
+                                                                                read.Action("GetCountrylist", "Customer");
+
+                                                                            })
+                                                                            .ServerFiltering(false);
+                                                                        })
+            )
+
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">State<span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+
+            @(Html.Kendo().DropDownList()
+                                                                                .Name("ddlStated")
+                                                                                .OptionLabel("--Select State--")
+                                                                                .DataTextField("name")
+                                                                                .DataValueField("guid")
+                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                .Filter("contains")
+                                                                                .Events(e => e.Change("CascadingdropdownStated"))
+
+                    //.DataSource(source =>
+                    //{
+                    //    source.Read(read =>
+                    //    {
+                    //        read.Action("GetStatelist", "Customer");
+
+                    //    }).ServerFiltering(false);
+                    //})
+                    .AutoBind(false)
+                    .Enable(false)
+            )
+
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> City<span style="color:red">*</span>:</label>
+        </div>
+
+        <div class="col-sm-2 form-group">
+
+
+
+            @(Html.Kendo().DropDownList()
+                                                                                .Name("ddlCityd")
+                                                                                .OptionLabel("--Select City--")
+                                                                                .DataTextField("name")
+                                                                                .DataValueField("guid")
+                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                .Filter("contains")
+                                                                    //.DataSource(source =>
+                                                                    //{
+                                                                    //    source.Read(read =>
+                                                                    //    {
+                                                                    //        read.Action("GetCitylist", "Customer");
+
+                                                                    //    })
+                                                                    //    .ServerFiltering(false);
+                                                                    //})
+                                                                    .AutoBind(false)
+                                                                    .Enable(false)
+            )
+
+        </div>
+    </div>
+
+    @*<div class="col-sm-2 form-group">
+            <input id="txtSiteCode" type="text" class="form-control">
+        </div>*@
+
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Email <span style="color:red"></span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="txtEmail21" type="text" class="form-control">
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Postal Code <span style="color:red">*</span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="txtPostalCode21" type="number" class="form-control" maxlength="6">
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> TelePhone No. <span style="color:red"></span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="txtTelePhoneNo21" type="text" class="form-control">
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Fax No. <span style="color:red"></span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input id="txtFaxNo21" type="text" class="form-control">
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Site Code<span style="color:red">*</span>:</label>
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <div class="input-group">
+                <input id="txtconsigneecustomer_id" type="text" class="form-control">
+                <input type="hidden" id="hdnconsignee1" />
+                <span class="input-group-btn">
+                    <button id="btnconsignee11" class="btn btn-default" type="button">
+                        <i class="glyphicon glyphicon-search"></i>
+                    </button>
+
+                </span>
+            </div>
+        </div>
+
+        @*<div class="col-sm-2 form-group">
+                <input id="txtSiteCode" type="text" class="form-control">
+            </div>*@
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Site Name <span style="color:red"></span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label text-left" id="lblSiteName12" />
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Site Country<span style="color:red"></span>:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="" id="lblSiteCountry12" />
+        </div>
+        <div class="col-sm-2 form-group"></div>
+        <div class="col-sm-2 form-group">
+
+            <label><input id="IscustomerUltimate11" type="checkbox">Is Ultimate Customer</label>
+        </div>
+    </div>
+</div>
+<div>
+    <label id="Guid" style="display:none;"></label>
+    <input type="hidden" id="hdnGuid" />
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group"></div>
+        <div class="col-sm-4 form-group">
+            <label id="errormsg" name="errormsg" style="color: red;"></label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        <div class="col-sm-4 form-group"></div>
+        <div class="col-sm-4 form-group"><button type="Button" id="btn_SaveCustomer" class="btn btn-primary">Save</button></div>
+
+
+        @*<button type="Button" id="btn_CloseCustomer" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>*@
+
+    </div>
+</div>
+
+
+
+<div id="OpenConsignee12" style="display:none;">
+    @Html.Partial("_SiteDetailsDelivery")
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var myOpenConsignee = $("#OpenConsignee12");
+        $("#btnconsignee11").click(function () {
+            var myOpenConsignee = $("#OpenConsignee12");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myOpenConsignee.data("kendoWindow").center().open();
+                $("#SiteLis1t").data("kendoGrid").dataSource.read();
+                $("#SiteList1").data("kendoGrid").refresh();
+            }
+        });
+
+        $("#txtconsigneecustomer_id").click(function () {
+            var myOpenConsignee = $("#OpenConsignee12");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myOpenConsignee.data("kendoWindow").center().open();
+                $("#SiteList1").data("kendoGrid").dataSource.read();
+                $("#SiteList1").data("kendoGrid").refresh();
+            }
+        });
+
+        myOpenConsignee.kendoWindow({
+            modal: true,
+            width: "1200px",
+            hight: "500px",
+            title: "Site List",
+            visible: false,
+            actions: [
+
+                "Close"
+            ],
+
+        });
+
+    });
+
+</script>
+

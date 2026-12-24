@@ -1,0 +1,1504 @@
+﻿@using CDPStopEntry.Models
+@using Kendo.Mvc.UI
+
+
+
+
+
+<head>
+    <link href="~/Content/Funding.css" rel="stylesheet" />
+</head>
+
+
+<body style="background-color: #f2f2f2;">
+    <div class="container" style="margin: 20px 5px 40px 5px; width:100%; ">
+
+        <label for="ddServiceCustomer">Billing Customer: </label>
+        @(Html.Kendo().DropDownList()
+                           .Name("billingcustomer")
+                           .OptionLabel("--ALL--")
+                           .DataTextField("BillingCustomerName")
+                           .DataValueField("BillingCustomerId")
+                           .DataSource(source =>
+                           {
+                               source.Read(read =>
+                               {
+                                   read.Action("DDLBillingCustomer", "Burial");
+
+                               });
+                           })
+                           .HtmlAttributes(new { style = "border: 1px solid grey;" }))
+
+
+
+        <label id="fundingdatelabel" for="txtRundate">Funding Date: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+        @(Html.Kendo().DatePicker()
+                      .Name("FundingDate")
+                      .Value(DateTime.Now)
+                      .Format("dd-MM-yyyy")
+                      .HtmlAttributes(new { @class = "form-control k-datepicker" }))
+
+        <label for="txtRundate" id="fromDateLabel" style="display: none;">From Date: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+        @(Html.Kendo().DatePicker()
+                      .Name("FromDate")
+                      .Value(DateTime.Now)
+                      .Format("dd-MM-yyyy")
+                      .HtmlAttributes(new { @class = "form-control k-datepicker" }))
+
+        <label for="txtRundate" id="toDateLabel" style="display: none;">To Date: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+        @(Html.Kendo().DatePicker()
+                      .Name("ToDate")
+                      .Value(DateTime.Now)
+                      .Format("dd-MM-yyyy")
+                      .HtmlAttributes(new { @class = "form-control k-datepicker"}))
+
+
+
+        <label for="ddlbillingcustomer">Status: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+        @(Html.Kendo().DropDownList()
+                                  .Name("status")
+                                  .DataTextField("Text")
+                                  .DataValueField("Value")
+                                  .Items(items =>
+                                  {
+                                      items.Add().Text("Approved").Value("APPROVED");
+                                      items.Add().Text("Generated").Value("GENERATED");
+                                      items.Add().Text("All").Value("ALL");
+                                  })
+                                  .Value("ALL")
+                                  .HtmlAttributes(new { style = "border: 1px solid grey;" }))
+        @(Html.Kendo().Button()
+                                  .Name("searchButton")
+                                  .Content("Search")
+                                  .HtmlAttributes(new { @class = "btn btn-danger btn-sm " })
+                                  .Events(e => e.Click("GetMainFundingList")))
+
+    </div>
+
+
+    <div id="MainGridButtons">
+        <div class="col-sm-12 col-md-12">
+            <div class="form-group" style="margin: 10px 0px 30px 10px;">
+
+                @(Html.Kendo().Button()
+                             .Name("generateButton")
+                             .Content("Generate")
+                             .HtmlAttributes(new { @class = "btn btn-danger btn-sm" }))
+                @(Html.Kendo().Button()
+                              .Name("viewDetailsButton")
+                              .Content("View Details")
+                              .HtmlAttributes(new { @class = "btn btn-danger btn-sm" }))
+                @(Html.Kendo().Button()
+                              .Name("ExportMain")
+                              .Content("Export Excel")
+                              .HtmlAttributes(new { @class = "btn btn-danger btn-sm" })
+                              .Icon("file-excel")
+                              .Events(e => e.Click("ExportFundList")))
+                @(Html.Kendo().Button()
+                              .Name("ApproveWindow")
+                              .Content("Approve")
+                              .HtmlAttributes(new { @class = "btn btn-danger btn-sm" })
+                              .Events(e => e.Click("ApproveFundTable")))
+
+
+            </div>
+        </div>
+    </div>
+
+    <div id="tablePopup">
+        @(Html.Kendo().Window()
+              .Name("tableWindow")
+              .Title("Generate Funding")
+              .Visible(false)
+              .Width(1200)
+              .Height(500)
+              .Content(@<text>
+
+     <div>
+
+         <label for="fundingType">Billing Customer:</label>
+              @(Html.Kendo().DropDownList()
+                            .Name("BillCust")
+                            .OptionLabel("--SELECT--")
+                            .DataTextField("BillingCustomerName")
+                            .DataValueField("BillingCustomerId")
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                {
+                                    read.Action("DDLBillingCustomer", "Burial");
+                                });
+                            })
+                            .HtmlAttributes(new { style = "border: 1px solid grey;" }))
+
+
+
+        <label for="fundingDate" class="custom-label">Funding Date:</label>
+              @(Html.Kendo().DatePicker()
+                            .Name("fundingDate")
+                            .Value(DateTime.Now)
+                            .Format("dd-MM-yyyy")
+                            .Enable(false))
+
+        <label for="fundingAmount">Funding Amount:</label>
+              @(Html.Kendo().NumericTextBox()
+                            .Name("fundingAmount")
+                            .Value(0)
+                            .Decimals(2)
+                            .Format("n2")
+                            .Enable(false)
+                            .HtmlAttributes(new { data_bind = "value: fundingAmountValue" }))
+
+              @(Html.Kendo().Button()
+                            .Name("SearchFund")
+                            .Content("Search")
+                            .HtmlAttributes(new { @class = "btn btn-danger btn-sm" })
+                            .Events(e => e.Click("SearchFundingData")))
+
+                <div id="extraCheckboxContainer" style="display: none;">
+                       <input type="checkbox" id="extraCheckbox" name="extraCheckbox" />
+                       <label for="extraCheckbox">Loose cash</label>
+                </div>
+
+               <input type="hidden" id="extraCheckboxValue" name="extraCheckboxValue" value="NA" />
+
+       </div>
+
+    <div style="max-height:350px; overflow-y: auto; margin-top:30px;">
+
+              @(Html.Kendo().Grid<FundingData>()
+                    .Name("FundingPickup")
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(1000)
+                    .ServerOperation(true))
+                    .Pageable()
+                    .NoRecords("No records available.")
+                    .Columns(columns =>
+                    {
+
+                        columns.Bound(m => m.IsSelected)
+                               .ClientTemplate("<input type='checkbox' class='row-checkbox' #= IsSelected ? checked='checked' : '' # />")
+                               .Title("<input type='checkbox' id='selectAll' class='header-checkbox' />")
+                               .HeaderTemplate("<input type='checkbox' id='selectAll' class='header-checkbox' />")
+                               .Width(40)
+                               .HtmlAttributes(new { style = "text-align: center;" });
+
+                        columns.Bound(m => m.FormattedPickupDate).Title("Pickup Date").Format("{0:dd-MM-yyyy}");
+                        columns.Bound(m => m.billtocustomer).Title("BillToCustomer");
+                        columns.Bound(m => m.clientarrangement).Title("Client Arrangement");
+                        columns.Bound(m => m.PickupAmount).Title("Pickup Amount").Format("{0:N2}");
+                        columns.Bound(m => m.FormattedFundingDate).Title("Funding Date").Format("{0:dd-MM-yyyy}");
+
+                    }))
+
+
+             </div>
+
+
+      <div style="text-align: right; padding: 10px; bottom: 0; ">
+
+                   @(Html.Kendo().Button()
+                                 .Name("FundingExport")
+                                 .Content("<i class='fas fa-file-excel'></i> Funding Data")
+                                 .HtmlAttributes(new { @class = "k-button k-primary", style = "margin-right: 10px;" })
+                                 .Icon("file-excel")
+                                 .Events(e => e.Click("ExportFunding"))
+                                 .Enable(false))
+
+                   @(Html.Kendo().Button()
+                                 .Name("MisExport")
+                                 .Content("MIS Data")
+                                 .HtmlAttributes(new { @class = "k-button k-primary" })
+                                 .Icon("file-excel")
+                                 .Events(e => e.Click("SearchMisData"))
+                                 .Enable(false))
+
+                   @(Html.Kendo().Button()
+                                 .Name("Generate")
+                                 .Content("Generate")
+                                 .HtmlAttributes(new { @class = "k-button k-primary" , style = "margin:10px" })
+                                 .Events(e=> e.Click("GenarateBurial"))
+                                 .Enable(false))
+
+                   @(Html.Kendo().Button()
+                                 .Name("Generate_Approve")
+                                 .Content("Generate/Approve")
+                                 .HtmlAttributes(new { @class = "k-button k-primary" , style = "margin:10px" })
+                                 .Events(e => e.Click("GenarateApproveBurial"))
+                                 .Enable(false))
+
+
+                   @(Html.Kendo().Button()
+                                 .Name("Cancel")
+                                 .Content("Cancel")
+                                 .HtmlAttributes(new { @class = "k-button k-primary" }))
+      </div>
+                   </text>))
+    </div>
+
+    <div id="tablePopup2">
+
+        @(Html.Kendo().Window()
+                .Name("tableWindow2")
+                .Title("Approve Funding")
+                .Visible(false)
+                .Width(1200)
+                .Height(500)
+                .Content(@<text>
+
+      <div>
+              <label for="fundingType2">Billing Customer:</label>
+           @(Html.Kendo().DropDownList()
+                         .Name("BillCust2")
+                         .Enable(false))
+
+
+        <label for="fundingDate" class="custom-label">Funding Date:</label>
+           @(Html.Kendo().DatePicker()
+                         .Name("fundingDate")
+                         .Value(DateTime.Now)
+                         .Format("dd-MM-yyyy")
+                         .Enable(false))
+
+        <label for="fundingAmount">Funding Amount:</label>
+           @(Html.Kendo().NumericTextBox()
+                         .Name("fundingAmount2")
+                         .Value(0)
+                         .Decimals(2)
+                         .Format("n2")
+                         .Enable(false)
+                         .HtmlAttributes(new { data_bind = "value: fundingAmountValue" }))
+
+
+      </div>
+
+          <div style="max-height:350px; overflow-y: auto; margin-top:30px;">
+
+             @(Html.Kendo().Grid<MainFunding>()
+                 .Name("ApproveFunding")
+                 .DataSource(dataSource => dataSource
+                 .Ajax()
+                 .PageSize(1000)
+                 .ServerOperation(true))
+                 .Pageable()
+                 .Sortable()
+                 .NoRecords("No records available.")
+                 .Columns(columns =>
+                 {
+
+                     columns.Bound(m => m.FormattedPickupDate).Title("Pickup Date");
+                     columns.Bound(m => m.clientarrangement).Title("Client Arrangement");
+                     columns.Bound(p => p.FundingAmount).Format("{0:N2}").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                 }))
+
+
+          </div>
+
+
+       <div style="text-align: right; padding: 10px; bottom: 0; ">
+
+                @(Html.Kendo().Button()
+                              .Name("FundingExport")
+                              .Content("<i class='fas fa-file-excel'></i> Funding Data")
+                              .HtmlAttributes(new { @class = "k-button k-primary", style = "margin-right: 10px;" })
+                              .Icon("file-excel")
+                              .Events(e => e.Click("ExportApproveFunding")))
+
+                @(Html.Kendo().Button()
+                              .Name("MisExport")
+                              .Content("MIS Data")
+                              .HtmlAttributes(new { @class = "k-button k-primary" })
+                              .Icon("file-excel")
+                              .Events(e => e.Click("SearchMisData")))
+
+                @(Html.Kendo().Button()
+                              .Name("Approve")
+                              .Content("Approve")
+                              .HtmlAttributes(new { @class = "k-button k-primary" , style = "margin:10px" })
+                               .Events(e => e.Click("ApproveFund")))
+
+                @(Html.Kendo().Button()
+                              .Name("Cancel2")
+                              .Content("Cancel")
+                              .HtmlAttributes(new { @class = "k-button k-primary" }))
+       </div>
+                </text>))
+    </div>
+
+    <div class="overlayBlur" id="overlayBlur"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Please Wait..!</p>
+    </div>
+
+    <div style="display: none;">
+
+        @(Html.Kendo().Grid<MisData>()
+                                 .Name("MisData")
+                                 .DataSource(dataSource => dataSource
+                                 .Ajax()
+                                 .ServerOperation(true))
+                                 .Columns(columns =>
+                                 {
+                                     columns.Bound(m => m.branchname).Title("branchname");
+                                     columns.Bound(m => m.routeno).Title("routeno");
+                                     columns.Bound(m => m.FormattedPickupDate).Title("Pickup Date").Format("{0:dd-MM-yyyy}");
+                                     columns.Bound(m => m.billtocustomer).Title("BillToCustomer");
+                                     columns.Bound(m => m.customername).Title("customername");
+                                     columns.Bound(m => m.stopname).Title("stopname");
+                                     columns.Bound(m => m.stopdesc).Title("stopdesc");
+                                     columns.Bound(m => m.clientarrangement).Title("Client Arrangement");
+                                     columns.Bound(m => m.pickupamount).Title("pickupamount").Format("{0:N2}"); ;
+                                     columns.Bound(m => m.depslipno).Title("depslipno");
+                                     columns.Bound(m => m.servicetype).Title("servicetype");
+                                     columns.Bound(m => m.FormattedFundingDate).Title("Pickup Date").Format("{0:dd-MM-yyyy}");
+
+                                 }))
+
+
+    </div>
+
+
+    <div id="MainGridExport" style="display: none;">
+
+
+        @(Html.Kendo().Grid<MainFunding>()
+                      .Name("ExportFund")
+                      .Columns(columns =>
+                      {
+                          columns.Bound(m => m.SrNo).Title("Sr No");
+                          columns.Bound(m => m.BranchName).Title("Branch Name");
+                          columns.Bound(m => m.StopName).Title("Stop ID");
+                          columns.Bound(m => m.BillToCustomer).Title("Billing Customer Name");
+                          columns.Bound(m => m.customerName).Title("Service Customer Name");
+                          columns.Bound(m => m.stopdesc).Title("Stop Name");
+                          columns.Bound(m => m.pickupDate).Format("{0:MM/dd/yyyy}").Title("Pickup Date");
+                          columns.Bound(m => m.depslipno).Title("Deposit Slip No.");
+                          columns.Bound(m => m.pickupamount).Format("{0:N2}").Title("Pickup Amount");
+                          columns.Bound(m => m.billtocustomer).Title("Funding Arrangement");
+                          columns.Bound(m => m.CreditReceivedAmount).Title("Credit Received Amount");
+                          columns.Bound(m => m.CreditreceivedDate).Format("{0:MM/dd/yyyy}").Title("Credit received Date");
+                          columns.Bound(m => m.CreditReceivedBankName).Title("Credit Received Bank Name");
+                          columns.Bound(m => m.CreditReceivedBankDepositSlipNo).Title("Credit Received Bank Deposit Slip No.");
+                          columns.Bound(m => m.Discrepancy).Title("Discrepancy");
+                          columns.Bound(m => m.DiffRemarks).Title("Diff Remarks");
+                          columns.Bound(m => m.FundingDate).Format("{0:MM/dd/yyyy}").Title("Funding Date");
+                          columns.Bound(m => m.FundingAmount).Format("{0:N2}").Title("Funding Amount");
+                          columns.Bound(m => m.UTRNo).Title("UTR No");
+                          columns.Bound(m => m.FundingBankName).Title("Funding Bank Name");
+                          columns.Bound(m => m.FinalRemark).Title("Final Remark");
+                          columns.Bound(m => m.clientarrangement).Title("Client Arrangement");
+
+                      })
+                      .DataSource(dataSource => dataSource
+                      .Ajax()))
+
+
+
+
+
+    </div>
+
+
+    <div class="tblexpand">
+        <div class="col-md-12">
+
+            @(Html.Kendo().Grid<MainFunding>()
+                                       .Name("MainFundingList")  //header
+                                       .Columns(columns =>
+                                       {
+                                           columns.Bound(m => m.Checkbox)
+                                                  .ClientTemplate("<input type='checkbox' class='row-checkbox' #= Checkbox ? checked='checked' : '' # />")
+                                                  .Title("<input type='checkbox' id='AllChecked' class='header-checkbox' />")
+                                                  .HeaderTemplate("<input type='checkbox' id='AllChecked' class='header-checkbox' />")
+                                                  .Width(40)
+                                                  .HtmlAttributes(new { style = "text-align: center;" })
+                                                  .Filterable(false);
+
+
+                                           columns.Bound(p => p.BillToCustomer).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                           columns.Bound(p => p.FundingDate).ClientTemplate("#= kendo.toString(kendo.parseDate(FundingDate), 'dd-MM-yyyy') #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                           columns.Bound(p => p.FundingAmount).Format("{0:N2}").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                           columns.Bound(p => p.Status).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                           columns.Bound(p => p.FundingHeaderId).Hidden(true);
+
+                                       })
+
+                                       .TableHtmlAttributes(new { @class = "" })
+                                       .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                       .ClientDetailTemplateId("template1")
+                                       .NoRecords()
+                                       .Events(events => {
+                                           events.DataBound("grid_dataBound");
+                                           events.DetailExpand("onGroupExpand");
+                                       })
+                                       .Filterable(f => f.Mode(GridFilterMode.Row))
+                                       .HtmlAttributes(new { style = "height:400px; width:auto;" })
+                                       .DataSource(dataSource => dataSource
+                                       .Ajax()
+                                       .PageSize(100)
+                                       .ServerOperation(true))
+                                       .ColumnMenu()
+                                       .Resizable(resize => resize.Columns(false))
+                                       .Reorderable(reorder => reorder.Columns(true))
+                                       .AutoBind(true))
+
+            <script type="text/x-kendo-template" id="template1">
+
+                         @(Html.Kendo().Grid<MainFunding>()
+                                       .Name("Expand_#=FundingHeaderId#")
+                                       .DataSource(dataSource => dataSource
+                                       .Ajax()
+                                       .PageSize(10)
+                                       .ServerOperation(true))
+                                       .Columns(columns =>
+                                       {
+                                           columns.Bound(m => m.FormattedPickupDate).Title("Pickup Date");
+                                           columns.Bound(m => m.clientarrangement).Title("Client Arrangement");
+                                           columns.Bound(p => p.FundingAmount).Format("{0:N2}").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                                       })
+
+
+                                       .Scrollable(scrollable => scrollable.Height(250))
+                                       .Resizable(resize => resize.Columns(true))
+                                       .Sortable()
+                                       .HtmlAttributes(new { style = "width: auto;" })
+                                       .Events(events =>
+                                       {
+                                           events.DataBound("grid_dataBound");
+                                       })
+                                       .ToClientTemplate())
+
+            </script>
+
+        </div>
+    </div>
+
+
+    <script id="For onclick and ready">
+
+
+        $(document).ready(function () {
+
+
+            cdpSiteURL = $("#hdnCDPSiteURL").val();
+            onBillingCustomerChange();
+            var tableWindow = $("#tableWindow").data("kendoWindow");
+            var tableWindow2 = $("#tableWindow2").data("kendoWindow");
+            var fundingGrid = $("#FundingPickup").data("kendoGrid");
+            var billCustDropdown = $("#BillCust").data("kendoDropDownList");
+            var overlay = $("#overlayBlur");
+            var checkbox = $("#extraCheckboxValue");
+
+            tableWindow.bind("close", function (e) {
+                overlay.hide();
+                $("body").removeClass("blur-background");
+            });
+
+            $("#generateButton").on("click", function () {
+                fundingGrid.dataSource.data([]);
+                fundingGrid.refresh();
+                billCustDropdown.value("");
+                billCustDropdown.refresh();
+                $("#selectAll").prop("checked", false);
+                overlay.show();
+                $("body").addClass("blur-background");
+                tableWindow.center().open();
+                checkbox.val("NA");
+                $("#extraCheckboxContainer").hide();
+
+            });
+
+            $("#Cancel").on("click", function () {
+                overlay.hide();
+                tableWindow.close();
+
+            });
+
+            tableWindow2.bind("close", function (e) {
+                overlay.hide();
+                $("body").removeClass("blur-background");
+            });
+
+            $("#Cancel2").on("click", function () {
+                overlay.hide();
+                tableWindow2.close();
+            });
+
+            var grid = $("#FundingPickup").data("kendoGrid");
+            var fundingAmountNumericTextBox = $("#fundingAmount").data("kendoNumericTextBox");
+
+            grid.bind("dataBound", function (e) {
+                updateFundingAmount();
+            });
+
+            grid.tbody.on("change", ".row-checkbox", function () {
+                updateFundingAmount();
+            });
+
+            $("#selectAll").change(function () {
+                $(".row-checkbox").prop("checked", this.checked);
+                updateFundingAmount();
+            });
+
+            $(".row-checkbox").change(function () {
+                var allChecked = $(".row-checkbox:checked").length === $(".row-checkbox").length;
+                $("#selectAll").prop("checked", allChecked);
+                updateFundingAmount();
+            });
+
+
+
+
+            $("#AllChecked").change(function () {
+                $(".row-checkbox").prop("checked", this.checked);
+            });
+
+            $(".row-checkbox").change(function () {
+                var allChecked = $(".row-checkbox:checked").length === $(".row-checkbox").length;
+                $("#AllChecked").prop("checked", allChecked);
+
+            });
+
+
+
+            $("#billingcustomer").change(function () {
+
+                onBillingCustomerChange();
+            });
+
+
+            function onBillingCustomerChange() {
+
+                var billingCustomerDropdown = $("#billingcustomer").data("kendoDropDownList");
+                var fundingDateLabel = $("#fundingdatelabel");
+                var fromDateLabel = $("#fromDateLabel");
+                var toDateLabel = $("#toDateLabel");
+                var fundingDatePicker = $("#FundingDate").data("kendoDatePicker");
+                var fromDatePicker = $("#FromDate").data("kendoDatePicker");
+                var toDatePicker = $("#ToDate").data("kendoDatePicker");
+
+                if (billingCustomerDropdown.value() !== "") {
+                    fundingDateLabel.hide();
+                    fromDateLabel.show();
+                    toDateLabel.show();
+                    fundingDatePicker.wrapper.hide();
+                    fromDatePicker.wrapper.show();
+                    toDatePicker.wrapper.show();
+                } else {
+                    fundingDateLabel.show();
+                    fromDateLabel.hide();
+                    toDateLabel.hide();
+                    fundingDatePicker.wrapper.show();
+                    fromDatePicker.wrapper.hide();
+                    toDatePicker.wrapper.hide();
+                }
+            }
+
+            $("#BillCust").change(function () {
+
+                onBillingCustomericici();
+            });
+
+            function onBillingCustomericici() {
+                debugger;
+                var selectedValue = $("#BillCust").data("kendoDropDownList").value(); 
+
+                if (selectedValue == "3") {
+                    $("#extraCheckboxContainer").show(); 
+                    $("#extraCheckbox").prop("checked", false); 
+                    $("#extraCheckboxValue").val("0"); 
+                } else {
+                    $("#extraCheckboxContainer").hide(); 
+                    $("#extraCheckboxValue").val("NA"); 
+                }
+            }
+
+          
+            //$("#extraCheckbox").on("change", function () {
+            //    if ($(this).is(":checked")) {
+            //        $("#extraCheckboxValue").val("1"); 
+            //    } else {
+            //        $("#extraCheckboxValue").val("0"); 
+            //    }
+            //});
+
+
+            function updateFundingAmount() {
+                var sum = 0;
+
+                grid.tbody.find(".row-checkbox").each(function () {
+                    var dataItem = grid.dataItem($(this).closest("tr"));
+                    if (this.checked) {
+                        sum += dataItem.PickupAmount;
+                    }
+                });
+
+                fundingAmountNumericTextBox.value(sum);
+
+
+            }
+
+
+
+            var grid1 = $("#ApproveFunding").data("kendoGrid");
+
+            grid1.bind("dataBound", function (e) {
+                var fundingAmountNumericTextBox = $("#fundingAmount2").data("kendoNumericTextBox");
+
+                var sum = 0;
+                $.each(this.dataSource.view(), function () {
+                    sum += this.FundingAmount;
+                });
+
+                fundingAmountNumericTextBox.value(sum);
+
+            });
+
+
+
+
+
+
+
+        }); // end tag
+    </script>
+
+
+
+    <script id="For storing function">
+
+
+
+        var selectedBillCust = null;
+        var storedCheckboxValue = "NA";
+
+
+        function SearchFundingData() {
+
+
+            selectedBillCust = $("#BillCust").data("kendoDropDownList").value();
+            var selectedFundingDate = $("#fundingDate").data("kendoDatePicker").value();
+
+            if (!selectedBillCust) {
+                alert('Please Select Billing Customer');
+                return;
+            }
+
+            if (selectedBillCust == "3") {
+                storedCheckboxValue = $("#extraCheckbox").is(":checked") ? "1" : "0";
+            } else {
+                storedCheckboxValue = "NA";
+            }
+
+            $("#extraCheckboxValue").val(storedCheckboxValue);
+
+            showLoadingScreen();
+
+            $.ajax({
+                
+                url: '' + cdpSiteURL + '/Burial/GetFundingData',
+                type: 'POST',
+                contentType: 'application/json',
+                timeout: 180000,
+                data: JSON.stringify({
+                    billCust: selectedBillCust,
+                    checkboxValue: storedCheckboxValue,
+                    fundingDate: selectedFundingDate
+                }),
+                success: function (result) {
+                    var grid = $("#FundingPickup").data("kendoGrid");
+                    grid.dataSource.data(result.Data);
+                    $("#FundingExport").data("kendoButton").enable(true);
+                    $("#MisExport").data("kendoButton").enable(true);
+                    $("#Generate").data("kendoButton").enable(true);
+                    $("#Approve").data("kendoButton").enable(true);
+                    $("#Generate_Approve").data("kendoButton").enable(true);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function SearchMisData() {
+
+            var selectedFundingDate = $("#fundingDate").data("kendoDatePicker").value();
+            var grid = $("#FundingPickup").data("kendoGrid");
+            var selectedRows = grid.tbody.find(".row-checkbox:checked").map(function () {
+                return grid.dataItem($(this).closest("tr"));
+            }).toArray();
+
+            if (selectedRows.length === 0) {
+                alert("No Checked Rows Found");
+                return;
+            }
+
+
+            var selectedData = selectedRows.map(function (item) {
+                return {
+                    pickupdate: item.FormattedPickupDate,
+                    clientarrangement: item.clientarrangement || 0,
+                    pickupamount: item.PickupAmount || 0,
+                };
+            });
+
+
+            if (selectedBillCust == null) {
+                alert('Please Select Billing Customer');
+                return;
+            }
+
+            if (selectedBillCust == "3") {
+                storedCheckboxValue = $("#extraCheckbox").is(":checked") ? "1" : "0";
+            } else {
+                storedCheckboxValue = "NA";
+            }
+
+            $("#extraCheckboxValue").val(storedCheckboxValue);
+
+            showLoadingScreen();
+
+            $.ajax({
+                
+                url: '' + cdpSiteURL + '/Burial/GetMisData',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    billCust: selectedBillCust,
+                    checkboxValue: storedCheckboxValue,
+                    fundingDate: selectedFundingDate,
+                    udtFundingData_Burial: selectedData,
+                }),
+                success: function (result) {
+                    debugger;
+                    console.log(result);
+                    var grid = $("#MisData").data("kendoGrid");
+                    grid.dataSource.data(result);
+                    ExportMisData();
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:');
+                    console.log('Status:', status);
+                    console.log('Error:', error);
+                    console.log('Response Text:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function ExportFunding() {
+
+            showLoadingScreen();
+            var grid = $("#FundingPickup").data("kendoGrid");
+
+            if (grid) {
+                if (grid.dataSource.total() === 0) {
+                    hideLoadingScreen();
+                    alert("No Records Found To Export");
+                    return;
+                }
+
+                var checkedRows = grid.tbody.find(".row-checkbox:checked").map(function () {
+                    return grid.dataItem($(this).closest("tr"));
+                }).toArray();
+
+                if (checkedRows.length === 0) {
+                    hideLoadingScreen();
+                    alert("No Checked Rows Found To Export");
+                    return;
+                }
+
+                var workbook = new kendo.ooxml.Workbook({
+                    sheets: [
+                        {
+                            columns: [
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true }
+                            ],
+                            rows: [
+                                {
+                                    cells: [
+                                        { value: "Pickup Date" },
+                                        { value: "Bill To Customer" },
+                                        { value: "Client Arrangement" },
+                                        { value: "Pickup Amount" },
+                                        { value: "Funding Date" },
+                                    ]
+                                }
+                            ].concat(checkedRows.map(function (item) {
+                                return {
+                                    cells: [
+                                        { value: item.FormattedPickupDate },
+                                        { value: item.billtocustomer },
+                                        { value: item.clientarrangement },
+                                        { value: item.PickupAmount },
+                                        { value: item.FormattedFundingDate },
+                                    ]
+                                };
+                            }))
+                        }
+                    ]
+                });
+
+                hideLoadingScreen();
+                kendo.saveAs({
+                    dataURI: workbook.toDataURL(),
+                    fileName: "FundingData.xlsx"
+                });
+            } else {
+                console.error("Kendo UI Grid not found or not initialized.");
+                hideLoadingScreen();
+            }
+        }
+
+        function ExportApproveFunding() {
+
+            showLoadingScreen();
+            var grid = $("#ApproveFunding").data("kendoGrid");
+
+            if (grid) {
+                var gridData = grid.dataSource.data();
+
+                if (gridData.length === 0) {
+                    hideLoadingScreen();
+                    alert("No records found for export.");
+                    return;
+                }
+
+                var workbook = new kendo.ooxml.Workbook({
+                    sheets: [
+                        {
+                            columns: [
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true }
+
+                            ],
+                            rows: [
+                                {
+                                    cells: [
+                                        { value: "Pickup Date" },
+                                        { value: "Client Arrangement" },
+                                        { value: "Funding Amount" }
+                                    ]
+                                }
+                            ].concat(gridData.map(function (item) {
+                                return {
+                                    cells: [
+                                        { value: item.FormattedPickupDate },
+                                        { value: item.clientarrangement },
+                                        { value: item.FundingAmount },
+                                    ]
+                                };
+                            }))
+                        }
+                    ]
+                });
+
+                hideLoadingScreen();
+                kendo.saveAs({
+                    dataURI: workbook.toDataURL(),
+                    fileName: "ApproveFund.xlsx"
+                });
+            } else {
+                console.error("Kendo UI Grid not found or not initialized.");
+                hideLoadingScreen();
+            }
+        }
+
+        function ExportMisData() {
+
+            debugger;
+            showLoadingScreen();
+            var grid = $("#MisData").data("kendoGrid");
+
+            if (grid) {
+                var gridData = grid.dataSource.data();
+
+                if (gridData.length === 0) {
+                    hideLoadingScreen();
+                    alert("No records found for export.");
+                    return;
+                }
+
+                var workbook = new kendo.ooxml.Workbook({
+                    sheets: [
+                        {
+                            columns: [
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true }
+                            ],
+                            rows: [
+                                {
+                                    cells: [
+                                        { value: "Branch Name" },
+                                        { value: "Route No" },
+                                        { value: "Pickup Date" },
+                                        { value: "Bill To Customer" },
+                                        { value: "Customer Name" },
+                                        { value: "Stop Name" },
+                                        { value: "Stop Description" },
+                                        { value: "Client Arrangement" },
+                                        { value: "Pickup Amount" },
+                                        { value: "Dep Slip No" },
+                                        { value: "Service Type" },
+                                        { value: "Funding Date" },
+                                        { value: "Loose cash" }
+                                    ]
+                                }
+                            ].concat(gridData.map(function (item) {
+                                return {
+                                    cells: [
+                                        { value: item.branchname },
+                                        { value: item.routeno },
+                                        { value: item.FormattedPickupDate },
+                                        { value: item.billtocustomer },
+                                        { value: item.customername },
+                                        { value: item.stopname },
+                                        { value: item.stopdesc },
+                                        { value: item.clientarrangement },
+                                        { value: item.pickupamount },
+                                        { value: item.depslipno },
+                                        { value: item.servicetype },
+                                        { value: item.FormattedFundingDate },
+                                        { value: item.LooseCash }
+                                    ]
+                                };
+                            }))
+                        }
+                    ]
+                });
+
+                hideLoadingScreen();
+
+                kendo.saveAs({
+                    dataURI: workbook.toDataURL(),
+                    fileName: "MisData.xlsx"
+                });
+            } else {
+                console.error("Kendo UI Grid not found or not initialized.");
+                hideLoadingScreen();
+            }
+        }
+
+        function GenarateBurial() {
+
+            var selectedFundingDate = $("#fundingDate").data("kendoDatePicker").value();
+            var grid = $("#FundingPickup").data("kendoGrid");
+            var selectedRows = grid.tbody.find(".row-checkbox:checked").map(function () {
+                return grid.dataItem($(this).closest("tr"));
+            }).toArray();
+
+            if (selectedRows.length === 0) {
+                alert("No Checked Rows Found");
+                return;
+            }
+
+            if (selectedBillCust == null) {
+                alert('Please Select Billing Customer');
+                return;
+            }
+
+            var selectedData = selectedRows.map(function (item) {
+                return {
+                    pickupdate: item.FormattedPickupDate,
+                    clientarrangement: item.clientarrangement || 0,
+                    pickupamount: item.PickupAmount || 0,
+                };
+            });
+
+            showLoadingScreen();
+
+            $.ajax({
+                
+                url: '' + cdpSiteURL + '/Burial/Generate_Burial',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    billCust: selectedBillCust,
+                    fundingDate: selectedFundingDate,
+                    checkboxValue: storedCheckboxValue,
+                    udtFundingData_Burial: selectedData,
+                }),
+                success: function (result) {
+                    if (result.redirectToLogin) {
+                        window.location.href = '/User/Login';
+                    } else {
+                        var retMessage = result.RetMessage;
+                        alert(retMessage);
+                        $("#Generate").data("kendoButton").enable(false);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function GenarateApproveBurial() {
+
+            var selectedFundingDate = $("#fundingDate").data("kendoDatePicker").value();
+            var grid = $("#FundingPickup").data("kendoGrid");
+            var selectedRows = grid.tbody.find(".row-checkbox:checked").map(function () {
+                return grid.dataItem($(this).closest("tr"));
+            }).toArray();
+
+            if (selectedRows.length === 0) {
+                alert("No Checked Rows Found");
+                return;
+            }
+
+            if (selectedBillCust == null) {
+                alert('Please Select Billing Customer');
+                return;
+            }
+
+            var selectedData = selectedRows.map(function (item) {
+                return {
+                    pickupdate: item.FormattedPickupDate,
+                    clientarrangement: item.clientarrangement || 0,
+                    pickupamount: item.PickupAmount || 0,
+                };
+            });
+
+            showLoadingScreen();
+
+            $.ajax({
+                url: '' + cdpSiteURL + '/Burial/Generate_Approve_Burial',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    billCust: selectedBillCust,
+                    fundingDate: selectedFundingDate,
+                    udtFundingData_Burial: selectedData,
+                }),
+                success: function (result) {
+                    var retMessage = result.RetMessage;
+                    alert(retMessage);
+                    $("#Generate_Approve").data("kendoButton").enable(false);
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function ExportBurial() {
+            showLoadingScreen();
+            var grid = $("#ExportFund").data("kendoGrid");
+
+            if (grid) {
+                debugger;
+                var gridData = grid.dataSource.data();
+
+                if (gridData.length === 0) {
+                    hideLoadingScreen();
+                    alert("No records found for export.");
+                    return;
+                }
+
+                var workbook = new kendo.ooxml.Workbook({
+                    sheets: [
+                        {
+                            columns: [
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true },
+                                { autoWidth: true }
+                            ],
+                            rows: [
+                                {
+                                    cells: [
+                                        { value: "Sr No" },
+                                        { value: "Branch Name" },
+                                        { value: "Stop ID" },
+                                        { value: "Billing Customer Name" },
+                                        { value: "Service Customer Name" },
+                                        { value: "Stop Name" },
+                                        { value: "Pickup Date" },
+                                        { value: "Deposit Slip No." },
+                                        { value: "Pickup Amount" },
+                                        { value: "Funding Arrangement" },
+                                        { value: "Credit Received Amount" },
+                                        { value: "Credit received Date" },
+                                        { value: "Credit Received Bank Name" },
+                                        { value: "Credit Received Bank Deposit Slip No." },
+                                        { value: "Discrepancy" },
+                                        { value: "Diff Remarks" },
+                                        { value: "Funding Date" },
+                                        { value: "Funding Amount" },
+                                        { value: "UTR No" },
+                                        { value: "Funding Bank Name" },
+                                        { value: "Final Remark" },
+                                        { value: "Location SunCode" },
+                                        { value: "Billing SunCode" },
+                                        { value: "Client Arrangement" }
+
+                                    ]
+                                }
+                            ].concat(gridData.map(function (item) {
+                                return {
+                                    cells: [
+
+                                        { value: item.SrNo },
+                                        { value: item.BranchName },
+                                        { value: item.StopName },
+                                        { value: item.BillToCustomer },
+                                        { value: item.customerName },
+                                        { value: item.stopdesc },
+                                        { value: item.FormattedPickupDate },
+                                        { value: item.depslipno },
+                                        { value: item.pickupamount },
+                                        { value: item.billtocustomer },
+                                        { value: item.CreditReceivedAmount },
+                                        { value: item.CreditreceivedDate },
+                                        { value: item.CreditReceivedBankName },
+                                        { value: item.CreditReceivedBankDepositSlipNo },
+                                        { value: item.Discrepancy },
+                                        { value: item.DiffRemarks },
+                                        { value: item.FormattedFundingDate },
+                                        { value: item.FundingAmount },
+                                        { value: item.UTRNo },
+                                        { value: item.FundingBankName },
+                                        { value: item.FinalRemark },
+                                        { value: item.LocationSunCode },
+                                        { value: item.BillingSunCode },
+                                        { value: item.clientarrangement }
+
+                                    ]
+                                };
+                            }))
+                        }
+                    ]
+                });
+
+                hideLoadingScreen();
+
+                kendo.saveAs({
+                    dataURI: workbook.toDataURL(),
+                    fileName: "ExportFund.xlsx"
+                });
+            } else {
+                console.error("Kendo UI Grid not found or not initialized.");
+                hideLoadingScreen();
+            }
+        }
+
+        function GetMainFundingList() {
+
+            showLoadingScreen();
+
+            $("#AllChecked").prop("checked", false);
+
+            var BillingCustomer = $("#billingcustomer").val();
+            var FundingFromDate = $("#FromDate").data("kendoDatePicker").value();
+            var FundingToDate = $("#ToDate").data("kendoDatePicker").value();
+            var FundingDate = $("#FundingDate").data("kendoDatePicker").value();
+            var Status = $("#status").val();
+
+            if (!BillingCustomer || BillingCustomer.trim() === "") {
+                BillingCustomer = 0;
+            }
+
+            if (BillingCustomer === 0) {
+                FundingFromDate = FundingDate;
+                FundingToDate = FundingDate;
+            }
+
+            var dateDifference = Math.abs(FundingToDate - FundingFromDate) / (1000 * 60 * 60 * 24);
+            if (dateDifference > 31) {
+                hideLoadingScreen();
+                alert("Please select a date range within a month.");
+                return;
+            }
+
+            if (!Status) {
+                var errorMessage = "Please select values:";
+
+                if (!Status) {
+                    errorMessage += "  Status";
+                }
+                hideLoadingScreen();
+                alert(errorMessage);
+                return;
+            }
+
+
+
+            $.ajax({
+                url: '' + cdpSiteURL + '/Burial/GetMainFunding',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({
+                    billtocustomerid: BillingCustomer,
+                    fundingfromdate: FundingFromDate,
+                    fundingtodate: FundingToDate,
+                    status: Status
+                }),
+                success: function (result) {
+
+                    var grid = $("#MainFundingList").data("kendoGrid");
+                    grid.dataSource.data(result);
+
+
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+
+
+
+        }
+
+        function ExportFundList() {
+            showLoadingScreen();
+
+            var selectedRows = $("#MainFundingList").data("kendoGrid").tbody.find(".row-checkbox:checked").closest("tr");
+
+            if (selectedRows.length === 0) {
+                hideLoadingScreen();
+                alert("Please select at least one row before exporting.");
+                return;
+            }
+
+
+
+            var FundingHeaderIds = [];
+            selectedRows.each(function () {
+                var dataItem = $("#MainFundingList").data("kendoGrid").dataItem(this);
+                FundingHeaderIds.push(dataItem.FundingHeaderId);
+            });
+
+            $.ajax({
+                url: '' + cdpSiteURL + '/Burial/ExportMainList',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ fundingHeaderIds: FundingHeaderIds }),
+                success: function (result) {
+                    console.log(result.Data);
+                    var grid = $("#ExportFund").data("kendoGrid");
+                    grid.dataSource.data(result.Data);
+                    console.log(result.Data);
+                    ExportBurial();
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:');
+                    console.log('Status:', status);
+                    console.log('Error:', error);
+                    console.log('Response Text:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function ApproveFundTable() {
+            var tableWindow = $("#tableWindow2").data("kendoWindow");
+            var overlay = $("#overlayBlur");
+            var checkboxes = $("#MainFundingList").find(".row-checkbox");
+            var checkedCheckboxes = checkboxes.filter(":checked");
+
+            if (checkedCheckboxes.length !== 1) {
+                hideLoadingScreen();
+                alert("Please select exactly one row to approve.");
+                return;
+            }
+
+            var selectedRow = checkedCheckboxes.closest("tr");
+            var dataItem = $("#MainFundingList").data("kendoGrid").dataItem(selectedRow);
+
+            if (!dataItem) {
+                hideLoadingScreen();
+                console.error("Unable to retrieve data for the selected row.");
+                return;
+            }
+
+            var fundingHeaderId = dataItem.FundingHeaderId;
+            var dropdown = $("#BillCust2").data("kendoDropDownList");
+            dropdown.text(dataItem.BillToCustomer);
+
+           
+            $.ajax({
+                url: '' + cdpSiteURL + '/Burial/GetExpandList',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ fundingheaderid: fundingHeaderId }),
+                success: function (data) {
+                    var detailGrid = $("#ApproveFunding").data("kendoGrid");
+                    detailGrid.dataSource.data(data);
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", error);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+
+            if (tableWindow) {
+                tableWindow.title("Approve Funding");
+                tableWindow.center().open();
+                overlay.show();
+                $("body").addClass("blur-background");
+            } else {
+                console.error("Kendo Window 'tableWindow' is not defined or accessible.");
+            }
+        }
+
+        function ApproveFund() {
+
+            var checkboxes = $("#MainFundingList").find(".row-checkbox");
+            var checkedCheckboxes = checkboxes.filter(":checked");
+
+            if (checkedCheckboxes.length !== 1) {
+                hideLoadingScreen();
+                alert("Something Wrong Please contact Admin");
+                return;
+            }
+
+            var selectedRow = checkedCheckboxes.closest("tr");
+            var dataItem = $("#MainFundingList").data("kendoGrid").dataItem(selectedRow);
+
+            if (!dataItem) {
+                hideLoadingScreen();
+                console.error("Unable to retrieve data for the selected row.");
+                return;
+            }
+
+            var fundingHeaderId = dataItem.FundingHeaderId;
+
+            $.ajax({
+                url: '' + cdpSiteURL + '/Burial/ApproveFunding',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ fundingheaderid: fundingHeaderId }),
+                success: function (result) {
+                    var retMessage = result.RetMessage;
+                    alert(retMessage);
+
+                },
+                error: function (xhr, status, error) {
+                    console.error('Error fetching data:', xhr.responseText);
+                },
+                complete: function () {
+                    hideLoadingScreen();
+                }
+            });
+        }
+
+        function showLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'block';
+        }
+
+        function hideLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'none';
+        }
+
+        function onGroupExpand(e) {
+
+            showLoadingScreen();
+            var grid = $("#MainFundingList").data("kendoGrid");
+            var masterRow = e.masterRow;
+
+            if (masterRow) {
+                var dataItem = grid.dataItem(masterRow);
+                var FundingHeaderId = dataItem.FundingHeaderId;
+
+                $.ajax({
+                    url: '' + cdpSiteURL + '/Burial/GetExpandList',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ fundingheaderid: FundingHeaderId }),
+                    success: function (data) {
+                        console.log('Received data:', data);
+                        var detailGrid = $("#Expand_" + FundingHeaderId).data("kendoGrid");
+                        detailGrid.dataSource.data(data);
+                        hideLoadingScreen();
+
+                    },
+                    error: function (error) {
+                        console.error('Error retrieving detail grid data: ', error);
+                        hideLoadingScreen();
+                    }
+                });
+
+            }
+
+        }
+
+        function grid_dataBound(e) {
+            var grid = $("#MainFundingList").data("kendoGrid");
+            for (var i = 0; i < grid.columns.length; i++) {
+                var columnName = grid.columns[i].field;
+
+                if (columnName !== "ExcludeFromAutoFit") {
+                    grid.autoFitColumn(i);
+                }
+            }
+        }
+
+
+         
+
+
+
+
+    </script>
+
+</body>

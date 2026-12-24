@@ -1,0 +1,1039 @@
+﻿
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Deposit Entry</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <link href="~/Content/Depositstyle.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/AddDeposit.css" rel="stylesheet" />
+
+    <style type="text/css">
+        .table-scroll {
+            position: relative;
+            width: 100%;
+            z-index: 1;
+            margin: unset;
+            overflow: auto;
+            height: 350px;
+        }
+
+        .table td, .table th {
+            padding: 0 .1em !important;
+        }
+
+        a.icoBtn {
+            background-color: #202938;
+        }
+
+        .card.bg-warning, .card .card-header-warning .card-icon, .card .card-header-warning .card-text {
+            background: linear-gradient( 60deg,#092896,#2a3458) !important;
+        }
+
+        .tablescroll {
+            min-height: 500px !important;
+            max-height: 500px !important;
+            height: 500px !important;
+        }
+
+        .table-scroll table {
+            width: 100%;
+            margin: auto;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-wrap {
+            position: relative;
+        }
+
+        .tableBox th.head {
+            border: 1px solid #ffffff !important;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+            padding: 2px 5px;
+            font-size: .9em !important;
+            vertical-align: top;
+        }
+
+        .table-scroll1 th,
+        .table-scroll1 td {
+            font-size: .9em !important;
+            vertical-align: top;
+        }
+
+        .table-scroll thead th {
+            background-image: linear-gradient( 0deg,#10547b,#93bbef);
+            color: #fff;
+            border: none;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+        .tableBox thead.head {
+            background-image: linear-gradient( 0deg,#70a0de,#06334c);
+            color: #FFF !important;
+        }
+
+        .table-scroll1 thead th {
+            background: #333;
+            color: #fff;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+        .table-scroll tfoot,
+        .table-scroll tfoot th,
+        .table-scroll tfoot td {
+            position: -webkit-sticky;
+            position: sticky;
+            bottom: 0;
+            font-size: 1em !important;
+            background: #666;
+            color: #fff;
+            z-index: 4;
+        }
+
+        .tblHead {
+            width: 130px !important;
+        }
+
+        .tblBox {
+            width: 100px !important;
+        }
+
+        .btn-primary {
+            background-color: #434852;
+            border: none;
+            color: white;
+            margin-left: 5%;
+            margin-top: 4px;
+            height: 32px;
+        }
+
+            .btn-primary:hover {
+                background-color: #45a049;
+            }
+
+        #panelSearch1 {
+            display: none;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out;
+        }
+
+            #panelSearch1.open {
+                display: block;
+                width: 94%;
+                max-height: 500px;
+                margin-top: 7px;
+            }
+
+        .box-body {
+            padding: 15px;
+        }
+    </style>
+
+    <style>
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            width: 400px;
+        }
+
+        .modal-actions {
+            margin-top: 15px;
+            text-align: right;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="overlayBlur" id="overlayBlur"></div>
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Please Wait..!</p>
+    </div>
+
+    <div id="contentContainer">
+        <div id="currentContent">
+            <div class="container-fluid">
+                <div class="row">
+
+                    <div class="card-body">
+                        <div class="panelSearch" id="panelSearch1">
+                            <div class="box box-primary boxprimary">
+                                <div class="box-body">
+                                    <div class="row d-flex align-items-center">
+
+                                        <div class="col-sm-9 col-xl-2">
+                                            <div class="form-group">
+                                                <label>Branch &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                                <select id="ddlBranch" name="select" class="form-control form-control-inverse">
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-sm-9 col-xl-2">
+                                            <div class="form-group">
+                                                <label>Dep Fromdate &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                                <input type="date" id="depfromdate" class="form-control" />
+                                            </div>
+                                        </div>
+
+                                        <div class="col-sm-9 col-xl-2">
+                                            <div class="form-group">
+                                                <label>Dep Todate&nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                                <input type="date" id="deptodate" class="form-control" />
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-sm-9 col-xl-2">
+                                            <div class="form-group">
+                                                <label>Bank Name</label>
+                                                <select id="ddlBank" class="form-control">
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-sm-9 col-xl-2">
+                                            <div class="form-group">
+                                                <label>Status</label>
+                                                <select id="ddlStatus" class="form-control">
+                                                    <option value="0">All</option>
+                                                    <option value="122">Save As Draft</option>
+                                                    <option value="123">Submitted</option>
+                                                    <option value="124">Approved</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+
+                                        <div class="col-sm-12 col-xl-4 d-flex justify-content-end">
+                                            <div class="form-group mb-0 mx-2" style="margin-top: 16px;">
+                                                <a class="btn btn-primary" id="GetDepositEntryMailListing" onclick="GetDepositEntryMailList()">Search</a>
+                                            </div>
+                                            <div class="form-group mb-0" style="margin-top: 16px; ">
+                                                <a class="btn btn-primary" href="#" id="CloseSlideFlip" style="background-color: red;">Close</a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="card card-table" style="margin:0px;">
+                        <div class="bg-light py-2 card-header" style="height: 40px;">
+                            <div class="card-header card-header-warning card-header-icon d-flex justify-content-between align-items-center">
+                                <h3 class="card-Head" style="color:black !important;">
+                                    Deposit Entry
+                                    &nbsp;
+
+                                </h3>
+                                <div class="d-flex align-items-center">
+                                    <a class="btn btn-primary AddDeposit" style="margin-left: 395%;">
+                                        <span><i class="fa fa-file-text"></i></span> Add Deposit Entry
+                                    </a>
+                                    <a title="Filter Record" id="UWflip1" class="bgBlack btn-primary btn-sm" href="#">
+                                        <i class="fa fa-search"></i>
+                                    </a>
+                                </div>
+                            </div>
+
+
+                        </div>
+                        <div class="card-body table-responsive cardbody">
+                            <div class="row">
+                                <div class="col-sm-12">
+
+                                    <table class="table table-bordered table-striped table-sticky tableBox">
+                                        <thead class="head">
+
+                                            <tr>
+                                                <th class="" style="width:30px;" scope="col">Date</th>
+                                                <th class="" style="width:10px;" scope="col">Branch</th>
+                                                <th class="" style="width:30px;" scope="col">BankName</th>
+                                                <th class="" style="width:30px;" scope="col">AccountNo.</th>
+                                                <th class="" style="width:0px;" scope="col">Dep.SlipNo.</th>
+                                                <th class="" style="width:0px;" scope="col">Deposit Amt</th>
+                                                <th class="" style="width:0px;" scope="col">Satus</th>
+                                                <th class="" style="width:0px;" scope="col">Actions</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="DepositDetails">
+                                        </tbody>
+                                    </table>
+
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="md-overlay"></div>
+
+        </div>
+    </div>
+
+    <div id="rejectPopup" style="display: none;" class="modal-overlay">
+        <div class="modal-content">
+            <h4>Reject Deposit Entry</h4>
+
+            <label for="rejectReason">Reason:</label>
+            <select id="rejectReason" class="form-control"></select>
+
+            <label for="rejectRemarks">Remarks:</label>
+            <textarea id="rejectRemarks" class="form-control" rows="3" placeholder="Enter remarks..."></textarea>
+
+            <div class="modal-actions">
+                <button id="submitRejectBtn" class="btn btn-danger">Submit</button>
+                <button id="closeRejectPopup" class="btn btn-secondary">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script>
+
+        $(document).ready(function () {
+
+            var today = new Date().toISOString().split('T')[0];
+            document.getElementById('depfromdate').value = today;
+            document.getElementById('deptodate').value = today;
+
+
+           $.ajax({
+               url: '@Url.Action("DDLBranch", "B_Deposit")',
+               type: 'GET',
+               success: function (data) {
+                   var ddlBranch = $('#ddlBranch');
+                   ddlBranch.empty();
+                   ddlBranch.append('<option value="">--Select--</option>');
+                   $.each(data, function (index, item) {
+                       ddlBranch.append('<option value="' + item.BranchId + '">' + item.BranchName + '</option>');
+                   });
+               },
+               error: function () {
+                   alert('Failed to load branches.');
+               }
+           });
+
+           $.ajax({
+               url: '@Url.Action("DDLBank", "B_Deposit")',
+               type: 'GET',
+               success: function (response) {
+                   if (response.success) {
+                       var dropdown = $('#ddlBank');
+                       dropdown.empty();
+                       dropdown.append('<option value="">Select Bank</option>');
+                       $.each(response.data, function (index, value) {
+                           dropdown.append('<option value="' + value.BurialBankId + '">' + value.BankName + '</option>');
+                       });
+                   } else {
+                       alert('Error: ' + response.message);
+                   }
+               },
+               error: function () {
+                   alert('An error occurred while fetching bank data.');
+               }
+           });
+
+        });
+    </script>
+
+
+    <script type="text/javascript">
+
+        function isNumber(evt) {
+            var txt = String.fromCharCode(evt.which);
+            console.log(txt + ' : ' + evt.which);
+            if (!txt.match("[0-9.]")) {
+                return false;
+            }
+        }
+        $('#UWflip1').click(function (e) {
+            e.preventDefault();
+
+            $('#panelSearch1').toggleClass('open');
+            var branchid = $("#ddlBranch").val("");
+            var depositDate = $("#txtRundate").val("");
+            var bankid = $("#ddlBank").val("");
+            var statusid = $("#ddlStatus").val("0");
+        });
+
+        $('#CloseSlideFlip').click(function (e) {
+            e.preventDefault();
+
+            $('#panelSearch1').removeClass('open');
+        });
+
+        $('#tbodyStopData').on('click', 'tr td.StopDataView', function (e) {
+            e.stopPropagation();
+            e.preventDefault();
+            $("#ModelStopDataView").addClass("md-show");
+        });
+
+
+        $('a.AddDeposit').click(function (e) {
+            e.preventDefault();
+
+            showLoadingScreen();
+            $('#currentContent').fadeOut('fast', function () {
+                $.get('/CDPStopEntry/B_Deposit/AddDepositEntry', function (response) {
+                    $('#contentContainer').html(response).fadeIn('fast');
+                }).fail(function (xhr) {
+                    alert("Failed to load the page: " + xhr.status + " " + xhr.statusText);
+                    $('#currentContent').fadeIn('fast');
+                });
+            });
+            hideLoadingScreen();
+        });
+
+        function showLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'block';
+        }
+
+        function hideLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'none';
+        }
+
+        function Gettodaydepositentry() {
+
+            showLoadingScreen();
+            debugger;
+            $.ajax({
+                url: '@Url.Action("Gettodaydepositentry", "B_Deposit")',
+                type: 'GET',
+                success: function (response) {
+                    var tbody = $("#DepositDetails");
+                    tbody.empty();
+
+                    if (response.success) {
+
+                        var editIconUrl = '@Url.Content("~/images/edit.jpg")';
+                        var cancelIconUrl = '@Url.Content("~/images/cancelbtn.jpg")';
+                        @*var Approveicon = '@Url.Content("~/images/Approve.jpg")';
+                        var rejecticon = '@Url.Content("~/images/Reject.jpg")';*@
+
+                        $.each(response.data, function (index, item) {
+                            var row = `<tr>
+                                <td style="display: none;">${item.depositheaderid}</td>
+                                <td>${item.depositdate}</td>
+                                <td>${item.branchname}</td>
+                                <td>${item.bankname}</td>
+                                <td>${item.accountnumber}</td>
+                                <td>${item.depslipno}</td>
+                                <td>${item.depositamount}</td>
+                                <td>${item.statusname}</td>`;
+
+                            if (item.statusid === 122) {
+                                row += `
+                                    <td>
+                                        <a href="#" class="edit-btn" id="Editdeposit" title="Edit">
+                                            <img class="iconbtn" src="${editIconUrl}" alt="Edit Deposit" />
+                                        </a>
+                                        <a href="#" id="Deletemaindeposit" title="Delete/Replace">
+                                            <img class="iconbtn" src="${cancelIconUrl}" alt="Delete/Replace deposit" />
+                                        </a>
+                                        <a href="#" class="view-btn" id="Viewmaindeposit" title="View Details">
+                                            <i class="fa fa-eye iconbtn" style="font-size: 15px; color: black;"></i>
+                                        </a>
+
+                                    </td>`;
+                            } else {
+                                row += `
+                                    <td>
+                                        <a href="#" class="view-btn" id="Viewmaindeposit" title="View Details">
+                                            <i class="fa fa-eye iconbtn" style="font-size: 15px; color: black;"></i>
+                                        </a>
+                                    </td>`;
+                            }
+
+                            row += `</tr>`;
+                            tbody.append(row);
+                            hideLoadingScreen();
+                        });
+                    } else {
+                        hideLoadingScreen();
+                        alert("Error: " + response.message);
+                        console.error(response.stackTrace);
+                    }
+                },
+                error: function (xhr, status, error) {
+                    hideLoadingScreen();
+                    alert("AJAX Error: " + error);
+                }
+            });
+
+            hideLoadingScreen();
+        }
+
+
+
+
+        function GetDepositEntryMailList() {
+
+            showLoadingScreen();
+
+           var branchid = $("#ddlBranch").val();
+           var depositfromDate = $("#depfromdate").val();
+           var deposittoDate = $("#deptodate").val();
+           var bankid = $("#ddlBank").val() || 0;
+           var statusid = $("#ddlStatus").val();
+
+
+            if (!branchid) {
+                alert("Please select Branch.");
+                hideLoadingScreen();
+                return false;
+
+            }
+            if (!depositfromDate) {
+                alert("Please select Dep Fromdate.");
+                hideLoadingScreen();
+                return false;
+            }
+            if (!deposittoDate) {
+                alert("Please select Dep Todate.");
+                hideLoadingScreen();
+                return false;
+            }
+
+
+           $.ajax({
+               url:'@Url.Action("DepositEntryMailListing", "B_Deposit")',
+               type: 'POST',
+               data: {
+                   branchid: branchid,
+                   depositfromDate: depositfromDate,
+                   deposittoDate: deposittoDate,
+                   bankid: bankid,
+                   statusid: statusid
+               },
+                   success: function (response) {
+
+                       if (response.success) {
+
+                           if (response.data.length === 0) {
+                               alert("No data found.");
+                               var tbody = $("#DepositDetails");
+                               tbody.empty();
+                               hideLoadingScreen();
+                               return;
+                           }
+
+                           var editIconUrl = '@Url.Content("~/images/edit.jpg")';
+                           var cancelIconUrl = '@Url.Content("~/images/cancelbtn.jpg")';
+                            @*var Approveicon = '@Url.Content("~/images/Approve.jpg")';
+                            var rejecticon = '@Url.Content("~/images/Reject.jpg")';*@
+
+                           var tbody = $("#DepositDetails");
+                           tbody.empty();
+
+                           $.each(response.data, function (index, item) {
+                               var row = `<tr>
+                                          <td style="display: none;">${item.depositheaderid}</td>
+                                          <td>${item.depositdate}</td>
+                                          <td>${item.branchname}</td>
+                                          <td>${item.bankname}</td>
+                                          <td>${item.accountnumber}</td>
+                                          <td>${item.depslipno}</td>
+                                          <td>${item.depositamount}</td>
+                                          <td>${item.statusname}</td>`;
+                                                        //<a href="#" class="edit-btn" id="Approvedeposit" title="Approve Deposit">
+                                                        //    <img class="iconbtn" src="${Approveicon}" alt="Approve Deposit" />
+                                                        //</a>
+                                                        //<a href="#" id="Rejectdeposit" title="Reject Deposit">
+                                                        //    <img class="iconbtn" src="${rejecticon}" alt="Reject Deposit" />
+                                                         //</a>
+                                                        // <a href="#" class="view-btn" id="ViewFiles" data-filepath="${item.filePath}" title="View Deposit File">
+                                                        //     <i class="fa fa-file iconbtn" style="font-size: 15px; color: black;"></i>
+                                                        // </a>
+
+
+                                         if (item.statusid === 122) {
+                                             row += `
+                                                     <td>
+                                                         <a href="#" class="edit-btn" id="Editdeposit" title="Edit">
+                                                             <img class="iconbtn" src="${editIconUrl}" alt="Edit Deposit" />
+                                                         </a>
+                                                         <a href="#" id="Deletemaindeposit" title="Delete/Replace">
+                                                             <img class="iconbtn" src="${cancelIconUrl}" alt="Delete/Replace deposit" />
+                                                         </a>
+                                                         <a href="#" class="view-btn" id="Viewmaindeposit" title="View Details">
+                                                             <i class="fa fa-eye iconbtn" style="font-size: 15px; color: black;"></i>
+                                                         </a>
+
+
+
+                                                     </td>`;
+                                         } else {
+
+                                             row += `
+                                                      <td>
+                                                          <a href="#" class="view-btn" id="Viewmaindeposit" title="View Details">
+                                                              <i class="fa fa-eye iconbtn" style="font-size: 15px; color: black;"></i>
+                                                          </a>
+
+
+                                                      </td>
+
+
+
+                                                      `;
+                                         }
+
+                                         row += `</tr>`;
+
+                                         tbody.append(row);
+                                     });
+
+
+                           $('#panelSearch1').removeClass('open');
+                           hideLoadingScreen();
+                       } else {
+                           alert("Error: " + response.message);
+                           $('#panelSearch1').removeClass('open');
+                           hideLoadingScreen();
+                       }
+                   },
+               error: function (xhr, status, error) {
+                   console.error("Error:", error);
+                   hideLoadingScreen();
+               }
+           });
+
+        }
+
+        $(document).on("click", "#ViewFiles", function (e) {
+            e.preventDefault();
+            var relativePath = $(this).data("filepath");
+            if (relativePath && relativePath.trim() !== "") {
+                window.location.href = '/CDPStopEntry/B_Deposit/DownloadDepositFile?relativePath=' + encodeURIComponent(relativePath);
+            } else {
+                alert("No file available to download.");
+            }
+        });
+
+
+
+
+
+        $(document).on('click', '#Deletemaindeposit', function (e) {
+
+            e.preventDefault();
+
+            if (!confirm("Do you want to delete this deposit entry?")) {
+                return;
+            }
+            showLoadingScreen();
+
+
+            let row = $(this).closest("tr");
+            let depositHeaderId = row.find("td:first").text().trim();
+
+             $.ajax({
+                url: '@Url.Action("DeleteDepositMianentry", "B_Deposit")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ depositHeaderId: depositHeaderId }),
+                 success: function (response) {
+
+                     var status = (response.status || "").trim().toUpperCase();
+
+                     if (status === "SUCCESS") {
+                         setTimeout(function () {
+                             GetDepositEntryMailList();
+                         }, 100);
+
+                         alert(response.message);
+                     }
+                     else {
+                         alert(response.message);
+                     }
+
+                     hideLoadingScreen();
+                 },
+                error: function (error) {
+                    alert('Error: ' + (error.responseText || "An unexpected error occurred."));
+                    hideLoadingScreen();
+                }
+            });
+
+        });
+
+        $(document).on('click', '#Editdeposit', function (e) {
+            showLoadingScreen();
+            e.preventDefault();
+
+            debugger;
+
+            let row = $(this).closest("tr");
+            let depositHeaderId = row.find("td:first").text().trim();
+
+            $.ajax({
+                url: '@Url.Action("EditDepositEntryMailListing", "B_Deposit")',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ depositHeaderId: depositHeaderId }),
+                success: function (response) {
+                    if (response.success) {
+                        let depositData = response.data[0];
+                        console.log("data" + depositData);
+
+                        $('#currentContent').fadeOut('fast', function () {
+                            $.get('/CDPStopEntry/B_Deposit/AddDepositEntry', function (pageResponse) {
+                                $('#contentContainer').html(pageResponse).fadeIn('fast');
+
+                                loadBranches();
+                                loadBillingCustomers();
+                                loadBanks();
+
+                                $('#ddlBranch, #ddlBank, #ddlAccNo, #Dep_Rundate').prop('disabled', true);
+
+                                if (depositData.depositdate) {
+                                    var depositDate = depositData.depositdate.split("-");
+                                    var formattedDate = depositDate[2] + '-' + depositDate[1] + '-' + depositDate[0];
+                                    $("#Dep_Rundate").val(formattedDate);
+                                } else {
+                                    console.error("depositdate is missing in depositData:", depositData);
+                                    alert("Error: Deposit date is missing.");
+                                }
+
+                                setTimeout(function () {
+                                    $("#ddlBranch").val(depositData.branchid);
+                                    $("#ddlBank").val(depositData.bankid);
+                                    $("#ddlBank").trigger('change');
+                                    $("#DepositRemarks").val(depositData.FileRemarks);
+                                    var fullPath = depositData.filePath;
+
+                                    if (fullPath && fullPath.trim() !== "") {
+                                        var fileName = fullPath.split('\\').pop().split('/').pop();
+                                        var relativePath = fullPath.replace(/\\/g, '/');
+
+                                        $("#ExistingFile").html(
+                                            `<a href="/CDPStopEntry/B_Deposit/DownloadDepositFile?relativePath=${encodeURIComponent(relativePath)}" target="_blank">${fileName}</a>`
+                                        );
+                                    } else {
+                                        $("#ExistingFile").html("<em>No file uploaded</em>");
+                                    }
+
+
+                                }, 3000);
+
+                                setTimeout(function () {
+                                $("#ddlAccNo").val(depositData.accountid);
+								hideLoadingScreen();
+                                }, 4000);
+
+
+                                $("#txtDepslipNo").val(depositData.depslipno);
+                                $("#txtDepslipAmt").val(depositData.depositamount);
+                                $("#txtRemarks").val(depositData.remarks);
+                                $("#depositheaderid").val(depositData.depositheaderid);
+                                $("#depositdetailid").val(depositData.depositdetailid);
+
+                                //if (depositData.statusid === 122) {
+                                //    $('#ApproveDepositBtn').show();
+                                //    $('#rejectDepositBtn').show();
+                                //}
+
+
+                                $('#deno500n').val(depositData.Dep500N);
+                                $('#deno200n').val(depositData.Dep200N);
+                                $('#deno100n').val(depositData.Dep100N);
+                                $('#deno50n').val(depositData.Dep50N);
+                                $('#deno20n').val(depositData.Dep20N);
+                                $('#deno10n').val(depositData.Dep10N);
+                                $('#deno5n').val(depositData.Dep5N);
+                                $('#deno2n').val(depositData.Dep2N);
+                                $('#deno1n').val(depositData.Dep1N);
+
+                                $('#deno20c').val(depositData.Dep20C);
+                                $('#deno10c').val(depositData.Dep10C);
+                                $('#deno5c').val(depositData.Dep5C);
+                                $('#deno2c').val(depositData.Dep2C);
+                                $('#deno1c').val(depositData.Dep1C);
+                                $('#deno01c').val(depositData.Dep01C);
+
+                                $('#totalAmount').text(depositData.depositamount);
+                                $('#totalPcs').text(depositData.TotalDepositPcs);
+
+                                updateAmounts();
+                                $('#mode').val('EDIT');
+                                loadDepositphoto(depositHeaderId);
+
+
+
+                            }).fail(function (xhr) {
+                                alert("Failed to load the page: " + xhr.status + " " + xhr.statusText);
+                                $('#currentContent').fadeIn('fast');
+                                hideLoadingScreen();
+                            });
+                        });
+                    } else {
+                        alert('Failed to fetch data: ' + response.message);
+                        hideLoadingScreen();
+                    }
+                },
+                error: function (xhr) {
+                    alert('Error: ' + (xhr.responseText || "An unexpected error occurred."));
+                    hideLoadingScreen();
+                }
+            });
+
+
+        });
+
+        $(document).on('click', '#Viewmaindeposit', function (e) {
+             e.preventDefault();
+            showLoadingScreen();
+
+             let row = $(this).closest("tr");
+             let depositHeaderId = row.find("td:first").text().trim();
+
+             $.ajax({
+                 url: '@Url.Action("EditDepositEntryMailListing", "B_Deposit")',
+                 type: 'POST',
+                 contentType: 'application/json',
+                 data: JSON.stringify({ depositHeaderId: depositHeaderId }),
+                 success: function (response) {
+                     if (response.success) {
+                         let depositData = response.data[0];
+                         console.log("data" + depositData);
+
+                         $('#currentContent').fadeOut('fast', function () {
+                             $.get('/CDPStopEntry/B_Deposit/AddDepositEntry', function (pageResponse) {
+                                 $('#contentContainer').html(pageResponse).fadeIn('fast');
+
+                                 loadBranches();
+                                 loadBillingCustomers();
+                                 loadBanks();
+
+                                 $('#ddlBranch, #ddlBank, #ddlAccNo, #Dep_Rundate, #txtDepslipNo, #txtDepslipAmt, #txtRemarks,#DepositRemarks,#DepositFiles').prop('disabled', true);
+
+                                 var depositDate = depositData.depositdate.split("-");
+                                 var formattedDate = depositDate[2] + '-' + depositDate[1] + '-' + depositDate[0];
+                                 $("#Dep_Rundate").val(formattedDate);
+
+
+                                 setTimeout(function () {
+                                     $("#ddlBranch").val(depositData.branchid);
+                                     $("#ddlBank").val(depositData.bankid);
+                                     $("#ddlBank").trigger('change');
+                                     $("#DepositRemarks").val(depositData.FileRemarks);
+                                     var fullPath = depositData.filePath;
+
+                                     if (fullPath && fullPath.trim() !== "") {
+                                         var fileName = fullPath.split('\\').pop().split('/').pop();
+                                         var relativePath = fullPath.replace(/\\/g, '/');
+
+                                         $("#ExistingFile").html(
+                                             `<a href="/CDPStopEntry/B_Deposit/DownloadDepositFile?relativePath=${encodeURIComponent(relativePath)}" target="_blank">${fileName}</a>`
+                                         );
+                                     } else {
+                                         $("#ExistingFile").html("<em>No file uploaded</em>");
+                                     }
+
+                                 }, 3000);
+
+                                 setTimeout(function () {
+                                     $("#ddlAccNo").val(depositData.accountid);
+                                     hideLoadingScreen();
+                                 }, 4000);
+
+
+                                 $("#txtDepslipNo").val(depositData.depslipno);
+                                 $("#txtDepslipAmt").val(depositData.depositamount);
+                                 $("#txtRemarks").val(depositData.remarks);
+                                 $("#depositheaderid").val(depositData.depositheaderid);
+                                 $("#depositdetailid").val(depositData.depositdetailid);
+
+
+                                 $('#deno500n').val(depositData.Dep500N).prop('readonly', true);
+                                 $('#deno200n').val(depositData.Dep200N).prop('readonly', true);
+                                 $('#deno100n').val(depositData.Dep100N).prop('readonly', true);
+                                 $('#deno50n').val(depositData.Dep50N).prop('readonly', true);
+                                 $('#deno20n').val(depositData.Dep20N).prop('readonly', true);
+                                 $('#deno10n').val(depositData.Dep10N).prop('readonly', true);
+                                 $('#deno5n').val(depositData.Dep5N).prop('readonly', true);
+                                 $('#deno2n').val(depositData.Dep2N).prop('readonly', true);
+                                 $('#deno1n').val(depositData.Dep1N).prop('readonly', true);
+
+                                 $('#deno20c').val(depositData.Dep20C).prop('readonly', true);
+                                 $('#deno10c').val(depositData.Dep10C).prop('readonly', true);
+                                 $('#deno5c').val(depositData.Dep5C).prop('readonly', true);
+                                 $('#deno2c').val(depositData.Dep2C).prop('readonly', true);
+                                 $('#deno1c').val(depositData.Dep1C).prop('readonly', true);
+                                 $('#deno01c').val(depositData.Dep01C).prop('readonly', true);
+
+
+                                 $('#totalAmount').text(depositData.depositamount);
+                                 $('#submitDepositBtn').hide();
+
+
+                                 updateAmounts();
+                                 $('#mode').val('VIEW');
+                                 loadDepositphoto(depositHeaderId);
+
+
+                             }).fail(function (xhr) {
+                                 alert("Failed to load the page: " + xhr.status + " " + xhr.statusText);
+                                 $('#currentContent').fadeIn('fast');
+                                 hideLoadingScreen();
+                             });
+                         });
+                     } else {
+                         alert('Failed to fetch data: ' + response.message);
+                         hideLoadingScreen();
+                     }
+                 },
+                 error: function (xhr) {
+                     alert('Error: ' + (xhr.responseText || "An unexpected error occurred."));
+                     hideLoadingScreen();
+                 }
+             });
+        });
+
+       @*$(document).on('click', '#Approvedeposit', function (e) {
+    e.preventDefault();
+
+    if (!confirm("Do you want to Approve this deposit entry?")) {
+        return;
+    }
+    showLoadingScreen();
+
+    let row = $(this).closest("tr");
+    let depositHeaderId = row.find("td:first").text().trim();
+
+    $.ajax({
+        url: '@Url.Action("ApproveDepositentry", "B_Deposit")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({ depositHeaderId: depositHeaderId }),
+        success: function (response) {
+            if (response.success) {
+                alert(response.message);
+                GetDepositEntryMailList();
+            } else {
+                alert('Failed to edit: ' + response.message);
+            }
+            hideLoadingScreen();
+        },
+        error: function (error) {
+            alert('Error: ' + (error.responseText || "An unexpected error occurred."));
+            hideLoadingScreen();
+        }
+    });
+});
+
+let selectedDepositHeaderId = null;
+
+$(document).on('click', '#Rejectdeposit', function (e) {
+    e.preventDefault();
+    showLoadingScreen();
+
+    let row = $(this).closest("tr");
+    selectedDepositHeaderId = row.find("td:first").text().trim();
+
+    $.get('@Url.Action("GetRejectReasons", "B_Deposit")', function (data) {
+        let ddl = $('#rejectReason');
+        ddl.empty();
+        ddl.append('<option value="">-- Select Reason --</option>');
+        $.each(data, function (i, item) {
+            ddl.append(`<option value="${item.Value}">${item.Text}</option>`);
+        });
+
+        hideLoadingScreen();
+        $('#rejectRemarks').val("");
+        $('#rejectPopup').fadeIn();
+    });
+});
+
+$('#closeRejectPopup').on('click', function () {
+    $('#rejectPopup').fadeOut();
+});
+
+$('#submitRejectBtn').on('click', function () {
+    let reasonId = $('#rejectReason').val();
+    let remarks = $('#rejectRemarks').val();
+
+    if (!reasonId) {
+        alert("Please select a reason.");
+        return;
+    }
+
+    showLoadingScreen();
+
+    $.ajax({
+        url: '@Url.Action("RejectDepositentry", "B_Deposit")',
+        type: 'POST',
+        contentType: 'application/json',
+        data: JSON.stringify({
+            depositHeaderId: selectedDepositHeaderId,
+            reasonId: reasonId,
+            remarks: remarks
+        }),
+        success: function (response) {
+            alert(response.message);
+            $('#rejectPopup').fadeOut();
+            GetDepositEntryMailList();
+            hideLoadingScreen();
+        },
+        error: function (error) {
+            alert('Error: ' + (error.responseText || "An unexpected error occurred."));
+            hideLoadingScreen();
+        }
+    });
+});*@
+
+
+
+
+
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+﻿
+@{
+    ViewBag.Title = "Customer Group Index";
+}
+
+<div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+            .Name("panelbar")
+            .TemplateId("panelbar-template")
+            .Items(panelbar =>
+            {
+                panelbar.Add().Text("Customer Group Details - Search Details")
+    .Expanded(false)
+    .Content(
+    @<div>
+        <div class="row col-sm-12">
+            <br />
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Customer Group :</label>
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label style="display: inline-block;width: 180px;text-align:left"> Customer Name :</label>
+                </div>
+            </div>
+        </div>
+        <div class="row col-sm-12">
+            <div class="form-group">
+                <div class="col-sm-2 form-group">
+                    <input id="txtCustomerGroupCodeSearch" type="text" style=" height :15px" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <input id="txtCustomerNameSearch" type="text" style=" height :15px" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <button type="button" class="btn btn-primary" id="btnSearchCustomerGroupDetail">Search</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+
+
+            </div>
+        </div>
+    </div>
+    );
+            })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+                <button type="button" id="btnNewCustomerGroup" onclick="return fnbtnNewCustomerGroup();" class="btn btn-primary" data-toggle="modal">
+                    Add New Customer Group
+                </button>
+
+                <button id="btnOpenCustomerGroup" type="button" class="btn btn-primary" onclick="return fnbtnOpenCustomerGroup();">
+                    Open Detail
+                </button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.CustomerGroupModel>()
+                                            .Name("gridCustomerGroupDetails")
+                                            .Columns(columns =>
+                                            {
+                                                columns.Bound(p => p.GUID).Filterable(false).Width(80).Visible(false);
+                                                columns.Bound(p => p.Customer_Group_Code).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                columns.Bound(p => p.Customer_Group_Name).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                            })
+                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                            .NoRecords()
+                                            .Sortable()
+                                            .Scrollable()
+                                            .Selectable(selectable => selectable
+                                            .Mode(GridSelectionMode.Single))
+                                            .PersistSelection(true)
+                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                            .HtmlAttributes(new { style = "height:700px;" })
+                                            .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .ServerOperation(false)
+                                            .PageSize(10)
+                                            .Read(read => read.Action("BindCustomerGroupList", "CustomerGroup"))
+                                            )
+                                            .ColumnMenu()
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="customerGroupModal" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="customerGroupModalClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="customerGroupModalBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    };
+
+    function hidePageLoadingSpinner1(i) {
+
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1500);
+        }
+    };
+
+    function fnbtnNewCustomerGroup() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            showPageLoadingSpinner();
+
+            $.ajax({
+                url: '@Url.Action("CustomerGroupCreation", "CustomerGroup")',
+                data: { id: null },
+                cache: false,
+                type: "post",
+                dataType: "html",
+                success: function (data) {
+
+                    $('#customerGroupModal .modal-body').html(data);
+                    $("#customerGroupModal").modal('show');
+                    hidePageLoadingSpinner();
+                }
+            });
+        }
+    };
+
+    function fnbtnOpenCustomerGroup() {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var entityGrid = $("#gridCustomerGroupDetails").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            if (selectedItem != null) {
+                var id = selectedItem.GUID;
+                showPageLoadingSpinner();
+                $.ajax({
+                    url: '@Url.Action("CustomerGroupCreation", "CustomerGroup")',
+                    data: { id: id },
+                    cache: false,
+                    type: "POST",
+                    dataType: "html",
+                    success: function (data) {
+                        $('#customerGroupModal .modal-body').html(data);
+                        $("#customerGroupModal").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+            }
+        }
+    };
+
+
+    $(document).ready(function () {
+
+        $("#customerGroupModalClose").click(function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridCustomerGroupDetails').data('kendoGrid').dataSource.read();
+                $('#gridCustomerGroupDetails').data('kendoGrid').refresh();
+                $("#customerGroupModal").modal('hide');
+            }
+        });
+
+
+        $("#btnSearchCustomerGroupDetail").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var CustomerGroupCodeSearch = $("#txtCustomerGroupCodeSearch").val();
+                var CustomerGroupNameSearch = $("#txtCustomerNameSearch").val();
+               
+                if (CustomerGroupCodeSearch == "" && CustomerGroupNameSearch == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please enter value in any one of the above Text fields. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    showPageLoadingSpinner();
+
+                    var Details = {
+                        Customer_Group_Code: CustomerGroupCodeSearch,
+                        Customer_Group_Name: CustomerGroupNameSearch
+                    };
+
+                    $.ajax({
+                        url: "@Url.Action("BindCustomerGroupList", "CustomerGroup")",
+                        type: "POST",
+                        data: { customerGroupModelObj: Details },
+                        dataType: "json",
+                        success: function (response) {
+                            hidePageLoadingSpinner();
+
+                            var entityGrid = $("#gridCustomerGroupDetails").data("kendoGrid");
+                            entityGrid.dataSource.data(response.Data);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        },
+                    });
+                }
+            }
+        });
+    });
+</script>
+

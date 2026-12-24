@@ -1,0 +1,99 @@
+﻿@model ShipmentModel.Country
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+
+        $("#addtoggle").click(function () {
+            if ($(this).is(':checked')) {
+                $("#addactive").html("Active");
+            }
+            else {
+                $("#addactive").html("InActive");
+
+            }
+        })
+        $('#ddCountry').selectize();
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @*<button type="button" class="btn btn-primary"> Void</button>*@
+        <button type="button" class="btn btn-primary"> Save</button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Country :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*  @Html.EditorFor(model => model.WeightUnit, new { htmlAttributes = new { @class = "form-control" } })*@
+            <select id="ddCountry" class="form-control  ng-isolate-scope ng-touched ng-dirty ng-valid-parse" ng-model="tblCountry.DefaultUOM_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                <option value="" class="ng-binding">-- --Please Select-- --</option>
+                <!-- ngRepeat: DefualtWeights in DefualtWeights -->
+                <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="330000dd-dafe-48d6-3b7f-71775b807037" class="ng-binding ng-scope">Canada</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="10b19262-b6b3-49b2-ba75-46f73b6eb0ca" class="ng-binding ng-scope">UNITED STATES</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                        </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">State Code :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @Html.EditorFor(model => model.Abbreviation, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">State Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Status :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="switch">
+                <input type="checkbox" id="addtoggle">
+                <span class="slider round"></span>
+                <label class="lblActive" id="addactive">InActive</label>
+            </label>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+

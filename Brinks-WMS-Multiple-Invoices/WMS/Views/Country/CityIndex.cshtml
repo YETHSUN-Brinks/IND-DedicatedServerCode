@@ -1,0 +1,313 @@
+﻿
+@{
+    ViewBag.Title = "City Index";
+}
+<!DOCTYPE html>
+
+<div>
+    <form>
+        <h4></h4>
+        @(Html.Kendo().PanelBar()
+                    .Name("panelbar")
+                    .TemplateId("panelbar-template")
+                    .Items(panelbar =>
+                    {
+                        panelbar.Add().Text("City-Search Details")
+            .Expanded(false)
+            .Content(@<div>
+                <div class="row col-sm-12">
+                    <br />
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Country :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> State :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> City :</label>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+
+                            @(Html.Kendo().DropDownList()
+                                        .Name("ddlCountry11")
+                                        .DataTextField("name")
+                                        .OptionLabel("--Select Country--")
+                                        .DataValueField("guid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .Events(e => e.Change("CascadingdropdownState11"))
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetCountrylist", "Country");
+
+                                            })
+                                            .ServerFiltering(false);
+                                        })
+                            )
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlState11")
+                                .DataTextField("name")
+                                .OptionLabel("--Select State--")
+                                .DataValueField("guid")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+                                .AutoBind(false)
+                                .Enable(false)
+                            )
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <input id="txtCity" type="text" style=" height :15px" class="form-control">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            <button type="button" class="btn btn-primary" id="btnsearchCity">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+                );
+                        })
+        )
+
+
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewState" onclick="return fnOpenCityWindow('new');" class="btn btn-primary" data-toggle="modal">
+                    Add To List
+                </button>
+
+                <button id="btnOpenState" type="button" class="btn btn-primary" onclick="return fnOpenCityWindow('open');">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.CITYViewModel>()
+                            .Name("gridCityDetails")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(p => p.Guid).Filterable(false).Width(80).Visible(false);
+                                columns.Bound(p => p.Country).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                columns.Bound(p => p.State).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                columns.Bound(p => p.City).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+                            })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                            .NoRecords()
+                            .Sortable()
+                            .Scrollable()
+                            .Events(events =>
+                            {
+
+                            })
+                            .Selectable(selectable => selectable
+                            .Mode(GridSelectionMode.Single))
+                            .PersistSelection(true)
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:700px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .ServerOperation(true)
+                            .PageSize(10)
+                            .Read(read => read.Action("CityBind", "Country"))
+                            )
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+    <div id="myCityModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myCityModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title"> <label id="lblWindow">New Request</label></h4>
+                </div>
+                <div id="myCityModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    function CascadingdropdownState11() {
+        var Country_Guid = $("#ddlCountry11").val();
+        $.ajax({
+            url: "@Url.Action("GetStatelist", "Country")",
+            type: "POST",
+            data: { Country_Guid: Country_Guid },
+            dataType: "json",
+            success: function (response) {
+                $("#ddlState11").data('kendoDropDownList').setDataSource(response)
+                if (Country_Guid == "") {
+                    $("#ddlState11").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlState11").data('kendoDropDownList').enable(true);
+                }
+            },
+            error: function (response) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        });
+    }
+
+    $(document).ready(function () {
+
+        $("#myCityModalManClose").click(function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridCityDetails').data('kendoGrid').dataSource.read();
+                $('#gridCityDetails').data('kendoGrid').refresh();
+                $("#myCityModalMan").modal('hide');
+            }
+        });
+
+        $("#btnsearchCity").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var Citysearch = $("#txtCity").val();
+                var Countrysearch = $("#ddlCountry11").val();
+                var Statesearch = $("#ddlState11").val();
+
+                if (Citysearch == "" && Countrysearch == "" && Statesearch == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    var Details = {
+                        City: Citysearch,
+                        Country_Guid: Countrysearch,
+                        State_Guid: Statesearch
+                    }
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: "@Url.Action("SearchCitySearchDetails", "Country")",
+                        type: "POST",
+                        data: { obj: Details },
+                        dataType: "json",
+                        success: function (response) {
+                            hidePageLoadingSpinner();
+
+                            var entityGrid = $("#gridCityDetails").data("kendoGrid");
+                            entityGrid.dataSource.data(response.Data);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        },
+                    });
+                }
+            }
+        });
+    });
+
+    function fnOpenCityWindow(windowType) {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var entityGrid = $("#gridCityDetails").data("kendoGrid");
+            var selectedCityGuid = entityGrid.dataItem(entityGrid.select());
+            selectedCityGuid = selectedCityGuid != null ? selectedCityGuid.Guid : "";
+            if (windowType == "new") {
+                $('#lblWindow').text("New Request");
+                selectedCityGuid = "";
+            } else {
+                $('#lblWindow').text("Open Detail");
+            }
+            if (windowType == 'open' && selectedCityGuid == "") {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            } else {
+                showPageLoadingSpinner();
+                $.ajax({
+                    url: '@Url.Action("CityCreation", "Country")',
+                    data: { id: selectedCityGuid },
+                    cache: false,
+                    type: "POST",
+                    dataType: "html",
+                    success: function (data) {
+                        $('#myCityModalMan .modal-body').html(data);
+                        $("#myCityModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+    }
+
+    /*City Creation*/
+    function BindState() {
+            var Country_Guid = $("#ddlCreationCountry").val();
+            $.ajax({
+                url: "@Url.Action("GetStatelist", "Country")",
+                type: "POST",
+                data: { Country_Guid: Country_Guid },
+                dataType: "json",
+                success: function (response) {
+                    $("#ddlCreationState").data('kendoDropDownList').setDataSource(response)
+                    if (Country_Guid == "") {
+                        $("#ddlCreationState").data('kendoDropDownList').enable(false);
+                    } else {
+                        $("#ddlCreationState").data('kendoDropDownList').enable(true);
+                    }
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            });
+    }
+
+</script>

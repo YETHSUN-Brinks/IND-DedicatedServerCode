@@ -1,0 +1,71 @@
+﻿
+@{
+    Layout = null;
+}
+
+<script type="text/javascript" >
+    function Myfunction() {
+        alert("welcome")
+    }
+    Grid_OnRowDestination = function (e) {
+        
+        var Destiname = $("#txtdestsite");
+        var hdndesti_sidecode = $("#hdndestsite");
+        var Branch = $("#txtBranch");
+        var hdnBranch = $("#hdnBranch");
+
+
+        var data = this.dataItem(this.select());
+  
+        $("#DestinationWindow").data("kendoWindow").close();
+        Destiname.val(data.SiteName);//IMP
+        hdndesti_sidecode.val(data.GUID);//IMP
+
+        $("#OpenBranch").data("kendoWindow").close();
+        Branch.val(data.SiteName);//IMP
+        hdnBranch.val(data.GUID);//IMP
+    }
+</script>
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.OrigineSite_Viewmodel>()
+                                                                                                                                                                            .Name("DestinationSiteList")
+                                                                                                                                                                            .Columns(columns =>
+                                                                                                                                                                            {
+                                                                                                                                                                                columns.Bound(p => p.GUID).Visible(false).Width(80);
+                                                                                                                                                                                columns.Bound(p => p.SiteName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                                                                                                                                                columns.Bound(p => p.SiteCode).Width(180);
+                                                                                                                                                                                columns.Bound(p => p.MasterCountryName).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                                                                                                                                                columns.Bound(p => p.Address).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                                                                                                                                                columns.Bound(p => p.City).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                                                                                                                                                columns.Bound(p => p.Phone).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))); ;
+                                                                                                                                                                            })
+                                                                                                                                                                             .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                                                                                                                                                                            .Sortable()
+                                                                                                                                                                            .Scrollable()
+                                                                                                                                                                           // .Groupable()
+
+                                                                                                                                                                           .Selectable(selectable => selectable
+                                                    .Mode(GridSelectionMode.Single))
+                                                .PersistSelection(false)
+                                                                                                                                                                           .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                                                                                                           .HtmlAttributes(new { style = "height:400px;" })
+                                                                                                                                                                           .DataSource(dataSource => dataSource
+                                                                                                                                                                           .Ajax()
+                                                                                                                                                                            .PageSize(5)
+                                                                                                                                                                           .Read(read => read.Action("GetOrigineSiteList_Reader", "Shipment"))
+
+                                                                                                                                                                             //.Model(model => model.Id(p => p.ShipperID))
+                                                                                                                                                                             )
+                                                                                                                                                                             .Events(events => events.Change("Grid_OnRowDestination"))
+                                                                                                                                     ///  .Events(events => events.Change("onchange"))
+                                                                                                                                     .ColumnMenu()
+                                                                                                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                                                                                                             .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>

@@ -1,0 +1,111 @@
+﻿@model ShipmentModel.ViewShipRemarks
+@{
+    Layout = null;
+}
+<body>
+    <script>
+        function on_grdShipViewRemarks_dataBound(e) {
+            debugger;
+            var grid = $("#grdShipViewRemarks").data("kendoGrid");
+            for (var i = 0; i < grid.columns.length; i++) {
+                grid.autoFitColumn(i);
+            }
+        }
+    </script>
+    <form>
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.ViewShipRemarks>()
+                    .Name("grdShipViewRemarks")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(p => p.Shipment_Guid).Width(50).Visible(false);
+                        columns.Bound(p => p.mawbno).Title("Mawb No").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        columns.Bound(p => p.statusname).Title("Status").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        columns.Bound(p => p.StatusDate).Title("Status Date").Format("{0:dd-MM-yyyy HH:mm}");
+                        columns.Bound(p => p.username).Title("User").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        columns.Bound(p => p.added_on).Title("Date Added").Format("{0:dd-MM-yyyy HH:mm}");
+                        columns.Bound(p => p.remark).Title("Remark").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    })
+                    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100, 500, 1000 }))
+                    .Sortable()
+                    .Scrollable()
+                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(10)
+                    .ServerOperation(false)
+                    )
+                    .HtmlAttributes(new { style = "height:500px;" })
+                    .Events(events =>
+                    {
+                        events.DataBound("on_grdShipViewRemarks_dataBound");
+                    })
+                    .ColumnMenu()
+                    .Resizable(resize => resize.Columns(true))
+                    .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+    $(document).ready(function () {
+        debugger
+        var ID = "@ViewBag.ShipRemark_Guid";
+        if (ID != "") {
+            $.ajax({
+                url: "@Url.Action("GetShip_Remarks", "Shipment")",
+                type: "POST",
+                data: { Shipment_Guid: ID },
+                dataType: "json",
+               /// beforeSend: function () { showPageLoadingSpinner1(); },
+                async: true,
+                success: function (response) {
+                    debugger;
+                    //var grid1 = JSON.parse(response[0]);
+                    var grdShipViewRemarks = $("#grdShipViewRemarks").data("kendoGrid");
+                    var dataList = [];
+                    debugger
+                    if (response.Data.length != 0) {
+                        for (var i = 0; i < response.Data.length; i++) {
+                            var d = response.Data[i];
+                            if (response.Data[i].added_on != null){
+                                d.added_on = new Date(response.Data[i].added_on.match(/\d+/)[0] * 1);
+                            }
+                            if (response.Data[i].StatusDate != null) {
+                                d.StatusDate = new Date(response.Data[i].StatusDate.match(/\d+/)[0] * 1);
+                            }
+                            dataList.push(d);
+                        }
+                    }
+                    else {
+                        dataList.push(response.Data);
+                    }
+                    grdShipViewRemarks.dataSource.data(dataList);
+
+                   // grdShipViewRemarks.dataSource.data(grid1);
+                },
+                error: function (response) {
+                    debugger;
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                },
+            });
+           // hidePageLoadingSpinner1(true);
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            //hidePageLoadingSpinner1(true);
+        }
+    });
+    </script>
+</body>
+

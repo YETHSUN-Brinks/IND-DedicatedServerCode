@@ -1,0 +1,313 @@
+﻿
+@{
+    ViewBag.Title = "CustomerUserIndex";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    }
+
+    function hidePageLoadingSpinner1(i) {
+        ;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1500);
+        }
+    }
+
+    function onChangeGroupCustomer() {
+
+        var Customer_Group_Guid = $("#DropdownForSearchCustomer").val();
+
+    }
+
+    function fnbtnNewCustomerUser() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+                
+                $.ajax({
+                    url: '@Url.Action("CustomerUserCreation", "User")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+
+                        $('#myCustomerUserModalMan .modal-body').html(data);
+                        $("#myCustomerUserModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenUser() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridCustomerUserDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.GUID;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("CustomerUserCreation", "User")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+
+                            $('#myCustomerUserModalMan .modal-body').html(data);
+                            $("#myCustomerUserModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myCustomerUserModalManClose").click(function () {
+                ;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridCustomerUserDetails').data('kendoGrid').dataSource.read();
+                    $('#gridCustomerUserDetails').data('kendoGrid').refresh();
+                    $("#myCustomerUserModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnCustomerUsersearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    debugger
+                    var Customer_Group_Guid = $("#DropdownForSearchCustomer").val();
+                    var UserId = $("#txtCustomerUserId").val();
+                    var UserName = $("#txtCustomerUserName").val();
+                    var EmployeeCode = $("#txtCustomerEmployeeCode").val();
+
+                    var Details = {
+                        Customer_GUID: Customer_Group_Guid,
+                        Userid: UserId,
+                        UserName: UserName,
+                        EmployeeCode: EmployeeCode
+                    }
+                                       
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("GetCustomerUserDetails", "User")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+
+                                var entityGrid = $("#gridCustomerUserDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                ;
+                            },
+                        });
+                    
+                }
+            });
+        });
+
+
+
+
+</script>
+<div>
+    <form>
+        <h6></h6>
+        <div>
+            @(Html.Kendo().PanelBar()
+                                                                                                                                                                                        .Name("panelbar")
+                .TemplateId("panelbar-template")
+                .Items(panelbar =>
+                {
+                    panelbar.Add().Text("User Details-Search Details")
+                        .Expanded(false)
+                        .Content(@<div>
+                            <div class="row col-sm-12">
+                                <br />
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Customer Group Name:</label>
+                                    </div>
+                                     <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> User ID:</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> User Name :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Employee Code :</label>
+                                    </div>
+                                   
+                                </div>
+                            </div>
+                            <div class="row col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+
+                                        @(Html.Kendo().DropDownList()
+                                                                            .Name("DropdownForSearchCustomer")
+                                                                            .OptionLabel("--Select Group Name--")
+                                                                            .DataTextField("Shipper_Name")
+                                                                            .DataValueField("Shipper_Guid")
+                                                                            .HtmlAttributes(new { style = "width:100%" })
+                                                                            .Filter("contains")
+                                                                             .Events(e =>
+                                                                             {
+                                                                                 e.Change("onChangeGroupCustomer");
+                                                                             })
+                                                                            .DataSource(source =>
+                                                                            {
+                                                                                source.Read(read =>
+                                                                                {
+                                                                                    read.Action("GetShipmentListForOutbound", "Shipment");
+                                                                                })
+                                                                               .ServerFiltering(false);
+                                                                            })
+                                        )
+
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtCustomerUserId" type="text" style="height: 15px" class="form-control">
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtCustomerUserName" type="text" style="height: 15px" class="form-control">
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtCustomerEmployeeCode" type="text" style="height: 15px" class="form-control">
+                                    </div>
+                                </div>                               
+                            </div>
+                                      <div class="row col-sm-12">
+                                          <div class="form-group">
+                                              <div class="col-sm-10 form-group">
+                                                  
+                                              </div>
+                                              <div class="col-sm-2 form-group">
+                                                  <button type="button" class="btn btn-primary" id="btnCustomerUsersearchDetail">Search</button>
+                                              </div>
+                                          </div>
+                                      </div>
+                        </div>
+                    );
+                })
+                )
+        </div>
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+                @{
+                    if (ViewContext.Controller.HasPermission("ADD"))
+                    {
+                        <button type="button" id="btnNewUser" onclick="return fnbtnNewCustomerUser();" class="btn btn-primary" data-toggle="modal">
+                            Add User
+                        </button>
+                    } }
+                @{
+                    if (ViewContext.Controller.HasPermission("EDIT"))
+                    {
+                        <button id="btnOpenUser" type="button" class="btn btn-primary" onclick="return fnbtnOpenUser();">
+                            Open Detail
+                        </button>
+                    } }
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.CustomerUserMaster>()
+                                                                            .Name("gridCustomerUserDetails")
+                                                                            .Columns(columns =>
+                                                                            {
+                                                                                columns.Bound(p => p.GUID).Visible(false);
+                                                                                columns.Bound(p => p.Customer_GUID).Visible(false);
+                                                                                columns.Bound(p => p.Customer_Group_Name).Title("Customer Group Name").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.UserName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.Userid).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.EmailID).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.ContactNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.EmployeeCode).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.isauthonticationstatus).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+                                                                            })
+                                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                        .NoRecords()
+                                                        .Sortable()
+                                                        .Scrollable()
+                                                        .Selectable(selectable => selectable
+                                        .Mode(GridSelectionMode.Single))
+                                        .PersistSelection(true)
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:700px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .ServerOperation(false)
+                                        .PageSize(20)
+                                            .Read(read => read.Action("GetCustomerUserDetails", "User"))
+                                        // .Model(model => model.Id(p => p.shipmentid))
+                                        )
+                                        .ColumnMenu()
+                                        .Resizable(resize => resize.Columns(true))
+                                        .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="myCustomerUserModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myCustomerUserModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myCustomerUserModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

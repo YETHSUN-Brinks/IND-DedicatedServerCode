@@ -1,0 +1,204 @@
+﻿
+@{
+    ViewBag.Title = "PermissionCreation";
+    Layout = null;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="row">
+            <input type="hidden" id="hdnPermissionId" />
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Access Name<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtAccessName1" type="text" class="form-control">
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Remarks</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtRemarks" type="text" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*<div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Interfae ID<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInterfaceID" type="text" class="form-control">
+                    </div>                   
+                </div>
+            </div>
+        </div>*@
+   
+   
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12 form-group" style="text-align: center;">
+                    <button type="Button" id="btn_SavePermission" class="btn btn-primary">Save</button>
+
+                    <button type="Button" id="btn_PermssionClose" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $("#btn_PermssionClose").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            $('#gridPermissionDetails').data('kendoGrid').dataSource.read();
+            $('#gridPermissionDetails').data('kendoGrid').refresh();
+            $("#myPermissionModalMan").modal('hide');
+        }
+    });
+
+    $("#btn_SavePermission").click(function () {
+        debugger
+
+
+        var AccessName = $("#txtAccessName1").val();
+        var PermissionId = $("#hdnPermissionId").val();
+        var Remarks = $("#txtRemarks").val();
+        var InterfaceId = 1;
+
+        var Details =
+        {
+                AccessName: AccessName,
+                PermissionId: PermissionId,
+                Remarks: Remarks,
+                InterfaceId: InterfaceId,
+        }
+        debugger
+        if (AccessName != "" ) {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertPermission", "User")",
+                dataType: "json",
+                data: { obj: Details},
+                success: function (response) {
+                    debugger
+                    if (response.ReturnValue == 0) {
+                        $("#hdnPermissionId").val(response.ReturnID);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+
+                        $('#gridPermissionDetails').data('kendoGrid').dataSource.read();
+                        $('#gridPermissionDetails').data('kendoGrid').refresh();
+                        $("#myPermissionModalMan").modal('hide');
+                    }
+                    else if (response == -2) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Duplicate values. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                },
+                error: function (response) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please Fill All The Mandatory Details. </small>",
+                customClass: 'swal-wide',
+                html: true
+
+            });
+            return false;
+        }
+    });
+
+
+
+
+     var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("GetPermssionDetailss", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+                   
+                    $("#hdnPermissionId").val(response[0].PermissionId);
+                    $("#txtAccessName1").val(response[0].AccessName);
+                    $("#txtRemarks").val(response[0].Remarks);
+                    $("#txtInterfaceID").val(response[0].InterfaceId);
+                   debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+
+
+
+
+    @*$(document).ready(function () {
+         var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("GetPermssionDetails", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger
+                    var PageData = JSON.parse(response[0]);
+                    //$("#hdnUserID").val(id);
+                    $("#hdnPermissionId").val(PageData[0].PermissionId);
+                    $("#txtAccessName1").val(PageData[0].AccessName);
+                    $("#txtRemarks").val(PageData[0].Remarks);
+                    $("#txtInterfaceID").val(PageData[0].InterfaceId);
+
+                },
+                error: function (response) {
+
+                    alert("Contact To Admin");
+                }
+
+            });
+         }
+    });*@
+</script>
+

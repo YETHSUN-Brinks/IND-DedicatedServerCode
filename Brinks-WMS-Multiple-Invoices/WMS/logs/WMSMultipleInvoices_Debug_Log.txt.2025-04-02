@@ -1,0 +1,158 @@
+ERROR 2025-04-02 11:52:35 Error : The source contains no DataRows.
+ERROR 2025-04-02 11:59:05 Error : The source contains no DataRows.
+ERROR 2025-04-02 11:59:08 Error : The source contains no DataRows.
+ERROR 2025-04-02 11:59:25 Error : The source contains no DataRows.
+ERROR 2025-04-02 12:42:05 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:06:17 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:22:30 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:27:50 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:38:02 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:38:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:38:49 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:39:17 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:39:37 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:39:55 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:40:17 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:47:45 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:47:50 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:51:12 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:52:39 Error : The source contains no DataRows.
+ERROR 2025-04-02 01:53:21 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:02:05 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:02:27 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:02:43 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:03:06 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:04:59 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:16:02 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:25:13 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:25:23 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:31:25 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:41:12 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:43:14 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.
+ERROR 2025-04-02 02:45:27 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:49:11 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:52:24 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:58:06 Error : The source contains no DataRows.
+ERROR 2025-04-02 02:58:15 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:00:30 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:06:03 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:09:05 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:14:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:14:37 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:14:40 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:29:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:29:27 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:37:41 Error : The source contains no DataRows.
+ERROR 2025-04-02 03:37:51 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:00:42 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:00:50 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:06:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:21:52 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:22:01 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:22:03 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:26:04 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:28:53 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:29:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:29:41 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:49:57 Error : The source contains no DataRows.
+ERROR 2025-04-02 04:52:41 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:11:29 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:17:46 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:28:15 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:28:19 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:28:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:28:26 Error : The source contains no DataRows.
+ERROR 2025-04-02 05:59:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:01:50 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:01:57 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:04:15 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:06:46 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:07:06 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:14:55 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:20:27 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:20:46 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:20:53 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:21:12 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:21:30 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:21:39 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:21:47 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:21:54 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:23:28 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:23:32 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:23:53 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:42:43 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:42:47 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:44:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:44:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:46:37 Error : The source contains no DataRows.
+ERROR 2025-04-02 06:58:23 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:07:49 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:17:40 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:17:44 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:25:02 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:33:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:33:55 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:34:03 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:40:55 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:51:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 07:51:31 Error : The source contains no DataRows.
+ERROR 2025-04-02 08:07:28 Error : The source contains no DataRows.
+ERROR 2025-04-02 08:07:33 Error : The source contains no DataRows.
+ERROR 2025-04-02 08:08:22 Error : The source contains no DataRows.
+ERROR 2025-04-02 08:12:10 Error : The source contains no DataRows.
+ERROR 2025-04-02 08:12:16 Error : The source contains no DataRows.
+ERROR 2025-04-02 11:51:01 Error : The content type text/html of the response message does not match the content type of the binding (text/xml; charset=utf-8). If using a custom encoder, be sure that the IsContentTypeSupported method is implemented properly. The first 1024 bytes of the response were: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>500 - Internal server error.</title>
+<style type="text/css">
+<!--
+body{margin:0;font-size:.7em;font-family:Verdana, Arial, Helvetica, sans-serif;background:#EEEEEE;}
+fieldset{padding:0 15px 10px 15px;} 
+h1{font-size:2.4em;margin:0;color:#FFF;}
+h2{font-size:1.7em;margin:0;color:#CC0000;} 
+h3{font-size:1.2em;margin:10px 0 0 0;color:#000000;} 
+#header{width:96%;margin:0 0 0 0;padding:6px 2% 6px 2%;font-family:"trebuchet MS", Verdana, sans-serif;color:#FFF;
+background-color:#555555;}
+#content{margin:0 0 0 2%;position:relative;}
+.content-container{background:#FFF;width:96%;margin-top:8px;padding:10px;position:relative;}
+-->
+</style>
+</head>
+<body>
+<div id="header"><h1>Server Error</h1></div>
+<div id="content">
+ <div class="content-container"><fieldset>
+ '.
+ERROR 2025-04-02 11:51:21 Error : The content type text/html of the response message does not match the content type of the binding (text/xml; charset=utf-8). If using a custom encoder, be sure that the IsContentTypeSupported method is implemented properly. The first 1024 bytes of the response were: '<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1"/>
+<title>500 - Internal server error.</title>
+<style type="text/css">
+<!--
+body{margin:0;font-size:.7em;font-family:Verdana, Arial, Helvetica, sans-serif;background:#EEEEEE;}
+fieldset{padding:0 15px 10px 15px;} 
+h1{font-size:2.4em;margin:0;color:#FFF;}
+h2{font-size:1.7em;margin:0;color:#CC0000;} 
+h3{font-size:1.2em;margin:10px 0 0 0;color:#000000;} 
+#header{width:96%;margin:0 0 0 0;padding:6px 2% 6px 2%;font-family:"trebuchet MS", Verdana, sans-serif;color:#FFF;
+background-color:#555555;}
+#content{margin:0 0 0 2%;position:relative;}
+.content-container{background:#FFF;width:96%;margin-top:8px;padding:10px;position:relative;}
+-->
+</style>
+</head>
+<body>
+<div id="header"><h1>Server Error</h1></div>
+<div id="content">
+ <div class="content-container"><fieldset>
+ '.
+ERROR 2025-04-02 11:55:54 Error : The requested service, 'http://10.195.20.173/GADLoginService/GADLoginService.svc' could not be activated. See the server's diagnostic trace logs for more information.
+ERROR 2025-04-02 11:56:34 Error : The requested service, 'http://10.195.20.173/GADLoginService/GADLoginService.svc' could not be activated. See the server's diagnostic trace logs for more information.
+ERROR 2025-04-02 11:58:36 Error : The requested service, 'http://10.195.20.173/GADLoginService/GADLoginService.svc' could not be activated. See the server's diagnostic trace logs for more information.
+ERROR 2025-04-02 11:58:49 Error : The requested service, 'http://10.195.20.173/GADLoginService/GADLoginService.svc' could not be activated. See the server's diagnostic trace logs for more information.
+ERROR 2025-04-02 11:59:04 Error : The requested service, 'http://10.195.20.173/GADLoginService/GADLoginService.svc' could not be activated. See the server's diagnostic trace logs for more information.

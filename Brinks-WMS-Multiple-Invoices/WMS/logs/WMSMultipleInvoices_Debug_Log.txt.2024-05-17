@@ -1,0 +1,48 @@
+ERROR 2024-05-17 11:58:34 Error : The source contains no DataRows.
+ERROR 2024-05-17 12:09:43 Error : The source contains no DataRows.
+ERROR 2024-05-17 12:09:53 Error : The source contains no DataRows.
+ERROR 2024-05-17 12:10:04 Error : The source contains no DataRows.
+ERROR 2024-05-17 01:13:21 Error : The source contains no DataRows.
+ERROR 2024-05-17 01:25:38 Error : The source contains no DataRows.
+ERROR 2024-05-17 01:27:54 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-05-17 01:34:23 Error : The source contains no DataRows.
+ERROR 2024-05-17 02:37:52 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.
+ERROR 2024-05-17 02:51:16 Error : The source contains no DataRows.
+ERROR 2024-05-17 02:55:30 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-05-17 02:55:30 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-05-17 03:05:39 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:11:17 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:11:58 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:14:45 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:14:45 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:15:15 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:15:15 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:16:26 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:16:32 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:27:17 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:39:36 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:45:04 Error : The source contains no DataRows.
+ERROR 2024-05-17 04:47:33 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:27:24 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:40:16 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:40:20 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:47:08 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:47:17 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:47:17 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:47:39 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:50:38 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:50:48 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:52:46 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:52:50 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:56:08 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:56:11 Error : The source contains no DataRows.
+ERROR 2024-05-17 05:56:16 Error : The source contains no DataRows.
+ERROR 2024-05-17 06:01:17 Error : The source contains no DataRows.
+ERROR 2024-05-17 06:12:16 Error : The source contains no DataRows.
+ERROR 2024-05-17 06:21:04 Error : The source contains no DataRows.
+ERROR 2024-05-17 06:49:46 Error : The source contains no DataRows.
+ERROR 2024-05-17 07:15:01 Error : The source contains no DataRows.
+ERROR 2024-05-17 08:16:44 Error : The source contains no DataRows.

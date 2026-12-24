@@ -1,0 +1,56 @@
+ERROR 2024-07-08 02:02:34 Error : The source contains no DataRows.
+ERROR 2024-07-08 02:10:41 Error : The source contains no DataRows.
+ERROR 2024-07-08 02:29:30 Error : The source contains no DataRows.
+ERROR 2024-07-08 02:57:05 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:09:51 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:19:40 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:24:35 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:35:43 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:35:52 Error : The source contains no DataRows.
+ERROR 2024-07-08 03:53:41 Error : The request failed with HTTP status 503: Service Unavailable.
+ERROR 2024-07-08 03:54:34 Error : The request failed with HTTP status 503: Service Unavailable.
+ERROR 2024-07-08 04:13:19 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:15:54 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:16:01 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:16:13 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:16:18 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:16:43 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:17:01 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:17:06 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:17:14 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:17:14 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:20:42 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:48:29 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:51:49 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:52:14 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:52:32 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:53:03 Error : The source contains no DataRows.
+ERROR 2024-07-08 04:53:21 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:05:20 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:06:49 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:06:56 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:06:59 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:06:59 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:07:26 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:07:36 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:09:52 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:12:32 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:12:46 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:13:00 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:13:14 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:13:55 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:14:08 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:14:25 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:14:43 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:15:13 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:15:39 Error : The source contains no DataRows.
+ERROR 2024-07-08 05:19:05 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.
+ERROR 2024-07-08 05:29:05 Error : The source contains no DataRows.
+ERROR 2024-07-08 06:11:53 Error : The source contains no DataRows.
+ERROR 2024-07-08 06:21:00 Error : The source contains no DataRows.
+ERROR 2024-07-08 06:52:36 Error : The source contains no DataRows.
+ERROR 2024-07-08 06:53:59 Error : The source contains no DataRows.
+ERROR 2024-07-08 06:55:44 Error : The source contains no DataRows.
+ERROR 2024-07-08 07:10:57 Error : The source contains no DataRows.

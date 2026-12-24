@@ -1,0 +1,243 @@
+﻿
+@{
+    ViewBag.Title = "View EOD";
+    //Layout = "~/Views/Delivery/DeliveryIndex.cshtml";
+}
+
+@*<h2>GeneratedViewEOD</h2>*@
+<style>
+    #Eoddate .k-datepicker, #Eoddate .k-picker-wrap, #Eoddate input {
+        background-color: #fff !important;
+        border: none;
+    }
+</style>
+
+<div class="row">
+    <h4>End Of Day Process</h4>
+    <div class="row col-sm-12">
+        <div class="form-group" style="margin-top:15px">
+
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block; width: 200px; text-align: right; padding-top: 3px;">EOD Date <span style="color:red">*</span>:</label>
+            </div>
+
+            <div class="col-sm-2 form-group" id="Eoddate">
+                <span class="layers" style="position: absolute; z-index: 11111; width: 200px; height: 40px; background-image: linear-gradient(to right, #ffffff00, #ffffff00, #ffffff00, #ffffff, #ffffff); "></span>
+                @(Html.Kendo().DatePicker().Name("VaulInFromDate").Format("dd-MM-yyyy"))
+
+
+            </div>
+
+            
+
+
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block;width: 200px;text-align:right;padding-top:3px;"> Branch Name<span style="color:red"> *</span>:</label>
+            </div>
+
+            <div class="col-sm-2 form-group">
+                <div class="input-group">
+                    <input id="txtBranch"  class="form-control-static" style="border:none; padding-top:4px; outline:none;" readonly>
+                    <input type="hidden" id="hdnBranch" />
+                    @* <span class="input-group-btn">
+                        <button id="btnBranch" class="btn btn-default" type="button">
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>*@
+                    @*<label id="headerid"> </label>*@
+                    @*</span>*@
+
+            </div>
+        </div>
+        <div class="col-sm-3 form-group">
+
+            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                    <button type="button" id="exportToExcel" class="btn btn-primary animateErrorIcon" style="margin-left: 10px; margin-right: 10px;">
+                        Export To Excel
+                    </button>
+
+                    @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                    <button type="button" id="back" class="btn btn-primary animateErrorIcon" onclick="history.back()">
+                        Back
+                    </button>
+                </div>
+
+
+
+
+        </div>
+
+
+
+
+    </div>
+</div>
+
+
+
+<div class="row" @*style="margin: 10px 10px 10px 10px;"*@>
+    <div class="demo-section wide" style="text-align:center;font-weight:bold">
+       
+        @(Html.Kendo().Grid<ShipmentModel.Inventrydata>()
+                                        .Name("gridInventoryDetails")
+                                        .Columns(columns =>
+                                        {
+
+                                            //columns.Bound(p => p.eoddate).Width(120).Title("eoddate");
+                                            //columns.Bound(p => p.branchname).Width(120).Title("branchname");
+                                            columns.Bound(p => p.Shipper).Width(120).Title("Shipper");
+                                            columns.Bound(p => p.Consignee).Width(120).Title("Consignee");
+
+                                            columns.Bound(p => p.MAWB).Width(120).Title("MAWB");
+                                            columns.Bound(p => p.InvoiceNo).Width(120).Title("InvoiceNo");
+                                            columns.Bound(p => p.CommodityType).Width(120).Title("CommodityType");
+                                            columns.Bound(p => p.COMMODITY).Width(120).Title("COMMODITY");
+                                            columns.Bound(p => p.OPENING_BAL_QTY).Width(120).Title("Vault Opening Balance in Qty");
+                                            columns.Bound(p => p.OPENING_BAL_WT).Width(120).Title("Vault Opening Balance in Weight");
+                                            columns.Bound(p => p.DOQty_Todays).Width(120).Title("Delivered Qty");
+                                            columns.Bound(p => p.DOWT_Todays).Width(120).Title("Delivered Weight");
+                                            columns.Bound(p => p.NoOfDeliveries_Todays).Width(120).Title("Total Deliveries");
+                                            columns.Bound(p => p.NoOfWindowDeliveries_Todays).Width(120).Title("Window Deliveries");
+                                            columns.Bound(p => p.NoOfDoorDeliveries_Todays).Width(120).Title("Door Deliveries");
+                                            columns.Bound(p => p.VTQty_Todays).Width(120).Title("Vault Out Qty");
+                                            columns.Bound(p => p.VTWT_Todays).Width(120).Title("Vault Out Weight");
+                                            columns.Bound(p => p.BALVAULTQTY).Width(120).Title("Vault Closing Balance in Qty Physicalt");
+                                            columns.Bound(p => p.BALVAULTWT).Width(120).Title("Vault Closing Balance in Weight Physical");
+                                            columns.Bound(p => p.ROQty_Todays).Width(120).Title("Release Qty");
+                                            columns.Bound(p => p.ROWT_Todays).Width(120).Title("Release Weight");
+                                            columns.Bound(p => p.BALSHIPPERQTY).Width(120).Title("Balance Under Shipper Qty");
+                                            columns.Bound(p => p.BALSHIPPERWT).Width(120).Title("Balance Under Shipper Weight");
+                                            columns.Bound(p => p.BALCONSIGNEEQTY).Width(120).Title("Balance Under Consignee Qty");
+                                            columns.Bound(p => p.BALCONSIGNEEWT).Width(120).Title("Balance Under Consignee Weight");
+                                            columns.Bound(p => p.VaultOpening_Balance_in_Qty_Virtual).Width(120).Title("Vault Opening Balance in Qty Virtual");
+                                            columns.Bound(p => p.VaultOpeningBalance_in_Weight_Virtual).Width(120).Title("VaultOpeningBalance_in_Weight_Virtual");
+                                            columns.Bound(p => p.VaultClosingBalance_in_Qty_Virtual).Width(120).Title("VaultClosingBalance_in_Qty_Virtual");
+                                            columns.Bound(p => p.VaultClosingBalance_in_Weight_Virtual).Width(120).Title("VaultClosingBalance_in_Weight_Virtual Weight");
+                                            columns.Bound(p => p.eoddate).Width(120).Title("eoddate");
+                                            columns.Bound(p => p.branchname).Width(120).Title("branchname");
+
+                                        })
+
+
+                                        // .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                        //.Sortable()
+                                        //.Scrollable()
+                                        //.Excel(ex => ex.AllPages(true))
+                                        //.Groupable()
+                                        //.ClientDetailTemplateId("templateinventry")
+                                        //.filterable(f => f.mode(gridfiltermode.row))
+                                        //.htmlattributes(new { style = "height:400px;" })
+
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        //.PageSize(20)
+                                        //.Read(read => read.Action("GetEODSearchData", "Inventory"))
+                                        .ServerOperation(false)
+                                            )
+                                            //  .Events(events => events.DataBound("gridInventoryDetails_dataBound"))
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+                                            .Selectable(selectable => selectable
+                                            .Mode(GridSelectionMode.Single))
+                                            .PersistSelection(true)
+
+
+            )
+    </div>
+    </div>
+
+<script>
+
+
+        // A $( document ).ready() block.
+            $(document).ready(function () {
+                debugger;
+                var viewB = @ViewBag.HID;
+                console.log(viewB);
+                var viewB1 = "@ViewBag.EDate";
+                console.log(viewB1);
+                var viewB2 = "@ViewBag.BID";
+                console.log(viewB2);
+             /*   $("#hdnBranch").val(viewB2);*/
+        
+                $("#txtBranch").val(viewB2);
+                $("#VaulInFromDate").val(viewB1);
+                LoadGeneratedViewEODData(viewB);
+
+
+                 //$("#VaulInFromDate").kendoDateTimePicker({
+        //    format: "dd-MM-yyyy"
+        //});
+        });
+
+    function LoadGeneratedViewEODData(headerid) {
+        //alert(headerid);
+             $.ajax({
+                 url: '/WMS/Shipment/GeneratedViewEODData?headerid=' + headerid,//'@Url.Action("GeneratedViewEODData", "Shipment")',
+                //data: { headerid :headerid },
+                cache: false,
+                type: "Post",
+                dataType: "json",
+                 success: function (response) {
+                     //console.log(response);
+                     console.log(response.Data);
+                    var dataSource = new kendo.data.DataSource({
+                        data: response.Data
+                    });
+                    //console.log(response);
+                       var grid = $("#gridInventoryDetails").data("kendoGrid");
+                       grid.setDataSource(dataSource);
+                    },
+                 error: function (response) {
+                                hidePageLoadingSpinner();
+                            }
+                 });
+
+        }
+
+
+        $("#exportToExcel").click(function (e) {
+            var grid = $("#gridInventoryDetails").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            } else {
+                grid.saveAsExcel();
+            }
+
+        });
+
+
+     $(document).ready(function () {
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+
+        //$("#VaulInFromDate").kendoDateTimePicker({
+        //    format: "dd-MM-yyyy"
+        //});
+
+    });
+
+
+
+
+</script>

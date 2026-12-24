@@ -1,0 +1,436 @@
+﻿@model ShipmentModel.Delivery.DeliveryOutModel
+
+@{
+    ViewBag.Title = "ShipperReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+
+    .k-dropdown {
+        width: 45vh;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>Shipper Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipper Name<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @*<input id="txtConsignee" type="text" class="form-control">
+                                    <input type="hidden" id="hdnConsignee" />
+                                    <span class="input-group-btn">
+                                        <button id="btnConsignee" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>*@
+                                @(
+                                           Html.Kendo().DropDownList()
+                                           .Name("ddlRMShipper")
+                                           .OptionLabel("--Select Shipper--")
+                                           .DataTextField("Name")
+                                           .DataValueField("Guid")
+                                           .HtmlAttributes(new { })
+                                           .Filter("contains")
+                                           .DataSource(source =>
+                                           {
+                                               source.Read(read =>
+                                               {
+                                                   read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                               })
+                                           .ServerFiltering(false);
+                                           })
+                               )
+                            </div>
+                        </div>
+                        <div class="col-sm-2 form-group"></div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-3 form-group" style="left:6%">
+                        <input type="radio" name="rdodate" value="onedate">
+                        <label style="margin-right: 20px;">One Date</label>
+
+                        <input type="radio" name="rdodate" value="twodate">
+                        <label>From and To Date</label>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12 divtodate">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right">Vaul In From Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("VaulInFromDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                        {
+                            @class = "form-control",
+                            style = "width: 100%;"
+                        })
+             )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipment Creation From Date:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("ShipmentCreationFromDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                        {
+                            @class = "form-control",
+                            style = "width: 100%;"
+                        })
+             )
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12 divtodate">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Vaul In To Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("VaulInToDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                        {
+                            @class = "form-control",
+                            style = "width: 100%;"
+                        })
+             )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipment Creation To Date:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("ShipmentCreationToDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                        {
+                            @class = "form-control",
+                            style = "width: 100%;"
+                        })
+             )
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12" id="divOneDate">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right">Inventory Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker()
+         .Name("InventoryDate")
+         .Format("dd-MM-yyyy")
+         .HtmlAttributes(new {
+             @class = "form-control",
+             style = "width: 100%;"
+         })
+     )
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right">MAWB#/BL No :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtMawbNo" type="text" class="form-control" style="width: 100%;" />
+                        </div>
+                        <div class="col-sm-2 form-group divtodate">
+                            <label style="display: inline-block;width: 200px;text-align:right"> shipment status :</label>
+                        </div>
+                        <div class="col-sm-2 form-group divtodate">
+                            <select class="form-control" id="shipmentstatus">
+                                <option id="Open">Open</option>
+                                <option id="Closed">Closed</option>
+                                <option id="All">All</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                            <button type="button" id="btnViewShipperReport" class="btn btn-primary animateErrorIcon" style="float:right">
+                                View Report
+                            </button>
+                            <button type="button" id="btnViewShipperReportTwodate" class="btn btn-primary animateErrorIcon" style="float:right">
+                                View Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="CreateWindow" style="display:none;">
+        @Html.Partial("TEST1")
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $(".divtodate").hide();
+        $("#divOneDate").hide();
+        $("#btnViewShipperReportTwodate").hide();
+        $("#btnViewShipperReport").hide();
+
+        $("input[name='rdodate'][value='onedate']").prop("checked", true);
+
+        $("input[name='rdodate']").change(function () {
+            if ($(this).val() === "onedate") {
+                $("#divOneDate").show();
+                $(".divtodate").hide();
+                $("#btnViewShipperReportTwodate").hide();
+                $("#btnViewShipperReport").show();
+            } else if ($(this).val() === "twodate") {
+                $(".divtodate").show();
+                $("#divOneDate").hide();
+                $("#btnViewShipperReportTwodate").show();
+                $("#btnViewShipperReport").hide();
+            }
+        });
+
+        $("input[name='rdodate']:checked").trigger("change");
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnViewShipperReportTwodate").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                if ($("input[name='rdodate']:checked").length === 0) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">Please select <b>One Date</b> or <b>From and To Date</b>.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false; // Stop execution
+                }
+                $('#SSRReoprt').show();
+
+                var BranchId = $("#hdnBranch").val();
+                var CustId = $("#ddlRMShipper").val();// $("#hdnShipper").val();
+                var VaultInFromDate = $("#VaulInFromDate").val();
+                var VaultInToDate = $("#VaulInToDate").val();
+                var ShipmentCreationFromDate = $("#ShipmentCreationFromDate").val();
+                var ShipmentCreationToDate = $("#ShipmentCreationToDate").val();
+                var MawbNo = $("#txtMawbNo").val();
+
+                var shipmentstatus = $("#shipmentstatus :selected").val();
+                //if ($("#ddlRMShipper").val() == "") {
+                //    document.getElementById("txtShipper").style.border = "1px solid red";
+                //}
+                //else {
+                //    document.getElementById("txtShipper").style.border = "1px solid #cccccc";
+                //}
+                if ($("#ddlRMShipper").val() == "") {
+                    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                }
+                else {
+                    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "none");
+                }
+                    if (CustId == "") {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("ShipperSSRSReportTwoDate", "Report")',
+                        data: { BranchId: BranchId, CustId: CustId, VaultInFromDate: VaultInFromDate, VaultInToDate: VaultInToDate, MawbNo: MawbNo, ShipmentCreationFromDate: ShipmentCreationFromDate, ShipmentCreationToDate: ShipmentCreationToDate, shipmentstatus: shipmentstatus },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            debugger
+                            $('#SSRReoprt').html(data);
+                            $('#BottomHeaderDiv').show();
+                        }
+                    });
+                }
+            }
+        });
+
+        $("#btnViewShipperReport").click(function () {
+      var checkSession = funCheckSession();
+      if (checkSession == 'false') {
+          debugger;
+          if ($("input[name='rdodate']:checked").length === 0) {
+              swal({
+                  title: "<small style=\"color: #000000;\">Please select <b>One Date</b> or <b>From and To Date</b>.</small>",
+                  customClass: 'swal-wide',
+                  html: true
+              });
+              return false; // Stop execution
+          }
+          $('#SSRReoprt').show();
+          if ($("#txtBranch").val() == "")
+              $("#hdnBranch").val("");
+          var BranchId = $("#hdnBranch").val();
+          var CustId = $("#ddlRMShipper").val(); //$("#hdnConsignee").val();
+          //var VaultInFromDate = $("#VaulInFromDate").val();
+          //var VaultInToDate = $("#VaulInToDate").val();
+          //var ShipmentCreationFromDate = $("#ShipmentCreationFromDate").val();
+          //var ShipmentCreationToDate = $("#ShipmentCreationToDate").val();
+          var InventoryDate = $("#InventoryDate").val();
+          var MawbNo = $("#txtMawbNo").val();
+          //if ($("#hdnBranch").val() == "") {
+          //    document.getElementById("txtBranch").style.border = "1px solid red";
+          //}
+          //else {
+          //    document.getElementById("txtBranch").style.border = "1px solid #cccccc";
+          //}
+          if ($("#ddlRMShipper").val() == "") {
+              $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+          }
+          else {
+              $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "none");
+          }
+          if (($("#InventoryDate").val() == "")) {
+              document.getElementById("InventoryDate").style.border = "1px solid red";
+          }
+          else {
+              document.getElementById("InventoryDate").style.border = "1px solid #cccccc";
+          }
+
+
+          if (CustId == "" || InventoryDate == "" ) {
+              swal({
+                  title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                  customClass: 'swal-wide',
+                  html: true
+              });
+          }
+          else {
+
+                 $.ajax({
+                       url: '@Url.Action("ShipperSSRSReport", "Report")',
+                     data: { BranchId: BranchId, CustId: CustId, InventoryDate: InventoryDate, MawbNo: MawbNo },
+                       type: "POST",
+                     dataType: "html",
+                     beforeSend: function () { showPageLoadingSpinner() },
+                       success: function (data) {
+                           debugger
+                         
+                           $('#SSRReoprt').html(data);
+                           $('#BottomHeaderDiv').show();
+  var timer = setInterval(function () {
+
+        var frame = $("#SSRReoprt iframe");
+
+        if (frame.length > 0) {
+
+            frame.off("load").on("load", function () {
+                hidePageLoadingSpinner(true);
+            });
+
+            clearInterval(timer);
+        }
+
+    }, 200);
+                       }
+             });
+
+          }
+
+      }
+  });
+    });
+</script>

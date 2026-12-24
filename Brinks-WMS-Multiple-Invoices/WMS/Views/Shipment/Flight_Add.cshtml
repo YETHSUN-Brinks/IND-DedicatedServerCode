@@ -1,0 +1,187 @@
+﻿
+@{
+    ViewBag.Title = "Flight_Add";
+    Layout = null;
+}
+@*<script src="https://code.jquery.com/jquery-1.12.4.min.js"></script>
+<script src="https://kendo.cdn.telerik.com/2018.1.117/js/kendo.all.min.js"></script>
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+<link href="~/Content/ProcessTracker/form-elements.css" rel="stylesheet" />
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script src="~/Scripts/processTracker/jquery.backstretch.js"></script>
+<script src="~/Scripts/processTracker/retina-1.1.0.js"></script>*@
+
+<div class="row">
+    <div class="col-sm-12 form-group">
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Flight No:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+
+            <input id="txtflightno" type="text" class="form-control">
+
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Air Line:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <select id="ddltocity" class="form-control ddlSelect">
+                <option value="0" selected>--SELECT--</option>
+                <option value="1">Air India</option>
+                <option value="2">Indigo</option>
+                <option value="2">Air Asia</option>
+
+            </select>
+
+        </div>
+
+
+
+        <div class="col-sm-2 form-group">
+
+        </div>
+        <div class="col-sm-2 form-group">
+            @*<textarea class="form-control"></textarea>*@
+
+        </div>
+
+    </div>
+</div>
+
+
+
+<div class="row">
+    <div class="col-sm-12 form-group">
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> DepartureTime:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            @(Html.Kendo().TimePicker()
+        .Name("timepicker")
+
+        .HtmlAttributes(new { title = "timepicker" })
+            )
+        </div>
+
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label">
+                Arrival Time:
+            </label>
+        </div>
+        <div class="col-sm-2 form-group">
+            @(Html.Kendo().TimePicker()
+        .Name("timepicker1")
+
+        .HtmlAttributes(new { title = "timepicker" })
+            )
+        </div>
+        <div id="myremark" style="display:none;">
+            <div class="col-sm-2 form-group">
+
+            </div>
+            <div class="col-sm-2 form-group">
+
+
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 form-group">
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> From Airport:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+
+            <select id="ddlfromcity" class="form-control ddlSelect">
+                <option value="0" selected>--SELECT--</option>
+                <option value="1">Mumbai</option>
+                <option value="2">Bangkok</option>
+                <option value="2">Londan</option>
+
+            </select>
+
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> To Airport:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+
+            <select id="ddltocity" class="form-control ddlSelect">
+                <option value="0" selected>--SELECT--</option>
+                <option value="1">Mumbai</option>
+                <option value="2">Bangkok</option>
+                <option value="2">Londan</option>
+
+            </select>
+
+
+        </div>
+
+
+        <div class="col-sm-2 form-group">
+
+        </div>
+        <div class="col-sm-2 form-group">
+            @*<textarea class="form-control"></textarea>*@
+
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 form-group">
+
+        <div class="col-sm-2 form-group">
+           
+        </div>
+        <div class="col-sm-2 form-group">
+           
+        </div>
+        <div class="col-sm-2 form-group">
+           
+        </div>
+        <div class="col-sm-2 form-group">
+            <button type="submit" class="btn btn-primary">Save</button>
+
+        </div>
+
+       
+
+        <div class="col-sm-2 form-group">
+
+        </div>
+        <div class="col-sm-2 form-group">
+
+
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-4 form-group">
+       
+        </div>
+        <div class="col-sm-4 form-group">
+
+        </div>
+    </div>
+</div>
+
+

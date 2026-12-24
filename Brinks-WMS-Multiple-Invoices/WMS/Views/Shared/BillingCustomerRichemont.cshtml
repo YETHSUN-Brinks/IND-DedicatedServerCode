@@ -1,0 +1,177 @@
+﻿
+
+@{
+    Layout = null;
+}
+
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+
+
+    Grid_OnRowSelect = function (e) {
+
+        var grid = e.sender;
+        var selectedRow = grid.select();
+
+        if (!selectedRow || selectedRow.length === 0) return;
+
+        var data = grid.dataItem(selectedRow);
+
+        if (!data) return;
+
+        $("#txtRequesterpickupclient").val(data.CustomerFullName || "");
+        $("#hdnpickupclientGuid").val(data.GUID || "");
+        $("#txtbilladdress").val(data.CustomerAddress || "");
+
+        try {
+            $("#OpenShipper").data("kendoWindow")?.close();
+        } catch (err) { }
+
+        try {
+            $("#CreateWindowpickupclient").data("kendoWindow")?.close();
+        } catch (err) { }
+    }
+
+</script>
+
+<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Customer Name</div>
+
+        @*<div class="col-md-2 form-group">Customer Code</div>*@
+        <div class="col-md-2 from-group">
+            Country
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtbillcustomerC" type="text" />
+            </div>
+        </div>
+
+
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                                                                        .Name("ddlCountrybillC")
+                                                                        .OptionLabel("IN-India")
+                                                                        .DataTextField("Name")
+                                                                        .DataValueField("Guid")
+                                                                        //.HtmlAttributes(new { style = "width:40%" })
+                                                                        .Filter("contains")
+
+                                                                        .DataSource(source =>
+                                                                        {
+                                                                            source.Read(read =>
+                                                                            {
+                                                                                read.Action("GetCountryList", "Shipment");
+
+                                                                            })
+                                                                     .ServerFiltering(false);
+
+                                                                        })
+            )
+        </div>
+
+        <div class="col-md-1 from-group">
+            <button type="button" class="btn btn-primary" id="btnCustomersearchbillC">Search</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+                                         .Name("shipbillC")
+                                         .Columns(columns =>
+                                         {
+                                     // columns.Bound(p => p.ShipperID).Filterable(false).Width(80).HtmlAttributes(new {@onselect="Myfunction();"});
+                                     columns.Bound(p => p.GUID).Visible(false).Width(80);
+                                             columns.Bound(p => p.CustomerFullName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                             columns.Bound(p => p.CustomerCodeExternalReference).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                             columns.Bound(p => p.CustomerAddress).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                             columns.Bound(p => p.CitryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                             columns.Bound(p => p.sitecode).Width(200).Visible(false);
+                                             columns.Bound(p => p.MasterCountryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                                             columns.Bound(p => p.CustomerEmail).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                             columns.Bound(p => p.TelephoneNo).Width(200);
+                                             columns.Bound(p => p.gstnumber).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                         })
+                                         .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                                         .Sortable()
+                                         .Scrollable()
+                                         // .Groupable()
+
+                                         .Selectable(selectable => selectable
+                                         .Mode(GridSelectionMode.Single))
+                                         .PersistSelection(false)
+                                         .Filterable(f => f.Mode(GridFilterMode.Row))
+                                         .HtmlAttributes(new { style = "height:400px;" })
+                                         .DataSource(dataSource => dataSource
+                                         .Ajax()
+                                         .PageSize(5)
+                                         .ServerOperation(false)
+                                         )
+                                         .Events(events => events.Change("Grid_OnRowSelect"))
+                                         /// .Events(events => events.Change("onchange"))
+                                         .ColumnMenu()
+                                         .Resizable(resize => resize.Columns(true))
+                                         .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var countryDropdown = $("#ddlCountrybillC").data("kendoDropDownList");
+        countryDropdown.value("INDIA");
+
+        countryDropdown.enable(false);
+        debugger;
+        $("#btnCustomersearchbillC").click(function () {
+        var checkSession = funCheckSession();
+        debugger;
+            if (checkSession == 'false') {
+                var customer = $("#txtbillcustomerC").val();
+
+                var country = $("#ddlCountrybillC").val();
+
+                if (customer == "" && country == ""  && country == "") {
+                    alert('Please give at least one search input')
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("GetCustomerListDOM", "Shipment")",
+                        type: "POST",
+                        data: { CustomerName: customer, CountryGuid: country, Customer_Group_Guid: '00000000-0000-0000-0000-000000000000' },
+                        dataType: "json",
+                        success: function (response) {
+
+                            var entityGrid = $("#shipbillC").data("kendoGrid");
+                            var data = JSON.parse(response);
+                            entityGrid.dataSource.data(data);
+
+                        },
+                        error: function (response) {
+                            alert('Error');
+
+                        },
+                    });
+                }
+            }
+        });
+    });
+</script>

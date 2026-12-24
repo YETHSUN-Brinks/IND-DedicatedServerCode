@@ -1,0 +1,362 @@
+﻿@{
+    Layout = null;
+}
+<head>
+    @*/* Added by AnithaByval - 16Feb2024 - Download JSON data in Excel */*@
+    <script src="~/Scripts/CustomScript/xlsx.full.min.js"></script>
+    <script src="~/Scripts/CustomScript/filesaver.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            debugger
+            var statusDo = parseInt($("#hdndostatus").val())
+            if (statusDo === 21 || statusDo === 22) {
+                $("#btnSubmitChildCC").hide();
+            }
+            else {
+                $("#btnSubmitChildCC").show();
+            }
+
+
+
+        })
+        function showPageLoadingSpinnerOnPopup() {
+            $('#ajaxLoaderOnPopup').show();
+        }
+        function hidePageLoadingSpinnerOnPopup(i) {
+            debugger;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderOnPopup').hide();
+                }, 1000);
+            }
+        }
+        var invoiceList = [];
+        var invoiceSelectedList = [];
+        var prvRefNo = new Array();
+        var selectedQtyForDO = 0;
+        var selectedWeightForDO = 0;
+        var OldselectedQtyForDO = 0;
+        var OldselectedWeightForDO = 0;
+        console.log("viewDetails", viewDetails)
+        var DOInvoiceList = $("#invoiceReleaseOrderCC").data("kendoGrid");
+        var uniqueInvoiceList = [];
+        var invoiceSelectedList = [];
+        var uniqueInvoiceDatawithproperties = [];
+        var uniqueInvoiceData = [];
+
+
+        function onSaveChild1(e) {
+
+
+            var qtyCnt = 0;
+            var wtCnt = 0;
+            var grid = $("#invoiceReleaseOrderCC").data("kendoGrid").dataSource.data();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger
+
+                if ((parseInt(e.model.AvailableQty)) < parseInt(e.model.selectedQtyForDO)) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> The Do Quantity cannot be greater than Available quantity!. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else if (parseFloat(parseFloat(e.model.AvailableWeight).toFixed(4)) < parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4))) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> The Do Weight cannot be greater than Available Weight!. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else if (parseInt(e.model.selectedQtyForDO) == 0 && parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4)) > 0) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Enter DO Quantity </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                } else if (parseInt(e.model.selectedQtyForDO) > 0 && parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4)) == 0.0000) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Enter DO Weight </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else {
+                    var actionname = "New";
+                    e.model.set("ROAction", actionname);
+                    var grid = this;
+                    grid.items().each(function () {
+                        var data = grid.dataItem(this);
+                        //some condition
+                        if (data.ChildFlag == parseInt(1)) {
+                            grid.select(this);
+                        }
+                    });
+
+                }
+            }
+        }
+
+        function onGridEdit1(e) {
+            $('a.k-button.k-button-icontext.k-grid-edit').css("display", "none");
+            //$('#selectedWeightForDO').attr('type', 'number');
+            //$('#selectedQtyForDO').attr('type', 'number');
+        }
+        function onChildCancel1(e) {
+            e.preventDefault();
+            this.cancelRow();
+        }
+
+        function ondataBoundChild1(e) {
+            var grid = this;
+            grid.items().each(function () {
+                var data = grid.dataItem(this);
+                //some condition
+                if (data.ChildFlag == parseInt(1)) {
+                    grid.select(this);
+                }
+                else if (data.ROAction == 'New') {
+                    grid.select(this);
+                }
+            });
+        }
+
+    </script>
+    <style>
+        .swal2-container {
+            z-index: 20000;
+        }
+
+        .sweet-alert {
+            z-index: 20000;
+        }
+    </style>
+</head>
+
+
+<div class="row">
+    <div class="col-sm-12">
+        <button type="button" id="btnDO_ShipmentPackingListExport" class="btn btn-primary animateErrorIcon" title="Download Shipment Packing list details">
+            <i class="fa fa-file-excel-o" aria-hidden="true"></i> Shipment Packing list
+        </button>
+    </div>
+</div>
+
+
+@(Html.Kendo().Grid<ShipmentModel.Delivery.InvoiceViewModelForDO>()
+            //.Name("Gridchild_#=shipmentid_Guid#")
+            .Name("invoiceReleaseOrderCC")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.shipmentId).Width(50).Visible(false);
+                columns.Bound(p => p.hawbid_Guid).Width(50).Visible(false);
+                columns.Bound(p => p.ro_guid).Width(50).Visible(false);
+                columns.Bound(p => p.InvoiceId).Width(50).Visible(false);
+                columns.Bound(p => p.shipmentInvocecommodityid).Width(50).Visible(false);
+                columns.Bound(p => p.referenceno).Width(120).Visible(false);
+                columns.Bound(p => p.IBInvoiceNumber).Width(120);
+                columns.Bound(p => p.InvoiceNumber).Width(120);
+                columns.Bound(p => p.mawbno).Width(120).Title("MAWB No");
+                columns.Bound(p => p.InvoiceDate).Width(120).Format("{0:dd-MM-yyyy}");
+                columns.Bound(p => p.vaultindate).Width(120).Format("{0:dd-MM-yyyy}");
+                columns.Bound(p => p.CommodityName).Width(100);
+                columns.Bound(p => p.ROQty).Width(100).Title("Shipment Qty");
+                columns.Bound(p => p.ROWeight).Width(100).Title("Shipment WT");
+                columns.Bound(p => p.AvailableQty).Width(100).Title("Shipment Available Qty");
+                columns.Bound(p => p.AvailableWeight).Width(100).Title("Shipment Available WT");
+                columns.Bound(p => p.selectedQtyForDO).Width(100);
+                columns.Bound(p => p.selectedWeightForDO).Width(100);
+                columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(150);
+
+                // columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(150);
+            })
+
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .ServerOperation(false)
+             .Read(read => read.Action("DOInvoiceChildDeliveryRead", "Delivery", new { shipmentid_Guid = ViewBag.ShipmentId }))
+            .Update(update => update.Action("EditingInline_Update", "Delivery"))
+            .Destroy(update => update.Action("EditingInline_Destroy", "Delivery"))
+            .Model(model =>
+            {
+                model.Id(p => p.shipmentId);
+                model.Field(p => p.referenceno).Editable(false);
+                model.Field(p => p.IBInvoiceNumber).Editable(false);
+                model.Field(p => p.InvoiceNumber).Editable(false);
+                model.Field(p => p.AvailableWeight).Editable(false);
+                model.Field(p => p.mawbno).Editable(false);
+                model.Field(p => p.InvoiceDate).Editable(false);
+                model.Field(p => p.ROWeight).Editable(false);
+                model.Field(p => p.ROQty).Editable(false);
+                model.Field(p => p.AvailableQty).Editable(false);
+                model.Field(p => p.CommodityName).Editable(false);
+                model.Field(P => P.selectedQtyForDO).Editable(true).DefaultValue(0);
+            })
+            )
+            .Resizable(resize => resize.Columns(true))
+            .Events(events =>
+            {
+                events.Edit("onGridEdit1");
+                events.Cancel("onChildCancel1");
+                events.Save("onSaveChild1");
+                events.DataBound("ondataBoundChild1");
+
+            })
+            .Editable(editable => editable.Mode(GridEditMode.InCell))
+            .Editable(editable => editable.Mode(GridEditMode.InLine).ConfirmDelete("Are you sure want to Delete!").DisplayDeleteConfirmation("Successfully Done!"))
+            .Pageable()
+            .Sortable()
+    //.ToClientTemplate()
+)
+
+
+
+<button type="button" class="btn btn-primary" style="float:right; margin-right:6px;margin-top:7px" id="btnSubmitChildCC">Submit</button>
+<button type="submit" class="btn btn-primary btnVaultClose" id="btnCloseModalCC" style="float:right; margin-right:6px; margin-top:7px" data-dismiss="modal">Close</button>
+
+
+
+
+<script language="javascript">
+    $("#btnCloseModalCC").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $("#myDOChildModalCCShipment").data("kendoWindow").close();
+            try {
+                $("#ddlDOAvilunit").data('kendoDropDownList').text('KG');
+                $("#ddlDOAvilunit").data('kendoDropDownList').readonly();
+            } catch (exception) { }
+        }
+    });
+
+    $("#btnSubmitChildCC").click(function () {
+        debugger
+        invoiceSelectedList = [];
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            // var grid = $("#invoiceReleaseOrder").data("kendoGrid");
+            var qtyCnt = 0;
+            var wtCnt = 0;
+            var grid = $("#invoiceReleaseOrderCC").data("kendoGrid").dataSource.data()
+            for (var x = 0; x < grid.length; x++) {
+                if ((grid[x].selectedQtyForDO != 0 || grid[x].selectedQtyForDO != "") || (grid[x].selectedWeightForDO != 0.0 || grid[x].selectedWeightForDO != "")) {
+                    invoiceSelectedList.push(grid[x]);
+                    qtyCnt = qtyCnt + parseInt(grid[x].selectedQtyForDO);
+                    wtCnt = wtCnt + parseFloat(grid[x].selectedWeightForDO);
+
+                }
+            }
+            $("#deliveryorderqty").val(qtyCnt);
+            $("#deliveryorderweight").val(wtCnt);
+
+            $("#myDOChildModalCCShipment").data("kendoWindow").close();
+            try {
+                $("#ddlDOAvilunit").data('kendoDropDownList').text('KG');
+                $("#ddlDOAvilunit").data('kendoDropDownList').readonly();
+            } catch (exception) { }
+        }
+    });
+
+    $("#btnDO_ShipmentPackingListExport").click(function () {
+        var shipmentId = "@ViewBag.ShipmentId";
+       showPageLoadingSpinnerOnPopup();
+       const EXCEL_TYPE = 'application/vnd.openxmlformats-officedocument.spreadsheet.sheet;charset=UTF-8';
+       const EXCEL_EXTENSION = '.xlsx';
+       $.ajax({
+       url: "@Url.Action("GetROPackingListDetailsInDO", "Delivery")",
+       type: "POST",
+           data: { shipmentid_Guid: shipmentId, ro_Guid: null },
+       dataType: "json",
+       beforeSend: function () { showPageLoadingSpinner1(); },
+       async: true,
+       success: function (response) {
+              //bind shipment details
+              var ROPackingDetails = JSON.parse(response);
+              console.log('grdShipmentPackingListInDO', ROPackingDetails);
+              const worksheet = XLSX.utils.json_to_sheet(ROPackingDetails);
+              const workbook = {
+                  Sheets:{
+                      'Sheet1':worksheet
+                  },
+                  SheetNames: ['Sheet1']
+              };
+              const excelBuffer = XLSX.write(workbook,{booktype: 'xlsx', type: 'array' });
+              const data = new Blob([excelBuffer],{type: EXCEL_TYPE});
+              saveAs(data,'DO_Shipmentpackinglist'+EXCEL_EXTENSION);
+           hidePageLoadingSpinnerOnPopup(true);
+           hidePageLoadingSpinner1(true);
+       },
+       error: function (response) {
+              console.log(response);
+              hidePageLoadingSpinner1(true);
+              swal({
+                   title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                   customClass: 'swal-wide',
+                   html: true
+              });
+              hidePageLoadingSpinnerOnPopup(true);
+              return false;
+       }
+     });
+   });
+
+    //var CtrlKeyDown = false;
+    //$("#invoiceReleaseOrderCC").on("keydown", function (e) {
+    //    if (e.target.id == "selectedWeightForDO") {
+    //        debugger;
+    //        if (e.keyCode == 17) {
+    //            CtrlKeyDown = true;
+    //        }
+    //        if (CtrlKeyDown && e.keyCode == 86) {
+    //            return true;
+    //        }
+    //        if ((e.keyCode > 9 && e.keyCode <= 45) || (e.keyCode >= 65 && e.keyCode <= 90) || (e.keyCode >= 106 && e.keyCode <= 109) || (e.keyCode >= 111 && e.keyCode <= 189) || (e.keyCode >= 191 && e.keyCode <= 222)) {
+    //            return false;
+    //        }
+    //        else {
+    //            var len = document.getElementById(e.target.id).value.length;
+    //            var index = document.getElementById(e.target.id).value.indexOf('.');
+    //            if (e.keyCode == 8) {
+    //                return true;
+    //            }
+    //            if ((index > 0 && e.keyCode == 190) || (index > 0 && e.keyCode == 110)) {
+    //                return false;
+    //            }
+    //            if (index > 0) {
+    //                var CharAfterdot = (len + 1) - index;
+    //                if (CharAfterdot > 6) {
+    //                    return false;
+    //                }
+    //            }
+    //        }
+    //    } else if (e.target.id == "selectedQtyForDO") {
+    //        debugger;
+    //        if (e.keyCode == 17) {
+    //            CtrlKeyDown = true;
+    //        }
+    //        if (CtrlKeyDown && e.keyCode == 86) {
+    //            return true;
+    //        }
+    //        if ((e.keyCode > 9 && e.keyCode <= 45) || (e.keyCode >= 65 && e.keyCode <= 90) || (e.keyCode >= 106 && e.keyCode <= 222)) {
+    //            return false;
+    //        }
+    //    }
+    //});
+
+    //$("#invoiceReleaseOrderCC").on("keyup", function (e) {
+    //    if (e.target.id == "selectedWeightForDO" || e.target.id == "selectedQtyForDO") {
+    //        CtrlKeyDown = false;
+    //    }
+    //});
+</script>

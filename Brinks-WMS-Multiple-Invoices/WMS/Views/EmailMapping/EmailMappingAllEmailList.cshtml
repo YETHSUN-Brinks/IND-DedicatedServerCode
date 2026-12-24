@@ -1,0 +1,58 @@
+﻿@{
+    ViewBag.Title = "Email Mapping All Email List";
+    Layout = null;
+}
+
+<script type="text/javascript">
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').css("display", "");
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').css("display", "none");
+            }, 1500);
+        }
+    }
+</script>
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                @(Html.Kendo().Grid<ShipmentModel.EmailMappingAllMailDetailList>()
+                     .Name("grdAllEmailList")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(p => p.EmailId).Visible(false);
+                        columns.Bound(p => p.Email).Width(170);
+                        columns.Bound(p => p.Branch).Width(120);
+                        columns.Bound(p => p.EmailType).Width(150);
+                        columns.Bound(p => p.EmailGroup).Width(100);
+                        columns.Bound(p => p.EmailSendOption).Width(80);
+                    })
+
+                    .Pageable(p => p.PageSizes(new List<object> {10, 20, 100, 200 }))
+                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                    .HtmlAttributes(new { style = "height:450px;" })
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(10)
+                    .Read(read => read.Action("AllEmailMapping_Read", "EmailMapping"))
+                    .ServerOperation(false)
+                    .Model(model =>
+                    {
+                        model.Id(p => p.EmailId);
+                        //model.Field(p => p.EmailId).Editable(false);
+                        //model.Field(p => p.Email).Editable(false);
+                        //model.Field(p => p.Branch).Editable(false);
+                    })
+                    )
+                    .Pageable()
+                    .Sortable()
+                )
+            </div>
+        </div>
+    </div>
+</div>

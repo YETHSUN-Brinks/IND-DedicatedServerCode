@@ -1,0 +1,151 @@
+﻿
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+        });
+
+    </script>
+    <style>
+        .swal2-container {
+            z-index: 20000;
+        }
+
+        .sweet-alert {
+            z-index: 20000;
+        }
+    </style>
+</head>
+
+
+<div id='ajaxLoaderOnPopup' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+<div class="row">
+    <div class="col-sm-12">
+        <button type="button" id="btnROPackingListExport" class="btn btn-primary animateErrorIcon">
+            <i class="fa fa-file-excel-o" aria-hidden="true"></i> Export To Excel
+        </button>
+    </div>
+</div>
+
+@(Html.Kendo().Grid<ShipmentModel.Delivery.ROPackinglistViewModel >()
+.Name("grdROPackingListInDO")
+.Columns(columns =>
+{
+    columns.Bound(p => p.packinglistid).Visible(false);
+    columns.Bound(p => p.shipmentid_Guid).Visible(false);
+    columns.Bound(p => p.hawbid_Guid).Visible(false);
+    columns.Bound(p => p.ro_guid).Visible(false);
+    columns.Bound(p => p.ROReferenceno).Title("RO RefNo").Width(120);
+    columns.Bound(p => p.releaseorderdate).Format("{0:dd-MM-yyyy}").Title("RO Date");
+    columns.Bound(p => p.mawbno).Width(100).Title("MAWB #").Width(120);
+    columns.Bound(p => p.invoiceno).Title("Invoice No").Width(120);
+    columns.Bound(p => p.barno).Title("Bar No").Width(120);
+    columns.Bound(p => p.weight).Title("Weight").Width(120);
+    columns.Bound(p => p.barStatus).Title("Status").Width(120);
+    columns.Bound(p => p.doreferenceno).Title("DO RefNo").Width(120);
+    columns.Bound(p => p.deliverydate).Format("{0:dd-MM-yyyy}").Title("Delivery Date");
+})
+                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                            .Sortable()
+                                            .Scrollable()
+                                            //.Filterable(f => f.Mode(GridFilterMode.Row))
+                                            .HtmlAttributes(new { style = "height:400px;" })
+                                            .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .Model(model => model.Id(p => p.ro_guid))
+                                            .ServerOperation(false)
+                                            .PageSize(10)
+                                            )
+                                            .ColumnMenu()
+                                            .AutoBind(false)
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+)
+
+
+<button type="button" class="btn btn-primary btnROPackingClose" id="btnROPackingCloseModal" style="float:right; margin-right:6px; margin-top:7px" data-dismiss="modal">Close</button>
+
+<script language="javascript">
+    function showPageLoadingSpinnerOnPopup() {
+        $('#ajaxLoaderOnPopup').show();
+    }
+    function hidePageLoadingSpinnerOnPopup(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderOnPopup').hide();
+            }, 1000);
+        }
+    }
+    $("#btnROPackingCloseModal").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $("#ROPackingListModal").data("kendoWindow").close();
+        }
+    });
+
+    $(document).ready(function () {
+        showPageLoadingSpinnerOnPopup();
+        var ShipmentId = "@ViewBag.ShipmentId";
+        var ReleaseOrderId = "@ViewBag.ReleaseOrderId";
+        if (ShipmentId != "" && ReleaseOrderId != "") {
+            kendo.ui.progress($("#grdROPackingListInDO"), true);
+            $.ajax({
+                    url: "@Url.Action("GetROPackingListDetailsInDO", "Delivery")",
+                    type: "POST",
+                    data: { shipmentid_Guid: ShipmentId, ro_Guid: ReleaseOrderId },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    async: true,
+                    success: function (response) {
+                        //bind shipment details
+                        var ROPackingDetails = JSON.parse(response);
+                        console.log('grdROPackingListInDO', ROPackingDetails);
+                        var ROPackinglistGrid = $("#grdROPackingListInDO").data("kendoGrid");
+                        ROPackinglistGrid.dataSource.data(ROPackingDetails);
+                        $("#grdROPackingListInDO").data("kendoGrid").refresh();
+                        kendo.ui.progress($("#grdROPackingListInDO"), false);
+                        hidePageLoadingSpinnerOnPopup(true);
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        console.log(response);
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinnerOnPopup(true);
+                        return false;
+                    }
+            });
+        }
+
+
+        $("#btnROPackingListExport").click(function () {
+            var grid = $("#grdROPackingListInDO").data("kendoGrid");
+            var griddata = grid.dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            } else {
+                grid.dataSource.pageSize(griddata.length);
+                grid.saveAsExcel();
+                grid.dataSource.pageSize(10);
+            }
+        });
+
+    });
+</script>
+

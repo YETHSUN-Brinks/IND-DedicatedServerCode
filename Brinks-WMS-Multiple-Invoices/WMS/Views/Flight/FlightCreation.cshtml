@@ -1,0 +1,526 @@
+﻿
+@{
+    ViewBag.Title = "FlightCreation";
+    Layout = null;
+}
+
+<h2>Flight Details</h2>
+
+<script type="text/javascript">
+    //$(document).ready(function () {
+
+    function FlightNO_OnselectAirline() {
+        //;
+        var s = $("#ddlAirline").data("kendoDropDownList").text().substr(0, 2);
+        $('#txtflightnum').val(s);
+    }
+
+    $(document).on('keydown', function (e) {
+        if (e.keyCode == 8 && $('#txtflightnum').is(":focus") && $('#txtflightnum').val().length < 3) {
+            e.preventDefault();
+        }
+    });
+
+    function CascadingdropdownFROM() {
+        //;
+        var country_guid = $("#ddlFromCountry").val();
+        //;
+        $.ajax({
+            url: "@Url.Action("GetFromAirportListByCountry", "Flight")",
+            type: "POST",
+            data: { country_guid: country_guid },
+            dataType: "json",
+            success: function (response) {
+                //;
+
+                $("#ddlFromAirport").data('kendoDropDownList').setDataSource(response);
+                if (country_guid=="") {
+                    $("#ddlFromAirport").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlFromAirport").data('kendoDropDownList').enable(true);
+                }
+
+                //;
+            },
+            error: function (response) {
+                //;
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                //;
+            }
+        });
+    }
+
+    function CascadingdropdownTO() {
+        //;
+        var tocountry_guid = $("#ddlToCountry").val();
+        //;
+        $.ajax({
+            url: "@Url.Action("GetToAirportListCountry", "Flight")",
+            type: "POST",
+            data: { country_guid: tocountry_guid },
+            dataType: "json",
+            success: function (response) {
+                //;
+                $("#ddlToAirport").data('kendoDropDownList').setDataSource(response);
+                if (tocountry_guid == "") {
+                    $("#ddlToAirport").data('kendoDropDownList').enable(false);
+                } else {
+                    $("#ddlToAirport").data('kendoDropDownList').enable(true);
+                }
+            },
+            error: function (response) {
+                //;
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                //;
+            }
+        });
+    }
+</script>
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div>
+                    <label id="Guid" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuid" />
+                </div>
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">From Country<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group" id="divddlFromCountry">
+
+
+                        @(Html.Kendo().DropDownList()
+                                                                                            .Name("ddlFromCountry")
+                                                                                            .OptionLabel("--Select Country--")
+                                                                                            .DataTextField("name")
+                                                                                            .DataValueField("guid")
+                                                                                            .HtmlAttributes(new { style = "width:100%" })
+                                                                                            .Filter("contains")
+                                                                                            .Events(e => e.Change("CascadingdropdownFROM"))
+
+                                                                                            .DataSource(source =>
+                                                                                            {
+                                                                                                source.Read(read =>
+                                                                                                {
+                                                                                                    read.Action("GetFromCountryList", "Flight");
+                                                                                                })
+                                                                                                .ServerFiltering(false);
+
+                                                                                            })
+                        )
+
+
+
+
+
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">From Airport<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group" id="divddlFromAirport">
+                        @(Html.Kendo().DropDownList()
+                                                            .Name("ddlFromAirport")
+                                                            .DataTextField("name")
+                                                            .OptionLabel("--Select From AirPort--")
+                                                            .DataValueField("guid")
+                                                            .HtmlAttributes(new { style = "width:100%" })
+                                                            .Filter("contains")
+                                                            //.DataSource(source =>
+                                                            //{
+                                                            //    source.Read(read =>
+                                                            //    {
+                                                            //        read.Action("GetFromAirportList", "Flight");
+                                                            //    })
+                                                            //.ServerFiltering(false);
+                                                            //})
+                                                            .AutoBind(false)
+                                                            .Enable(false)
+                        )
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">To Country<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group" id="divddlToCountry">
+
+
+                        @(Html.Kendo().DropDownList()
+                                                                    .Name("ddlToCountry")
+                                                                    .OptionLabel("--Select Country--")
+                                                                    .DataTextField("name")
+                                                                    .DataValueField("guid")
+                                                                    .HtmlAttributes(new { style = "width:100%" })
+                                                                    .Filter("contains")
+                                                                    .Events(e => e.Change("CascadingdropdownTO"))
+
+                                                                    .DataSource(source =>
+                                                                    {
+                                                                        source.Read(read =>
+                                                                        {
+                                                                            read.Action("GetToCountryList", "Flight");
+
+                                                                        })
+                                                                    .ServerFiltering(false);
+
+                                                                    })
+
+                        )
+
+
+
+
+
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">To Airport<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group" id="divddlToAirport">
+                        @(Html.Kendo().DropDownList()
+                                            .Name("ddlToAirport")
+                                            .OptionLabel("--Select To AirPort--")
+                                            .DataTextField("name")
+                                            .DataValueField("guid")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .Filter("contains")
+                                            //.DataSource(source =>
+                                            //{
+                                            //    source.Read(read =>
+                                            //    {
+                                            //        read.Action("GetToAirportList", "Flight");
+                                            //    })
+                                            //    .ServerFiltering(false);
+                                            //})
+                                            .AutoBind(false)
+                                            .Enable(false)
+                        )
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">AirLine<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group" id="divddlAirline">
+
+
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlAirline")
+                        .OptionLabel("--Select AirLIne--")
+                        .DataTextField("name")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .Events(e => e.Change("FlightNO_OnselectAirline"))
+
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetToAirLineList", "Flight");
+                            })
+                            .ServerFiltering(false);
+                        })
+
+                    )
+
+
+                </div>
+
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Flight No<span style="color:red">*</span>:</label>
+
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtflightnum" type="text" class="form-control" maxlength="7">
+                </div>
+                <div>
+                    <label id="Guid" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuid" />
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Departure Time<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().TimePicker().Name("DepartureTime").Format("HH:mm")
+                                        .HtmlAttributes(new { style = "width: 100%", onkeydown = "javascript:return false;" })
+                                        .Interval(1)
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Arrival Time<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @*<input type="text" class="form-control" id="txtscheduledate" ng-model="ScheduledDate" />*@
+                    @(Html.Kendo().TimePicker().Name("ArrivalTime").Format("HH:mm")
+                                        .HtmlAttributes(new { style = "width: 100%", onkeydown = "javascript:return false;" })
+                                        .Interval(1)
+                    )
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-12 form-group">
+                    <button type="Button" id="btn_SaveFlight" class="btn btn-primary">Save</button>
+
+                    <button type="Button" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        debugger;
+        $("#btn_Close").click(function () {
+
+            //;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridFlightDetails').data('kendoGrid').dataSource.read();
+                $('#gridFlightDetails').data('kendoGrid').refresh();
+                $("#myFlightModalMan").modal('hide');
+            }
+        });
+
+        $("#btn_SaveFlight").click(function () {
+
+
+            //;
+            var count = 0;
+            var checkSession = funCheckSession();
+
+            if ($("#ddlFromCountry").val() == "") {
+                $('#ddlFromCountry').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlFromCountry').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlToCountry").val() == "") {
+                $('#ddlToCountry').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlToCountry').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlFromAirport").val() == "") {
+                $('#ddlFromAirport').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlFromAirport').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlToAirport").val() == "") {
+                $('#ddlToAirport').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlToAirport').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlAirline").val() == "") {
+                $('#ddlAirline').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlAirline').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#DepartureTime").val() == "") {
+                //  $("#scheduledate").style.border = "1px solid red";
+                document.getElementById("DepartureTime").style.border = "1px solid red";
+                count = count + 1;
+                // next_step = false;
+            }
+            else {
+                document.getElementById("DepartureTime").style.border = "1px solid #cccccc";
+            }
+
+            if ($("#ArrivalTime").val() == "") {
+                //  $("#scheduledate").style.border = "1px solid red";
+                document.getElementById("ArrivalTime").style.border = "1px solid red";
+                count = count + 1;
+                // next_step = false;
+            }
+            else {
+                document.getElementById("ArrivalTime").style.border = "1px solid #cccccc";
+            }
+            //;
+            if (($("#txtflightnum").val() == "")) {
+                document.getElementById("txtflightnum").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtflightnum").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            if ($("#ddlFromCountry").val() == $("#ddlToCountry").val()) {
+                if ($("#ddlFromAirport").val() == $("#ddlToAirport").val()) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">From Airport and To Airport cannot be same.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    return false;
+                }
+            }
+
+
+            var flightdetailsdata = {
+                Guid: $("#hdnGuid").val(),
+                fromCountry: $("#ddlFromCountry").val(),
+                fromAirport_guid: $("#ddlFromAirport").val(),
+                toCountry: $("#ddlToCountry").val(),
+                toAirport_guid: $("#ddlToAirport").val(),
+                AirlineGuid: $("#ddlAirline").val(),
+                flightNo: $("#txtflightnum").val(),
+                departureTime: $("#DepartureTime").val(),
+                arrivalTime: $("#ArrivalTime").val(),
+                FlightGuid: $("#hdnGuid").val(),
+            }
+            
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertFlightDetailData", "Flight")",
+                dataType: "json",
+                data: { fvm: flightdetailsdata },
+                success: function (response) {
+                    
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        $('#gridFlightDetails').data('kendoGrid').dataSource.read();
+                        $('#gridFlightDetails').data('kendoGrid').refresh();
+                        $("#myFlightModalMan").modal('hide');
+
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    //;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getFlightDetailData", "Flight")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    //;
+                    $("#hdnGuid").val(response[0].FlightGuid);
+                    $("#ddlFromCountry").data('kendoDropDownList').value(response[0].fromCountry_guid);
+                    $("#ddlFromAirport").data('kendoDropDownList').setDataSource(response[0].FromAirportList);
+                    $("#ddlFromAirport").data('kendoDropDownList').value(response[0].fromAirport_guid);
+                    $("#ddlFromAirport").data('kendoDropDownList').enable(true);
+
+                    $("#ddlToCountry").data('kendoDropDownList').value(response[0].toCountry_guid);
+                    $("#ddlToAirport").data('kendoDropDownList').setDataSource(response[0].ToAirportList);
+                    $("#ddlToAirport").data('kendoDropDownList').value(response[0].toAirport_guid);
+                    $("#ddlToAirport").data('kendoDropDownList').enable(true);
+
+                    $("#ddlAirline").data('kendoDropDownList').value(response[0].AirlineGuid);
+                    $("#txtflightnum").val(response[0].FlightNo);
+                    $("#DepartureTime").val(response[0].DepartureTime);
+                    $("#ArrivalTime").val(response[0].ArrivalTime);
+
+                    //;
+
+                },
+                error: function (response) {
+                    //;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+    });
+
+</script>

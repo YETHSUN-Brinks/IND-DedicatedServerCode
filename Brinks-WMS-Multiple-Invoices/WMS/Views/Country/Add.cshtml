@@ -1,0 +1,150 @@
+﻿@model ShipmentModel.Country
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+<script src="~/Scripts/bootstrap.min.js"></script>
+<script>
+    $(document).ready(function () {
+        $(".chktoggle").click(function () {
+            if ($(this).is(':checked')) {
+                $(".lblActive").html("Active");
+            }
+            else {
+                $(".lblActive").html("InActive");
+
+            }
+        })
+       
+        $('#ddCurrency').selectize();
+        $('#ddWeight').selectize();
+        $('#ddLanguage').selectize();
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @*<button type="button" class="btn btn-primary"> Void</button>*@
+        <button type="button" class="btn btn-primary"> Save </button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+    </div>
+</div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label">Code :</label>
+            </div>
+            <div class="col-sm-4 form-group">
+                @Html.EditorFor(model => model.Abbreviation, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label">Name :</label>
+            </div>
+            <div class="col-sm-4 form-group">
+                @Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label">ISO code(Alpha-3) :</label>
+            </div>
+            <div class="col-sm-4 form-group">
+                @Html.EditorFor(model => model.ISOCode, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label">Default weight unit :</label>
+            </div>
+            <div class="col-sm-4 form-group">
+              @*  @Html.EditorFor(model => model.WeightUnit, new { htmlAttributes = new { @class = "form-control" } })*@
+                <select id="ddWeight" class="form-control  ng-isolate-scope ng-touched ng-dirty ng-valid-parse" ng-model="tblCountry.DefaultUOM_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                    <option value="" class="ng-binding">-- --Please Select-- --</option>
+                    <!-- ngRepeat: DefualtWeights in DefualtWeights -->
+                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="330000dd-dafe-48d6-3b7f-71775b807037" class="ng-binding ng-scope">Gram</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="10b19262-b6b3-49b2-ba75-46f73b6eb0ca" class="ng-binding ng-scope">Kilogram</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="0f0d08e1-5ad2-474a-8952-8d551e4d39f8" class="ng-binding ng-scope">Pound</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="f88ea34d-7d77-4a00-02f6-b5bdc606ec93" class="ng-binding ng-scope">Ounce</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="81cbd1a8-e33d-41f6-82a1-77f4f629ba05" class="ng-binding ng-scope">Troy Ounce</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                </select>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label">Default Language:</label>
+            </div>
+            <div class="col-sm-4 form-group">
+              @*  @Html.EditorFor(model => model.Language, new { htmlAttributes = new { @class = "form-control" } })*@
+                <select id="ddLanguage" class="form-control ng-pristine ng-valid ng-isolate-scope ng-touched" ng-model="tblCountry.DefaultLanguage_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                    <option value="" class="ng-binding">-- --Please Select-- --</option>
+                    <!-- ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="c9b0264e-f645-4c14-991d-08ea96e782c2" class="ng-binding ng-scope">Chinese (Hong Kong SAR)</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="6d649fb2-48a8-4853-ad32-698eabeb375b" class="ng-binding ng-scope">Chinese (PRC)</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="6fa2bd67-0794-4a9e-a13b-2d81ddb574a0" class="ng-binding ng-scope">English</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="5330cb04-bf94-4b7a-a4e9-a7d5f83c063c" class="ng-binding ng-scope">English(UK)</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="9c3a7024-338e-46bd-b7cc-41f181d72c9d" class="ng-binding ng-scope">French</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="d3ed31e7-6275-4d45-8ef1-abf48e4c3ca8" class="ng-binding ng-scope">Spanish</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="dcd21b02-5aa9-4563-ab89-89d980b13eb1" class="ng-binding ng-scope">Spanish (CL)</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="a6bf3d53-3163-44c8-a41f-91d2db0bc9e8" class="ng-binding ng-scope">Spanish (MX)</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="c8bdcbcb-86af-4d02-9916-c16826423d7b" class="ng-binding ng-scope">Türk</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="e71e7bc7-5320-45e4-82b4-e3a6240d8b05" class="ng-binding ng-scope">русский</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                    <option ng-repeat="Defaultlanguages in Defaultlanguages" ng-selected="false" value="0f85542d-5359-45ea-b49d-6bd234d21c8c" class="ng-binding ng-scope">ไทย</option><!-- end ngRepeat: Defaultlanguages in Defaultlanguages -->
+                </select>
+            </div>
+        </div>
+    </div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Default currency :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+           @* @Html.EditorFor(model => model.Currency, new { htmlAttributes = new { @class = "form-control" } })*@
+            <select id="ddCurrency" class="form-control ng-pristine ng-valid ng-isolate-scope ng-touched" ng-model="tblCountry.DefaultCurrency_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                <option value="" class="ng-binding">-- --Please Select-- --</option>
+                <!-- ngRepeat: Defaultcurrencys in Defaultcurrencys -->
+                <option ng-repeat="Defaultcurrencys in Defaultcurrencys" ng-selected="false" value="32198dbe-bfe8-496b-b900-87098cc6efa7" class="ng-binding ng-scope">Japan</option><!-- end ngRepeat: Defaultcurrencys in Defaultcurrencys -->
+                <option ng-repeat="Defaultcurrencys in Defaultcurrencys" ng-selected="false" value="e8f1e402-2a42-4cf9-81e8-e050fc21ce72" class="ng-binding ng-scope">US Dollar</option><!-- end ngRepeat: Defaultcurrencys in Defaultcurrencys -->
+            </select>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Status :</label>
+        </div>
+        <div class="col-sm-5 form-group">
+            <label class="switch">
+                <input type="checkbox" class="chktoggle">
+                <span class="slider round"></span>
+                <label class="lblActive">InActive</label>
+            </label>
+            @*@Html.CheckBoxFor(model => model.Active)<label> Active</label>*@
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+

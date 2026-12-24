@@ -1,0 +1,1984 @@
+﻿@{
+    Layout = null;
+}
+<style>
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+
+        .swal-wideconfirmP table {
+            width: 100%;
+        }
+</style>
+<script>
+    var SubmitButtonClicked = false;
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+    }
+    function hidePageLoadingSpinner1(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 500);
+        }
+    }
+    var invoiceList = [];
+    function getReleaseOrderGridData() {
+        debugger
+        invoiceList = [];
+        displayedReleaseOrderChild = $("#PartialCancelInvoiceGrid").data().kendoGrid.dataSource.view();
+        for (var i = 0; i < displayedReleaseOrderChild.length; i++) {
+            if ((displayedReleaseOrderChild[i].ROQty != 0 && displayedReleaseOrderChild[i].ROQty != "") && (displayedReleaseOrderChild[i].ROWeight != 0 && displayedReleaseOrderChild[i].ROWeight != "")) {
+                invoiceList.push(displayedReleaseOrderChild[i]);
+            }
+        }
+    }
+    function CROMove() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid1 = $("#CgrdROpackinglist").data("kendoGrid");
+            var grid2 = $("#CgrdselectedROpackinglist").data("kendoGrid");
+            var rows = grid1.select();
+            if (rows.length != 0) {
+                showPageLoadingSpinner1();
+                var SelectedList = [];
+                rows.each(function (index, row) {
+                    var selectedItem = grid1.dataItem(row);
+                    SelectedList.push(selectedItem);
+                });
+                var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                var SelectedpckList = JSON.stringify(SelectedList);
+                var pckListRIGHT = JSON.stringify(grid2.dataSource.data());
+                var formData = new FormData();
+                formData.append("SelectedpckList", SelectedpckList);
+                formData.append("pckListRIGHT", pckListRIGHT);
+                formData.append("shipmentId", selectedItem.shipmentid_Guid);
+                formData.append("invoiceList", JSON.stringify(invoiceList))
+                formData.append("hawbid", selectedItem.hawbid_Guid);
+                formData.append("releaseorder_Guid", selectedItem.RO_Guid);
+                $.ajax({
+                    url: "@Url.Action("ROPackingListCancelCheck", "Delivery")",
+                    type: "POST",
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (response) {
+                        if (response != "") {
+                            var a = JSON.parse(response[0]);
+                            var b = JSON.parse(response[1]);
+                            grid1.dataSource.data(a);
+                            grid2.dataSource.data(b);
+                            var ligrid1 = $("#CgrdROpackinglist").data("kendoGrid");
+                            var lidata1 = ligrid1.dataSource.data();
+                            var Weight1 = 0;
+                            $.each(lidata1, function (i, row) {
+                                Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                            });
+                            $("#CTotalRgrdQty").text('Total Qty :  ' + grid1.dataSource.data().length);
+                            $("#CTotalRgrdWeight").text('Total Weight :  ' + Weight1 + $("#WeightType").val());
+                            $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+                            $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+
+                            var ligrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                            var lidata = ligrid.dataSource.data();
+                            var Weight = 0;
+                            $.each(lidata, function (i, row) {
+                                Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                            });
+                            $("#CTotalLgrdQty").text('Total Qty :  ' + grid2.dataSource.data().length);
+                            $("#CTotalLgrdWeight").text('Total Weight :  ' + Weight + $("#WeightType").val());
+                            $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+                            $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+                            hidePageLoadingSpinner1(true);
+                        }
+                        else {
+                            hidePageLoadingSpinner1(true);
+                            swal({
+                                title: "<small style=\"color: #000000;\">Bar Number Already Exist</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+                    },
+                    error: function (response) {
+                        debugger;
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error occure. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    },
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\">please select Bar No</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+    function CROReverse() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid1 = $("#CgrdROpackinglist").data("kendoGrid");
+            var grid2 = $("#CgrdselectedROpackinglist").data("kendoGrid");
+            var rows = grid2.select();
+            if (rows.length != 0) {
+                debugger
+                showPageLoadingSpinner1();
+                var SelectedList = [];
+                rows.each(function (index, row) {
+                    var selectedItem = grid2.dataItem(row);
+                    SelectedList.push(selectedItem);
+                });
+                var SelectedpckList = JSON.stringify(SelectedList);
+                var pckListRIGHT = JSON.stringify(grid2.dataSource.data());
+                var pckListLEFT = JSON.stringify(grid1.dataSource.data());
+                var formData = new FormData();
+                formData.append("SelectedpckList", SelectedpckList);
+                formData.append("pckListRIGHT", pckListRIGHT);
+                formData.append("pckListLEFT", pckListLEFT);
+                $.ajax({
+                    url: "@Url.Action("ROReversePackingListCheck", "Delivery")",
+                    type: "POST",
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (response) {
+                        debugger;
+                        if (response != "") {
+                            var a = JSON.parse(response[0]);
+                            var b = JSON.parse(response[1]);
+                            grid1.dataSource.data(a);
+                            grid2.dataSource.data(b);
+                            var ligrid1 = $("#CgrdROpackinglist").data("kendoGrid");
+                            var lidata1 = ligrid1.dataSource.data();
+                            var Weight1 = 0;
+                            $.each(lidata1, function (i, row) {
+                                Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                            });
+                            $("#CTotalRgrdQty").text('Total Qty :  ' + grid1.dataSource.data().length);
+                            $("#CTotalRgrdWeight").text('Total Weight :  ' + Weight1 + $("#WeightType").val());
+                            $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+                            $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+
+                            var ligrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                            var lidata = ligrid.dataSource.data();
+                            var Weight = 0;
+                            $.each(lidata, function (i, row) {
+                                Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                            });
+                            $("#CTotalLgrdQty").text('Total Qty :  ' + grid2.dataSource.data().length);
+                            $("#CTotalLgrdWeight").text('Total Weight :  ' + Weight + $("#WeightType").val());
+                            $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+                            $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+                            hidePageLoadingSpinner1(true);
+                        }
+                        else {
+                            hidePageLoadingSpinner1(true);
+                            swal({
+                                title: "<small style=\"color: #000000;\">Bar Number Already Exist</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+                    },
+                    error: function (response) {
+                        debugger;
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error occure. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    },
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\">please select Bar No</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+    function IsDigit(evt, elementId) {
+        var charCode = evt.charCode;
+        if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 46 && charCode != 0) {
+            return false;
+        }
+        else {
+            var len = document.getElementById(elementId).value.length;
+            var index = document.getElementById(elementId).value.indexOf('.');
+            if (charCode == 0) {
+                return true;
+            }
+            if (index > 0 && charCode == 46) {
+                return false;
+            }
+            if (index > 0) {
+                var CharAfterdot = (len + 1) - index;
+                if (CharAfterdot > 5) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    function onGridEdit(e) {
+        $('a.k-button.k-button-icontext.k-grid-edit').css("display", "none");
+    }
+
+    function onChildCancel(e) {
+        e.preventDefault();
+        this.cancelChanges();
+    }
+
+    function onSaveChild(e) {
+        debugger;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            if (parseInt(e.model.AvailableQty) < parseInt(e.model.ROQty)) {
+                e.preventDefault();
+                swal({
+                    title: "<small style=\"color: #000000;\"> The Cancel Quantity cannot be greater than Available Quantity </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            else if (parseFloat(parseFloat(e.model.AvailableWeight).toFixed(4)) < parseFloat(parseFloat(e.model.ROWeight).toFixed(4))) {
+                e.preventDefault();
+                swal({
+                    title: "<small style=\"color: #000000;\"> The Cancel Weight cannot be greater than Available Weight </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            else if (parseInt(e.model.ROQty) == 0 && parseFloat(parseFloat(e.model.ROWeight).toFixed(4)) > 0) {
+                e.preventDefault();
+                swal({
+                    title: "<small style=\"color: #000000;\"> Enter Cancel Quantity </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            } else if (parseInt(e.model.ROQty) > 0 && parseFloat(parseFloat(e.model.ROWeight).toFixed(4)) == 0.0000) {
+                e.preventDefault();
+                swal({
+                    title: "<small style=\"color: #000000;\"> Enter Cancel Weight </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            //else {
+            //    var actionname = "New";
+            //    e.model.set("ROAction", actionname);
+            //    var grid = this;
+            //    grid.items().each(function () {
+            //        var data = grid.dataItem(this);
+            //        //some condition
+            //        if (data.ChildFlag == parseInt(1)) {
+            //            grid.select(this);
+            //        }
+            //    });
+            //}
+
+            var ROQty = 0;
+            var ROWt = 0;
+            var gview = $("#PartialCancelInvoiceGrid").data("kendoGrid");
+            //Getting selected item
+            //var selectedItem = gview.dataItem(gview.select());
+            //var ShipmentType = selectedItem.ShipmentControllerCode;
+            var grid = this;
+            grid.items().each(function () {
+                var data = grid.dataItem(this);
+                ROQty = Number(data.ROQty) + Number(ROQty);
+                ROWt = Number(data.ROWeight) + Number(ROWt);
+            });
+
+            $("#Ccancelqty").val(ROQty);
+            $("#Ccancelweight").val(ROWt.toFixed(4));
+        }
+    }
+
+    $('#btnROCancelSubmit').click(function () {
+        debugger;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            SubmitButtonClicked = true;
+            var count = 0;
+            if ($("#Ccancelqty").val() == "") {
+                document.getElementById("Ccancelqty").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("Ccancelqty").style.border = "1px solid #cccccc";
+            }
+            if ($("#Ccancelweight").val() == "") {
+                document.getElementById("Ccancelweight").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("Ccancelweight").style.border = "1px solid #cccccc";
+            }
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            debugger;
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            getReleaseOrderGridData();
+            $.ajax({
+                url: "@Url.Action("PartialCancelROPackinglist", "Delivery")",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid,
+                    releaseorder_Guid: selectedItem.RO_Guid, Cancel_Guid: null, invoiceList
+                }),
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response1) {
+                    var packingListGrid = $("#CgrdROpackinglist").data("kendoGrid");
+                    var data = JSON.parse(response1[0]);
+                    packingListGrid.dataSource.data(data);
+
+                    var packingListGridR = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                    packingListGridR.dataSource.data([]);
+
+                    var ligrid1 = $("#CgrdROpackinglist").data("kendoGrid");
+                    var lidata1 = ligrid1.dataSource.data();
+                    var Weight1 = 0;
+                    $.each(lidata1, function (i, row) {
+                        Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                    });
+                    $("#CTotalRgrdQty").text('Total Qty :  ' + packingListGrid.dataSource.data().length);
+                    $("#CTotalRgrdWeight").text('Total Weight :  ' + Weight1 + $("#WeightType").val());
+                    $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+                    $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+                    if (response1[1] != null) {
+                        var ROPCKGrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                        var ROPCKGriddata = JSON.parse(response1[1]);
+                        ROPCKGrid.dataSource.data(ROPCKGriddata);
+                        var ligrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                        var lidata = ligrid.dataSource.data();
+                        var Weight = 0;
+                        $.each(lidata, function (i, row) {
+                            Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                        });
+                        $("#CTotalLgrdQty").text('Total Qty :  ' + ROPCKGrid.dataSource.data().length);
+                        $("#CTotalLgrdWeight").text('Total Weight :  ' + Weight + $("#WeightType").val());
+                        $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+                        $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+                    }
+                    $('#btnCancelPartRo').show();
+                    $("#divHeader").removeAttr("disabled");
+                    $("#divTransferGrid").prop('disabled', false);
+                    $("#divDoc").removeAttr("disabled");
+                    //$("#Ccancelqty").removeAttr("disabled");
+                    //$("#Ccancelweight").removeAttr("disabled");
+                    hidePageLoadingSpinner1(true);
+                    //return false;
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+            });
+        }
+    });
+
+    function ondataBoundChild(e) {
+        //debugger;
+        //var grid = this;
+        //grid.items().each(function () {
+        //    var data = grid.dataItem(this);
+        //    //some condition
+
+        //    if (parseInt(data.ROQty) > 0 && parseFloat(data.ROWeight) > 0) {
+        //        grid.select(this);
+        //    }
+        //    else if (data.ROAction == 'New') {
+        //        grid.select(this);
+        //    }
+        //});
+        //grid.items().each(function () {
+        //    var data = grid.dataItem(this);
+        //});
+    }
+
+
+    Con_GrideSelectedValue = function (e) {
+        var grid1 = $("#CgrdROpackinglist").data("kendoGrid");
+        var grid2 = $("#CgrdselectedROpackinglist").data("kendoGrid");
+        var rows1 = grid1.select();
+        var rows2 = grid2.select();
+        if (rows1.length != 0) {
+            var Weight1 = 0;
+            rows1.each(function (index, row) {
+                var selectedItem = grid1.dataItem(row);
+                Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(selectedItem.weight)).toFixed(4);
+            });
+            $("#CSelectedRgrdQty").text('Select Qty :  ' + rows1.length);
+            $("#CSelectedRgrdWeight").text('Select Weight :  ' + Weight1);
+        }
+        else {
+            $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+            $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+        }
+        if (rows2.length != 0) {
+            var Weight2 = 0;
+            rows2.each(function (index, row) {
+                var selectedItem = grid2.dataItem(row);
+                Weight2 = parseFloat(parseFloat(Weight2) + parseFloat(selectedItem.weight)).toFixed(4);
+            });
+            $("#CSelectedLgrdQty").text('Select Qty :  ' + rows2.length);
+            $("#CSelectedLgrdWeight").text('Total Weight :  ' + Weight2);
+        }
+        else {
+            $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+            $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+        }
+    }
+    function onRO_PC_filesSelect(e) {
+        debugger;
+        try {
+            if (e.files[0].validationErrors) {
+                $("#btnRO_PC_Doc_Upload").hide();
+            }
+            else {
+                $("#btnRO_PC_Doc_Upload").show();
+            }
+        }
+        catch (err) {
+
+        }
+    }
+    function Grid_OnCancelRowSelect(e) {
+        debugger;
+        var gview = $("#ROCancelGrid").data("kendoGrid");
+        var selectedItem = gview.dataItem(gview.select());
+
+        $("#Ccancelqty").val(selectedItem.cancelqty);
+        $("#Ccancelweight").val(selectedItem.cancelweight);
+        $("#txtRO_PC_Remarks").val(selectedItem.cancelremarks);
+
+        //Load invoice data
+        $.ajax({
+            url: "@Url.Action("PartialCancelROInvoicelist", "Delivery")",
+            type: "POST",
+            data: {
+                shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid,
+                releaseorder_Guid: selectedItem.releaseorder_Guid, Cancel_Guid: selectedItem.Cancel_Guid
+            },
+            dataType: "json",
+            beforeSend: function () { showPageLoadingSpinner1(); },
+            success: function (response1) {
+                var invoiceListGrid = $("#PartialCancelInvoiceGrid").data("kendoGrid");
+                var data = JSON.parse(response1[0]);
+                invoiceListGrid.dataSource.data(data);
+
+                try {
+                    var PageType = "@ViewBag.PageType";
+                    if (PageType == 'View') {
+                        $('a.k-button.k-button-icontext.k-grid-edit').css("display", "none");
+                    }
+                } catch (exception) {
+                }
+
+                hidePageLoadingSpinner1(true);
+            },
+            error: function (response) {
+                hidePageLoadingSpinner1(true);
+                swal({
+                    title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+        });
+
+        $.ajax({
+            url: "@Url.Action("PartialCancelROPackinglist", "Delivery")",
+            type: "POST",
+            data: {
+                shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid,
+                releaseorder_Guid: selectedItem.releaseorder_Guid, Cancel_Guid: selectedItem.Cancel_Guid
+            },
+            dataType: "json",
+            beforeSend: function () { showPageLoadingSpinner1(); },
+            success: function (response1) {
+                var packingListGrid = $("#CgrdROpackinglist").data("kendoGrid");
+                var data = JSON.parse(response1[0]);
+                packingListGrid.dataSource.data(data);
+                var ligrid1 = $("#CgrdROpackinglist").data("kendoGrid");
+                var lidata1 = ligrid1.dataSource.data();
+                var Weight1 = 0;
+                $.each(lidata1, function (i, row) {
+                    Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                });
+                $("#CTotalRgrdQty").text('Total Qty :  ' + packingListGrid.dataSource.data().length);
+                $("#CTotalRgrdWeight").text('Total Weight :  ' + Weight1 + $("#WeightType").val());
+                $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+                $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+                if (response1[1] != null) {
+                    var ROPCKGrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                    var ROPCKGriddata = JSON.parse(response1[1]);
+                    ROPCKGrid.dataSource.data(ROPCKGriddata);
+                    var ligrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                    var lidata = ligrid.dataSource.data();
+                    var Weight = 0;
+                    $.each(lidata, function (i, row) {
+                        Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                    });
+                    $("#CTotalLgrdQty").text('Total Qty :  ' + ROPCKGrid.dataSource.data().length);
+                    $("#CTotalLgrdWeight").text('Total Weight :  ' + Weight + $("#WeightType").val());
+                    $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+                    $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+                }
+                hidePageLoadingSpinner1(true);
+            },
+            error: function (response) {
+                hidePageLoadingSpinner1(true);
+                swal({
+                    title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+        });
+
+        $.ajax({
+            url: "@Url.Action("PartialCancelRODoc", "Delivery")",
+            type: "POST",
+            data: {
+                document_type: 'RO_Cancel', releaseorder_Guid: selectedItem.releaseorder_Guid
+            },
+            dataType: "json",
+            beforeSend: function () { showPageLoadingSpinner1(); },
+            success: function (response) {
+                var RODOCGrid = $("#grd_RO_PC_Doc_Upload").data("kendoGrid");
+                var RODocGriddata = JSON.parse(response[0]);
+                RODOCGrid.dataSource.data(RODocGriddata);
+                hidePageLoadingSpinner1(true);
+            },
+            error: function (response) {
+                hidePageLoadingSpinner1(true);
+                swal({
+                    title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+        });
+    }
+    function RoCancelgrid_dataBound(e) {
+        var grid = $("#ROCancelGrid").data("kendoGrid");
+        for (var i = 0; i < grid.columns.length; i++) {
+            grid.autoFitColumn(i);
+        }
+    }
+
+    $('input[type=radio][name=optradio]').change(function () {
+        if (this.id == 'FC') {
+            $('#btnCancelPartRo').hide();
+            $('#btnROCancelSubmit').hide();
+            $('#btnCancelFullRo').show();
+            $("#divTransferGrid").hide();
+            $("#divGrdPartialCancelInvoice").hide();
+            $("#Ccancelqty").val($("#Creleaseqty").val());
+            $("#Ccancelweight").val($("#Creleaseweight").val());
+            $("#Ccancelqty").attr("disabled", true);
+            $("#Ccancelweight").attr("disabled", true);
+            var modal = $("#PartialRoCancelModal");
+            modal.find('.modal-title').text('Full Cancel')
+        }
+        else if (this.id == 'PC') {
+            $('#btnCancelPartRo').show();
+            $('#btnROCancelSubmit').show();
+            $('#btnCancelFullRo').hide();
+            $("#divTransferGrid").show();
+            $("#divGrdPartialCancelInvoice").show();
+            $("#Ccancelqty").val(null);
+            $("#Ccancelweight").val(null);
+            $("#Ccancelqty").removeAttr("disabled");
+            $("#Ccancelweight").removeAttr("disabled");
+            var modal = $("#PartialRoCancelModal");
+            modal.find('.modal-title').text('Partial Cancel')
+        }
+    });
+</script>
+<div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+@Html.Hidden("WeightType")
+@Html.Hidden("IsPackListMandatory")
+<div class="row" id="divSwitch" style="text-align: center;font-size: 18px;">
+    <div class="col-sm-12 form-group" style="background-color: #3f51b5;">
+        <label class="radio-inline" style="color: white;">
+            <input type="radio" name="optradio" id="FC"><b>Full Cancel</b>
+        </label>
+        <label class="radio-inline" style="color: white;">
+            <input type="radio" name="optradio" checked id="PC"><b>Partial Cancel</b>
+        </label>
+    </div>
+</div>
+<div class="row" id="divViewGrid" hidden>
+    <div class="col-sm-12">
+        @(
+                            Html.Kendo().Grid<ShipmentModel.Delivery.CancelReleaseOrderHeader>()
+                            .Name("ROCancelGrid")
+                            .Columns(columns =>
+                            {
+                                columns.Bound(p => p.shipmentid_Guid).Visible(false).Filterable(false);
+                                columns.Bound(p => p.hawbid_Guid).Visible(false).Filterable(false);
+                                columns.Bound(p => p.releaseorder_Guid).Visible(false).Filterable(false);
+                                columns.Bound(p => p.Cancel_Guid).Visible(false).Filterable(false);
+                                columns.Bound(p => p.mawbno).Title("MAWB #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.RoNo).Title("RO #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.cancelqty).Title("Cancel Qty");
+                                columns.Bound(p => p.cancelweight).Title("Cancel Weight");
+                                columns.Bound(p => p.cancelremarks).Title("Remarks").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                            .Sortable()
+                            .Scrollable()
+                            .Selectable(selectable => selectable
+                            .Mode(GridSelectionMode.Single))
+                            .PersistSelection(true)
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .Events(events =>
+                            {
+                                events.Change("Grid_OnCancelRowSelect");
+                                events.DataBound("RoCancelgrid_dataBound");
+                            }
+                            )
+                            .HtmlAttributes(new { style = "height:250px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(5)
+                            .ServerOperation(false)
+                            //.Read(read => read.Action("GetPartialCancelRoData", "Delivery"))
+                            )
+                            .AutoBind(false)
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+    <br />
+    <hr style="border: solid 2px;" />
+</div>
+<div class="row" id="divGrdPartialCancelInvoice">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.InvoiceViewModel>()
+                .Name("PartialCancelInvoiceGrid")
+                .Columns(columns =>
+                {
+                    columns.Bound(p => p.shipmentId).Width(50).Visible(false);
+                    columns.Bound(p => p.hawbid_Guid).Width(50).Visible(false);
+                    columns.Bound(p => p.ro_guid).Width(50).Visible(false);
+                    columns.Bound(p => p.InvoiceId).Width(50).Visible(false);
+                    columns.Bound(p => p.shipmentInvocecommodityid).Width(50).Visible(false);
+                    columns.Bound(p => p.GrossWeight).Width(80).Title("IB Invoice");
+                    columns.Bound(p => p.InvoiceNumber).Width(120).Title("OB Invoice");
+                    columns.Bound(p => p.CommodityName).Width(100);
+                    columns.Bound(p => p.AvailableQty).Width(100);
+                    columns.Bound(p => p.AvailableWeight).Width(100);
+                    columns.Bound(p => p.ROQty).Width(100).Title("Cancel Qty");
+                    columns.Bound(p => p.ROWeight).Width(100).Title("Cancel Weight");
+                    columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(150);
+                })
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                //.Read(read => read.Action("PartialCancelInvoiceReleaseRead", "Delivery"))
+                .Update(update => update.Action("EditingInlineRelease_Update", "Delivery"))
+                .Destroy(update => update.Action("EditingInlineRelease_Destroy", "Delivery"))
+                .Model(model =>
+                {
+                    model.Id(p => p.shipmentId);
+                    model.Field(p => p.GrossWeight).Editable(false);
+                    model.Field(p => p.InvoiceNumber).Editable(false);
+                    model.Field(p => p.AvailableWeight).Editable(false);
+                    model.Field(p => p.AvailableQty).Editable(false);
+                    model.Field(p => p.CommodityName).Editable(false);
+                })
+                )
+                .Resizable(resize => resize.Columns(true))
+                .Events(events =>
+                {
+                    events.Edit("onGridEdit");
+                    events.Cancel("onChildCancel");
+                    events.Save("onSaveChild");
+                    events.DataBound("ondataBoundChild");
+                })
+                .Editable(editable => editable.Mode(GridEditMode.InCell))
+                .Editable(editable => editable.Mode(GridEditMode.InLine).ConfirmDelete("Are you sure want to Delete!").DisplayDeleteConfirmation("Successfully Done!"))
+                .Pageable()
+                .Sortable()
+        )
+    </div>
+</div>
+<br />
+<div class="row" id="divHeader">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label" style="display: inline-block;width: auto;text-align: left;">Cancel Qty<span style="color:red">*</span> :</label>
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label" style="display: inline-block;width: auto;text-align: left;">Cancel Weight<span style="color:red">*</span> :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label" style="display: none;width: auto;text-align: left;">Available Release Qty :</label>
+        </div>
+
+        <div class="col-sm-2 form-group">
+            <label class="control-label" style="display: none;width: auto;text-align: left;">Available Release Weight :</label>
+        </div>
+
+
+    </div>
+</div>
+<div class="row" id="divHeader">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <input type="text" id="Ccancelqty" disabled="disabled" maxlength="6" class="form-control" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) ||event.charCode == 46 || event.charCode == 0 " />
+        </div>
+        <div class="col-sm-2 form-group input-group">
+            <input type="text" id="Ccancelweight" disabled="disabled" maxlength="10" style="width:60%" class="form-control" onkeypress="return IsDigit(event,this.id)" />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label id="CcancelweightType" class="control-label" style="display: inline-block;width: auto;text-align: left;"></label>
+        </div>
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-4 form-group">
+            <button id="btnROCancelSubmit" type="button" class="btn btn-primary">Get Packing List</button>
+        </div>
+        <div class="col-sm-2 form-group">
+            <input type="text" id="Creleaseqty" disabled="disabled" class="form-control" style="display:none" />
+        </div>
+        <div class="col-sm-2 form-group input-group">
+            <input type="text" id="Creleaseweight" disabled="disabled" style="width:60%; display:none" class="form-control" />
+            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+            <label id="CreleaseweightType" class="control-label" style="display: none;width: auto;text-align: left;"></label>
+        </div>
+
+    </div>
+</div>
+<div class="row" id="divTransferGrid">
+    <div class="col-sm-12">
+        <div class="col-sm-5">
+            @(
+                                Html.Kendo().Grid<ShipmentModel.Pakcingviewmodel>()
+                                .Name("CgrdROpackinglist")
+                                .Columns(columns =>
+                                {
+                                    columns.Select().Width(50);
+                                    columns.Bound(p => p.packinglistid).Visible(false);
+                                    columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                                    columns.Bound(p => p.hawbid_Guid).Visible(false);
+                                    columns.Bound(p => p.inbound_invoice_no).Width(100).Title("Inbound Invoice No.");
+                                    columns.Bound(p => p.invoiceno).Title("Outbound Invoice No").Width(120);
+                                    columns.Bound(p => p.CommodityName).Title("Commodity Name").Width(120);
+                                    columns.Bound(p => p.barno).Title("Bar No").Width(120);
+                                    columns.Bound(p => p.weight).Title("Weight").Width(120);
+                                //columns.Bound(p => p.brand).Title("Brand").Width(120);
+                                columns.Bound(p => p.boxmark).Title("BoxMark").Width(120);
+                                //columns.Bound(p => p.fineness).Title("Fineness").Width(120);
+                                columns.Bound(p => p.Code).Title("Weight Unit").Width(120);
+                                    columns.Bound(p => p.statusid).Visible(false);
+                                //columns.Bound(p => p.Barname).Title("Bar Name").Width(120);
+                                columns.Bound(p => p.bar_type_Guid).Visible(false);
+                                    columns.Bound(p => p.shipment_invoice_commodity_id).Visible(false);
+                                    columns.Bound(p => p.shipment_invoice_id).Visible(false);
+                                })
+                                .ToolBar(toolbar =>
+                                {
+                                    toolbar.Template(@<text>
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CTotalRgrdQty">Total Qty :  </label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CTotalRgrdWeight">Total Weight :</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CSelectedRgrdQty">Select Qty :</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CSelectedRgrdWeight">Select Weight :</label>
+                                            </div>
+                                        </div>
+                                    </text>);
+                                })
+                                .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 50, 100, 500, 1000 }))
+                                .Sortable()
+                                .Scrollable()
+                                .Filterable(f => f.Mode(GridFilterMode.Row))
+                                .HtmlAttributes(new { style = "height:400px;" })
+                                .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .PageSize(20)
+                                .ServerOperation(false)
+                                .Model(model =>
+                                {
+                                    model.Id<Guid>(p => p.packinglistid);
+                                })
+                                )
+                                .AutoBind(false)
+                                .Events(ev => ev.Change("Con_GrideSelectedValue"))
+                                .ColumnMenu()
+                                .Resizable(resize => resize.Columns(true))
+                                .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+        <div class="col-sm-2" style="padding:10% 0 0 0;">
+            <center>
+                <div class="row form-group">
+                    <button type="button" class="btn btn-primary" onclick="CROMove()">
+                        <span class="glyphicon glyphicon-arrow-right"></span>
+                    </button>
+                </div>
+                <div class="row form-group">
+                    <button type="button" class="btn btn-primary" onclick="CROReverse()">
+                        <span class="glyphicon glyphicon-arrow-left"></span>
+                    </button>
+                </div>
+            </center>
+        </div>
+        <div class="col-sm-5">
+            @(
+                                Html.Kendo().Grid<ShipmentModel.Pakcingviewmodel>()
+                                .Name("CgrdselectedROpackinglist")
+                                .Columns(columns =>
+                                {
+                                    columns.Select().Width(50);
+                                    columns.Bound(p => p.packinglistid).Visible(false);
+                                    columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                                    columns.Bound(p => p.hawbid_Guid).Visible(false);
+                                    columns.Bound(p => p.inbound_invoice_no).Width(100).Title("Inbound Invoice No.");
+                                    columns.Bound(p => p.invoiceno).Title("Outbound Invoice No").Width(120);
+                                    columns.Bound(p => p.CommodityName).Title("Commodity Name").Width(120);
+                                    columns.Bound(p => p.barno).Title("Bar No").Width(120);
+                                    columns.Bound(p => p.weight).Title("Weight").Width(120);
+                                //columns.Bound(p => p.brand).Title("Brand").Width(120);
+                                columns.Bound(p => p.boxmark).Title("BoxMark").Width(120);
+                                //columns.Bound(p => p.fineness).Title("Fineness").Width(120);
+                                columns.Bound(p => p.Code).Title("Weight Unit").Width(120);
+                                //columns.Bound(p => p.Barname).Title("Bar Name").Width(120);
+                                columns.Bound(p => p.bar_type_Guid).Visible(false);
+                                    columns.Bound(p => p.statusid).Visible(false);
+                                    columns.Bound(p => p.shipment_invoice_commodity_id).Visible(false);
+                                    columns.Bound(p => p.shipment_invoice_id).Visible(false);
+                                })
+                                .ToolBar(toolbar =>
+                                {
+                                    toolbar.Template(@<text>
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CTotalLgrdQty">Total Qty :  </label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CTotalLgrdWeight">Total Weight :</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CSelectedLgrdQty">Select Qty :</label>
+                                            </div>
+                                            <div class="col-sm-5">
+                                                <label style="display: inline-block;text-align:left" id="CSelectedLgrdWeight">Select Weight :</label>
+                                            </div>
+                                        </div>
+                                    </text>);
+                                })
+                                .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 50, 100, 500, 1000 }))
+                                .Sortable()
+                                .Scrollable()
+                                .Filterable(f => f.Mode(GridFilterMode.Row))
+                                .HtmlAttributes(new { style = "height:400px;" })
+                                .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .PageSize(20)
+                                .ServerOperation(false)
+                                .Model(model =>
+                                {
+                                    model.Id<Guid>(p => p.packinglistid);
+                                })
+                                )
+                                .AutoBind(false)
+                                .Events(ev => ev.Change("Con_GrideSelectedValue"))
+                                .ColumnMenu()
+                                .Resizable(resize => resize.Columns(true))
+                                .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+    </div>
+</div>
+<br />
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-5" id="divDoc">
+            <div class="row">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;">Miscellaneous :</label>
+                </div>
+                <div class="col-sm-8">
+                    @*<input type="file" id="fl_RO_PC_MISC" class="form-control" docType="VaultMISC">*@
+                    @(
+                                        Html.Kendo().Upload()
+                                        .Name("RO_PC_files")
+                                        .HtmlAttributes(new { aria_label = "files" })
+                                        .Async(a => a
+                                            .AutoUpload(true)
+                                        )
+                                        .Events(events => events
+                                            .Select("onRO_PC_filesSelect")
+                                        )
+                                        .Multiple(false)
+                    )
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="row">
+                <div class="col-sm-3">
+                    <label style="text-align:right;display:inline;">Remarks<span style="color:red">*</span> :</label>
+                </div>
+                <div class="col-sm-8">
+                    <textarea id="txtRO_PC_Remarks" class="form-control"></textarea>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-2" style="padding:2% 0 0 0;">
+            <center>
+                <div class="row form-group">
+                    @{
+                        if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                        {
+                            <div class="col-sm-12">
+                                <button type="button" id="btnRO_PC_Doc_Upload" class="btn btn-primary">Upload</button>
+                            </div>
+                        }
+                    }
+                </div>
+            </center>
+        </div>
+        <div class="col-sm-5">
+            <div class="row">
+                @(
+                                    Html.Kendo().Grid<ShipmentModel.ShipDetailModel.TblShipmentDocument>()
+                                    .Name("grd_RO_PC_Doc_Upload")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(p => p.filename).Title("File Name");
+                                        columns.Bound(p => p.path).Visible(false);
+                                        columns.Bound(p => p.document_type).Title("Type");
+                                        columns.Bound(p => p.filename).ClientTemplate(
+                                        "<a  href='" +
+                                        Url.Action("RODownload", "Delivery", new { fileName = "#=path#" }) +
+                                        "'" +
+                                        ">Download</a>"
+                                        ).Title("Download");
+                                    })
+                                    .ColumnMenu()
+                                    .HtmlAttributes(new { style = "height:100px;" })
+                                    .Resizable(resize => resize.Columns(true))
+                                    .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+            <br />
+            <div class="row" style="text-align: end;">
+                <button type="button" id="btnCancelPartRo" style="display:none" class="btn btn-danger">CANCEL PARTIAL RO</button>
+                <button type="button" id="btnCancelFullRo" style="display:none" class="btn btn-danger">CANCEL FULL RO</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div style="width:100%; display:none;">
+    @(Html.Kendo().Grid<ShipmentModel.MultipleInvoiceviewmodel>()
+                                        .Name("gridMultipleInvoiceIncorrectPackingListQtyRO")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(p => p.Invoice).Title("Invoice");
+                                            columns.Bound(p => p.CommodityTypeDisplay).Title("Commodity Type");
+                                            columns.Bound(p => p.quantity).Title("").Title("Invoice Quantity");
+                                            columns.Bound(p => p.weight).Title("").Title("Packing List Quantity");
+                                        })
+                                        .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .PageSize(100)
+                                            .Create(create => create.Action("MyMultipleInvoicelist_Create", "Shipment"))
+                                        )
+    )
+</div>
+<script>
+    $(document).ready(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            SubmitButtonClicked = false;
+            var PageType = "@ViewBag.PageType";
+            $("#btnRO_PC_Doc_Upload").hide();
+            debugger;
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            var R_QTY = selectedItem.BalanceStock;
+            var R_WEIGHT = selectedItem.BalanceWeight;
+            $("#Creleaseqty").val(R_QTY);
+            $("#Creleaseweight").val(R_WEIGHT);
+            $("#WeightType").val(selectedItem.WeightType);
+            $("#IsPackListMandatory").val(selectedItem.IsPackListMandatory);
+            $("#CreleaseweightType").text(selectedItem.WeightType);
+            $("#CcancelweightType").text(selectedItem.WeightType);
+            $("#Ccancelqty").attr("disabled", true);
+            $("#Ccancelweight").attr("disabled", true);
+            if (PageType == 'New') {
+                $("#divViewGrid").hide();
+
+                //Load invoice data
+                $.ajax({
+                    url: "@Url.Action("PartialCancelROInvoicelist", "Delivery")",
+                    type: "POST",
+                    data: {
+                        shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid,
+                        releaseorder_Guid: selectedItem.RO_Guid, Cancel_Guid: selectedItem.Cancel_Guid
+                    },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    success: function (response1) {
+                        var invoiceListGrid = $("#PartialCancelInvoiceGrid").data("kendoGrid");
+                        var data = JSON.parse(response1[0]);
+                        invoiceListGrid.dataSource.data(data);
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        return false;
+                    }
+                });
+
+                @*$.ajax({
+                    url: "@Url.Action("PartialCancelROPackinglist", "Delivery")",
+                    type: "POST",
+                    data: {
+                        shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid,
+                        releaseorder_Guid: selectedItem.RO_Guid, Cancel_Guid: null
+                    },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    success: function (response1) {
+                        var packingListGrid = $("#CgrdROpackinglist").data("kendoGrid");
+                        var data = JSON.parse(response1[0]);
+                        packingListGrid.dataSource.data(data);
+                        var ligrid1 = $("#CgrdROpackinglist").data("kendoGrid");
+                        var lidata1 = ligrid1.dataSource.data();
+                        var Weight1 = 0;
+                        $.each(lidata1, function (i, row) {
+                            Weight1 = parseFloat(parseFloat(Weight1) + parseFloat(row.weight)).toFixed(4);
+                        });
+                        $("#CTotalRgrdQty").text('Total Qty :  ' + packingListGrid.dataSource.data().length);
+                        $("#CTotalRgrdWeight").text('Total Weight :  ' + Weight1 + $("#WeightType").val());
+                        $("#CSelectedRgrdQty").text('Select Qty :  ' + 0);
+                        $("#CSelectedRgrdWeight").text('Select Weight :  ' + 0);
+                        if (response1[1] != null) {
+                            var ROPCKGrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                            var ROPCKGriddata = JSON.parse(response1[1]);
+                            ROPCKGrid.dataSource.data(ROPCKGriddata);
+                            var ligrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+                            var lidata = ligrid.dataSource.data();
+                            var Weight = 0;
+                            $.each(lidata, function (i, row) {
+                                Weight = parseFloat(parseFloat(Weight) + parseFloat(row.weight)).toFixed(4);
+                            });
+                            $("#CTotalLgrdQty").text('Total Qty :  ' + ROPCKGrid.dataSource.data().length);
+                            $("#CTotalLgrdWeight").text('Total Weight :  ' + Weight + $("#WeightType").val());
+                            $("#CSelectedLgrdQty").text('Select Qty :  ' + 0);
+                            $("#CSelectedLgrdWeight").text('Select Weight :  ' + 0);
+                        }
+                        $('#btnCancelPartRo').show();
+                        $("#divHeader").removeAttr("disabled");
+                        $("#divTransferGrid").prop('disabled', false);
+                        $("#divDoc").removeAttr("disabled");
+                        //$("#Ccancelqty").removeAttr("disabled");
+                        //$("#Ccancelweight").removeAttr("disabled");
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        return false;
+                    }
+                });*@
+                $('#btnROCancelSubmit').show();
+                $('a.k-button.k-button-icontext.k-grid-edit').css("display", "block");
+            }
+            else
+                if (PageType == 'View') {
+                    var modal = $("#PartialRoCancelModal");
+                    modal.find('.modal-title').text('View Cancel Data')
+                    $.ajax({
+                        url: "@Url.Action("GetPartialCancelRoData", "Delivery")",
+                        type: "POST",
+                        data: { shipmentId: selectedItem.shipmentid_Guid, hawbid: selectedItem.hawbid_Guid, releaseorder_Guid: selectedItem.RO_Guid },
+                        dataType: "json",
+                        beforeSend: function () { showPageLoadingSpinner1(); },
+                        async: true,
+                        success: function (response) {
+                            debugger;
+                            var ROCancelShipmentDetails = JSON.parse(response[0]);
+                            var ROCancelGrid = $("#ROCancelGrid").data("kendoGrid");
+                            ROCancelGrid.dataSource.data(ROCancelShipmentDetails);
+                            ROCancelGrid.select($("tr:first", ROCancelGrid.tbody));
+                            hidePageLoadingSpinner1(true);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner1(true);
+                            debugger;
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+                    });
+                    $("#divSwitch").hide();
+                    $("#divViewGrid").show();
+                    $("#divHeader :input").attr("disabled", true);
+                    $("#divTransferGrid :input").attr("disabled", true);
+                    $("#divDoc :input").attr("disabled", true);
+                    $('#btnROCancelSubmit').hide();
+                    $('a.k-button.k-button-icontext.k-grid-edit').css("display", "none");
+                }
+
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+        }
+    })
+    $('#btnRO_PC_Doc_Upload').click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var formData = new FormData();
+            var fileUpload = $("#RO_PC_files").data("kendoUpload"),
+                files = fileUpload.getFiles();
+            if (files.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select Document Uploading File</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            formData.append("files", files[0].rawFile);
+            $.ajax({
+                url: "@Url.Action("UploadRO_PC_Files", "Delivery")",
+                type: "POST",
+                dataType: "json",
+                contentType: false,
+                processData: false,
+                data: formData,
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (result) {
+                    debugger
+                    var RO_PC_Doc_UploadGrid = $("#grd_RO_PC_Doc_Upload").data("kendoGrid");
+                    var RO_PC_Doc_UploadGriddata = JSON.parse(result);
+                    RO_PC_Doc_UploadGrid.dataSource.data(RO_PC_Doc_UploadGriddata);
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (err) {
+                    hidePageLoadingSpinner1(true);
+                    alert(err.statusText);
+                }
+            });
+        }
+    });
+    $("#btnCancelFullRo").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var Ccancelqty = $("#Ccancelqty").val() != "" ? $("#Ccancelqty").val() : 0;
+            var Ccancelweight = $("#Ccancelweight").val() != "" ? $("#Ccancelweight").val() : 0;
+            if (Ccancelqty == "" || Ccancelqty == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Qty not be 0 or Empty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (Ccancelweight == "" || Ccancelweight == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Weight not be 0 or Empty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (parseFloat($("#Creleaseqty").val()) < parseFloat(Ccancelqty)) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Qty can not be greater than Release Qty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (parseFloat($("#Creleaseweight").val()) < parseFloat(Ccancelweight)) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Weight can not be greater than Release Weight </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if ($("#txtRO_PC_Remarks").val() == null || $("#txtRO_PC_Remarks").val() == "") {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Enter Cancel Remark </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var entityROGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityROGrid.dataItem(entityROGrid.select());
+
+            if (cancelItem != null) {
+                var rej_status = cancelItem.statusname;
+                if (rej_status == "Save As Draft" || rej_status == "Requested" || rej_status == "Open") {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                        text: "Your will not be able to recover this row!",
+                        //type: "warning",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-danger",
+                        confirmButtonText: "Yes, delete it!",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wide',
+                        html: true
+                    },
+                        function (isConfirm) {
+                            if (isConfirm) {
+                                var hddetails = [];
+                                var hddetails = {
+                                    shipmentid_Guid: cancelItem.shipmentid_Guid,
+                                    hawbid_Guid: cancelItem.hawbid_Guid,
+                                    mawbno: cancelItem.mawbno,
+                                    releaseorder_Guid: cancelItem.RO_Guid,
+                                    cancelqty: $("#Ccancelqty").val(),
+                                    cancelweight: $("#Ccancelweight").val(),
+                                    cancelremarks: ($("#txtRO_PC_Remarks").val() != null ? $("#txtRO_PC_Remarks").val() : "")
+                                }
+                                var entityDocGrid = $("#grd_RO_PC_Doc_Upload").data("kendoGrid");
+                                var entityDocdata = entityDocGrid.dataSource.data();
+                                var docList = [];
+                                if (entityDocdata.length != 0) {
+
+                                    $.each(entityDocdata, function (i, row) {
+                                        //var docdetails = {
+                                        //    filename: row.filename,
+                                        //    path: row.path,
+                                        //    document_type: row.document_type
+                                        //}
+                                        //docList.push(docdetails);
+
+                                        docList = {
+                                            filename: row.filename,
+                                            path: row.path,
+                                            document_type: row.document_type
+                                        }
+                                    });
+                                }
+                                else {
+                                    docList = {
+                                        filename: "",
+                                        path: "",
+                                        document_type: ""
+                                    }
+                                }
+                                var AallData = {
+                                    Cancelheader: hddetails,
+                                    docs: docList
+                                }
+                                var formData = new FormData();
+                                var data = JSON.stringify(AallData);
+                                formData.append("dataa", data);
+                                $.ajax({
+                                    type: "POST",
+                                    url: "@Url.Action("ROCancel", "Delivery")",
+                                    dataType: "json",
+                                    contentType: false, // Not to set any content header
+                                    processData: false, // Not to process data
+                                    data: formData,
+                                    success: function (response) {
+                                        debugger
+                                        if (response == "0") {
+                                            $('#btnCancelFullRo').hide();
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> Cancelled Successfully</small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                        }
+                                        if (response == "-2") {
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> Release Order Status is Changes. Please Contact Admin. </small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                        }
+                                        if (response == "-3") {
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> DELIVERY ORDER IS CREATED. </small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                        }
+                                        if (response == "-1") {
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> Could Not Process Data. Contact Admin </small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                        }
+                                        entityROGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    },
+                                })
+                            }
+                        });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\">System not allowed you to Cancel this Release order. Please Check Status.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    });
+    $("#btnCancelPartRo").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger
+            var Ccancelqty = $("#Ccancelqty").val() != "" ? $("#Ccancelqty").val() : 0;
+            var Ccancelweight = $("#Ccancelweight").val() != "" ? $("#Ccancelweight").val() : 0;
+
+            var AvailableQty = 0;
+            var entityGridInvoice = $("#PartialCancelInvoiceGrid").data("kendoGrid");
+            var entitydataInvoice = entityGridInvoice.dataSource.data();
+            if (entitydataInvoice.length != 0) {
+                $.each(entitydataInvoice, function (i, row) {
+                    AvailableQty = parseInt(AvailableQty) + parseInt(row.AvailableQty);
+                });
+            }
+            //if (parseInt(Ccancelqty) == parseInt(AvailableQty)) {
+            //    swal({
+            //        title: "<small style=\"color: #000000;\"> Please select Full Cancel.</small>",
+            //        customClass: 'swal-wide',
+            //        html: true
+            //    });
+            //    return false;
+            //}
+
+
+            if (Ccancelqty == "" || Ccancelqty == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Qty not be 0 or Empty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (Ccancelweight == "" || Ccancelweight == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Weight not be 0 or Empty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (parseFloat($("#Creleaseqty").val()) < parseFloat(Ccancelqty)) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Qty can not be greater than Release Qty </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (parseFloat($("#Creleaseweight").val()) < parseFloat(Ccancelweight)) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Cancel Weight can not be greater than Release Weight </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (SubmitButtonClicked == false) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> First click on Submit Invoice List button to retrieve packing list data </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            var entityGridLeft = $("#CgrdROpackinglist").data("kendoGrid");
+            var entitydataLeft = entityGridLeft.dataSource.data();
+
+            var entityGrid = $("#CgrdselectedROpackinglist").data("kendoGrid");
+            var entitydata = entityGrid.dataSource.data();
+            var CancelWT = 0;
+
+            if (entitydata.length != 0 || entitydataLeft.length != 0) {
+                if (entitydata.length != 0) {
+                    $.each(entitydata, function (i, row) {
+                        //CancelWT = CancelWT + row.weight;
+                        CancelWT = parseFloat(parseFloat(CancelWT) + parseFloat(row.weight)).toFixed(4);
+                    });
+                    debugger
+                    Ccancelweight = parseFloat(Ccancelweight)
+                    //if (Ccancelweight.toFixed(4) != CancelWT || Ccancelqty != entitydata.length) {
+                    //    swal({
+                    //        title: "<small style=\"color: #000000;\"> Packing list Qty & Weight should match with Cancel Qty & Weight </small>",
+                    //        customClass: 'swal-wide',
+                    //        html: true
+                    //    });
+                    //    return false;
+                    //}
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Packing list not selected </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+            }
+
+            getReleaseOrderGridData();
+            var invCount = 0;
+            var DataMismatchList = [];
+            debugger
+            if (!$("#IsPackListMandatory").val() == 'false') {
+                if (invoiceList.length != 0) {
+                    var entityPackingList = entityGrid.dataSource.data();
+                    $.each(invoiceList, function (i, rowInv) {
+                        var ReleaseWt = 0;
+                        var ReleaseQty = 0;
+                        $.each(entityPackingList, function (j, rowPackList) {
+                            if (rowInv.shipmentInvocecommodityid === rowPackList.shipment_invoice_commodity_id && rowInv.InvoiceId === rowPackList.shipment_invoice_id && rowInv.GrossWeight === rowPackList.inbound_invoice_no) {
+                                ReleaseQty = ReleaseQty + 1;
+                                ReleaseWt = ReleaseWt + rowPackList.weight;
+                            }
+
+                        });
+                        if (ReleaseQty != rowInv.ROQty) {
+                            var list = {
+                                Invoice: rowInv.InvoiceNumber,
+                                CommodityTypeDisplay: rowInv.CommodityName,
+                                quantity: rowInv.ROQty, //Invoice quantity
+                                weight: ReleaseQty, //Packing list quantity
+                            };
+                            DataMismatchList.push(list);
+                        }
+                    });
+                    if (DataMismatchList.length != 0) {
+                        $("#gridMultipleInvoiceIncorrectPackingListQtyRO").data("kendoGrid").dataSource.data(DataMismatchList);
+                        var newLine = "<br>"
+                        var message = "Invoice quantity & Packing List quantity not matched"
+                        message += newLine;
+                        message += newLine;
+                        message += $('#gridMultipleInvoiceIncorrectPackingListQtyRO').html();
+                        swal({
+                            title: "",
+                            text: "<small style=\"color: #000000;font-size: 15px; width:100%;\"> " + message + " </small>",
+                            customClass: 'swal-wideconfirmP',
+                            html: true
+                        });
+                        return false;
+                    }
+                }
+
+            }
+
+              //Code Merging Start
+
+            var Weight = $("#Ccancelweight").val() != "" ? $("#Ccancelweight").val() : 0;
+                Weight = parseFloat(Weight);
+            var NetWeight = $("#Ccancelweight").val();
+                NetWeight = parseFloat(NetWeight);
+
+                if (entitydata.length != 0) {
+                    Weight = 0;
+                    $.each(entitydata, function (i, row) {
+                        Weight = parseFloat(Weight) + parseFloat(row.weight);
+                    });
+
+                }
+
+                var totalDiff = (NetWeight.toFixed(5) - Weight.toFixed(5)).toFixed(5);
+
+                if (parseFloat(Weight).toFixed(5) != parseFloat(NetWeight).toFixed(5)) {
+
+                    var newLine = "<br>"
+                    var message = "Packing list Weight should match with RO Weight."
+                    message += newLine;
+                    message += "Shipment Net Weight: " + NetWeight;
+                    message += newLine;
+                    message += "PackingList Net Weight: " + Weight.toFixed(4);
+                    message += newLine;
+                    //message += "Net Weight KG & Packing List weight KG difference is: " + (NetWeight.toFixed(4) - Weight.toFixed(4)).toFixed(4);
+                    if (totalDiff > 0) {
+                        if (totalDiff >= 0.00100) {
+                            message += '<b style=\"color: #FF0000;font-size: 15px\">' + "Net Weight KG & Packing List weight KG difference is: " + (NetWeight.toFixed(5) - Weight.toFixed(5)).toFixed(4) + '</b>';
+                        }
+                        else {
+                            message += "Net Weight KG & Packing List weight KG difference is: " + (NetWeight.toFixed(5) - Weight.toFixed(5)).toFixed(4);
+                        }
+                    } else {
+                        if (totalDiff <= -0.00100) {
+                            message += '<b style=\"color: #FF0000;font-size: 15px\">' + "Net Weight KG & Packing List weight KG difference is: " + (NetWeight.toFixed(5) - Weight.toFixed(5)).toFixed(4) + '</b>';
+                        }
+                        else {
+                            message += "Net Weight KG & Packing List weight KG difference is: " + (NetWeight.toFixed(5) - Weight.toFixed(5)).toFixed(4);
+                        }
+                    }
+                    message += newLine;
+                    message += "do you want to continue with this difference ?";
+                    message += newLine;
+
+                    swal({
+                        title: "",
+                        //text: '<small style=\"color: #000000;font-size: 15px\">' + message + '</small>' +
+                        //    '<br /><input id="ROWeightDiffremark" autofocus minlength="3" class="form-control wedding-input-text wizard-input-pad" type="text" name="ROWeightDiffremark" placeholder="Remark">',
+                        text: '<small style=\"color: #000000;font-size: 15px\">' + message + '</small>',
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+               function (inputValue) {
+                   if (inputValue === false) return false;
+                   if (inputValue === "") {
+                       swal.showInputError("You need to write remark!");
+                       return false
+                   }
+                   if (inputValue != "") {
+
+                       var weightdifference = (NetWeight.toFixed(4) - Weight.toFixed(4)).toFixed(4);
+                       $("#ROWeightDifference").val(weightdifference)
+
+                       //var weightdifferenceremark = $("#ROWeightDiffremark").val();
+                       var weightdifferenceremark = inputValue;
+                       $("#ROWeightDifferencemark").val(weightdifferenceremark)
+
+                       if ($("#txtRO_PC_Remarks").val() == null || $("#txtRO_PC_Remarks").val() == "") {
+                           swal({
+                               title: "<small style=\"color: #000000;\"> Please Enter Cancel Remark </small>",
+                               customClass: 'swal-wide',
+                               html: true
+                           });
+                           return false;
+                       }
+
+                          var entityROGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityROGrid.dataItem(entityROGrid.select());
+            if (cancelItem != null) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                    text: "Your will not be able to recover this row!",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-danger",
+                    confirmButtonText: "Yes, delete it!",
+                    closeOnConfirm: false,
+                    customClass: 'swal-wide',
+                    html: true
+                },
+                    function (isConfirm) {
+                        if (isConfirm) {
+                            var hddetails = [];
+                            var hddetails = {
+                                shipmentid_Guid: cancelItem.shipmentid_Guid,
+                                hawbid_Guid: cancelItem.hawbid_Guid,
+                                mawbno: cancelItem.mawbno,
+                                releaseorder_Guid: cancelItem.RO_Guid,
+                                cancelqty: $("#Ccancelqty").val(),
+                                cancelweight: $("#Ccancelweight").val(),
+                                cancelremarks: ($("#txtRO_PC_Remarks").val() != null ? $("#txtRO_PC_Remarks").val() : "")
+                            }
+                            if (entitydata.length != 0) {
+                                var pckList = [];
+                                $.each(entitydata, function (i, row) {
+                                    var pckdetails = {
+                                        ROPackingList_Guid: generateguid(),
+                                        ReleaseOrder_Guid: cancelItem.RO_Guid,
+                                        packinglistid_Guid: row.packinglistid,
+                                        shipmentid_Guid: row.shipmentid_Guid,
+                                        hawbid_Guid: row.hawbid_Guid,
+                                        weight: row.weight,
+                                        statusid: 55,
+                                        bar_type_Guid: row.bar_type_Guid,
+                                        shipment_invoice_commodity_id: row.shipment_invoice_commodity_id,
+                                        shipment_invoice_id: row.shipment_invoice_id
+                                    }
+                                    pckList.push(pckdetails);
+                                });
+                            }
+                            var entityDocGrid = $("#grd_RO_PC_Doc_Upload").data("kendoGrid");
+                            var entityDocdata = entityDocGrid.dataSource.data();
+                            var docList = [];
+                            if (entityDocdata.length != 0) {
+
+                                $.each(entityDocdata, function (i, row) {
+                                    //var docdetails = {
+                                    //    filename: row.filename,
+                                    //    path: row.path,
+                                    //    document_type: row.document_type
+                                    //}
+                                    //docList.push(docdetails);
+
+                                    docList = {
+                                        filename: row.filename,
+                                        path: row.path,
+                                        document_type: row.document_type
+                                    }
+                                });
+                            }
+                            else {
+                                docList = {
+                                    filename: "",
+                                    path: "",
+                                    document_type: ""
+                                }
+                            }
+                            var AallData = {
+                                Cancelheader: hddetails,
+                                pckList: pckList,
+                                docs: docList,
+                                invoiceList: invoiceList
+                            }
+                            var formData = new FormData();
+                            var data = JSON.stringify(AallData);
+                            formData.append("dataa", data);
+                            $.ajax({
+                                type: "POST",
+                                url: "@Url.Action("RO_Partial_Cancel", "Delivery")",
+                                dataType: "json",
+                                contentType: false, // Not to set any content header
+                                processData: false, // Not to process data
+                                data: formData,
+                                success: function (response) {
+                                    if (response == "0") {
+                                        $('#btnCancelPartRo').hide();
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Cancelled Successfully</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+
+                                        var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                                        var selectedItem = entityGrid.dataItem(entityGrid.select());
+
+                                         var emailmodel = {
+
+                                             MAWBNO: selectedItem.mawbno,
+                                             InvoiceNo: "",
+                                             RORefNo: selectedItem.referenceno,
+                                           DORefNo: "",
+                                           NetWeightKG: NetWeight.toFixed(4),
+                                           PListNetWeightKG: Weight.toFixed(4),
+                                           WeightDifference: weightdifference,
+                                             BranchId: 0,
+                                           AutoMailerTypeId: 29
+                                       };
+
+                                       var email = JSON.stringify(emailmodel);
+                                       var formDataEmail = new FormData();
+                                       formDataEmail.append("emailModel", email);
+
+                                       $.ajax({
+                                           url: "@Url.Action("ReleaseOrderPartialCancelMail", "Email")",
+                                           type: "POST",
+                                           dataType: "json",
+                                           contentType: false, // Not to set any content header
+                                           processData: false, // Not to process data
+                                           data: formDataEmail,
+                                           beforeSend: function () { showPageLoadingSpinner1(); },
+                                           //async: false,
+                                           success: function (response) {
+                                               if (response == "failled") {
+                                                   swal({
+                                                       title: "<small style=\"color: #000000;\">Email send failed </small>",
+                                                       customClass: 'swal-wide',
+                                                       html: true
+                                                   });
+
+                                               }
+                                               hidePageLoadingSpinner1(true);
+                                           },
+                                           error: function (response) {
+                                               hidePageLoadingSpinner1(true);
+                                               //swal({
+                                               //    title: "<small style=\"color: #000000;\"> Error occured. </small>",
+                                               //    customClass: 'swal-wide',
+                                               //    html: true
+                                               //});
+                                           },
+                                       });
+                                    }
+                                    if (response == "-2") {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Release Order Status is Changes. Please Contact Admin. </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                    if (response == "-1") {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Could Not Process Data. Contact Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                    entityROGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            })
+                        }
+                    });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+                   }
+                   else {
+                       return false;
+                   }
+               })
+                    return false;
+                }
+
+                //code Merging End
+
+            if ($("#txtRO_PC_Remarks").val() == null || $("#txtRO_PC_Remarks").val() == "") {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Enter Cancel Remark </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            var entityROGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityROGrid.dataItem(entityROGrid.select());
+            if (cancelItem != null) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                    text: "Your will not be able to recover this row!",
+                    showCancelButton: true,
+                    confirmButtonClass: "btn-danger",
+                    confirmButtonText: "Yes, delete it!",
+                    closeOnConfirm: false,
+                    customClass: 'swal-wide',
+                    html: true
+                },
+                    function (isConfirm) {
+                        if (isConfirm) {
+                            var hddetails = [];
+                            var hddetails = {
+                                shipmentid_Guid: cancelItem.shipmentid_Guid,
+                                hawbid_Guid: cancelItem.hawbid_Guid,
+                                mawbno: cancelItem.mawbno,
+                                releaseorder_Guid: cancelItem.RO_Guid,
+                                cancelqty: $("#Ccancelqty").val(),
+                                cancelweight: $("#Ccancelweight").val(),
+                                cancelremarks: ($("#txtRO_PC_Remarks").val() != null ? $("#txtRO_PC_Remarks").val() : "")
+                            }
+                            if (entitydata.length != 0) {
+                                var pckList = [];
+                                $.each(entitydata, function (i, row) {
+                                    var pckdetails = {
+                                        ROPackingList_Guid: generateguid(),
+                                        ReleaseOrder_Guid: cancelItem.RO_Guid,
+                                        packinglistid_Guid: row.packinglistid,
+                                        shipmentid_Guid: row.shipmentid_Guid,
+                                        hawbid_Guid: row.hawbid_Guid,
+                                        weight: row.weight,
+                                        statusid: 55,
+                                        bar_type_Guid: row.bar_type_Guid,
+                                        shipment_invoice_commodity_id: row.shipment_invoice_commodity_id,
+                                        shipment_invoice_id: row.shipment_invoice_id
+                                    }
+                                    pckList.push(pckdetails);
+                                });
+                            }
+                            var entityDocGrid = $("#grd_RO_PC_Doc_Upload").data("kendoGrid");
+                            var entityDocdata = entityDocGrid.dataSource.data();
+                            var docList = [];
+                            if (entityDocdata.length != 0) {
+
+                                $.each(entityDocdata, function (i, row) {
+                                    //var docdetails = {
+                                    //    filename: row.filename,
+                                    //    path: row.path,
+                                    //    document_type: row.document_type
+                                    //}
+                                    //docList.push(docdetails);
+
+                                    docList = {
+                                        filename: row.filename,
+                                        path: row.path,
+                                        document_type: row.document_type
+                                    }
+                                });
+                            }
+                            else {
+                                docList = {
+                                    filename: "",
+                                    path: "",
+                                    document_type: ""
+                                }
+                            }
+                            var AallData = {
+                                Cancelheader: hddetails,
+                                pckList: pckList,
+                                docs: docList,
+                                invoiceList: invoiceList
+                            }
+                            var formData = new FormData();
+                            var data = JSON.stringify(AallData);
+                            formData.append("dataa", data);
+                            $.ajax({
+                                type: "POST",
+                                url: "@Url.Action("RO_Partial_Cancel", "Delivery")",
+                                dataType: "json",
+                                contentType: false, // Not to set any content header
+                                processData: false, // Not to process data
+                                data: formData,
+                                success: function (response) {
+                                    if (response == "0") {
+                                        $('#btnCancelPartRo').hide();
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Cancelled Successfully</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                    if (response == "-2") {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Release Order Status is Changes. Please Contact Admin. </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                    if (response == "-1") {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Could Not Process Data. Contact Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                    entityROGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            })
+                        }
+                    });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    });
+</script>

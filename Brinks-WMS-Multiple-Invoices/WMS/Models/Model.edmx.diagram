@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="5ce8c6c3ce8d489293155ebc54f54c7c" Name="Diagram1" ZoomLevel="76">
+        <EntityTypeShape EntityType="WMS_Multiple_Invoices_CommodityModel.tblChildMenu" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="WMS_Multiple_Invoices_CommodityModel.tblChildSubMenu" Width="1.5" PointX="7.5" PointY="1.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="WMS_Multiple_Invoices_CommodityModel.tblMainMenu" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="WMS_Multiple_Invoices_CommodityModel.tblSubMenu" Width="1.5" PointX="3" PointY="1" IsExpanded="true" />
+        <AssociationConnector Association="WMS_Multiple_Invoices_CommodityModel.FK_tblChildMenu_tblSubMenu" ManuallyRouted="false" />
+        <AssociationConnector Association="WMS_Multiple_Invoices_CommodityModel.FK_tblChildSubMenu_tblChildMenu" ManuallyRouted="false" />
+        <AssociationConnector Association="WMS_Multiple_Invoices_CommodityModel.FK_tblSubMenu_tblMainMenu" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

@@ -1,0 +1,487 @@
+﻿
+@{
+    ViewBag.Title = "SendReport_ETF";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+    <style type="text/css">
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<script type="text/javascript">
+    function OpenAuditTrail(mutualFundGuid) {
+        var RightGrid = $("#grdRightGrdlist").data("kendoGrid");
+        var CustodianId = $("#ddlcustodianSR").val();
+        var formData = new FormData();
+        formData.append("MutualFund_Guid", mutualFundGuid);
+        formData.append("custodianid", CustodianId);
+
+        $.ajax({
+                    url: "@Url.Action("GrdDataOfAuditTrail", "QRCodeGeneration")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                success: function (response) {
+                  if (response != "") {
+                      RightGrid.dataSource.data(response);
+                  }
+                  else {
+                      swal({
+                          title: "<small style=\"color: #000000;\">Contact To Admin</small>",
+                          customClass: 'swal-wide',
+                          html: true
+                      });
+                      return false;
+                  }
+              },
+              error: function (response) {
+                  swal({
+                      title: "<small style=\"color: #000000;\"> Error occured. </small>",
+                      customClass: 'swal-wide',
+                      html: true
+                  });
+              },
+        });
+    }
+
+
+    function OpenSendReport(mutualFundGuid) {
+        var RightGrid = $("#grdRightGrdlist").data("kendoGrid");
+        var CustodianId = $("#ddlcustodianSR").val();
+
+        var stockHoldingData = {
+            Custodianid_Guid: CustodianId,
+            MutualFund_Guid: mutualFundGuid
+        };
+        var stockHoldingDataArray = [stockHoldingData];
+        var formData = new FormData();
+        formData.append("StockHoldingReport", JSON.stringify(stockHoldingDataArray));
+
+        $.ajax({
+                    url: "@Url.Action("InsertStockHoldingReport", "QRCodeGeneration")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false,
+                    processData: false,
+                     data: formData,
+                 success: function (response) {
+                  if (response.retStatus == "Success") {
+                      swal({
+                          title: "<small style=\"color: #000000;\">" + response.retMessage +"</small>",
+                          customClass: 'swal-wide',
+                          html: true
+                      });
+                  }
+                  else {
+                      swal({
+                          title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                          customClass: 'swal-wide',
+                          html: true
+                      });
+                      return false;
+                  }
+              },
+              error: function (response) {
+                  swal({
+                      title: "<small style=\"color: #000000;\"> Error occured. </small>",
+                      customClass: 'swal-wide',
+                      html: true
+                  });
+              },
+        });
+    }
+
+    function applyConditionalFormatting() {
+        var grid = $("#grdMFlist").data("kendoGrid");
+
+        if (!grid) {
+            console.warn("Grid not found");
+            return;
+        }
+
+        var items = grid.items();
+        console.log("Applying formatting to " + items.length + " rows");
+
+        items.each(function (index, row) {
+            var dataItem = grid.dataItem(row);
+            var $row = $(row);
+
+            // Check if dataItem exists
+            if (!dataItem) {
+                console.warn("No data item for row " + index);
+                return;
+            }
+
+            console.log("Row " + index + " - isSendReportIconEnable: " + dataItem.isSendReportIconEnable);
+
+            // Reset all states first (important for page changes)
+            $row.find('.btn-send-report')
+                .prop('disabled', false)
+                .removeClass('btn-secondary')
+                .addClass('btn-primary')
+                .removeAttr('title');
+
+            $row.find('.row-checkbox')
+                .prop('disabled', false)
+                .removeClass('row-checkbox-disabled');
+
+            $row.removeClass('k-state-disabled row-disabled')
+                .css('opacity', '');
+
+            // Apply disabled state if needed
+            if (dataItem.isSendReportIconEnable == 0 || dataItem.isSendReportIconEnable === false) {
+                console.log("Disabling row " + index);
+
+                // Disable Send Report button
+                $row.find('.btn-send-report')
+                    .prop('disabled', true)
+                    .attr('title', 'Report sending is disabled for this record');
+
+                // Disable row selection checkbox
+                $row.find('.row-checkbox')
+                    .prop('disabled', true)
+                    .addClass('row-checkbox-disabled');
+
+                // Add visual indication
+                $row.addClass('k-state-disabled row-disabled')
+                    .css('opacity', '0.6');
+            }
+        });
+    }
+
+    function onGridDataBound(e) {
+        console.log("Grid data bound - applying conditional formatting");
+        applyConditionalFormatting();
+    }
+
+    $(document).ready(function () {
+
+             $("#BtnSendAll").click(function () {
+                        var checkSession = funCheckSession();
+                        if (checkSession == 'false') {
+                            var grid = $("#grdMFlist").data("kendoGrid");
+                            var GrdList = [];
+                            var CustodianId = $("#ddlcustodianSR").val();
+
+                            // Check if custodian is selected
+                            if (!CustodianId || CustodianId == '') {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">Please select a custodian</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                return false;
+                            }
+
+                            // Get only selected checkboxes
+                            var selectedCheckboxes = $("#grdMFlist .row-checkbox:checked");
+
+                            if (selectedCheckboxes.length == 0) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">Please select at least one record</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                return false;
+                            }
+
+                            // Loop through selected checkboxes and get their data
+                            selectedCheckboxes.each(function() {
+                                var mutualFundGuid = $(this).data("id");
+                                GrdList.push({
+                                    MutualFund_Guid: mutualFundGuid,
+                                    Custodianid_Guid: CustodianId
+                                });
+                            });
+
+                            var formdata = new FormData();
+                            formdata.append("StockHoldingReport", JSON.stringify(GrdList));
+
+                            $.ajax({
+                                url: "@Url.Action("InsertStockHoldingReport", "QRCodeGeneration")",
+                                type: "POST",
+                                data: formdata,
+                                dataType: "json",
+                                processData: false,
+                                contentType: false,
+                                success: function (response) {
+                                    if (response.retStatus == "Success") {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+
+                                        $("#grdMFlist .row-checkbox:checked").prop('checked', false);
+                                    }
+                                    else {
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response.retMessage + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+                                        });
+                                    }
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">Error occurred.</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                }
+                            });
+                        }
+             });
+
+
+
+           $("#btnMFSearch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var CustodianId = $("#ddlcustodianSR").val();
+                    debugger
+                    var formdata = new FormData();
+                    formdata.append("custodianid", CustodianId);
+
+                    $.ajax({
+                        url: "@Url.Action("GrdMFDataSendReport", "QRCodeGeneration")",
+                        type: "POST",
+                        data: formdata,
+                        dataType: "json",
+                        processData: false,
+                        contentType: false,
+                        success: function (response) {
+                            var MFGrid = $("#grdMFlist").data("kendoGrid");
+
+                            // Set the data to the grid
+                            MFGrid.dataSource.data(response.Data || response);
+
+                            // Apply conditional formatting after data is loaded
+                            setTimeout(function() {
+                                applyConditionalFormatting();
+                            }, 100);
+                        },
+                        error: function (response) {
+                            swal({
+                                title: "<small style=\"color: #000000;\">Error.</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                    });
+                }
+            });
+
+
+        var grid = $("#grdMFlist").data("kendoGrid");
+        if (grid) {
+            grid.bind("change", function (e) {
+                // This will trigger when page size changes
+                setTimeout(function () {
+                    applyConditionalFormatting();
+                }, 100);
+            });
+        }
+    });
+
+</script>
+<div class="row">
+    <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+        @(
+                                            Html.Kendo().TabStrip()
+                                            .Name("tabstrip")
+                                            .Items(tabstrip =>
+                                            {
+                                                tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                                                tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                                                tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                                                tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                                                tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                                                tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                                            })
+                                            .SelectedIndex(2)
+        )
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+
+        <div class="col-sm-2 form-group" style="left:-6%">
+            <label class="control-label">Custodian :</label>
+        </div>
+        <div class="col-sm-2 form-group" style="left:-9%; transform: translateY(-10px);">
+            @(Html.Kendo().DropDownList()
+                 .Name("ddlcustodianSR")
+                 .OptionLabel("--Select Custodian--")
+                 .DataTextField("Custodian_Name")
+                 .DataValueField("Guid")
+                 //.DataValueField("Custodian_Code")
+                 .HtmlAttributes(new { style = "width:100%" })
+                 .Filter("contains")
+                 .DataSource(source =>
+                 {
+                   source.Read(read =>
+                   {
+                       read.Action("GetCustDetails", "QRCodeGeneration");
+                   })
+                   .ServerFiltering(false);
+                 })
+              )
+        </div>
+
+        <div class="col-sm-2 form-group" style="left:-1%; transform: translateY(-10px);">
+            <button type="button" class="btn btn-info" id="btnMFSearch">Search</button>
+        </div>
+
+
+        @*<div class="col-sm-2 form-group" style="left:-4%">
+                <label class="control-label">Date :</label>
+            </div>
+            <div class="col-sm-2 form-group" style="left:-9%; transform: translateY(-10px);">
+                @(Html.Kendo().DatePicker().Name("SRdate").Format("dd-MM-yyyy")
+                                                                     .HtmlAttributes(new { style = "width: 100%" })
+                                                                     )
+            </div>*@
+
+        @*<div class="col-sm-2 form-group" style="left: 1%; transform: translateY(-10px);">
+                <button type="button" class="btn btn-info" id="btnMFSearch2">Search</button>
+            </div>*@
+
+    </div>
+</div>
+<br />
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-5" style="transform: translateY(-12px);">
+            @*@(Html.Kendo().Grid<ShipmentModel.SendReportMFGrdBind>()
+                     .Name("grdMFlist")
+                     .Columns(columns =>
+                     {
+                         columns.Template(t => { }).Width(50).Title("Select")
+                .ClientTemplate("<input type='checkbox' class='row-checkbox' data-id='#=mutualfund_guid#' />");
+                         columns.Bound(p => p.mutualfund_guid).Width(100).Visible(false);
+                         columns.Bound(p => p.MutualFund_Name).Width(100).Title("Mutual Fund.");
+                         columns.Bound(p => p.isSendReportIconEnable).Width(100).Visible(true);
+                         columns.Template(t => { }).Title(string.Empty).Width(40).ClientTemplate("<button type='button' class='btn btn-primary btn-send-report' onclick=\"OpenSendReport('#=mutualfund_guid#')\" >Send Report</button>");
+                         columns.Template(t => { }).Title(string.Empty).Width(40).ClientTemplate("<button type='button' onclick=\"OpenAuditTrail('#=mutualfund_guid#')\" class='btn btn-primary'>Audit Trail</button>");
+
+                     })
+                     .Pageable(p =>
+                     p.PageSizes(new List<object> { 5, 10, 20 })
+                     )
+                     .Sortable()
+                     .Scrollable()
+                     .Filterable(f => f.Mode(GridFilterMode.Row))
+                     .HtmlAttributes(new { style = "height:400px;" })
+                     .DataSource(dataSource => dataSource
+                     .Ajax()
+                     .PageSize(20)
+                     .ServerOperation(false)
+                     .Model(model =>
+                     {
+                         model.Id<Guid>(p => p.mutualfund_guid);
+                     })
+                     //.Read(read => read.Action("SendReportMFGrd", "Shipment"))
+                     )
+                     .ColumnMenu()
+                     .AutoBind(false)
+                     .Resizable(resize => resize.Columns(true))
+                     .Reorderable(reorder => reorder.Columns(true))
+                                                                 )*@
+            @(Html.Kendo().Grid<ShipmentModel.SendReportMFGrdBind>()
+    .Name("grdMFlist")
+    .Columns(columns =>
+    {
+        columns.Template(t => { }).Width(50).Title("Select")
+            .ClientTemplate("<input type='checkbox' class='row-checkbox' data-id='#=mutualfund_guid#' />");
+        columns.Bound(p => p.mutualfund_guid).Width(100).Visible(false);
+        columns.Bound(p => p.MutualFund_Name).Width(120).Title("Mutual Fund");
+        columns.Bound(p => p.isSendReportIconEnable).Width(100).Visible(false); // Hide this column
+        columns.Template(t => { }).Title(string.Empty).Width(100).ClientTemplate("<button type='button' class='btn btn-primary btn-send-report' onclick=\"OpenSendReport('#=mutualfund_guid#')\" >Send Report</button>");
+        columns.Template(t => { }).Title(string.Empty).Width(100).ClientTemplate("<button type='button' onclick=\"OpenAuditTrail('#=mutualfund_guid#')\" class='btn btn-primary'>Audit Trail</button>");
+    })
+    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20 }))
+    .Sortable()
+    .Scrollable()
+    .Filterable(f => f.Mode(GridFilterMode.Row))
+    .HtmlAttributes(new { style = "height:400px;" })
+    .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(20)
+        .ServerOperation(false)
+        .Model(model =>
+        {
+            model.Id<Guid>(p => p.mutualfund_guid);
+        })
+    )
+    .Events(e => e.DataBound("onGridDataBound"))
+    .ColumnMenu()
+    .AutoBind(false)
+    .Resizable(resize => resize.Columns(true))
+    .Reorderable(reorder => reorder.Columns(true))
+)
+        </div>
+        <div class="col-sm-1" style="padding:8% 0 0 4%;">
+            <center>
+                <div></div>
+            </center>
+        </div>
+        <div class="col-sm-5" style="right:-4%; transform: translateY(-12px);">
+            @(Html.Kendo().Grid<ShipmentModel.SendRptGrd>()
+                     .Name("grdRightGrdlist")
+                     .Columns(columns =>
+                     {
+                         columns.Bound(p => p.Custodian).Width(100);
+                         columns.Bound(p => p.MutualFund).Width(100).Title("Mutual Fund"); ;
+                         columns.Bound(p => p.RequestedOn).Width(100).Title("Requested On"); ;
+                         columns.Bound(p => p.SendOn).Width(100).Title("Send On"); ;
+                     })
+                     .Pageable(p =>
+                     p.PageSizes(new List<object> { 5, 10, 20 })
+                     )
+                     .Sortable()
+                     .Scrollable()
+                     .Filterable(f => f.Mode(GridFilterMode.Row))
+                     .HtmlAttributes(new { style = "height:400px;" })
+                     .DataSource(dataSource => dataSource
+                     .Ajax()
+                     .PageSize(20)
+                     .ServerOperation(false)
+                     .Model(model =>
+                     {
+                         model.Id<string>(p => p.Custodian);
+                     })
+                    //   .Read(read => read.Action("SendReportGrd", "Shipment"))
+                     )
+                     //.Events(ev => ev.Change("on_GrideSelectedValue"))
+                     .ColumnMenu()
+                      .AutoBind(false)
+                     .Resizable(resize => resize.Columns(true))
+                     .Reorderable(reorder => reorder.Columns(true))
+                                                                 )
+        </div>
+    </div>
+</div>
+
+<br />
+
+<div class="row">
+
+    <div class="col-sm-6 form-group" style="left:1%">
+        <button type="button" class="btn btn-primary" id="BtnSendAll">Send All</button>
+    </div>
+</div>

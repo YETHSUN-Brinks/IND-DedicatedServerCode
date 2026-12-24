@@ -1,0 +1,2576 @@
+﻿@model ShipmentModel.Shipment
+
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+
+<style>
+    .form-section {
+        margin-bottom: 15px;
+    }
+
+    .airline-dd option {
+        font-size: 16px;
+        padding: 10px;
+    }
+
+    .form-section label {
+        font-weight: 600;
+    }
+
+    .k-state-disabled {
+        background-color: #f5f5f5;
+        opacity: 0.6;
+    }
+
+    .checkbox, input[type="radio"] {
+        margin-top: 8px;
+        margin-left: 10px;
+    }
+
+    .section-divider {
+        border-bottom: 1px solid #ccc;
+        margin: 20px 0;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        margin-bottom: 0;
+    }
+
+    .checkbox {
+        margin-top: 0;
+    }
+
+    .transport-input {
+        height: 20px !important;
+    }
+
+    .vendor-multimode-adjust {
+        margin-top: 5px;
+    }
+</style>
+
+<div class="row form-group">
+    <!-- Open -->
+    <label class="col-sm-1">Open:</label>
+    <div class="col-sm-2">
+        @(Html.Kendo().DateTimePicker()
+            .Name("OpenStatusDate")
+            .Format("dd-MM-yyyy HH:mm")
+            .Events(e => e.Change("ChngMaxMinDt"))
+            .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+    </div>
+
+
+    <!-- In-transit -->
+    <label class="col-sm-1">In-transit:</label>
+    <div class="col-sm-2">
+        @(Html.Kendo().DateTimePicker()
+             .Name("InTranStatusDate")
+             .Format("dd-MM-yyyy HH:mm")
+             .Events(e => e.Change("ChngMaxMinDt"))
+             .HtmlAttributes(new { style = "width: 100%" }))
+    </div>
+
+    <label class="control-label  text-end" style="display:none;">Ready:</label>
+    <div style="display:none;">
+        @(Html.Kendo().DateTimePicker()
+            .Name("ReadyStatusDate")
+            .Format("dd-MM-yyyy HH:mm")
+            .Events(e => e.Change("ChngMaxMinDt"))
+            .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+    </div>
+    <label class="col-sm-1">Delivered/Vault In:</label>
+    <div class="col-sm-2">
+        @(Html.Kendo().DateTimePicker()
+              .Name("VaultInStatusDate")
+              .Format("dd-MM-yyyy HH:mm")
+              .Events(e => e.Change("ChngMaxMinDt"))
+              .HtmlAttributes(new { style = "width: 100%" }))
+    </div>
+    <input type="checkbox" style="display:none;" id="chkReadyStatusDate" class="checkbox" />
+</div>
+
+<div class="form-group row align-items-center mb-2">
+
+    <label class="col-sm-1">Addtional Charges:</label>
+    <div class="col-sm-2">
+        <input type="text" class="form-control" id="txtaddtionalcharges" style="height: 20px;" />
+    </div>
+    <label class="col-sm-1">
+        POD Upload: <span style="color:red">*</span>
+    </label>
+    <div class="col-sm-2">
+        <input type="file" id="file_CustomInReq" class="form-control PODFilenew" docType="POD">
+        @*</div>
+            <div class="col-sm-1">*@
+        @if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+        {
+            <button type="button" id="doutbtnPOD" class="btn btn-primary">Upload</button>
+        }
+    </div>
+
+    <!-- Remark -->
+    <label class="col-sm-1">Remark:</label>
+    <div class="col-sm-2">
+        <textarea id="txtShipStatusRemark" class="form-control" style="height: 34px;"></textarea>
+    </div>
+</div>
+
+<div class="form-group row align-items-center mb-2" id="divDocketNo" style="display:none;">
+    <label class="col-sm-1">
+        Docket#:<span style="color:red">*</span>
+    </label>
+
+    <div class="col-sm-3">
+        <input type="text"
+               class="form-control"
+               id="trackingdocketno"
+               style="height: 20px;width:67%" />
+    </div>
+
+</div>
+
+<div class="row form-group">
+    <div class="col-sm-12">
+
+        <div class="col-sm-4 form-group" id="ModesID" style="height: 15px;">
+            <input type="radio" name="ModeOfTransport" value="Air"> <label>Air</label>
+            <input type="radio" name="ModeOfTransport" value="Road"> <label>Road</label>
+            <input type="radio" name="ModeOfTransport" value="MultiMode"> <label>Multi Mode</label>
+        </div>
+        <div class="col-sm-3" id="BHRadio">
+            <input type="radio" name="BrinksHired" value="Brinks"> <label>Brinks</label>
+            <input type="radio" name="BrinksHired" value="Hired"> <label>Hired</label>
+        </div>
+    </div>
+</div>
+
+<div class="row" id="transportFields" style="display:none;">
+
+    <div class="col-sm-3 transport-air">
+        <input type="text" id="txtAWBNumber"
+               placeholder="AWB Number"
+               class="form-control transport-input" />
+    </div>
+
+    <div class="col-sm-3 transport-air">
+        <select id="ddlAirLineName"
+                class="form-control transport-input">
+            <option value="">-- Select Air Line --</option>
+            <option>Blue Dart</option>
+            <option>Indigo</option>
+            <option>SpiceJet</option>
+            <option>Air India</option>
+        </select>
+    </div>
+
+    <div class="col-sm-3 transport-road">
+        <input type="text" id="txtTruckNumber"
+               placeholder="Vehicle Number"
+               class="form-control transport-input" />
+    </div>
+
+    <div class="col-sm-3 transport-road">
+        <input type="text" id="txtVendorname"
+               placeholder="Vendor Name"
+               class="form-control transport-input" />
+    </div>
+
+</div>
+
+
+
+
+<div class="form-group row align-items-center" id="doutdivupload1">
+    <!-- POD Upload -->
+
+</div>
+<div class="form-group row align-items-center mb-2">
+    <!-- In-transit -->
+    <!--<label class="control-label col-sm-1 text-end">Docket#:<span style="color:red">*</span></label>
+    <div class="col-sm-3">
+        <input type="text" class="form-control" id="txtdocketno" style="height: 20px;" />
+    </div>-->
+
+
+</div>
+
+
+<div class="row form-group" id="divupload4">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryOutDocument>()
+                                                        .Name("PODGrid")
+                                                        .Columns(columns =>
+                                                        {
+                                                            columns.Bound(p => p.document_type).Title("DOCUMENT TYPE");
+                                                            columns.Bound(p => p.filename).Title("FILENAME");
+                                                            columns.Bound(p => p.remarks).Title("REMARKS");
+                                                            columns.Bound("").ClientTemplate(
+                                                            "<a href='" +
+                                                            Url.Action("PODDownloadForDeliveryOut", "RichemontShipment") +
+                                                            "?filename=#=filename#'>Download</a>"
+                                                            ).Title("Download");
+                                                        })
+                                                        .Scrollable()
+                                                        .PersistSelection(true)
+                                                        .HtmlAttributes(new { style = "height:150px; width:1200px;" })
+                                                        .DataSource(dataSource => dataSource
+                                                        .Ajax()
+
+
+                                                    ))
+    </div>
+</div>
+
+<div class="col-sm-12">
+    @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryOutDocument>()
+        .Name("InvoiceGrid")
+        .Events(e => e.Change("onInvoiceGridChange"))
+        .Scrollable(s => s.Enabled(true))
+        .HtmlAttributes(new { style = "height:300px; width:100%;" })
+        .Columns(columns =>
+        {
+            columns.Select().Width(50);
+            columns.Bound(p => p.ShipmentId)
+               .Title("Shipment Id")
+               .Width(120).Visible(false);
+
+            columns.Bound(p => p.Combine_Tracking_No)
+               .Title("Combine_Tracking_No")
+               .Width(120).Visible(false);
+
+            columns.Bound(p => p.document_type)
+                   .Title("INVOICE")
+                   .Width(150);
+
+            //columns.Bound(p => p.CreatedBy)
+            //       .Title("DOCKET No")
+            //       .Width(50);
+
+            columns.Bound(p => p.filename)
+                   .Title("CONSIGNEE NAME")
+                   .Width(150);
+
+            columns.Bound(p => p.DeliveryCustomer)
+                   .Title("DELIVERY CUSTOMER")
+                   .Width(150);
+
+            columns.Bound(p => p.DeliveryAddress)
+                   .Title("DELIVERY ADDRESS")
+                   .Width(180);
+
+            columns.Bound(p => p.DeliveryType)
+                   .Title("DELIVERY TYPE")
+                   .Width(120);
+
+            columns.Bound(p => p.IntransitBranchName)
+                   .Title("INTRANSIT BRANCH")
+                   .Width(150);
+
+            columns.Bound(p => p.StatusName)
+                   .Title("STATUS")
+                   .Width(100);
+
+            columns.Template(t => { })
+                   .ClientTemplate("<input type='checkbox' class='chkReject' />")
+                   .Title("Reject")
+                   .Width(80);
+
+            columns.Template(t => { })
+                   .ClientTemplate("<input class='ddlRejectType' style='width:100%' />")
+                   .Title("Type")
+                   .Width(150);
+
+            columns.Template(t => { })
+                   .ClientTemplate("<input type='text' class='k-textbox txtRejectReason' style='width:100%' />")
+                   .Title("Reason")
+                   .Width(200);
+        })
+        .Filterable(f => f.Mode(GridFilterMode.Row))
+        .DataSource(ds => ds
+            .Ajax()
+            .ServerOperation(false)
+            .Read(r => r.Action("GetInvoiceData", "RichemontShipment")
+            .Data("getShipmentId"))
+        )
+    )
+</div>
+
+
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-6 form-group">
+            @{ if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                {
+                    <button type="button" id="btnRollBack1" class="btn btn-primary">RollBack</button>
+                }}
+            <input type="hidden" id="hdnShipmentId" />
+            <input type="hidden" id="hdnparentShipmentId" />
+            <input type="hidden" id="savedraftId" />
+            <input type="hidden" id="hdnRequestDate" />
+            <button type="button" id="btnSave" class="btn btn-primary">Save</button>
+            <button type="button" id="btnClosed" class="btn btn-primary">Close</button>
+            <button type="button" id="btnchallan" class="btn btn-primary" disabled>Delivery Challan</button>
+            <button type="button" id="btnrollback" class="btn btn-primary">Roll Back</button>
+        </div>
+    </div>
+</div>
+<input type="hidden" id="hdnValidateStatus" />
+<div style="display:none;">
+    <div class="row form-group">
+        <div class="col-sm-12">
+            <label class="control-label col-sm-3">Arrived at airport :</label>
+            <div class="col-sm-5">
+                @(Html.Kendo().DateTimePicker()
+                                .Name("ArrAtAirStatusDate").Format("dd-MM-yyyy HH:mm")
+                                .Events(e => e.Change("ChngMaxMinDt"))
+                                .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+            </div>
+            <input type="checkbox" id="chkArrAtAirStatusDate" class="checkbox" />
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-sm-12">
+            <label class="control-label col-sm-3">Custom cleared :</label>
+            <div class="col-sm-5">
+                @(Html.Kendo().DateTimePicker()
+                                .Name("CusrClrdStatusDate").Format("dd-MM-yyyy HH:mm")
+                                .Events(e => e.Change("ChngMaxMinDt"))
+                                .HtmlAttributes(new { style = "width: 100%", title = "datetimepicker" }))
+            </div>
+            <input type="checkbox" id="chkCusrClrdStatusDate" class="checkbox" />
+        </div>
+    </div>
+</div>
+<script>
+
+    $("#txtInvoiceSearch").on("keyup", function () {
+
+        var value = $.trim($(this).val());
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+
+        if (!grid) return;
+
+        if (value === "") {
+            grid.dataSource.filter([]);
+            return;
+        }
+
+        grid.dataSource.filter({
+            logic: "or",
+            filters: [
+
+                {
+                    field: "document_type",
+                    operator: function (item, val) {
+                        return item && item.toLowerCase()
+                            .indexOf(val.toLowerCase()) >= 0;
+                    },
+                    value: value
+                },
+
+                {
+                    field: "DeliveryCustomer",
+                    operator: function (item, val) {
+                        return item && item.toLowerCase()
+                            .indexOf(val.toLowerCase()) >= 0;
+                    },
+                    value: value
+                },
+
+                {
+                    field: "DeliveryAddress",
+                    operator: function (item, val) {
+                        return item && item.toLowerCase()
+                            .indexOf(val.toLowerCase()) >= 0;
+                    },
+                    value: value
+                },
+
+                {
+                    field: "filename",
+                    operator: function (item, val) {
+                        return item && item.toLowerCase()
+                            .indexOf(val.toLowerCase()) >= 0;
+                    },
+                    value: value
+                },
+
+                {
+                    field: "IntransitBranchName",
+                    operator: function (item, val) {
+                        return item && item.toLowerCase()
+                            .indexOf(val.toLowerCase()) >= 0;
+                    },
+                    value: value
+                }
+
+            ]
+        });
+
+    });
+
+    $("#file_CustomInReq").on("change", function () {
+
+        var files = this.files;
+        if (!files || files.length === 0) return;
+
+        var podGrid = $("#PODGrid").data("kendoGrid");
+        if (!podGrid) return;
+
+        var invoiceGrid = $("#InvoiceGrid").data("kendoGrid");
+        var selectedRows = invoiceGrid.select();
+
+        if (selectedRows.length === 0) {
+            showSwalWithWindowPause("Please select at least one invoice");
+            return;
+        }
+
+        var shipmentIds = [];
+
+        selectedRows.each(function () {
+            var dataItem = invoiceGrid.dataItem(this);
+            if (dataItem && dataItem.ShipmentId) {
+                shipmentIds.push(dataItem.ShipmentId);
+            }
+        });
+
+        var formData = new FormData();
+
+        for (var i = 0; i < files.length; i++) {
+            formData.append("files", files[i]);
+        }
+
+        formData.append("shipmentIds", JSON.stringify(shipmentIds));
+
+        formData.append("remarks", $("#txtShipStatusRemark").val() || "");
+        formData.append("individual_consolidate", "POD");
+
+        var lstDocs = [];
+        for (var i = 0; i < files.length; i++) {
+            lstDocs.push({
+                lblDocType: $(".lblDocType_6").text()
+            });
+        }
+
+        formData.append("docTypes", JSON.stringify(lstDocs));
+
+        $.ajax({
+            url: "@Url.Action("Insert_Ship_document", "RichemontShipment")",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+
+            success: function (response) {
+
+                if (response.message === "Exception") {
+                    swal({
+                        title: "<small style='color:#000'>" + response.result + "</small>",
+                        html: true
+                    });
+                    return;
+                }
+
+                var gridData = typeof response === "string"
+                    ? JSON.parse(response)
+                    : response;
+
+                var uniqueFiles = {};
+
+                gridData.forEach(function (file) {
+                    if (!uniqueFiles[file.filename]) {
+                        uniqueFiles[file.filename] = file;
+                    }
+                });
+
+                podGrid.dataSource.data([]);
+
+                Object.values(uniqueFiles).forEach(function (file) {
+                    podGrid.dataSource.add({
+                        filename: file.filename,
+                        savedFilename: file.savedFilename,
+                        document_type: file.document_type || "POD",
+                        remarks: file.remarks || "",
+                        path: file.path || ""
+                    });
+                });
+
+                podGrid.refresh();
+
+                $("#file_CustomInReq").val("");
+            },
+            error: function () {
+                swal({
+                    title: "<small style='color:#000'>Error occurred</small>",
+                    html: true
+                });
+            }
+        });
+    });
+
+    $("#btnchallan").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var do_selectitem = $("#InvoiceGrid").data("kendoGrid");
+            var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+            if (do_item != null) {
+                if (do_item.statusname == "Cancel" || do_item.statusname == "Save As Draft" || do_item.statusname == "Requested") {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Delivery Challan not available </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                var myViewDEliveryChallanModal1 = $("#myViewDEliveryChallanModal1");
+                myViewDEliveryChallanModal1.kendoWindow({
+                    modal: true,
+                    width: "60%",
+
+                    height: "70%",
+                    title: "Delivery Challan",
+
+                    content: {
+                        url: "@Url.Action("DeliveryChallan", "RichemontShipment")",
+                        data: { deliveryorder_Guid: do_item.Combine_Tracking_No, parentShipmentGuid: do_item.ParentShipmentId }
+                    },
+                    visible: false,
+                    actions: [
+                        "Close"
+                    ]
+                });
+
+                selectedItem = null;
+                if (selectedItem === null) {
+                    var myViewDEliveryChallanModal1 = $("#myViewDEliveryChallanModal1");
+                    myViewDEliveryChallanModal1.data("kendoWindow").center().open();
+                }
+
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+        }
+    });
+
+    let airlineLoaded = false;
+
+    $('input[type=radio][name=ModeOfTransport]').on('change', function () {
+        if ($(this).val() === 'Air') {
+            $('#ddlAirLineName').show();
+        } else {
+            $('#ddlAirLineName').hide().val('');
+        }
+    });
+
+    $("#btnClosed").on("click", function (e) {
+        e.preventDefault();
+
+        var windowElement = $(this).closest(".k-window-content");
+        var kendoWindow = windowElement.data("kendoWindow");
+
+        if (kendoWindow) {
+            kendoWindow.close();
+        }
+    });
+
+    //function loadAirLineList() {
+    //    $.ajax({
+    //        url: '/Flight/GetToAirLineList',
+    //        type: 'GET',
+    //        success: function (data) {
+    //            var ddl = $('#ddlAirLineName');
+    //            ddl.empty()
+    //                .append('<option value="">-- Select Air Line --</option>');
+
+    //            $.each(data, function (i, item) {
+    //                ddl.append(
+    //                    $('<option/>', {
+    //                        value: item.guid,
+    //                        text: item.name
+    //                    })
+    //                );
+    //            });
+    //        },
+    //        error: function () {
+    //            alert('Unable to load airline list. Please try again.');
+    //        }
+    //    });
+    //}
+
+    $(document).on("input change", ".txtRejectReason", function () {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        var row = $(this).closest("tr");
+        var dataItem = grid.dataItem(row);
+
+        if (dataItem) {
+            dataItem.RejectReason = $(this).val();
+        }
+    });
+
+    $("#btnSave").on("click", function () {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        if (!grid) {
+            console.error("InvoiceGrid not initialized.");
+            return false;
+        }
+
+        var selectedRows = grid.select();
+        var selectedShipmentIds = [];
+
+        selectedRows.each(function (_, row) {
+            var dataItem = grid.dataItem(row);
+            if (dataItem) {
+                selectedShipmentIds.push(dataItem.ShipmentId);
+            }
+        });
+
+        if (selectedRows.length === 0) {
+            showSwalWithWindowPause("No Selection", "Please select at least one invoice.", "warning");
+            return false;
+        }
+
+        var mode = $("input[name=ModeOfTransport]:checked").val();
+        var statusId = parseInt($("#hdnCurrentStatusId").val() || 0);
+
+        var openDate = $("#OpenStatusDate").data("kendoDateTimePicker")?.value();
+        var inTransitDate = $("#InTranStatusDate").data("kendoDateTimePicker")?.value();
+        var vaultInDate = $("#VaultInStatusDate").data("kendoDateTimePicker")?.value();
+
+        if (statusId === 8) {
+
+            if (!inTransitDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Please select In-transit date.",
+                    "warning"
+                );
+                return false;
+            }
+
+            if (openDate && inTransitDate < openDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "In-transit date should be greater than or equal to Open date.",
+                    "warning"
+                );
+                return false;
+            }
+        }
+
+        if (statusId === 9 || statusId === 63) {
+
+            if (!inTransitDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Please select In-transit date before Delivered/Vault In.",
+                    "warning"
+                );
+                return false;
+            }
+
+            if (!vaultInDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Please select Delivered/Vault In date.",
+                    "warning"
+                );
+                return false;
+            }
+
+            if (vaultInDate < inTransitDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Delivered/Vault In date cannot be before In-transit date.",
+                    "warning"
+                );
+                return false;
+            }
+        }
+        if (openDate && inTransitDate) {
+            if (inTransitDate < openDate) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "In-transit date should be greater than or equal to Open date.",
+                    "warning"
+                );
+                return false;
+            }
+        }
+
+        if (statusId != 4) {
+            if (!mode) {
+                showSwalWithWindowPause("Validation", "Please select Mode of Transport.", "warning");
+                return false;
+            }
+        }
+
+        if (mode === "Road" || mode === "MultiMode") {
+
+            var vehicleType = $("input[name=BrinksHired]:checked").val();
+
+            if (!vehicleType) {
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Please select Vehicle Type (Brinks / Hired).",
+                    "warning"
+                );
+                return false;
+            }
+        }
+
+        if (mode === "Air") {
+            if (!$("#txtAWBNumber").val()) {
+                showSwalWithWindowPause("Validation", "AWB Number is required.", "warning");
+                return false;
+            }
+            if (!$("#ddlAirLineName").val()) {
+                showSwalWithWindowPause("Validation", "Airline Name is required.", "warning");
+                return false;
+            }
+        }
+
+
+        if (statusId === 63 || statusId === 9) {
+
+            var podGrid = $("#PODGrid").data("kendoGrid");
+
+            if (!podGrid || podGrid.dataSource.view().length === 0) {
+
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Please upload POD document before saving.",
+                    "warning"
+                );
+
+                return false;
+            }
+        }
+
+        if ((mode === "Road" || mode === "MultiMode") && !$("#txtTruckNumber").val()) {
+            showSwalWithWindowPause(
+                "Validation",
+                "Vehicle Number is required for Road / MultiMode.",
+                "warning"
+            );
+            return false;
+        }
+
+        if ((mode === "Road" || mode === "MultiMode") && !$("#txtVendorname").val()) {
+            showSwalWithWindowPause("Validation", "Vendor Name is required for Road / MultiMode.", "warning");
+            return false;
+        }
+
+        var allRejected = true;
+
+        selectedRows.each(function (_, row) {
+            if (!$(row).find(".chkReject").is(":checked")) {
+                allRejected = false;
+                return false;
+            }
+        });
+
+        if (allRejected) {
+
+            var rejectInvoices = [];
+
+            selectedRows.each(function (_, row) {
+
+                var dataItem = grid.dataItem(row);
+                var rejectType = dataItem.RejectType || "";
+                var rejectReason = dataItem.RejectReason || "";
+
+                if (!rejectType) {
+                    showSwalWithWindowPause("Validation", "Please select Reject Type.", "warning");
+                    rejectInvoices = [];
+                    return false;
+                }
+
+                if (!rejectReason || rejectReason.trim() === "") {
+                    showSwalWithWindowPause("Validation", "Please enter Reject Reason.", "warning");
+                    rejectInvoices = [];
+                    return false;
+                }
+
+                rejectInvoices.push({
+                    ShipmentId: dataItem.ShipmentId,
+                    InvoiceNo: dataItem.document_type,
+                    DocketNo: dataItem.CreatedBy,
+                    ConsigneeName: dataItem.filename,
+                    DeliveryType: dataItem.DeliveryType,
+                    DeliveryAddress: dataItem.DeliveryAddress,
+                    Statusid: dataItem.StatusId,
+                    DeliveryBranch: dataItem.IntransitBranchName,
+                    CustomerName: dataItem.DeliveryCustomer,
+                    Reject: true,
+                    Type: rejectType,
+                    Reason: rejectReason.trim()
+                });
+            });
+
+            if (rejectInvoices.length === 0) return false;
+
+            var rejectModel = {
+                ShipmentId: $("#hdnShipmentId").val(),
+                ParentShipmentId: $("#hdnparentShipmentId").val(),
+                StatusId: $("#hdnCurrentStatusId").val(),
+                Remark: $("#txtShipStatusRemark").val(),
+                ModeofTransport: mode,
+                Typeofvehicle:vehicleType,
+                TruckNumber: $("#txtTruckNumber").val(),
+                AirLineName: $("#ddlAirLineName").val(),
+                AWBNumber: $("#txtAWBNumber").val(),
+                Vendorname: $("#txtVendorname").val(),
+                AddlCharges: $("#txtaddtionalcharges").val(),
+                OpenStatusDatetime: openDate ? kendo.toString(openDate, "yyyy-MM-dd HH:mm:ss") : null,
+                IntrsnasitStatusDatetime: inTransitDate ? kendo.toString(inTransitDate, "yyyy-MM-dd HH:mm:ss") : null,
+                VaultingDeliveryDatetime: vaultInDate ? kendo.toString(vaultInDate, "yyyy-MM-dd HH:mm:ss") : null,
+                TrackingList: rejectInvoices
+            };
+
+            saveTracking(rejectModel);
+            return;
+        }
+
+        var firstDeliveryType = null;
+        var isMismatch = false;
+
+        selectedRows.each(function (index, row) {
+            var dataItem = grid.dataItem(row);
+
+            if (!dataItem || !dataItem.DeliveryType) {
+                isMismatch = true;
+                return false;
+            }
+
+            if (index === 0) {
+                firstDeliveryType = dataItem.DeliveryType;
+            } else if (dataItem.DeliveryType.toLowerCase() == firstDeliveryType.toLowerCase()) {
+                isMismatch = true;
+                return false;
+            }
+        });
+
+        //if (isMismatch) {
+        //    showSwalWithWindowPause("Delivery Type Mismatch", "Selected invoices must have the same Delivery Type.", "warning");
+        //    return false;
+        //}
+
+        var invoiceList = [];
+
+        selectedRows.each(function (_, row) {
+            var dataItem = grid.dataItem(row);
+            invoiceList.push({
+                ShipmentId: dataItem.ShipmentId,
+                InvoiceNo: dataItem.document_type,
+                DocketNo: dataItem.CreatedBy,
+                ConsigneeName: dataItem.filename,
+                DeliveryType: dataItem.DeliveryType,
+                DeliveryAddress: dataItem.DeliveryAddress,
+                Statusid: dataItem.StatusId,
+                DeliveryBranch: dataItem.IntransitBranchName,
+                CustomerName: dataItem.DeliveryCustomer
+            });
+            console.log("Data Item", dataItem);
+        });
+
+        var deliveryType = "";
+
+        deliveryType = (deliveryType || "")
+            .toLowerCase()
+            .trim();
+
+        //if ($("#divDocketNo").is(":visible")) {
+        //    if (!$("#trackingdocketno").val().trim()) {
+
+        //        showSwalWithWindowPause(
+        //            "Validation",
+        //            "Docket No is required.",
+        //            "warning"
+        //        );
+
+        //        $("#trackingdocketno").focus();
+
+        //        return false;
+        //    }
+        //}
+        var statusId = parseInt($("#hdnCurrentStatusId").val() || 0);
+
+        if ((statusId === 9 || statusId === 63) &&
+            $("#divDocketNo").is(":visible")) {
+
+            if (!$("#trackingdocketno").val().trim()) {
+
+                showSwalWithWindowPause(
+                    "Validation",
+                    "Docket No is required.",
+                    "warning"
+                );
+
+                $("#trackingdocketno").focus();
+
+                return false;
+            }
+        }
+        console.log("Status", invoiceList);
+        var model = {
+            ShipmentId: $("#hdnShipmentId").val(),
+            ParentShipmentId: $("#hdnparentShipmentId").val(),
+            StatusId: $("#hdnCurrentStatusId").val(),
+            Remark: $("#txtShipStatusRemark").val(),
+            ModeofTransport: mode,
+            Typeofvehicle: vehicleType,
+            TruckNumber: $("#txtTruckNumber").val(),
+            PickupDocketNo: $("#trackingdocketno").val(),
+            AirLineName: $("#ddlAirLineName").val(),
+            AWBNumber: $("#txtAWBNumber").val(),
+            Vendorname: $("#txtVendorname").val(),
+            AddlCharges: $("#txtaddtionalcharges").val(),
+            OpenStatusDatetime: openDate ? kendo.toString(openDate, "yyyy-MM-dd HH:mm:ss") : null,
+            IntrsnasitStatusDatetime: inTransitDate ? kendo.toString(inTransitDate, "yyyy-MM-dd HH:mm:ss") : null,
+            VaultingDeliveryDatetime: vaultInDate ? kendo.toString(vaultInDate, "yyyy-MM-dd HH:mm:ss") : null,
+            TrackingList: invoiceList
+        };
+
+        saveTracking(model);
+
+
+        function saveTracking(payload) {
+
+            $.ajax({
+                url: '@Url.Action("SaveShipmentTracking", "RichemontShipment")',
+                type: 'POST',
+                data: JSON.stringify(payload),
+                contentType: "application/json",
+
+                beforeSend: function () {
+                    $("#btnSave").prop("disabled", true);
+                },
+
+                success: function (res) {
+
+                    if (res.retstatus == 0 || res.retstatus == "0") {
+
+                        toggleChallanButton();
+
+                        if (res.retvalue == "") {
+                            showSwalWithWindowPause("Success", res.retvalue, "success");
+
+                            var grid = $("#InvoiceGrid").data("kendoGrid");
+
+                            grid.one("dataBound", function () {
+                                var openPicker = $("#OpenStatusDate").data("kendoDateTimePicker");
+
+                                if (openPicker && openDate) {
+                                    openPicker.value(openDate);
+                                }
+
+
+                                grid.tbody.find("tr").each(function () {
+                                    var row = $(this);
+                                    var dataItem = grid.dataItem(row);
+
+                                    if (!dataItem) return;
+
+                                    if (selectedShipmentIds.indexOf(dataItem.ShipmentId) !== -1) {
+                                        grid.select(row);
+                                    } else {
+                                        row.addClass("k-state-disabled");
+                                        row.find("input,button,select,textarea").prop("disabled", true);
+                                        row.css("pointer-events", "none");
+                                    }
+                                });
+                            });
+
+                            grid.dataSource.read();
+
+                            var entityGrid = $("#gridshipcreation").data("kendoGrid");
+
+                            entityGrid.dataSource.read();
+
+                            $("#file_CustomInReq").val("");
+                            $("#txtaddtionalcharges").val("");
+                        }
+                        else {
+                            showSwalWithWindowPause("Validation", res.retvalue, "")
+                        }
+                    } else {
+                        showSwalWithWindowPause("Error", res.retvalue, "error");
+                    }
+                },
+
+                error: function () {
+                    showSwalWithWindowPause("Error", "Server error occurred.", "error");
+                },
+
+                complete: function () {
+                    $("#btnSave").prop("disabled", false);
+                    $("#btnchallan").prop("disabled", false).show();
+                }
+            });
+        }
+
+    });
+
+    $(document).ready(function () {
+        var requestDateVal = $("#hdnRequestDate").val();
+        console.log("hdnRequestDate", requestDateVal);
+        if (requestDateVal) {
+
+            var requestDate = new Date(requestDateVal);
+
+            var openPicker = $("#OpenStatusDate").data("kendoDateTimePicker");
+            var inTransitPicker = $("#InTranStatusDate").data("kendoDateTimePicker");
+            var vaultPicker = $("#VaultInStatusDate").data("kendoDateTimePicker");
+
+            if (openPicker) {
+                openPicker.value(requestDate);
+                openPicker.min(requestDate);
+            }
+            if (inTransitPicker) inTransitPicker.min(requestDate);
+        }
+
+        $("#btnchallan").prop("disabled", true).hide();
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        grid.bind("dataBound", initRowWidgets);
+
+        toggleChallanButton();
+    });
+
+    function loadInTransitDetails(shipmentId) {
+        $.ajax({
+            url: '@Url.Action("GetInTransitDetails", "RichemontShipment")',
+            type: 'GET',
+            data: { shipmentId: shipmentId },
+
+            success: function (res) {
+
+                if (!res.success || !res.data || res.data.length === 0)
+                    return;
+
+                var d = res.data[0];
+
+                if (d.open_status_date) {
+
+                    var ticks = parseInt(d.open_status_date.replace(/\/Date\((\d+)\)\//, '$1'));
+
+                    var date = new Date(ticks);
+
+                    var picker = $("#OpenStatusDate").data("kendoDateTimePicker");
+
+                    if (picker) {
+                        picker.value(date);
+                    }
+                }
+
+                if (d.intransit_status_date) {
+
+                    var ticks = parseInt(d.intransit_status_date.replace(/\/Date\((\d+)\)\//, '$1'));
+
+                    var date = new Date(ticks);
+
+                    var picker = $("#InTranStatusDate").data("kendoDateTimePicker");
+
+                    if (picker) {
+                        picker.value(date);
+                    }
+                }
+
+                if (d.vault_status_date) {
+
+                    var ticks = parseInt(d.vault_status_date.replace(/\/Date\((\d+)\)\//, '$1'));
+
+                    var date = new Date(ticks);
+
+                    var picker = $("#VaultInStatusDate").data("kendoDateTimePicker");
+
+                    if (picker) {
+                        picker.value(date);
+                    }
+                }
+
+                if (d.ModeOfTransport) {
+                    $("input[name=ModeOfTransport][value='" + d.ModeOfTransport + "']")
+                        .prop("checked", true)
+                        .trigger("change");
+                }
+
+                setTimeout(function () {
+                    if (d.Typeofvehicle) {
+                        $("input[name=BrinksHired][value='" + d.Typeofvehicle + "']")
+                            .prop("checked", true)
+                            .trigger('change');
+                    }
+                }, 150);
+
+                $("#txtTruckNumber").val(d.TruckNumber || "");
+                $("#txtVendorname").val(d.VendorName || "");
+                $("#txtAWBNumber").val(d.AWBNumber || "");
+                $("#ddlAirLineName").val(d.AirLineName || "");
+                $("#trackingdocketno").val(d.PickupDocketNo || "");
+                $("#txtaddtionalcharges").val(d.AddlCharges || "");
+
+                var grid = $("#PODGrid").data("kendoGrid");
+
+                if (grid) {
+
+                    grid.dataSource.data([]);
+
+                    res.data.forEach(function (item) {
+                        if (item.filename) {
+
+                            grid.dataSource.add({
+                                filename: item.filename,
+                                savedFilename: item.filename,
+                                document_type: item.individual_consolidate || "N/A",
+                                remarks: item.DocumentRemarks || item.remarks || "",
+                                path: item.path || ""
+                            });
+
+                        }
+
+                    });
+
+                    grid.refresh();
+                }
+            },
+
+            error: function () {
+                console.error("Failed to load In-Transit details");
+            }
+        });
+    }
+
+    $(document).on("change", ".ddlRejectType", function () {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        var row = $(this).closest("tr");
+        var dataItem = grid.dataItem(row);
+
+        var ddl = $(this).data("kendoDropDownList");
+
+        if (ddl && dataItem) {
+            dataItem.RejectType = ddl.value();
+        }
+    });
+
+    function toggleChallanButton() {
+
+        var statusId = $("#hdnCurrentStatusId").val();
+
+        if (statusId == "8" || statusId == "9" || statusId == "63") {
+            $("#btnchallan").prop("disabled", false).show();
+        } else {
+            $("#btnchallan").prop("disabled", true).hide();
+        }
+    }
+
+    function showSwalWithWindowPause(title, message, iconType) {
+
+        var kendoWindow = $("#customstatuswindow").data("kendoWindow");
+
+        if (!kendoWindow) {
+            swal({
+                title: title,
+                text: message,
+                icon: iconType
+            });
+            return;
+        }
+
+        var formState = {
+            open: $("#OpenStatusDate").data("kendoDateTimePicker")?.value(),
+            inTransit: $("#InTranStatusDate").data("kendoDateTimePicker")?.value(),
+            vaultIn: $("#VaultInStatusDate").data("kendoDateTimePicker")?.value(),
+            mode: $("input[name=ModeOfTransport]:checked").val(),
+            brinks: $("input[name=BrinksHired]:checked").val(),
+            vendor: $("#txtVendorname").val(),
+            truck: $("#txtTruckNumber").val(),
+            awb: $("#txtAWBNumber").val(),
+            airline: $("#ddlAirLineName").val(),
+            remark: $("#txtShipStatusRemark").val()
+        };
+
+        kendoWindow.close();
+
+        swal({
+            title: title,
+            text: message,
+            icon: iconType
+        }, function () {
+
+            kendoWindow.open();
+            kendoWindow.center();
+
+            setTimeout(function () {
+                if (formState.open)
+                    $("#OpenStatusDate").data("kendoDateTimePicker")
+                        ?.value(formState.open);
+
+                if (formState.inTransit)
+                    $("#InTranStatusDate").data("kendoDateTimePicker")
+                        ?.value(formState.inTransit);
+
+                if (formState.vaultIn)
+                    $("#VaultInStatusDate").data("kendoDateTimePicker")
+                        ?.value(formState.vaultIn);
+
+                if (formState.mode)
+                    $("input[name=ModeOfTransport][value='" + formState.mode + "']")
+                        .prop("checked", true).trigger("change");
+
+                if (formState.brinks)
+                    $("input[name=BrinksHired][value='" + formState.brinks + "']")
+                        .prop("checked", true);
+
+                $("#txtVendorname").val(formState.vendor);
+                $("#txtTruckNumber").val(formState.truck);
+                $("#txtAWBNumber").val(formState.awb);
+                $("#ddlAirLineName").val(formState.airline);
+                $("#txtShipStatusRemark").val(formState.remark);
+            }, 300);
+
+        });
+    }
+
+    $('input[name=ModeOfTransport]').change(function () {
+
+        let mode = $(this).val();
+
+        $("#transportFields").show();
+
+        $(".transport-air").hide();
+        $(".transport-road").hide();
+        $("#txtVendorname").removeClass("vendor-multimode-adjust");
+
+        if (mode === "Air") {
+            $(".transport-air").show();
+            $("#BHRadio").hide();
+        }
+        else if (mode === "Road") {
+            $(".transport-road").show();
+            $("#BHRadio").show();
+        }
+        else if (mode === "MultiMode") {
+            $(".transport-air, .transport-road").show();
+            $("#BHRadio").show();
+            $("#txtVendorname").addClass("vendor-multimode-adjust");
+        }
+    });
+
+    function getShipmentId() {
+        return {
+            parentShipmentGuid: $("#hdnparentShipmentId").val()
+        };
+    }
+
+
+    function ChngMaxMinDt() {
+        var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+        var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+        var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+        var CusrClrdStatusDate = $("#CusrClrdStatusDate").data("kendoDateTimePicker");
+        var InTranStatusDate = $("#InTranStatusDate").data("kendoDateTimePicker");
+        var VaultInStatusDate = $("#VaultInStatusDate").data("kendoDateTimePicker");
+
+        if (OpenStatusDate.value() != null) {
+            var valOpenStatusDate = new Date(OpenStatusDate.value());
+            ReadyStatusDate.min(valOpenStatusDate);
+        }
+        else {
+            ReadyStatusDate.min("1899-12-31T18:30:00.000Z");
+        }
+
+        if (ReadyStatusDate.value() != null) {
+            var valReadyStatusDate = new Date(ReadyStatusDate.value());
+            ArrAtAirStatusDate.min(valReadyStatusDate);
+            OpenStatusDate.max(valReadyStatusDate);
+        }
+        else {
+            ArrAtAirStatusDate.min("1899-12-31T18:30:00.000Z");
+            OpenStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+
+        if (ArrAtAirStatusDate.value() != null) {
+            var valArrAtAirStatusDate = new Date(ArrAtAirStatusDate.value());
+            CusrClrdStatusDate.min(valArrAtAirStatusDate);
+            ReadyStatusDate.max(valArrAtAirStatusDate);
+        }
+        else {
+            CusrClrdStatusDate.min("1899-12-31T18:30:00.000Z");
+            ReadyStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+
+        if (CusrClrdStatusDate.value() != null) {
+            var valCusrClrdStatusDate = new Date(CusrClrdStatusDate.value());
+            InTranStatusDate.min(valCusrClrdStatusDate);
+            ArrAtAirStatusDate.max(valCusrClrdStatusDate);
+        }
+        else {
+            InTranStatusDate.min("1899-12-31T18:30:00.000Z");
+            ArrAtAirStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+
+        if (InTranStatusDate.value() != null) {
+            var valInTranStatusDate = new Date(InTranStatusDate.value());
+            VaultInStatusDate.min(valInTranStatusDate);
+            CusrClrdStatusDate.max(valInTranStatusDate);
+        }
+        else {
+            VaultInStatusDate.min("1899-12-31T18:30:00.000Z");
+            CusrClrdStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+
+        if (VaultInStatusDate.value() != null) {
+            var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+            InTranStatusDate.max(valVaultInStatusDate);
+        }
+        else {
+            InTranStatusDate.max("2099-12-30T18:30:00.000Z");
+        }
+    }
+    $('input[type=radio][name=ModeOfTransport]').change(function () {
+        if (this.value == "Air") {
+            // By Air selected - keep existing functionality unchanged
+            $("#txtTruckNumber").hide();
+            $("#txtAWBNumber").show();
+            $("#txtDocketNo").hide();
+            $("#txtBankRefNo").show();
+            $("#txtAirLineName").show();
+            //$("#txtTruckNumber").val('');
+            //$("#txtAirLineName").val('');
+            //$("#txtDocketNo").val('');
+            //$("#txtAWBNumber").val('');
+            //$("#txtBankRefNo").val('');
+            $("#txtVendorname").hide();
+            $("#BHRadio").hide();
+
+
+            // Hide Brinks/Hired radio buttons for By Air
+            $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').hide();
+            $('input[name=BrinksHired]').prop('checked', false);
+        }
+        else if (this.value == "Road") {
+            // By Road selected
+            $("#BHRadio").show();
+            //$("#txtTruckNumber").val('');
+            //$("#txtAWBNumber").val('');
+            //$("#txtVendorname").val('');
+            //$("#txtDocketNo").val('');
+            //$("#txtBankRefNo").val('');
+            $("#txtTruckNumber").show();
+            $("#txtAirLineName").hide();
+            $("#txtBankRefNo").show();
+            $("#txtDocketNo").hide();
+            $("#txtAWBNumber").hide();
+            $("#txtVendorname").show();
+            $('#ddlAirLineName').hide();
+
+
+            // Show Brinks/Hired radio buttons for By Road
+            $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+            $('input[name=BrinksHired]').prop('checked', false);
+        }
+        else if (this.value == "MultiMode") {
+            // By Road selected
+            $("#BHRadio").show();
+            //$("#txtTruckNumber").val('');
+            //$("#txtAWBNumber").val('');
+            //$("#txtVendorname").val('');
+            //$("#txtDocketNo").val('');
+            //$("#txtAirLineName").val('');
+            //$("#txtBankRefNo").val('');
+            $("#txtTruckNumber").show();
+            $("#txtAirLineName").show();
+            $("#txtBankRefNo").show();
+            $("#txtDocketNo").hide();
+            $("#txtAWBNumber").show();
+            $("#txtVendorname").show();
+            $('#ddlAirLineName').show();
+
+
+            // Show Brinks/Hired radio buttons for By Road
+            $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+            $('input[name=BrinksHired]').prop('checked', false);
+        }
+    });
+
+    function initRowWidgets() {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        var validateStatus = $("#hdnValidateStatus").val();
+        var currentStatusId = $("#hdnCurrentStatusId").val();
+
+        var allCompleted = true;
+
+        grid.dataSource.view().forEach(function (item) {
+
+            var status = (item.StatusName || "").toLowerCase().trim();
+
+            if (status !== "delivered" && status !== "vault in") {
+                allCompleted = false;
+            }
+        });
+
+        if (allCompleted) {
+            $("#btnSave").hide();
+        } else {
+            $("#btnSave").show();
+        }
+
+        grid.clearSelection();
+
+        $("#InvoiceGrid tbody tr").each(function () {
+
+            var row = $(this);
+            var dataItem = grid.dataItem(row);
+
+            if (!dataItem)
+                return;
+
+            var deliveryType = (dataItem.DeliveryType || "")
+                .toLowerCase()
+                .trim();
+
+            var statusName = (dataItem.StatusName || "")
+                .toLowerCase()
+                .trim();
+
+            // Reset row state
+            row.removeClass("k-state-disabled");
+            row.css("pointer-events", "");
+            row.find(".chkReject,.ddlRejectType,.txtRejectReason")
+                .prop("disabled", true);
+
+            // STATUS ID = 9 (VAULT IN)
+            if (currentStatusId == "9") {
+
+                var isVaultType =
+                    deliveryType === "vault" ||
+                    deliveryType === "vault in" ||
+                    deliveryType.indexOf("vault") >= 0;
+
+                if (isVaultType) {
+
+                    if (statusName === "in-transit" ||
+                        statusName === "in transit") {
+
+                        grid.select(
+                            grid.select().add(row)
+                        );
+                    }
+                }
+                else {
+
+                    row.addClass("k-state-disabled");
+
+                    row.find(".chkReject,.ddlRejectType,.txtRejectReason")
+                        .prop("disabled", false);
+
+                    row.css("pointer-events", "none");
+                }
+            }
+
+            // STATUS ID = 63 (DELIVERED)
+            if (currentStatusId == "63") {
+
+                var allowedDeliveryTypes = [
+                    "direct delivery - withincity - customer",
+                    "direct delivery - within city - customer",
+                    "direct delivery - withincity - home",
+                    "direct delivery - within city - home",
+                    "direct delivery - outstation",
+                    "direct"
+                ];
+
+                var isDirectDelivery =
+                    $.inArray(deliveryType, allowedDeliveryTypes) !== -1;
+
+                if (isDirectDelivery) {
+
+                    if (statusName === "in-transit" ||
+                        statusName === "in transit") {
+
+                        grid.select(
+                            grid.select().add(row)
+                        );
+                    }
+                }
+                else {
+
+                    row.addClass("k-state-disabled");
+
+                    row.find("input,select,textarea,button")
+                        .prop("disabled", true);
+
+                    row.css("pointer-events", "none");
+                }
+            }
+
+            // EXISTING FUNCTIONALITY
+            if (!row.data("initialized")) {
+
+                row.find(".ddlRejectType").kendoDropDownList({
+                    optionLabel: "-- Select --",
+                    dataTextField: "text",
+                    dataValueField: "value",
+                    dataSource: [
+                        { text: "Return to Vault", value: "ReturnToVault" },
+                        { text: "Return to Origin", value: "ReturnToOrigin" }
+                    ],
+                    enable: true
+                });
+
+                row.data("initialized", true);
+            }
+
+            if (dataItem && validateStatus === "in-transit") {
+
+                var deliveryType = (dataItem.DeliveryType || "")
+                    .toLowerCase()
+                    .trim();
+
+                var statusName = (dataItem.StatusName || "")
+                    .toLowerCase()
+                    .trim();
+
+                // Status 9 - Vault In
+                if (currentStatusId == "9") {
+
+                    var isVaultType =
+                        deliveryType === "vault"
+                        || deliveryType === "vault in"
+                        || deliveryType.indexOf("vault") >= 0;
+
+                    if (isVaultType && statusName === "in-transit") {
+                        grid.select(grid.select().add(row));
+                    }
+                }
+
+                // Status 63 - Delivered
+                else if (currentStatusId == "63") {
+
+                    var allowedDeliveryTypes = [
+                        "direct delivery - withincity - customer",
+                        "direct delivery - within city - customer",
+                        "direct delivery - withincity - home",
+                        "direct delivery - within city - home",
+                        "direct delivery - outstation",
+                        "direct"
+                    ];
+
+                    if (
+                        $.inArray(deliveryType, allowedDeliveryTypes) !== -1 &&
+                        statusName === "in-transit"
+                    ) {
+                        grid.select(grid.select().add(row));
+                    }
+                }
+            }
+        });
+
+        var shipmentId = $("#hdnShipmentId").val();
+
+        if (isDeliveredClick && validateStatus === "in-transit") {
+
+            if (shipmentId) {
+                loadInTransitDetails(shipmentId);
+            }
+        }
+
+        loadInTransitDetails(shipmentId);
+    }
+    $(document).off("click.brinksVendor");
+
+    $(document).on("click.brinksVendor", "input[name='BrinksHired']", function () {
+
+        var selectedVehicle = $(this).val();
+
+        if (selectedVehicle === "Brinks") {
+
+            $("#txtVendorname")
+                .val("Brinks")
+                .prop("readonly", true);
+
+        } else {
+
+            $("#txtVendorname")
+                .val("")
+                .prop("readonly", false);
+        }
+    });
+    $("#customstatuswindow").data("kendoWindow").bind("close", function () {
+
+        isDeliveredClick = false;
+    });
+
+    function ensureRejectDDL($row) {
+
+        var ddl = $row.find(".ddlRejectType").data("kendoDropDownList");
+
+        if (!ddl) {
+            $row.find(".ddlRejectType").kendoDropDownList({
+                optionLabel: "-- Select --",
+                dataTextField: "text",
+                dataValueField: "value",
+                dataSource: [
+                    { text: "Return to Vault", value: "ReturnToVault" },
+                    { text: "Return to Origin", value: "ReturnToOrigin" }
+                ],
+                enable: true
+            });
+
+            ddl = $row.find(".ddlRejectType").data("kendoDropDownList");
+        }
+
+        return ddl;
+    }
+
+    $("#InvoiceGrid").data("kendoGrid").bind("dataBound", initRowWidgets);
+
+    $(document).on("change", ".chkReject", function () {
+        var row = $(this).closest("tr");
+        var ddl = row.find(".ddlRejectType").data("kendoDropDownList");
+        var txt = row.find(".txtRejectReason");
+
+        if (this.checked) {
+            ddl.enable(true);
+            txt.prop("disabled", false);
+        } else {
+            ddl.value("");
+            ddl.enable(false);
+            txt.val("").prop("disabled", true);
+        }
+    });
+
+    function toggleDocketField() {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+        var selectedRows = grid.select();
+
+        var showDocket = false;
+
+        selectedRows.each(function () {
+
+            var dataItem = grid.dataItem(this);
+
+            if (!dataItem || !dataItem.DeliveryType)
+                return;
+
+            var deliveryType = dataItem.DeliveryType
+                .toLowerCase()
+                .trim();
+
+            if (
+                deliveryType === "direct" ||
+                deliveryType === "direct delivery - withincity - customer" ||
+                deliveryType === "direct delivery - within city - customer" ||
+                deliveryType === "direct delivery - outstation" ||
+                deliveryType === "direct delivery - withincity - home" ||
+                deliveryType === "direct delivery - within city - home"
+            ) {
+                showDocket = true;
+                return false; // break loop
+            }
+        });
+
+        if (showDocket) {
+            $("#divDocketNo").show();
+        } else {
+            $("#divDocketNo").hide();
+            $("#trackingdocketno").val("");
+        }
+    }
+
+    function onInvoiceGridChange(e) {
+        toggleDocketField();
+    }
+
+    $(document).ready(function () {
+
+        var grid = $("#InvoiceGrid").data("kendoGrid");
+
+        grid.bind("change", function () {
+            toggleDocketField();
+        });
+
+    });
+
+</script>
+@*@<script type="text/javascript">
+        $(document).ready(function () {
+
+            $('.no-paste').on('paste', function (e) {
+                e.preventDefault();
+                alert('Pasting is not allowed in this field. Please type manually.');
+                return false;
+            });
+
+            // Also prevent cut operation
+            $('.no-paste').on('cut', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Prevent drag and drop
+            $('.no-paste').on('drop', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Prevent right-click context menu
+            $('.no-paste').on('contextmenu', function (e) {
+                e.preventDefault();
+                return false;
+            });
+
+            // Prevent Ctrl+V, Ctrl+X keyboard shortcuts
+            $('.no-paste').on('keydown', function (e) {
+                // Prevent Ctrl+V (paste)
+                if (e.ctrlKey && e.keyCode === 86) {
+                    e.preventDefault();
+                    alert('Pasting is disabled. Please type manually.');
+                    return false;
+                }
+                // Prevent Ctrl+X (cut)
+                if (e.ctrlKey && e.keyCode === 88) {
+                    e.preventDefault();
+                    return false;
+                }
+                // Prevent Ctrl+A (select all) - optional
+                if (e.ctrlKey && e.keyCode === 65) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+
+
+            $("#txtAWBNumber").on('input', function () {
+                var value = $(this).val();
+                // Remove decimal points and commas as user types
+                var cleanValue = value.replace(/[.,]/g, '');
+                if (value !== cleanValue) {
+                    $(this).val(cleanValue);
+                }
+            });
+
+            // Prevent decimal input in real-time for Truck Number
+            $("#txtTruckNumber").on('input', function () {
+                var value = $(this).val();
+                // Remove decimal points and commas as user types
+                var cleanValue = value.replace(/[.,]/g, '');
+                if (value !== cleanValue) {
+                    $(this).val(cleanValue);
+                }
+            });
+
+
+            $('#btnClosed').click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var item = '';
+                    statusdetails(item);
+                    $("#txtShipStatusRemark").val(null);
+                    $("#customstatuswindow").data("kendoWindow").close();
+
+                }
+            });
+
+            $('#btnRollBack1').click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    if ($("#hdnLastStatusId").val() == 4) {
+                        return false;
+                    }
+
+                    else if ($("#hdnLastStatusId").val() == 5) {
+                        if (confirm('Are you Sure You Want to Rollback Status from READY To OPEN?')) {
+                            RollBack()
+                        } else {
+                            return false;
+                        }
+                    }
+
+                    else if ($("#hdnLastStatusId").val() == 6) {
+                        if (confirm('Are you Sure You Want to Rollback Status from ARRIVED AT AIRPORT To READY?')) {
+                            RollBack()
+                        } else {
+                            return false;
+                        }
+                    }
+                    else if ($("#hdnLastStatusId").val() == 7) {
+                        if (confirm('Are you Sure You Want to Rollback Status from CUSTOM CLEARED To ARRIVED AT AIRPORT?')) {
+                            RollBack()
+                        } else {
+                            return false;
+                        }
+                    }
+                    else if ($("#hdnLastStatusId").val() == 8) {
+                        if (confirm('Are you Sure You Want to Rollback Status from IN-TRANSIT To CUSTOM CLEARED?')) {
+                            RollBack()
+                        } else {
+                            return false;
+                        }
+                    }
+                    else if ($("#hdnLastStatusId").val() == 9) {
+                        if (confirm('Are you Sure You Want to Rollback Status from VAULT-IN To IN-TRANSIT?')) {
+                            RollBack()
+                        } else {
+                            return false;
+                        }
+                    }
+                }
+            });
+
+            function RollBack() {
+                var shipmentId = $("#hdnShipmentId").val();
+                var txtShipStatusRemark = null;
+                txtShipStatusRemark = 'Roll Backed - ' + $("#txtShipStatusRemark").val();
+                 $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("RollBackTrackingStatus", "Shipment")",
+                    data: { shipmentId: shipmentId, statusid: $("#hdnCurrentStatusId").val(), remark: txtShipStatusRemark },
+                    dataType: "json",
+                    error: function (response) {
+                       alert('Contact To Admin');
+                    },
+                    success: function (response) {
+                        var item = '';
+                        statusdetails(item);
+                        $("#btnRollBack1").prop('disabled', 'disabled');
+                        alert(response);
+                    }
+
+                });
+            }
+
+            $('#btnSave').click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var OpenStatusDate = toJSDate($("#OpenStatusDate").val());
+                    var ReadyStatusDate = toJSDate($("#ReadyStatusDate").val());
+                    var ArrAtAirStatusDate = toJSDate($("#ArrAtAirStatusDate").val());
+                    var CusrClrdStatusDate = toJSDate($("#CusrClrdStatusDate").val());
+                    var InTranStatusDate = toJSDate($("#InTranStatusDate").val());
+                    var VaultInStatusDate = toJSDate($("#VaultInStatusDate").val());
+                    var txtShipStatusRemark = null;
+                    txtShipStatusRemark = $("#txtShipStatusRemark").val();
+                    var count = 0;
+                    if ($("#OpenStatusDate").val() != '') {
+                        count = count + 1;
+                    }
+                    if ($("#ReadyStatusDate").val() != '') {
+                        if ($("#OpenStatusDate").val() == '') {
+                            alert("All Dates Above Ready Date Must be entered.");
+                            return false;
+                        }
+                        else if (ReadyStatusDate < OpenStatusDate) {
+                            alert("Ready Date Cannot be Smaller than Open Date.");
+                            return false;
+                        }
+                        count = count + 1;
+                    }
+                    if ($("#ArrAtAirStatusDate").val() != '') {
+                        if ($("#OpenStatusDate").val() == '' || $("#ReadyStatusDate").val() == '') {
+                            alert("All Dates Above Arrived at Airport Must be entered.");
+                            return false;
+                        }
+                        else if (ArrAtAirStatusDate < ReadyStatusDate) {
+                            alert("Arrived at Airport Date Cannot be Smaller than Ready Date.");
+                            return false;
+                        }
+                        count = count + 1;
+                    }
+                    if ($("#CusrClrdStatusDate").val() != '') {
+                        if ($("#OpenStatusDate").val() == '' || $("#ReadyStatusDate").val() == '' || $("#ArrAtAirStatusDate").val() == '') {
+                            alert("All Dates Above Custom cleared Must be entered.");
+                            return false;
+                        }
+                        else if (CusrClrdStatusDate < ArrAtAirStatusDate) {
+                            alert("Custom cleared Date Cannot be Smaller than Arrived at Airport Date.");
+                            return false;
+                        }
+                        count = count + 1;
+                    }
+                    if ($("#InTranStatusDate").val() != '') {
+                        if ($("#OpenStatusDate").val() == '' || $("#ReadyStatusDate").val() == '' || $("#ArrAtAirStatusDate").val() == '' || $("#CusrClrdStatusDate").val() == '') {
+                            alert("All Dates Above In-transit Must be entered.");
+                            return false;
+                        }
+                        else if (InTranStatusDate < CusrClrdStatusDate) {
+                            alert("In-transit Date Cannot be Smaller than Custom cleared Date.");
+                            return false;
+                        }
+                        var entityGrid = $("#gridshipcreation").data("kendoGrid");
+                        var selectedItem = entityGrid.dataItem(entityGrid.select());
+                        if (selectedItem != null) {
+                            if (selectedItem.Typeofdelivery && selectedItem.ShipmentController == 'Direct') {
+                                var selectedMode = $('input[name="ModeOfTransport"]:checked').val();
+                                if (!selectedMode) {
+                                    alert("Please select transportation mode.");
+                                    return false;
+                                }
+
+                                // Validate corresponding fields based on selected mode
+                                if (selectedMode === "Air") { // By Air selected
+                                    var airlineName = $("#txtAirLineName").val().trim();
+                                    var awbNumber = $("#txtAWBNumber").val().trim();
+                                    var DocketNo = $("#txtDocketNo").val().trim();
+                                    var BankRefNo = $("#txtBankRefNo").val().trim();
+
+                                    if (airlineName === "") {
+                                        alert("Airline Name is required when selecting By Air.");
+                                        return false;
+                                    }
+                                    if (awbNumber === "") {
+                                        alert("AWB Number is required when selecting By Air.");
+                                        return false;
+                                    }
+                                    if (DocketNo === "") {
+                                        alert("Docket Number is required when selecting By Air.");
+                                        return false;
+                                    }
+                                    if (BankRefNo === "") {
+                                        alert("Bank reference number is required when selecting By Air.");
+                                        return false;
+                                    }
+                                } else if (selectedMode === "Road") { // By Road selected
+                                    var vehicleNumber = $("#txtTruckNumber").val().trim();
+                                    var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                                    var vendorName = $("#txtVendorname").val().trim();
+                                    var DocketNo = $("#txtDocketNo").val().trim();
+                                    var BankRefNo = $("#txtBankRefNo").val().trim();
+
+                                    if (vehicleNumber === "") {
+                                        alert("Vehicle Number is required when selecting By Road.");
+                                        return false;
+                                    }
+
+                                    if (DocketNo === "") {
+                                        alert("Docket Number is required when selecting By Road.");
+                                        return false;
+                                    }
+
+                                    if (!selectedBrinksHired) {
+                                        alert("Please select either Brinks or Hired option.");
+                                        return false;
+                                    }
+
+                                    if (vendorName === "") {
+                                        alert("Vendor Name is required when selecting By Road.");
+                                        return false;
+                                    }
+                                    if (BankRefNo === "") {
+                                        alert("Bank reference number is required when selecting By Air.");
+                                        return false;
+                                    }
+                                }
+                                else if (selectedMode === "MultiMode") { // By multimode selected
+                                    var vehicleNumber = $("#txtTruckNumber").val().trim();
+                                    var airlineName = $("#txtAirLineName").val().trim();
+                                    var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                                    var vendorName = $("#txtVendorname").val().trim();
+                                    var DocketNo = $("#txtDocketNo").val().trim();
+                                    var BankRefNo = $("#txtBankRefNo").val().trim();
+                                    var awbNumber = $("#txtAWBNumber").val().trim();
+                                    if (vehicleNumber === "") {
+                                        alert("Vehicle Number is required");
+                                        return false;
+                                    }
+
+                                    if (airlineName === "") {
+                                        alert("Airline Name is required ");
+                                        return false;
+                                    }
+
+                                    if (DocketNo === "") {
+                                        alert("Docket Number is required ");
+                                        return false;
+                                    }
+
+                                    if (!selectedBrinksHired) {
+                                        alert("Please select either Brinks or Hired option.");
+                                        return false;
+                                    }
+
+                                    if (vendorName === "") {
+                                        alert("Vendor Name is required ");
+                                        return false;
+                                    }
+                                    if (BankRefNo === "") {
+                                        alert("Bank reference number is required");
+                                        return false;
+                                    }
+                                    if (awbNumber === "") {
+                                        alert("AWB Number is required ");
+                                        return false;
+                                    }
+                                }
+                            }
+                        }
+                        count = count + 1;
+                    }
+                    if ($("#VaultInStatusDate").val() != '') {
+                        if ($("#OpenStatusDate").val() == '' || $("#ReadyStatusDate").val() == '' || $("#ArrAtAirStatusDate").val() == '' || $("#CusrClrdStatusDate").val() == '' || $("#InTranStatusDate").val() == '') {
+                            alert("All Dates Above Vault in Must be entered.");
+                            return false;
+                        }
+                        else if (VaultInStatusDate < InTranStatusDate) {
+                            alert("In-transit Date Cannot be Smaller than Custom cleared Date.");
+                            return false;
+                        }
+                        var entityGrid = $("#gridshipcreation").data("kendoGrid");
+                        var selectedItem = entityGrid.dataItem(entityGrid.select());
+                        if (selectedItem != null) {
+                            if (selectedItem.Typeofdelivery && selectedItem.ShipmentController == 'Direct') {
+                                var selectedMode1 = $('input[name="ModeOfTransport"]:checked').val();
+                                if (selectedMode1 === "MultiMode") { // By multimode selected
+                                    var vehicleNumber = $("#txtTruckNumber").val().trim();
+                                    var airlineName = $("#txtAirLineName").val().trim();
+                                    var selectedBrinksHired = $('input[name="BrinksHired"]:checked').val();
+                                    var vendorName = $("#txtVendorname").val().trim();
+                                    var DocketNo = $("#txtDocketNo").val().trim();
+                                    var BankRefNo = $("#txtBankRefNo").val().trim();
+                                    var awbNumber = $("#txtAWBNumber").val().trim();
+
+                                    if (vehicleNumber === "") {
+                                        alert("Vehicle Number is required ");
+                                        return false;
+                                    }
+
+                                    if (awbNumber === "") {
+                                        alert("AWB Number is required ");
+                                        return false;
+                                    }
+
+                                    if (airlineName === "") {
+                                        alert("Airline Name is required ");
+                                        return false;
+                                    }
+
+                                    if (DocketNo === "") {
+                                        alert("Docket Number is required ");
+                                        return false;
+                                    }
+
+                                    if (!selectedBrinksHired) {
+                                        alert("Please select either Brinks or Hired option.");
+                                        return false;
+                                    }
+
+                                    if (vendorName === "") {
+                                        alert("Vendor Name is required");
+                                        return false;
+                                    }
+                                    if (BankRefNo === "") {
+                                        alert("Bank reference number is required ");
+                                        return false;
+                                    }
+                                }
+                            }
+                        }
+
+                        count = count + 1;
+                    }
+                    if (OpenStatusDate > ReadyStatusDate) {
+
+                        alert('Open Date greater than Ready Date.');
+                        return false;
+                    }
+                    if (count == 0 && (txtShipStatusRemark == "" || txtShipStatusRemark == null)) {
+                        alert('Please Enter any 1 Date or Remark');
+                        return false;
+                    }
+                    //var PODDocGridnewdata = $("#PODGrid").data("kendoGrid");
+                    //if (PODDocGridnewdata.dataSource.data().length == 0 && $("#VaultInStatusDate").val() != '') {
+                    //    alert(" please upload file ");
+                    //    return false;
+                    //}
+                    //AnithaByval Jun2023 - POD Document mandatory check
+                    if ($("#VaultInStatusDate").val() != '') {
+                        var PODDocGrid = $("#PODGrid").data("kendoGrid").dataSource.data();
+                        if (PODDocGrid.length != 0) {
+                            var flag = true;
+                            $.each(PODDocGrid, function (i, row) {
+                                if (row.document_type == 'POD Upload Shipment') {
+                                    flag = false;
+                                }
+                            });
+                            if (flag == true) {
+                                alert('Upload POD Document');
+                                return false;
+                            }
+
+                        } else {
+                            alert('Upload POD Document');
+                            return false;
+                        }
+                    }
+                    var statusList = [];
+                    var shipmentid = $("#hdnShipmentId").val();
+                    if ($("#OpenStatusDate").val() != '') {
+                        var list = {
+                            status: 4,
+                            StatusDatenew: $("#OpenStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    if ($("#ReadyStatusDate").val() != '') {
+                        var list = {
+                            status: 5,
+                            StatusDatenew: $("#ReadyStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    if ($("#ArrAtAirStatusDate").val() != '') {
+                        var list = {
+                            status: 6,
+                            StatusDatenew: $("#ArrAtAirStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    if ($("#CusrClrdStatusDate").val() != '') {
+                        var list = {
+                            status: 7,
+                            StatusDatenew: $("#CusrClrdStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    if ($("#InTranStatusDate").val() != '') {
+                        var list = {
+                            status: 8,
+                            StatusDatenew: $("#InTranStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    if ($("#VaultInStatusDate").val() != '') {
+                        var list = {
+                            status: 9,
+                            StatusDatenew: $("#VaultInStatusDate").val()
+                        };
+                        statusList.push(list);
+                    }
+                    $.ajax({
+                        type: "POST",
+                        url: "@Url.Action("InsertTrackingStatus", "Shipment")",
+                        data: { status: statusList, shipmentid: shipmentid, statusid: $("#hdnCurrentStatusId").val(), Remark: txtShipStatusRemark, VaultOut: null, OBTruckNumber: null, OBAWBNumber: null, ModeOfTransport: $("input[name='ModeOfTransport']:checked").val(), TruckNumber: $("#txtTruckNumber").val(), AilrLinename: $("#txtAirLineName").val(), AWBNumber: $("#txtAWBNumber").val(), Typeofvehicle: $("input[name='BrinksHired']:checked").val(), VendorName: $("#txtVendorname").val(), DocketNumber: $("#txtDocketNo").val(), Bankrefno: $("#txtBankRefNo").val() },
+                        dataType: "json",
+                        error: function (response) {
+                            alert('Contact To Admin');
+                        },
+                        success: function (response) {
+                            $('#lblTrackingStatusMsg').text('Saved successfully');
+                            $('#lblTrackingStatusMsg').show();
+                        }
+                    });
+                }
+            });
+        });
+
+
+        $("#BHRadio").hide();
+        $('input[type=radio][name=ModeOfTransport]').change(function () {
+            if (this.value == "Air") {
+                // By Air selected - keep existing functionality unchanged
+                $("#txtTruckNumber").hide();
+                $("#txtAWBNumber").show();
+                $("#txtDocketNo").show();
+                $("#txtBankRefNo").show();
+                $("#txtAirLineName").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAirLineName").val('');
+                $("#txtDocketNo").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtBankRefNo").val('');
+                $("#txtVendorname").hide();
+                $("#BHRadio").hide();
+
+
+                // Hide Brinks/Hired radio buttons for By Air
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').hide();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+            else if (this.value == "Road") {
+                // By Road selected
+                $("#BHRadio").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtVendorname").val('');
+                $("#txtDocketNo").val('');
+                $("#txtTruckNumber").show();
+                $("#txtAirLineName").hide();
+                $("#txtBankRefNo").val('');
+                $("#txtBankRefNo").show();
+                $("#txtDocketNo").show();
+                $("#txtAWBNumber").hide();
+                $("#txtVendorname").hide();
+
+
+                // Show Brinks/Hired radio buttons for By Road
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+            else if (this.value == "MultiMode") {
+                // By Road selected
+                $("#BHRadio").show();
+                $("#txtTruckNumber").val('');
+                $("#txtAWBNumber").val('');
+                $("#txtVendorname").val('');
+                $("#txtDocketNo").val('');
+                $("#txtAirLineName").val('');
+                $("#txtTruckNumber").show();
+                $("#txtAirLineName").show();
+                $("#txtBankRefNo").val('');
+                $("#txtBankRefNo").show();
+                $("#txtDocketNo").show();
+                $("#txtAWBNumber").show();
+                $("#txtVendorname").show();
+
+
+                // Show Brinks/Hired radio buttons for By Road
+                $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+                $('input[name=BrinksHired]').prop('checked', false);
+            }
+        });
+
+        // Handle Brinks/Hired radio button changes
+        $('input[type=radio][name=BrinksHired]').change(function () {
+            if (this.value == "Brinks") {
+                // Brinks selected
+                $("#txtVendorname").show();
+                $("#txtVendorname").val('Brinks');
+                $("#txtVendorname").prop('readonly', true);
+            }
+            else {
+                // Hired selected
+                $("#txtVendorname").show();
+                $("#txtVendorname").val('');
+                $("#txtVendorname").prop('readonly', false);
+            }
+        });
+
+
+        function toJSDate(dateTime) {
+            if (dateTime!=''){
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                //var date = dateTime[0].split("/");
+                var date = "";
+                try {
+                    if (dateTime[0].indexOf("/") != -1) {
+                        date = dateTime[0].split("/");
+                    } else {
+                        date = dateTime[0].split("-");
+                    }
+                } catch (exception) {
+                    date = dateTime[0].split("/");
+                }
+                var time = dateTime[1].split(":");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1, time[0], time[1]);
+            }
+        }
+
+        $("#chkReadyStatusDate").change(function () {
+            if (this.checked) {
+                var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+                var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+                if (ReadyStatusDate.value() == null) {
+                    alert("Please Select In Ready Date.");
+                    $('#chkReadyStatusDate').prop('checked', false);
+                    return false;
+                }
+                if (OpenStatusDate.value() == null) {
+                    var valReadyStatusDate = new Date(ReadyStatusDate.value());
+                    OpenStatusDate.value(valReadyStatusDate);
+                }
+            }
+        });
+
+        $("#chkArrAtAirStatusDate").change(function () {
+            if (this.checked) {
+                var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+                var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+                var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+                if (ArrAtAirStatusDate.value() == null) {
+                    alert("Please Select In Arrived at Airport Date.");
+                    $('#chkArrAtAirStatusDate').prop('checked', false);
+                    return false;
+                }
+                if (OpenStatusDate.value() == null) {
+                    var valArrAtAirStatusDate = new Date(ArrAtAirStatusDate.value());
+                    OpenStatusDate.value(valArrAtAirStatusDate);
+                }
+                if (ReadyStatusDate.value() == null) {
+                    var valArrAtAirStatusDate = new Date(ArrAtAirStatusDate.value());
+                    ReadyStatusDate.value(valArrAtAirStatusDate);
+                }
+            }
+        });
+
+        $("#chkCusrClrdStatusDate").change(function () {
+            if (this.checked) {
+                var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+                var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+                var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+                var CusrClrdStatusDate = $("#CusrClrdStatusDate").data("kendoDateTimePicker");
+                if (CusrClrdStatusDate.value() == null) {
+                    alert("Please Select In Custom Cleared Date.");
+                    $('#chkCusrClrdStatusDate').prop('checked', false);
+                    return false;
+                }
+                if (OpenStatusDate.value() == null) {
+                    var valCusrClrdStatusDate = new Date(CusrClrdStatusDate.value());
+                    OpenStatusDate.value(valCusrClrdStatusDate);
+                }
+                if (ReadyStatusDate.value() == null) {
+                    var valCusrClrdStatusDate = new Date(CusrClrdStatusDate.value());
+                    ReadyStatusDate.value(valCusrClrdStatusDate);
+                }
+                if (ArrAtAirStatusDate.value() == null) {
+                    var valCusrClrdStatusDate = new Date(CusrClrdStatusDate.value());
+                    ArrAtAirStatusDate.value(valCusrClrdStatusDate);
+                }
+            }
+        });
+
+        $("#chkInTranStatusDate").change(function () {
+            if (this.checked) {
+                var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+                var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+                var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+                var CusrClrdStatusDate = $("#CusrClrdStatusDate").data("kendoDateTimePicker");
+                var InTranStatusDate = $("#InTranStatusDate").data("kendoDateTimePicker");
+                if (InTranStatusDate.value() == null) {
+                    alert("Please Select In Transit Date.");
+                    $('#chkInTranStatusDate').prop('checked', false);
+                    return false;
+                }
+                if (OpenStatusDate.value() == null) {
+                    var valInTranStatusDate = new Date(InTranStatusDate.value());
+                    OpenStatusDate.value(valInTranStatusDate);
+                }
+                if (ReadyStatusDate.value() == null) {
+                    var valInTranStatusDate = new Date(InTranStatusDate.value());
+                    ReadyStatusDate.value(valInTranStatusDate);
+                }
+                if (ArrAtAirStatusDate.value() == null) {
+                    var valInTranStatusDate = new Date(InTranStatusDate.value());
+                    ArrAtAirStatusDate.value(valInTranStatusDate);
+                }
+                if (CusrClrdStatusDate.value() == null) {
+                    var valInTranStatusDate = new Date(InTranStatusDate.value());
+                    CusrClrdStatusDate.value(valInTranStatusDate);
+                }
+            }
+        });
+
+        $("#chkVaultInStatusDate").change(function () {
+            if (this.checked) {
+                var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+                var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+                var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+                var CusrClrdStatusDate = $("#CusrClrdStatusDate").data("kendoDateTimePicker");
+                var InTranStatusDate = $("#InTranStatusDate").data("kendoDateTimePicker");
+                var VaultInStatusDate = $("#VaultInStatusDate").data("kendoDateTimePicker");
+                if (VaultInStatusDate.value() == null){
+                    alert("Please Select Vault In Date.");
+                    $('#chkVaultInStatusDate').prop('checked', false);
+                    return false;
+                }
+                if (OpenStatusDate.value() == null) {
+                    var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                    OpenStatusDate.value(valVaultInStatusDate);
+                }
+                if (ReadyStatusDate.value() == null) {
+                    var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                    ReadyStatusDate.value(valVaultInStatusDate);
+                }
+                if (ArrAtAirStatusDate.value() == null) {
+                    var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                    ArrAtAirStatusDate.value(valVaultInStatusDate);
+                }
+                if (CusrClrdStatusDate.value() == null) {
+                    var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                    CusrClrdStatusDate.value(valVaultInStatusDate);
+                }
+                if (InTranStatusDate.value() == null) {
+                    var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                    InTranStatusDate.value(valVaultInStatusDate);
+                }
+            }
+        });
+
+        function ChngMaxMinDt() {
+            var OpenStatusDate = $("#OpenStatusDate").data("kendoDateTimePicker");
+            var ReadyStatusDate = $("#ReadyStatusDate").data("kendoDateTimePicker");
+            var ArrAtAirStatusDate = $("#ArrAtAirStatusDate").data("kendoDateTimePicker");
+            var CusrClrdStatusDate = $("#CusrClrdStatusDate").data("kendoDateTimePicker");
+            var InTranStatusDate = $("#InTranStatusDate").data("kendoDateTimePicker");
+            var VaultInStatusDate = $("#VaultInStatusDate").data("kendoDateTimePicker");
+
+            if (OpenStatusDate.value() != null) {
+                var valOpenStatusDate = new Date(OpenStatusDate.value());
+                ReadyStatusDate.min(valOpenStatusDate);
+            }
+            else {
+                ReadyStatusDate.min("1899-12-31T18:30:00.000Z");
+            }
+
+            if (ReadyStatusDate.value() != null) {
+                var valReadyStatusDate = new Date(ReadyStatusDate.value());
+                ArrAtAirStatusDate.min(valReadyStatusDate);
+                OpenStatusDate.max(valReadyStatusDate);
+            }
+            else {
+                ArrAtAirStatusDate.min("1899-12-31T18:30:00.000Z");
+                OpenStatusDate.max("2099-12-30T18:30:00.000Z");
+            }
+
+            if (ArrAtAirStatusDate.value() != null) {
+                var valArrAtAirStatusDate = new Date(ArrAtAirStatusDate.value());
+                CusrClrdStatusDate.min(valArrAtAirStatusDate);
+                ReadyStatusDate.max(valArrAtAirStatusDate);
+            }
+            else {
+                CusrClrdStatusDate.min("1899-12-31T18:30:00.000Z");
+                ReadyStatusDate.max("2099-12-30T18:30:00.000Z");
+            }
+
+            if (CusrClrdStatusDate.value() != null) {
+                var valCusrClrdStatusDate = new Date(CusrClrdStatusDate.value());
+                InTranStatusDate.min(valCusrClrdStatusDate);
+                ArrAtAirStatusDate.max(valCusrClrdStatusDate);
+            }
+            else {
+                InTranStatusDate.min("1899-12-31T18:30:00.000Z");
+                ArrAtAirStatusDate.max("2099-12-30T18:30:00.000Z");
+            }
+
+            if (InTranStatusDate.value() != null) {
+                var valInTranStatusDate = new Date(InTranStatusDate.value());
+                VaultInStatusDate.min(valInTranStatusDate);
+                CusrClrdStatusDate.max(valInTranStatusDate);
+            }
+            else {
+                VaultInStatusDate.min("1899-12-31T18:30:00.000Z");
+                CusrClrdStatusDate.max("2099-12-30T18:30:00.000Z");
+            }
+
+            if (VaultInStatusDate.value() != null) {
+                var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                InTranStatusDate.max(valVaultInStatusDate);
+            }
+            else {
+                InTranStatusDate.max("2099-12-30T18:30:00.000Z");
+            }
+        }
+
+
+        $('#doutbtnPOD').click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var fileUpload = $("#file_CustomInReq");
+                if (fileUpload[0].files.length == 0) {
+                    alert("Please select POD  document");
+                    return false;
+                }
+                // Create FormData object
+                var formData = new FormData();
+                var count = 0;
+                var docData = [];
+                // Looping over all files and add it to FormData object
+                for (var i = 0; i < fileUpload.length; i++) {
+                    //if (fileUpload[i].files.length == 0) {
+                    //    count++;
+                    //}
+                    if (i == 0) {
+                        docType = "POD Upload Shipment";
+                        var docs = {
+                            lblDocType: "POD Upload Shipment"
+                        };
+                    //}
+                    }
+                    docData.push(docs);
+                    formData.append("DeliveryOut_Guid", $("#hdnShipmentId").val());
+                    formData.append("document_type", $("#file_CustomInReq")["" + i + ""].attributes[2].nodeValue);
+                    formData.append("files", fileUpload[i].files[0]);
+                    formData.append("remarks", $("#douttxtDocRemarksnew").val());
+                }
+                var docTypes = JSON.stringify(docData);
+                formData.append("docTypes", docTypes);
+                //if (count > 1) {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\"> All * fields are mandatory</small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+
+                //    });
+                //    return false;
+                //}
+                $.ajax({
+                    url : "@Url.Action("UploadPODFiles", "Delivery")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    async: false,
+                    success: function (result) {
+                        //bind document details
+                        //AnithaByval Jun2023 - Get POD Document
+                        //var PODGrid = $("#PODGrid").data("kendoGrid");
+                        //var PODGriddata = JSON.parse(result);
+                        //PODGrid.dataSource.data(PODGriddata);
+                          $.ajax({
+                        url: "@Url.Action("GetDirectDeliveryShipDoc", "Shipment")",
+                        type: "POST",
+                        //async: false,
+                              data: { shipmentId: $("#hdnShipmentId").val() },
+                        beforeSend: function () { /*showPageLoadingSpinner() */},
+                        dataType: "json",
+                              success: function (response) {
+                                  console.log('GetDirectDeliveryShipDoc', response);
+                                  var a = JSON.parse(response[0]);
+                                  console.log('a', a);
+                                var PODDocGrid = $("#PODGrid").data("kendoGrid");
+                                PODDocGrid.dataSource.data(a);
+                                PODDocGrid.refresh();
+                                //hidePageLoadingSpinner(true)
+                                alert('File Uploaded Successfully');
+                        },
+                        error: function (err) {
+                            //hidePageLoadingSpinner(true)
+                            alert(err.statusText);
+                        }
+                    });
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+        });
+
+
+
+
+    </script>*@

@@ -1,0 +1,998 @@
+﻿
+@{
+    ViewBag.Title = "OwnerShip";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var CountryId = "IND";
+
+}
+<head>
+    <style type="text/css">
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+    <script type="text/javascript">
+
+        //$(document).click(function () {
+        //    setTimeout(function () {
+        //        funCheckSession();
+        //    }, 1000);
+        //});
+        function showPageLoadingSpinner1() {
+
+            $('#ajaxLoaderDiv2').show();
+
+        }
+
+        function hidePageLoadingSpinner1(i) {
+            debugger;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 500);
+            }
+        }
+        function gridOwnershipDetails_dataBound(e) {
+            var gridSelect = $("#gridOwnershipDetails").data("kendoGrid");
+            for (var i = 0; i < gridSelect.columns.length; i++) {
+                if (gridSelect.columns[i].field == 'mawbno' || gridSelect.columns[i].field == 'NetWeight' || gridSelect.columns[i].field == 'NetQty') {
+
+                }
+                else {
+                    gridSelect.autoFitColumn(i);
+
+                }
+
+            }
+        }
+
+        function OwnerShipDetailsAccordingStatus(statusearch) {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var Details = {
+                    StatusId: statusearch,
+                    Mawbno: "",
+                    ShipperGuid: "",
+                    ConsigneeGuid: "",
+                    Branchid: ""
+                }
+                debugger;
+                if (statusearch == "" && mawbsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select any one of the above or enter MAWB no. </small>",
+                        //end
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: "@Url.Action("SearchOwnerShipDetails", "Transfer")",
+                        type: "POST",
+                        data: { obj: Details },
+                        dataType: "json",
+                        success: function (response) {
+                            hidePageLoadingSpinner();
+                            debugger
+                            var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                            entityGrid.dataSource.data(response.Data);
+                            //var data = JSON.parse(response);
+                            var dataList = [];
+                            if (response.Data.length != 0) {
+                                for (var i = 0; i < response.Data.length; i++) {
+                                    var d = response.Data[i];
+                                    d.executiondate = new Date(response.Data[i].executiondate.match(/\d+/)[0] * 1);
+                                    dataList.push(d);
+                                }
+                            }
+                            else {
+                                dataList.push(response.Data);
+                            }
+                            entityGrid.dataSource.data(dataList);
+
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            debugger;
+                        },
+                    });
+                }
+            }
+        }
+    </script>
+    <script type="text/javascript">
+    @*function  funCheckSession() {
+        $.ajax({
+            //lblsavdraft
+            type: "GET",
+            url: "@Url.Action("SessionExpired", "Login")",
+            async:false,
+            success: function (response) {
+                if (response == 'true') {
+                    window.location.reload();
+
+                }
+                //else {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+
+                //    });
+                //    return;
+                //}
+            },
+            //error: function (response) {
+            //    swal({
+            //        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+            //        customClass: 'swal-wide',
+            //        html: true
+
+            //    });
+            //    return;
+            //}
+
+        });
+    }*@
+        $(window).load(function () {
+            // executes when complete page is fully loaded, including all frames, objects and images
+            showPageLoadingSpinner();
+        });
+        $(document).ready(function () {
+
+            $("#btnNewModel").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $("#OwnerNewModal").modal('show');
+                    $("#OwnerNewModal .modal-title").text("New Request - Ownership Transfer");
+                    //  showPageLoadingSpinner1();
+                    $("#OwnerNewModal .modal-body").load("OwnershipNewRequest", "Transfer");
+                    //hidePageLoadingSpinner1();
+                }
+            });
+
+            $("#btnOwnerOpenDetails").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    if (selectedItem != null) {
+                        var id = selectedItem.shipmentid_Guid;
+                        // showPageLoadingSpinner1();
+                        $("#OwnerNewModal").modal('show');
+                        $("#OwnerNewModal .modal-title").text("Open Request - Ownership Transfer");
+                        $("#OwnerNewModal .modal-body").load("OwnershipNewRequest/" + id + "");
+                        // hidePageLoadingSpinner1();
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                        // alert("please select record");
+                    }
+                }
+            });
+
+            $("#btnCloseModel").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);
+                    //var a = $("#OwnerConsignee").data("kendoWindow");
+                    //a._closing = false;
+                    $('#gridOwnershipDetails').data('kendoGrid').dataSource.read();
+                    $('#gridOwnershipDetails').data('kendoGrid').refresh();
+                    $("#OwnerNewModal").modal('hide');
+                    $('#ddlstatus').data('kendoDropDownList').value([]);
+                    $('#ddlBranch').data('kendoDropDownList').value([]);
+                    $("#ddlCountry").data("kendoDropDownList").value([]);
+                    $('#ship').data('kendoGrid').dataSource.read();
+                    $('#ship').data('kendoGrid').refresh();
+                    //location.reload();
+                }
+            });
+
+            $("#btnsearch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var mawbsearch = $("#txtmwab").val();
+                    var statusearch = $("#ddlstatus").val();
+                    var Shippersearch = $("#hdnShipper").val();
+                    var Consigneesearch = $("#hdnConsignee").val();
+                    var Branchsearch = $("#ddlBranch").val();
+                    var Details = {
+                        StatusId: statusearch,
+                        Mawbno: mawbsearch,
+                        ShipperGuid: Shippersearch,
+                        ConsigneeGuid: Consigneesearch,
+                        Branchid: Branchsearch
+                    }
+                    debugger;
+                    if (statusearch == "" && mawbsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above or enter MAWB no. </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchOwnerShipDetails", "Transfer")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                debugger
+                                var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+                                var dataList = [];
+                                if (response.Data.length != 0) {
+                                    for (var i = 0; i < response.Data.length; i++) {
+                                        var d = response.Data[i];
+                                        d.executiondate = new Date(response.Data[i].executiondate.match(/\d+/)[0] * 1);
+                                        dataList.push(d);
+                                    }
+                                }
+                                else {
+                                    dataList.push(response.Data);
+                                }
+                                entityGrid.dataSource.data(dataList);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                debugger;
+                            },
+                        });
+                    }
+                }
+            });
+
+
+            $("#btnOwnerapproved").click(function () {
+                debugger
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    if (selectedItem != null) {
+                        var statusid = selectedItem.statusid;
+                        var shipmentid_Guid = selectedItem.shipmentid_Guid;
+                        if (statusid == "52") {
+                            $.ajax({
+                                type: "POST",
+                                url: "./OwnerShipChangeapproved",
+                                dataType: "json",
+                                data: { shipmentId: shipmentid_Guid },
+                                success: function (response) {
+                                    debugger;
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+
+                                    });
+                                    $('#gridOwnershipDetails').data('kendoGrid').dataSource.read();
+                                    $('#gridOwnershipDetails').data('kendoGrid').refresh();
+
+                                },
+                                error: function (response) {
+                                    debugger;
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Error occure. </small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+
+                                    });
+                                },
+                            });
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Status Should be Requested </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                        // alert("please select record");
+                    }
+                }
+            });
+
+            $("#btnOwnercancel").click(function () {
+                debugger
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    if (selectedItem != null) {
+                        var StatusId = 51;
+                        if (selectedItem.statusname == "Save As Draft") {
+                            StatusId = 51;
+                        }
+                        else if (selectedItem.statusname == "Requested") {
+                            StatusId = 52;
+                        }
+                        else if (selectedItem.statusname == "Vault In") {
+                            StatusId = 64;
+                        }
+                        else if (selectedItem.statusname == "Cancel") {
+                            StatusId = 53;
+                        }
+                        else if (selectedItem.statusname == "Rejected") {
+                            StatusId = 54;
+                        }
+
+                        //var statusid = selectedItem.statusid;
+                        var shipmentid_Guid = selectedItem.shipmentid_Guid;
+                        if (StatusId == "51" || StatusId == "52" || StatusId == "64") {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                                //text: "Your will not be able to recover this row!",
+                                //type: "warning",
+                                type: "input",
+                                inputPlaceholder: "Write remark",
+                                confirmButtonClass: "btn-primary",
+                                showCancelButton: true,
+                                confirmButtonClass: "btn-danger",
+                                confirmButtonText: "Yes",
+                                cancelButtonText: "No",
+                                closeOnConfirm: false,
+                                //customClass: 'swal-wide',
+                                customClass: 'swal-wideconfirm',
+                                html: true
+                            },
+                    function (isConfirm) {
+                        if (isConfirm === false) return false;
+                        if (isConfirm === "") {
+                            swal.showInputError("You need to write remark!");
+                            return false
+                        }
+                        if (isConfirm) {
+                            $.ajax({
+                                url: "@Url.Action("OwnerShipChangeReject", "Transfer")",
+                                type: "POST",
+                                data: { shipmentId: shipmentid_Guid, CancelRemarks: isConfirm },
+                                dataType: "json",
+                                success: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                    entityGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            });
+                        }
+                    });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> System not allowed you to Cancel this shipment. Please Check Status. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                        // alert("please select record");
+                    }
+                }
+            });
+            hidePageLoadingSpinner();
+            $(window).load(function () {
+                $("#tabstrip-6").removeClass("k-content");//To remove the extra Space below tabstrip
+                //showPageLoadingSpinner();
+            });
+        });
+
+        function rollbackshipment() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var StatusId = 51;
+                    if(selectedItem.statusname == "Save As Draft")
+                    {
+                        StatusId = 51;
+                    }
+                    else if(selectedItem.statusname == "Requested")
+                    {
+                        StatusId = 52;
+                    }
+                    else if(selectedItem.statusname == "Vault In")
+                    {
+                        StatusId = 64;
+                    }
+                     else if(selectedItem.statusname == "Cancel")
+                    {
+                        StatusId = 53;
+                    }
+                    else if(selectedItem.statusname == "Rejected")
+                    {
+                        StatusId = 54;
+                    }
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+                    function (isConfirm) {
+                        if (isConfirm === false) return false;
+                        if (isConfirm === "") {
+                            swal.showInputError("You need to write remark!");
+                            return false
+                        }
+                        if (isConfirm) {
+                            $.ajax({
+                                url: "@Url.Action("OTRollBack", "Transfer")",
+                                type: "POST",
+                            data:
+                            {
+                                ot_id: selectedItem.shipmentid_Guid,
+                                statusid: StatusId,
+                                remark: isConfirm
+                            },
+                            dataType: "json",
+                            success: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                entityGrid.dataSource.read();
+                            },
+                            error: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            },
+                            });
+                    }
+                    });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+        }
+
+        function completerollbackshipment() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridOwnershipDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var StatusId = 51;
+                    if(selectedItem.statusname == "Save As Draft")
+                    {
+                        StatusId = 51;
+                    }
+                    else if(selectedItem.statusname == "Requested")
+                    {
+                        StatusId = 52;
+                    }
+                    else if(selectedItem.statusname == "Vault In")
+                    {
+                        StatusId = 64;
+                    }
+                    else if(selectedItem.statusname == "Cancel")
+                    {
+                        StatusId = 53;
+                    }
+                    else if(selectedItem.statusname == "Rejected")
+                    {
+                        StatusId = 54;
+                    }
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to complete rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+                    function (isConfirm) {
+                        if (isConfirm === false) return false;
+                        if (isConfirm === "") {
+                            swal.showInputError("You need to write remark!");
+                            return false
+                        }
+                        if (isConfirm) {
+                            $.ajax({
+                                url: "@Url.Action("OTCompleteRollBack", "Transfer")",
+                                type: "POST",
+                            data:
+                            {
+                                ot_id: selectedItem.shipmentid_Guid,
+                                statusid: StatusId,
+                                remark: isConfirm
+                            },
+                            dataType: "json",
+                            success: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                entityGrid.dataSource.read();
+                            },
+                            error: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            },
+                            });
+                    }
+                    });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+        }
+    </script>
+</head>
+<body>
+    <form>
+        <div class="row">
+            <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+                @(Html.Kendo().TabStrip()
+                .Name("tabstrip")
+                .Items(tabstrip =>
+                {
+                    tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                    tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                    tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                    tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                    tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                    tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                })
+                .SelectedIndex(5)
+                )
+            </div>
+            <div>
+                @(Html.Kendo().PanelBar()
+                .Name("panelbar")
+                .TemplateId("panelbar-template")
+                .Items(panelbar =>
+                {
+                panelbar.Add().Text("OWNERSHIP TRANSFER - Search Details")
+                .Expanded(false)
+                .Content(@<div>
+                    <div class="row col-sm-12">
+                        <br />
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 180px;text-align:left"> Shipper Name :</label>
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>                        
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 180px;text-align:left"> Branch Name :</label>
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row col-sm-12">
+                        <div class="form-group">
+                            <div class="col-sm-2 form-group">
+                                <input id="txtShipper" type="text" style=" height 15px" class="form-control">
+                                <input type="hidden" id="hdnShipper" />
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <input id="txtConsignee" type="text" style=" height 15px" class="form-control">
+                                <input type="hidden" id="hdnConsignee" />
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                @*<input id="txtBranch" type="text" style=" height :15px" class="form-control">
+                                    <input type="hidden" id="hdnBranch" />*@
+                                @(Html.Kendo().DropDownList()
+                                .Name("ddlBranch")
+                                .OptionLabel("--Select Branch--")
+                                .DataTextField("branchname")
+                                .DataValueField("branchid")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+
+
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetBranch", "Transfer");
+
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                                )
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <input id="txtmwab" type="text" style=" height 15px" class="form-control">
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                @(Html.Kendo().DropDownList()
+                                .Name("ddlstatus")
+                                .OptionLabel("--Select Status--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+
+
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetStatuslist", "Transfer", new { parentid = ShipmentModel.Enum.ParentStatus.OwnershipChange });
+
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                                )
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row col-sm-12">
+                        <div class="form-group">
+
+                            <div class="col-sm-2 form-group">
+                                <input id="Is_FTWZ" name="Is_FTWZ" type="checkbox" checked style="display:none" value="true" />
+                                <button type="button" class="btn btn-primary" id="btnsearch">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                );
+                })
+                )
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            @{
+                if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" class="btn btn-primary" data-toggle="modal" id="btnNewModel">
+                        New Request
+                    </button>
+                } }
+            @{
+                if (ViewContext.Controller.HasPermission("VIEW"))
+                {
+                    <button type="button" id="btnOwnerOpenDetails" class="btn btn-primary">
+                        Open Detail
+                    </button>
+                } }
+        </div>
+        <br />
+        <div class="row">
+            @*<table class="display table table-bordered " id="tblVaultTransfer" cellspacing="0" width="100%"></table>*@
+            @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.OwnerChangeShipment>()
+            .Name("gridOwnershipDetails")
+            .Columns(columns =>
+            {
+
+
+                columns.Bound(p => p.shipmentid_Guid).Filterable(false).Width(120).Visible(false);
+                columns.Bound(p => p.original_Shipment_Guid).Filterable(false).Width(120).Visible(false);
+                columns.Bound(p => p.parent_shipment_Guid).Filterable(false).Width(120).Visible(false);
+                columns.Bound(p => p.shipper_customer_Guid).Filterable(false).Width(120).Visible(false);
+                columns.Bound(p => p.consignee_customer_Guid).Filterable(false).Width(120).Visible(false);
+
+
+                columns.Bound(p => p.mawbno).Title("MawbNo").Width(180);
+                columns.Bound(p => p.ShipperName).Width(120).Title("Shipper Name");
+                columns.Bound(p => p.ConsigneeName).Width(200).Title("Consignee Name");
+                columns.Bound(p => p.NetQty).Width(120).Title("Net Qty");
+                columns.Bound(p => p.NetWeight).Width(120).Title("Net WT");
+                columns.Bound(p => p.branchname).Width(120).Title("Branch Name");
+                columns.Bound(p => p.statusname).Width(120).Title("Status Name");
+                columns.Bound(p => p.executiondate).Format("{0:dd-MM-yyyy}").Width(120).Title("Transfer Date");
+                //columns.Bound(p => p.Status).Width(200);
+                // columns.Bound(p => p.Shipmentstatus).Width(120);
+                //columns.Bound(p => p.CreatedDate).Format("{0:dd/MM/yyyy}").Filterable(x => x.UI("datePicker"));
+                //columns.Command(command => { command.Edit(); }).Width(250);
+            }).ToolBar(toolbar =>
+            {
+            toolbar.Template(@<text>
+                <div class="refreshBtnContainer">
+
+                    @*<a href="\\#" class="k-pager-cancel k-link k-button" title="New Request" id="btnNewModel"><span class="fa fa-plus"></span></a>
+                        <a href="\\#" class="k-pager-cancel k-link k-button" title=" Open Detail" id="btnOwnerOpenDetails"><span class="fa fa-pencil"></span></a>*@
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Approved" id="btnOwnerapproved"><span class="fa fa-check"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("CANCEL"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Cancel" id="btnOwnercancel"><span class="fa fa-close"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" title="RollBack OT" id="btnRollBack" onclick="return rollbackshipment();"><span class="fa fa-undo"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("COMPLETE ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" style="border-right-color: white;border-right-width: medium;" title="Complete RollBack" id="btnCompleteRollBack" onclick="return completerollbackshipment();"><span class="fa fa-undo fa-lg"></span></a>
+                        }
+                    }
+                    <a class="k-pager-cancel k-link k-button" onclick="return OwnerShipDetailsAccordingStatus(51)" title="Save As Draft" id="btns"><span>Save As Draft</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return OwnerShipDetailsAccordingStatus(52)" title="Requested" id="btns"><span>Requested</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return OwnerShipDetailsAccordingStatus(64)" title="Vault In" id="btns"><span>Vault In</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return OwnerShipDetailsAccordingStatus(53)" title="Cancel" id="btns"><span>Cancel</span></a>
+                </div>
+            </text>);
+            })
+                    //.ToolBar(toolbar => toolbar.Create())
+                    // .Editable(editable => editable.Mode(GridEditMode.PopUp))
+                    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                    .Sortable()
+                    .Scrollable()
+
+                    //.Groupable()
+
+                    .Selectable(selectable => selectable
+                    .Mode(GridSelectionMode.Single))
+                    .PersistSelection(true)
+                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                    //.ClientDetailTemplateId("template")
+                    .HtmlAttributes(new { style = "height:500px;" })
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(20)
+                    .Read(read => read.Action("OwnershipChange_Read", "Transfer", new { @mawbno = "", statusid = "64" }))
+                    .ServerOperation(false)
+                    //.Events(events => events.Error("error_handler"))
+                    //.Model(model => model.Id(p => p.ShipmentID))
+                    //  .Create(update => update.Action("EditingPopup_Create", "Home"))
+                    // .Update(update => update.Action("EditingPopup_Update", "Home"))
+                    )
+                    .Events(events => events.DataBound("gridOwnershipDetails_dataBound"))
+                    .ColumnMenu()
+                    .Resizable(resize => resize.Columns(true))
+                    .Reorderable(reorder => reorder.Columns(true))
+
+            )
+            @*<script type="text/x-kendo-template" id="template">
+                    <ul class="progress-indicator">
+                        <li class="completed">
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Open<br />
+                                23-Jan-2018 15:14
+                            </button>
+
+
+                        </li>
+                        <li class="completed">
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Ready<br />
+                                23-Jan-2018 15:49
+                            </button>
+
+                        </li>
+                        <li>
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Vault Out<br />
+                            </button>
+                        </li>
+                        <li>
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                In Transit
+                                <br />
+                            </button>
+                        </li>
+                        <li>
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Arrived at Branch
+                                <br />
+                            </button>
+                        </li>
+                        <li>
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Quality Check
+                                <br />
+                            </button>
+                        </li>
+                        <li>
+                            <span class="bubble"></span>
+                            <button type="button" class="btn btn-submit status">
+                                <i class="fa fa-check-circle"></i>
+                                Vault In
+                                <br />
+                            </button>
+                        </li>
+                    </ul>
+                </script>*@
+        </div>
+        <div id="OwnerNewModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="btnCloseModel" class="close">&times;</button>
+                        <h4 class="modal-title">New Request - Ownership Transfer</h4>
+                    </div>
+                    <div class="modal-body">
+                        @*  <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>*@
+
+                        @*@Html.Action("OwnershipNewRequest", "Transfer")*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="myShipmentModalMan" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="ROSHIPClose" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Open Detail</h4>
+                    </div>
+                    <div class="modal-body">
+                        @Html.Action("Index", "Shipment")
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="OpenShipper" style="display:none;">
+            @Html.Partial("_ShipperDetails")
+        </div>
+        <div id="ConsigneeWindow" style="display:none;">
+            @Html.Partial("_ConsigneeDetails")
+        </div>
+    </form>
+    <script type="text/javascript">
+        //function call() {
+        //    var myOwnerSearchConsignee = $("#OwnerSearchConsignee");
+        //    myOwnerSearchConsignee.data("kendoWindow").center().open();
+        //}
+        $(document).ready(function () {
+
+            var myCreateWindow = $("#OpenShipper");
+            $("#txtShipper").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myCreateWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myConsigneeWindow = $("#ConsigneeWindow");
+            $("#txtConsignee").click(function () {
+                try{
+                    $('#Is_FTWZ').prop('checked', true);
+                }catch(exception){}
+                var checkSession = funCheckSession();
+                var myConsigneeWindow = $("#ConsigneeWindow");
+                if (checkSession == 'false') {
+                    myConsigneeWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            myConsigneeWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+            debugger;
+            hidePageLoadingSpinner();
+        });
+    </script>
+</body>

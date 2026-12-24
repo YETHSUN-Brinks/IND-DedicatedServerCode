@@ -1,0 +1,1172 @@
+﻿
+@{
+    ViewBag.Title = "DOTNumberCreation";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+    var CountryId = "IND";
+}
+<style>
+    .modal-body {
+        padding-top: 2px !important
+    }
+
+    .pb-5 {
+        padding-bottom: 5px;
+    }
+</style>
+<link href="~/Content/Custom.css" rel="stylesheet" />
+@*<script src="~/Scripts/processTracker/Owership.js"></script>*@
+<script type="text/javascript">
+    function gridDOT_Details_dataBound(e) {
+        var gridSelect = $("#gridDOT_Details").data("kendoGrid");
+    }
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1000);
+        }
+    }
+
+    /* Search Pending DOT Details */
+    
+</script>
+<div class="container">
+   
+    <div class="row pb-5">
+
+        @{
+            if (ViewContext.Controller.HasPermission("ADD"))
+            {
+                <button type="button" class="btn btn-primary" data-toggle="modal" id="btnSearchMovement">
+                    Search Movement
+                </button>
+            } }
+        <button type="button" class="btn btn-danger" id="btnRemove" style="text-align:right">
+            <i class="fa fa-trash" aria-hidden="true"></i>
+        </button>
+    </div>
+    <div class="row">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @Html.Hidden("AddEditMode")
+        @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.PendingMovementForDOT_Model>()
+                    .Name("gridDOT_Details")
+                    .Columns(columns =>
+                    {
+
+
+                        columns.Bound(p => p.shipmentid).Filterable(false).Width(120).Visible(false);
+                        columns.Bound(p => p.Consignee_Guid).Filterable(false).Width(120).Visible(false);
+                        columns.Bound(p => p.branchid).Filterable(false).Width(120).Visible(false);
+                        columns.Select().Width(100);
+                        columns.Bound(p => p.Shipper).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("Shipper Name");
+                        columns.Bound(p => p.Consignee).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(200).Title("Consignee Name");
+                        columns.Bound(p => p.mawbno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("MawbNo").Width(180);
+                        columns.Bound(p => p.invoiceno).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Invoice No").Width(180);
+                        columns.Bound(p => p.FromBranch).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120).Title("From Branch");
+                        columns.Bound(p => p.ToBranch).Width(120).Title("ToBranch");
+                        columns.Bound(p => p.contentqty).Width(120).Title("Quantity");
+                        columns.Bound(p => p.netweight).Width(120).Title("Weight");
+                        columns.Bound(p => p.Commodity).Title("Commodity").Width(180);
+                        columns.Bound(p => p.movementdate).Format("{0:dd-MM-yyyy}").Width(120).Title("Movement Date");
+                        columns.Bound(p => p.transferdate).Format("{0:dd-MM-yyyy}").Width(120).Title("Transfer Date");
+                        columns.Bound(p => p.vaultindate).Format("{0:dd-MM-yyyy}").Width(120).Title("Vaultin Date");
+                        columns.Bound(p => p.MovementType).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Movement Type").Width(120);
+                        columns.Bound(p => p.ReferenceNo).Title("Reference No").Width(180);
+                    })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                            .Sortable()
+                            .Scrollable()
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:350px;" })
+                            .DataSource(dataSource => dataSource
+                            .Ajax()
+                            .PageSize(5)
+                            //.Read(read => read.Action("ShipmentDetails_Read", "Transfer"))
+                            .ServerOperation(false)
+                            )
+                            .PersistSelection(true)
+                            .AutoBind(false)
+                            .Events(events => events.DataBound("gridDOT_Details_dataBound"))
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+
+        )
+    </div>
+    <br />
+    <div class="row form-group">
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> DOT No<span style="color:red;">*</span> :</label>
+            <div class="col-sm-6">
+                <input id="txtDOTNo" type="text" class="form-control">
+                <input type="hidden" id="hdnDOTHeader_Guid" />
+            </div>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> DOT Date<span style="color:red;">*</span> :</label>
+            <div class="col-sm-6">
+                @(Html.Kendo().DatePicker().Name("DOTDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" }))
+            </div>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> Remarks :</label>
+            <div class="col-sm-6">
+                <input id="txtRemarks" type="text" maxlength="100" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="row form-group" id="chargesDiv">
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> Transportation Cost :</label>
+            <div class="col-sm-6">
+                <input id="txtTransportationCost" type="text" maxlength="10" class="form-control" />
+            </div>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> Liability Charges :</label>
+            <div class="col-sm-6">
+                <input id="txtLiabilityCharges" type="text" maxlength="10" class="form-control" />
+            </div>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="control-label col-sm-3"> Holiday Charges :</label>
+            <div class="col-sm-6">
+                <input id="txtHolidayCharges" type="text" maxlength="10" class="form-control" />
+            </div>
+        </div>
+    </div>
+    <div class="row form-group">
+        <div class="col-sm-4 form-group">
+            @*@{
+                if (ViewContext.Controller.HasPermission("APPROVE"))
+                {
+                    <label class="control-label col-sm-2" id="lblConsigneeApprovalDOC">Consignee Approval Document<span style="color:red;">*</span> :</label>
+                }
+                else
+                {*@
+            <label class="control-label col-sm-2" id="lblDOCUpload">DOC. Upload :</label>
+            @*}
+                }*@
+            <div class="col-sm-6">
+                <input type="file" id="fileDOCUpload" name="postedFiles" class="form-control" docType="" multiple>
+            </div>
+            @*<div class="col-sm-2 form-group" style="padding-left:22px;">
+                    @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                        {
+
+                            <button type="button" id="btnDOCUpload" class="btn btn-primary">Upload</button>
+
+                        }}
+                </div>*@
+        </div>
+
+    </div>
+    <div class="row form-group" id="divupload4">
+        <div class="col-sm-12">
+            @*@Html.Hidden("AddEditModeDOT")*@
+            <input id="hdnShipperGuid" type="hidden" />
+            <input id="hdnConsigneeGuid" type="hidden" />
+            <input id="hdnMovementDateFrom" type="hidden" />
+            <input id="hdnMovementDateTo" type="hidden" />
+            <input id="hdnInvoiceNo" type="hidden" />
+            <input id="hdnMawbno" type="hidden" />
+            <input id="hdnBranch" type="hidden" />
+            @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.DOTDocument_DataTable>()
+                                                            .Name("DOTDocGrid")
+                                                            .Columns(columns =>
+                                                            {
+                                                                columns.Bound(p => p.doc_type).Title("DOCUMENT TYPE");
+                                                                columns.Bound(p => p.filename).Title("FILENAME");
+                                                            //columns.Bound(p => p.remarks).Title("REMARKS");
+                                                            columns.Bound("").ClientTemplate(
+                                                                                   "<a href='" +
+                                                   Url.Action("Vault_DcoDownload", "Transfer") +
+                                                   "?Filename=#=filename#'" +
+                                                   ">Download</a>"
+                                                                               ).Title("Download");
+                                                            })
+                                                            .Scrollable()
+                                                            .PersistSelection(true)
+                                                            .HtmlAttributes(new { style = "height:150px; width:650px;" })
+                                                            .DataSource(dataSource => dataSource
+                                                            .Ajax()
+                                                            .ServerOperation(false)
+                                                        //.Read(read => read.Action("DOTDocRead", "Transfer"))
+
+                                                        )
+                                                        .AutoBind(false)
+            )
+        </div>
+    </div>
+
+    <div class="row form-group" style="text-align:right">
+        <div class="col-sm-12 form-group">
+            <input type="hidden" id="hdndeliveryid" />
+            @{
+                if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" id="btnDOTSaveAdd" class="btn btn-primary" title="Save the current DOT and add new DOT">Save and Add</button>
+                }
+            }
+            @{
+                if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" id="btnDOTSave" class="btn btn-primary" title="Save the current DOT">Save</button>
+                }
+            }
+            @{
+                if (ViewContext.Controller.HasPermission("EDIT"))
+                {
+                    <button type="button" id="btnDOTUpdate" class="btn btn-primary">Update</button>
+                }
+            }
+            @{
+                if (ViewContext.Controller.HasPermission("APPROVE"))
+                {
+                    <button type="button" id="btnDOTApprove" class="btn btn-primary">Approve</button>
+                }
+            }
+            @{
+                if (ViewContext.Controller.HasPermission("APPROVE"))
+                {
+                    <button type="button" id="btnDOTUpdateApprove" class="btn btn-primary">Update & Approve</button>
+                }
+            }
+            @{
+                if (ViewContext.Controller.HasPermission("CANCEL"))
+                {
+                    <button type="button" id="btnDOTCancel" class="btn btn-primary">Cancel</button>
+                }
+            }
+            <button type="button" id="btnUpdateDOTClose" class="btn btn-primary btnUpdateDOTClose">Close</button>
+        </div>
+    </div>
+    <div id="SearchMovementWindow" style="display:none">
+        @Html.Action("SearchMovementForDOT", "Transfer")
+    </div>
+</div>
+
+<script type="text/javascript">
+    function LoadDOTById(id) {
+        $.ajax({
+                url: "@Url.Action("GetDOTDetailByDOTHeaderId", "Transfer")",
+                type: "POST",
+                data: { DOT_HeaderGuid: id },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                async: true,
+                success: function (response) {
+                    console.log(response);
+                    var DOTGrid = $("#gridDOT_Details").data("kendoGrid");
+                    var SelectedMovementData = JSON.parse(response[0])
+                    var dataList = [];
+                    if (SelectedMovementData.length != 0) {
+                        for (var i = 0; i < SelectedMovementData.length; i++) {
+                            try {
+                                var d = SelectedMovementData[i];
+                                d.movementdate = new Date(d.movementdate);
+                                d.transferdate = new Date(d.movementdate);
+                                d.vaultindate = new Date(d.movementdate);
+                                console.log(d);
+                            } catch (err) {
+
+                            }
+                            dataList.push(d);
+                        }
+                    }
+                    DOTGrid.dataSource.data(dataList);
+                    DOTGrid.refresh();
+                    var DOTHeaderData = JSON.parse(response[1]);
+
+                    var DOTDocGriddata = JSON.parse(response[2]);
+                    var DOTDocGrid = $("#DOTDocGrid").data("kendoGrid");
+                    DOTDocGrid.dataSource.data(DOTDocGriddata);
+                    DOTDocGrid.refresh();
+                    $("#txtDOTNo").val(DOTHeaderData[0].DOTNumber); DOTDate
+                    $("#DOTDate").val(convertISTDate(new Date(DOTHeaderData[0].DOT_Date)));
+                    $("#txtTransportationCost").val(DOTHeaderData[0].transportationCost);
+                    $("#txtLiabilityCharges").val(DOTHeaderData[0].liablityCharge);
+                    $("#txtHolidayCharges").val(DOTHeaderData[0].holidayCharge);
+                    $("#hdnConsigneeGuid").val(DOTHeaderData[0].consignee_customer_guid);
+                    hidePageLoadingSpinner1(true);
+                    document.getElementById("btnDOTSave").style.display = 'none';
+                    if (DOTHeaderData[0].status == "Approved" || DOTHeaderData[0].status == "Cancelled") {
+                        document.getElementById("btnDOTUpdate").style.display = 'none';
+                        document.getElementById("btnDOTCancel").style.display = 'none';
+                        try {
+                            document.getElementById("btnDOTApprove").style.display = 'none';
+                            document.getElementById("btnDOTUpdateApprove").style.display = 'none';
+                        } catch (err) {
+
+                        }
+                    }
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+            });
+    }
+    $(document).ready(function () {
+        var SearchMovementForDOTwindow = $("#SearchMovementWindow");
+        @*SearchMovementForDOTwindow.kendoWindow({
+            modal: true,
+            width: "1000px",
+            //height:"90%",
+            scrollable: true,
+            title: "Search Movement for DOT",
+            visible: false,
+            content: {
+               url: "@Url.Action("SearchMovementForDOT", "Transfer")",
+                data: { }
+            },
+            actions: [
+                "Close"
+            ],
+        });*@
+        $("#hdnShipperGuid").val('');
+        $("#hdnConsigneeGuid").val('');
+        $("#hdnMovementDateFrom").val('');
+        $("#hdnMovementDateTo").val('');
+        $("#hdnInvoiceNo").val('');
+        $("#hdnMawbno").val('');
+        $("#hdnBranch").val('');
+        /* Add DOT or Update DOT */
+        //$("#txtDOTNo").val('DOT NW/JUN23/0568');
+        //$("#txtTransportationCost").val('25000');
+        //$("#txtLiabilityCharges").val('1240');
+        var id = "@ViewBag.response";
+        @*var DOTDetail = "@ViewBag.selectedDOTDetail";*@
+        console.log(id);
+        showPageLoadingSpinner();
+        var PermissionEdit = '@ViewContext.Controller.HasPermission("APPROVE").ToString()';
+                    if (PermissionEdit == 'False') {
+                        document.getElementById("chargesDiv").style.display = 'none';
+                    }
+        if (id != "") {
+            $("#hdnDOTHeader_Guid").val(id);
+            $("#AddEditMode").val("Edit");
+            LoadDOTById(id);
+            if ("@ViewBag.actionname" == "cancel") {
+                document.getElementById("btnSearchMovement").style.display = 'none';
+                document.getElementById("txtDOTNo").disabled = true;
+                document.getElementById("txtTransportationCost").disabled = true;
+                document.getElementById("txtLiabilityCharges").disabled = true;
+                document.getElementById("txtHolidayCharges").disabled = true;
+                try {
+                    document.getElementById("btnDOTSave").style.display = 'none';
+                    document.getElementById("btnRemove").style.display = 'none';
+                    document.getElementById("btnDOTUpdate").style.display = 'none';
+                    $("#DOTDate").data('kendoDatePicker').readonly();
+                    document.getElementById("btnDOTApprove").style.display = 'none';
+                    document.getElementById("btnDOTUpdateApprove").style.display = 'none';
+                }
+                catch (er) {
+
+                }
+            }
+            if ("@ViewBag.actionname" == "approve") {
+                document.getElementById("btnDOTCancel").style.display = 'none';
+            }
+        }
+        else {
+            $("#AddEditMode").val("Add");
+
+            document.getElementById("btnDOTUpdate").style.display = 'none';
+            document.getElementById("btnDOTCancel").style.display = 'none';
+            try {
+                document.getElementById("btnDOTApprove").style.display = 'none';
+                document.getElementById("btnDOTUpdateApprove").style.display = 'none';
+            } catch (err) {
+
+            }
+            
+            if ("@ViewContext.Controller.HasPermission("APPROVE")" == 'False' || "@ViewContext.Controller.HasPermission("CANCEL")" == 'False') {
+                document.getElementById("chargesDiv").style.display = 'none';
+                //document.getElementById('lblDOCUpload').innerHTML = "DOC Upload"
+            } else {
+                //document.getElementById('lblDOCUpload').innerHTML = "Consignee Approval Document"
+            }
+            @*$.ajax({
+                url: "@Url.Action("ShipmentDetails_Read", "Transfer")",
+                type: "POST",
+                data: {  },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                    console.log(response);
+                    var DOTGrid = $("#gridDOT_Details").data("kendoGrid");
+                    DOTGrid.dataSource.data(response);
+                    hidePageLoadingSpinner1(true);
+                }
+            });*@
+
+            $("#txtDOTMovementFrom").val(null);
+            $("#txtDOTMovementTo").val(null);
+
+            hidePageLoadingSpinner1(true);
+        }
+
+
+        /* Update DOT */
+        $("#btnSearchMovement").click(function () {
+            event.preventDefault();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                var SelectedDOTDetail = [];
+                if (entityGrid.dataSource.data().length != 0) {
+                    for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+                        var obj = {
+                            shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                            movementtype: entityGrid.dataSource.data()[i].MovementType
+                        }
+                        SelectedDOTDetail.push(obj);
+                    }
+                }
+                $("#SearchMovementWindow").kendoWindow({
+                        modal: true,
+                        width: "1000px",
+                        //height: "90%",
+                        scrollable: true,
+                        title: "Search Movement",
+                        visible: false,
+                        content: {
+                            url: "@Url.Action("SearchMovementForDOT", "Transfer")",
+                            data: { SelectedMovement: JSON.stringify(SelectedDOTDetail) }
+                        },
+                        actions: [
+                            "Close"
+                    ],
+                        close: OnCloseDOT
+                    });
+                $("#SearchMovementWindow").data("kendoWindow").center().open();
+                $("#SearchMovementWindow").data("kendoWindow").title("Search Movement for DOT");
+                try {
+                    $("#gridMovementDetail").data("kendoGrid").dataSource.data([]);
+                    $("#gridMovementDetail").data("kendoGrid").refresh();
+                } catch (err) {
+
+                }
+            }
+        });
+        $("#btnDOTUpdate").click(function () {
+            var checkSession = funCheckSession();
+                    if (checkSession == 'false') {
+                        var SelectedDOTDetail = [];
+                        var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                        if (entityGrid.dataSource.data().length != 0) {
+                            for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+
+                                var obj = {
+                                    shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                                    consignee_guid: entityGrid.dataSource.data()[i].Consignee_Guid,
+                                    branchid: entityGrid.dataSource.data()[i].branchid,
+                                    mawbno: entityGrid.dataSource.data()[i].mawbno,
+                                    invoiceno: entityGrid.dataSource.data()[i].invoiceno,
+                                    trf_do_qty: entityGrid.dataSource.data()[i].contentqty,
+                                    trf_do_weight: entityGrid.dataSource.data()[i].netweight,
+                                    movementdate: entityGrid.dataSource.data()[i].movementdate,
+                                    transferdate: entityGrid.dataSource.data()[i].transferdate,
+                                    vaultindate: entityGrid.dataSource.data()[i].vaultindate,
+                                    movementtype: entityGrid.dataSource.data()[i].MovementType,
+                                    referenceno: entityGrid.dataSource.data()[i].ReferenceNo
+                                }
+                                SelectedDOTDetail.push(obj);
+                            }
+                        } else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+
+                        var count = 0;
+                        if ($("#txtDOTNo").val() == "") {
+                            document.getElementById("txtDOTNo").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("txtDOTNo").style.border = "none";
+                        }
+                        if ($("#DOTDate").val() == "") {
+                            document.getElementById("DOTDate").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("DOTDate").style.border = "none";
+                        }
+                        if (count > 0) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        console.log('SelectedDOTDetail', SelectedDOTDetail);
+                    var fileDOCUpload = $("#fileDOCUpload");
+                // Create FormData object
+                var formData = new FormData();
+                var count = 0;
+                var docData = [];
+                // Looping over all files and add it to FormData object
+                    for (var i = 0; i < fileDOCUpload.length; i++) {
+
+                        for (var j = 0; j < fileDOCUpload[i].files.length; j++) {
+                            var docs = {
+                                doc_type: "DOT Document",
+                                filename: fileDOCUpload[i].files[j].name,
+                                file: fileDOCUpload[i].files[j]
+                            };
+                            docData.push(docs);
+                            formData.append(fileDOCUpload[i].files[j].name, fileDOCUpload[i].files[j]);
+                        }
+                    }
+
+                        var docTypes = JSON.stringify(docData);
+                        formData.append("dotheaderguid", $("#hdnDOTHeader_Guid").val());
+                        formData.append("dotnumber", $("#txtDOTNo").val());
+                        formData.append("dotdate", $("#DOTDate").val());
+                        formData.append("transportationCost", $("#txtTransportationCost").val());
+                        formData.append("liablityCharge", $("#txtLiabilityCharges").val());
+                        formData.append("holidayCharge", $("#txtHolidayCharges").val());
+                        formData.append("remark", $("#txtRemarks").val());
+                        formData.append("DOTDocument", docTypes);
+                        formData.append("Consignee_Guid", $("#hdnConsigneeGuid").val());
+                        formData.append("DOTDetail", JSON.stringify(SelectedDOTDetail));
+                        formData.append("AddEditApprove", $("#AddEditMode").val());
+                $.ajax({
+                    url: "@Url.Action("InsertUpdateDOTDetail", "Transfer")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    success: function (result) {
+                         @*$.ajax({
+                            url: "@Url.Action("GetDOTDocumet", "Transfer")",
+                            type: "POST",
+                            data: { },
+                            beforeSend: function () { /*showPageLoadingSpinner() */},
+                            dataType: "json",
+                            success: function (response) {
+                                var a = JSON.parse(response[0]);
+                                console.log('a', a);*@
+                        try {
+                            var DOTDocGriddata = JSON.parse(result);
+                            var DOTDocGrid = $("#DOTDocGrid").data("kendoGrid");
+                            DOTDocGrid.dataSource.data(DOTDocGriddata);
+                            DOTDocGrid.refresh();
+                            alert('Saved Successfully');
+                            document.getElementById("btnDOTSave").disabled = true;
+                            document.getElementById("btnDOTUpdate").disabled = true;
+                            LoadDOTById($("#hdnDOTHeader_Guid").val());
+                        }
+                        catch (err) {
+                            alert(result);
+                            document.getElementById("btnDOTUpdate").disabled = false;
+                        }
+
+
+                         //   },
+                         //   error: function (err) {
+                         //       alert(err.statusText);
+                         //   }
+                         //});
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                        document.getElementById("btnDOTUpdate").disabled = false;
+                    }
+                });
+            }
+        });
+                $("#btnDOTSave").click(function () {
+            var checkSession = funCheckSession();
+                    if (checkSession == 'false') {
+                        var SelectedDOTDetail = [];
+                        var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                        if (entityGrid.dataSource.data().length != 0) {
+                            for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+
+                                var obj = {
+                                    shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                                    consignee_guid: entityGrid.dataSource.data()[i].Consignee_Guid,
+                                    branchid: entityGrid.dataSource.data()[i].branchid,
+                                    mawbno: entityGrid.dataSource.data()[i].mawbno,
+                                    invoiceno: entityGrid.dataSource.data()[i].invoiceno,
+                                    trf_do_qty: entityGrid.dataSource.data()[i].contentqty,
+                                    trf_do_weight: entityGrid.dataSource.data()[i].netweight,
+                                    movementdate: entityGrid.dataSource.data()[i].movementdate,
+                                    transferdate: entityGrid.dataSource.data()[i].transferdate,
+                                    vaultindate: entityGrid.dataSource.data()[i].vaultindate,
+                                    movementtype: entityGrid.dataSource.data()[i].MovementType,
+                                    referenceno: entityGrid.dataSource.data()[i].ReferenceNo
+                                }
+                                SelectedDOTDetail.push(obj);
+                            }
+                        } else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+
+                        var count = 0;
+                        if ($("#txtDOTNo").val() == "") {
+                            document.getElementById("txtDOTNo").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("txtDOTNo").style.border = "none";
+                        }
+                        if ($("#DOTDate").val() == "") {
+                            document.getElementById("DOTDate").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("DOTDate").style.border = "none";
+                        }
+                        if (count > 0) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        console.log('SelectedDOTDetail', SelectedDOTDetail);
+                    var fileDOCUpload = $("#fileDOCUpload");
+                // Create FormData object
+                var formData = new FormData();
+                var count = 0;
+                var docData = [];
+                // Looping over all files and add it to FormData object
+                    for (var i = 0; i < fileDOCUpload.length; i++) {
+
+                        for (var j = 0; j < fileDOCUpload[i].files.length; j++) {
+                            var docs = {
+                                doc_type: "DOT Document",
+                                filename: fileDOCUpload[i].files[j].name,
+                                file: fileDOCUpload[i].files[j]
+                            };
+                            docData.push(docs);
+                            formData.append(fileDOCUpload[i].files[j].name, fileDOCUpload[i].files[j]);
+                        }
+                    }
+
+                        var docTypes = JSON.stringify(docData);
+                        formData.append("dotheaderguid", $("#hdnDOTHeader_Guid").val());
+                        formData.append("dotnumber", $("#txtDOTNo").val());
+                        formData.append("dotdate", $("#DOTDate").val());
+                        formData.append("transportationCost", $("#txtTransportationCost").val());
+                        formData.append("liablityCharge", $("#txtLiabilityCharges").val());
+                        formData.append("holidayCharge", $("#txtHolidayCharges").val());
+                        formData.append("remark", $("#txtRemarks").val());
+                        formData.append("DOTDocument", docTypes);
+                        formData.append("Consignee_Guid", $("#hdnConsigneeGuid").val());
+                        formData.append("DOTDetail", JSON.stringify(SelectedDOTDetail));
+                        formData.append("AddEditApprove", $("#AddEditMode").val());
+                        document.getElementById("btnDOTSave").disabled = true;
+                $.ajax({
+                    url: "@Url.Action("InsertUpdateDOTDetail", "Transfer")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    success: function (result) {
+                         @*$.ajax({
+                            url: "@Url.Action("GetDOTDocumet", "Transfer")",
+                            type: "POST",
+                            data: { },
+                            beforeSend: function () { /*showPageLoadingSpinner() */},
+                            dataType: "json",
+                            success: function (response) {
+                                var a = JSON.parse(response[0]);
+                                console.log('a', a);*@
+                        try {
+                            var DOTDocGriddata = JSON.parse(result);
+                            var DOTDocGrid = $("#DOTDocGrid").data("kendoGrid");
+                            DOTDocGrid.dataSource.data(DOTDocGriddata);
+                            DOTDocGrid.refresh();
+                            alert('Saved Successfully');
+                        }
+                        catch (err) {
+                            alert(result);
+                            document.getElementById("btnDOTSave").disabled = false;
+                        }
+
+
+                         //   },
+                         //   error: function (err) {
+                         //       alert(err.statusText);
+                         //   }
+                         //});
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                        document.getElementById("btnDOTSave").disabled = false;
+                    }
+                });
+            }
+        });
+
+        function Update_ApproveDOTData() {
+                        var checkSession = funCheckSession();
+                    if (checkSession == 'false') {
+                        var SelectedDOTDetail = [];
+                        var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                        if (entityGrid.dataSource.data().length != 0) {
+                            for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+
+                                var obj = {
+                                    shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                                    consignee_guid: entityGrid.dataSource.data()[i].Consignee_Guid,
+                                    branchid: entityGrid.dataSource.data()[i].branchid,
+                                    mawbno: entityGrid.dataSource.data()[i].mawbno,
+                                    invoiceno: entityGrid.dataSource.data()[i].invoiceno,
+                                    trf_do_qty: entityGrid.dataSource.data()[i].contentqty,
+                                    trf_do_weight: entityGrid.dataSource.data()[i].netweight,
+                                    movementdate: entityGrid.dataSource.data()[i].movementdate,
+                                    transferdate: entityGrid.dataSource.data()[i].transferdate,
+                                    vaultindate: entityGrid.dataSource.data()[i].vaultindate,
+                                    movementtype: entityGrid.dataSource.data()[i].MovementType,
+                                    referenceno: entityGrid.dataSource.data()[i].ReferenceNo
+                                }
+                                SelectedDOTDetail.push(obj);
+                            }
+                        } else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+
+                        var count = 0;
+                        if ($("#txtDOTNo").val() == "") {
+                            document.getElementById("txtDOTNo").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("txtDOTNo").style.border = "none";
+                        }
+                        if ($("#DOTDate").val() == "") {
+                            document.getElementById("DOTDate").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("DOTDate").style.border = "none";
+                        }
+                        if ($("#txtTransportationCost").val() == "") {
+                            document.getElementById("txtTransportationCost").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("txtTransportationCost").style.border = "none";
+                        }
+                        if (count > 0) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        console.log('SelectedDOTDetail', SelectedDOTDetail);
+                        var fileDOCUpload = $("#fileDOCUpload");
+                        if (fileDOCUpload[0].files.length == 0) {
+                            alert("Please select DOT Approval  document");
+                            return false;
+                        }
+                // Create FormData object
+                var formData = new FormData();
+                var count = 0;
+                var docData = [];
+                // Looping over all files and add it to FormData object
+                    for (var i = 0; i < fileDOCUpload.length; i++) {
+
+                        for (var j = 0; j < fileDOCUpload[i].files.length; j++) {
+                            var docs = {
+                                doc_type: "DOT Approval Document",
+                                filename: fileDOCUpload[i].files[j].name,
+                                file: fileDOCUpload[i].files[j]
+                            };
+                            docData.push(docs);
+                            formData.append(fileDOCUpload[i].files[j].name, fileDOCUpload[i].files[j]);
+                        }
+                    }
+
+                        var docTypes = JSON.stringify(docData);
+                        formData.append("dotheaderguid", $("#hdnDOTHeader_Guid").val());
+                        formData.append("dotnumber", $("#txtDOTNo").val());
+                        formData.append("dotdate", $("#DOTDate").val());
+                        formData.append("transportationCost", $("#txtTransportationCost").val());
+                        formData.append("liablityCharge", $("#txtLiabilityCharges").val());
+                        formData.append("holidayCharge", $("#txtHolidayCharges").val());
+                        formData.append("remark", $("#txtRemarks").val());
+                        formData.append("DOTDocument", docTypes);
+                        formData.append("Consignee_Guid", $("#hdnConsigneeGuid").val());
+                        formData.append("DOTDetail", JSON.stringify(SelectedDOTDetail));
+                        formData.append("AddEditApprove", $("#AddEditMode").val());
+                        formData.append("isapproved", 1);
+                $.ajax({
+                    url: "@Url.Action("InsertUpdateDOTDetail", "Transfer")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    success: function (result) {
+                         @*$.ajax({
+                            url: "@Url.Action("GetDOTDocumet", "Transfer")",
+                            type: "POST",
+                            data: { },
+                            beforeSend: function () { /*showPageLoadingSpinner() */},
+                            dataType: "json",
+                            success: function (response) {
+                                var a = JSON.parse(response[0]);
+                                console.log('a', a);*@
+                        try {
+                            var DOTDocGriddata = JSON.parse(result);
+                            var DOTDocGrid = $("#DOTDocGrid").data("kendoGrid");
+                            DOTDocGrid.dataSource.data(DOTDocGriddata);
+                            DOTDocGrid.refresh();
+                            alert('Saved Successfully');
+                            document.getElementById("btnDOTSave").style.display = 'none';
+                            document.getElementById("btnDOTUpdate").style.display = 'none';
+                            document.getElementById("btnDOTUpdateApprove").style.display = 'none';
+                            document.getElementById("btnDOTApprove").style.display = 'none';
+                            document.getElementById("btnDOTCancel").style.display = 'none';
+                            LoadDOTById($("#hdnDOTHeader_Guid").val());
+                        }
+                        catch (err) {
+                            alert(result);
+                        }
+
+
+                         //   },
+                         //   error: function (err) {
+                         //       alert(err.statusText);
+                         //   }
+                         //});
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+        }
+        $("#btnUpdateDOTClose").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                $(':checkbox, :radio').prop('checked', false);
+                $('#gridDOTList').data('kendoGrid').dataSource.read();
+                $('#gridDOTList').data('kendoGrid').refresh();
+                $("#DOTNewModal").modal('hide');
+                $('#hdnShipper').val('');
+                $('#hdnConsignee').val('');
+                $('#txtmwab').val('');
+                $('#txtinvoiceno').val('');
+                $('#txtDOTNumber').val('');
+                $('#MovementFromDate').val('');
+                $('#MovementToDate').val('');
+                //location.reload();
+                var Details = {
+                    DOTNumber: null,
+                    ConsigneeGuidstr: null,
+                    Mawbno: null,
+                    MovementDateFrom: null,
+                    MovementDateTo: null,
+                    DOTDateFrom: null,
+                    DOTDateTo: null,
+                    InvoiceNo: null
+                }
+                console.log('SearchPendingDOTDetails', Details);
+                showPageLoadingSpinner();
+                $.ajax({
+                    url: "./SearchDOTMainList",
+                    type: "POST",
+                    data: { obj: Details },
+                    dataType: "json",
+                    success: function (response) {
+                        var entityGrid = $("#gridDOTList").data("kendoGrid");
+                        console.log(response);
+                        var dataList = [];
+                        if (response.length != 0) {
+                            for (var i = 0; i < response.length; i++) {
+                                var d = response[i];
+                                try {
+                                    d.MovementDate = new Date(response[i].MovementDate.match(/\d+/)[0] * 1);
+
+                                } catch (err) {
+
+                                }
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            //dataList.push(response);
+                        }
+                        entityGrid.dataSource.data(dataList);
+                        hidePageLoadingSpinner();
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner();
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+
+                    },
+                });
+                hidePageLoadingSpinner();
+            }
+        });
+        function OnCloseDOT() {
+
+        }
+        $("#btnRemove").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var DOTentityGrid = $("#gridDOT_Details").data("kendoGrid");
+                var DOTrows = DOTentityGrid.select();
+                if (DOTrows.length == 0) {
+                    //swal({
+                    //    title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                    //    customClass: 'swal-wide',
+                    //    html: true
+                    //});
+                    alert('Please select any one record!');
+                    return false;
+                }
+                if (confirm("Are you sure want to remove selected items?")) {
+                    var PendingMovementDOT = [];
+                    var pendingDOT = $("#gridDOT_Details").data("kendoGrid");
+                    if (pendingDOT.dataSource.data().length != 0) {
+                        for (var i = 0; i <= pendingDOT.dataSource.data().length - 1; i++) {
+                            PendingMovementDOT.push(pendingDOT.dataSource.data()[i]);
+                        }
+                    }
+                    var RemainingItems = [];
+                    $(DOTrows).each(function (e) {                        // reading each selected item
+                        var row = this;
+                        console.log(row, DOTrows);
+                        var selectedItem = DOTentityGrid.dataItem(row);
+                        for (var i = 0; i <= PendingMovementDOT.length - 1; i++) {
+                            var dotrow1 = PendingMovementDOT[i];
+                            console.log(selectedItem, dotrow1);
+                            if (dotrow1 == selectedItem) {
+                                PendingMovementDOT.splice(i, 1);
+                            }
+                            //else { RemainingItems.push(dotrow1); }
+                        }
+                        // finally removing selected item from grid data source
+                        //DOTentityGrid.dataSource.remove(selectedItem);
+                        //DOTentityGrid.refresh();
+                    });
+                    var DOTGrid = $("#gridDOT_Details").data("kendoGrid");
+                    DOTGrid.dataSource.data(PendingMovementDOT);
+                    DOTGrid.refresh();
+                }
+            }
+        });
+        $("#btnDOTApprove").click(function () {
+            Update_ApproveDOTData();
+        });
+        $("#btnDOTUpdateApprove").click(function () {
+            Update_ApproveDOTData();
+        });
+        $("#btnDOTCancel").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                if (confirm("Are you sure want to CANCEL this DOT?")) {
+                    var formData = new FormData();
+                    formData.append("dotheaderguid", $("#hdnDOTHeader_Guid").val());
+                    formData.append("remark", $("#txtRemarks").val());
+
+                    $.ajax({
+                        url: "@Url.Action("CancelDOTDetail", "Transfer")",
+                        type: "POST",
+                        dataType: "json",
+                        contentType: false, // Not to set any content header
+                        processData: false, // Not to process data
+                        data: formData,
+                        success: function (result) {
+                        //console.log(result);
+                            alert(result);
+                        }
+                    });
+                }
+            }
+        });
+
+        $("#btnDOTSaveAdd").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                        var SelectedDOTDetail = [];
+                        var entityGrid = $("#gridDOT_Details").data("kendoGrid");
+                        if (entityGrid.dataSource.data().length != 0) {
+                            for (var i = 0; i <= entityGrid.dataSource.data().length - 1; i++) {
+
+                                var obj = {
+                                    shipmentid: entityGrid.dataSource.data()[i].shipmentid,
+                                    consignee_guid: entityGrid.dataSource.data()[i].Consignee_Guid,
+                                    branchid: entityGrid.dataSource.data()[i].branchid,
+                                    mawbno: entityGrid.dataSource.data()[i].mawbno,
+                                    invoiceno: entityGrid.dataSource.data()[i].invoiceno,
+                                    trf_do_qty: entityGrid.dataSource.data()[i].contentqty,
+                                    trf_do_weight: entityGrid.dataSource.data()[i].netweight,
+                                    movementdate: entityGrid.dataSource.data()[i].movementdate,
+                                    transferdate: entityGrid.dataSource.data()[i].transferdate,
+                                    vaultindate: entityGrid.dataSource.data()[i].vaultindate,
+                                    movementtype: entityGrid.dataSource.data()[i].MovementType,
+                                    referenceno: entityGrid.dataSource.data()[i].ReferenceNo
+                                }
+                                SelectedDOTDetail.push(obj);
+                            }
+                        } else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any one record! </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+
+                        var count = 0;
+                        if ($("#txtDOTNo").val() == "") {
+                            document.getElementById("txtDOTNo").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("txtDOTNo").style.border = "none";
+                        }
+                        if ($("#DOTDate").val() == "") {
+                            document.getElementById("DOTDate").style.border = "1px solid red";
+                            count = count + 1;
+                        }
+                        else {
+                            document.getElementById("DOTDate").style.border = "none";
+                        }
+                        if (count > 0) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                            return false;
+                        }
+                        console.log('SelectedDOTDetail', SelectedDOTDetail);
+                    var fileDOCUpload = $("#fileDOCUpload");
+                // Create FormData object
+                var formData = new FormData();
+                var count = 0;
+                var docData = [];
+                // Looping over all files and add it to FormData object
+                    for (var i = 0; i < fileDOCUpload.length; i++) {
+
+                        for (var j = 0; j < fileDOCUpload[i].files.length; j++) {
+                            var docs = {
+                                doc_type: "DOT Document",
+                                filename: fileDOCUpload[i].files[j].name,
+                                file: fileDOCUpload[i].files[j]
+                            };
+                            docData.push(docs);
+                            formData.append(fileDOCUpload[i].files[j].name, fileDOCUpload[i].files[j]);
+                        }
+                    }
+
+                        var docTypes = JSON.stringify(docData);
+                        formData.append("dotheaderguid", $("#hdnDOTHeader_Guid").val());
+                        formData.append("dotnumber", $("#txtDOTNo").val());
+                        formData.append("dotdate", $("#DOTDate").val());
+                        formData.append("transportationCost", $("#txtTransportationCost").val());
+                        formData.append("liablityCharge", $("#txtLiabilityCharges").val());
+                        formData.append("holidayCharge", $("#txtHolidayCharges").val());
+                        formData.append("remark", $("#txtRemarks").val());
+                        formData.append("DOTDocument", docTypes);
+                        formData.append("Consignee_Guid", $("#hdnConsigneeGuid").val());
+                        formData.append("DOTDetail", JSON.stringify(SelectedDOTDetail));
+                        formData.append("AddEditApprove", $("#AddEditMode").val());
+                $.ajax({
+                    url: "@Url.Action("InsertUpdateDOTDetail", "Transfer")",
+                    type: "POST",
+                    dataType: "json",
+                    contentType: false, // Not to set any content header
+                    processData: false, // Not to process data
+                    data: formData,
+                    success: function (result) {
+                        try {
+                            refreshData();
+                            alert('Saved Successfully');
+                        }
+                        catch (err) {
+                            alert(result);
+                        }
+                    },
+                    error: function (err) {
+                        alert(err.statusText);
+                    }
+                });
+            }
+        });
+
+        function refreshData() {
+            /* Refresh Movement grid */
+            var DOTGrid = $("#gridDOT_Details").data("kendoGrid");
+            DOTGrid.dataSource.data([]);
+            DOTGrid.refresh();
+            /* Refresh Document upload grid */
+            var DOTDocGrid = $("#DOTDocGrid").data("kendoGrid");
+            DOTDocGrid.dataSource.data([]);
+            DOTDocGrid.refresh();
+            /* Refresh Header data */
+            $("#AddEditMode").val("Add");
+            $("#hdnDOTHeader_Guid").val("");
+            $("#txtDOTNo").val("");
+            $("#DOTDate").val("");
+            $("#txtTransportationCost").val("");
+            $("#txtLiabilityCharges").val("");
+            $("#txtHolidayCharges").val("");
+            $("#txtRemarks").val("");
+
+            document.getElementById("btnDOTUpdate").style.display = 'none';
+            document.getElementById("btnDOTCancel").style.display = 'none';
+            try {
+                document.getElementById("btnDOTApprove").style.display = 'none';
+                document.getElementById("btnDOTUpdateApprove").style.display = 'none';
+            } catch (err) {
+
+            }
+
+            if ("@ViewContext.Controller.HasPermission("APPROVE")" == 'False' || "@ViewContext.Controller.HasPermission("CANCEL")" == 'False') {
+                document.getElementById("chargesDiv").style.display = 'none';
+            } 
+        }
+        hidePageLoadingSpinner();
+    });
+</script>
+

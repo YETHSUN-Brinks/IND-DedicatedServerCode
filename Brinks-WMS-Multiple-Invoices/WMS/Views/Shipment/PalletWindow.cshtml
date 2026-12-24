@@ -1,0 +1,39 @@
+﻿<div id="gridPallet"></div>
+
+<script>
+
+    $(document).ready(function () {
+
+        var rawData = window.parent.palletGlobalData;
+
+        //if (!rawData || rawData.length === 0) {
+        //    console.warn("No pallet data found");
+        //    return;
+        //}
+
+        var palletData = rawData.map(function (item) {
+            return {
+                PalletNo: item.palletno,
+                MaxCapacity: item.BoxCapacity,
+                AvailableCapacity: item.RemainingCapacity
+            };
+        });
+
+        $("#gridPallet").kendoGrid({
+            dataSource: {
+                data: palletData
+            },
+            height: 300,
+            scrollable: true,
+            pageable: false,
+            columns: [
+                { field: "PalletNo", title: "Pallet No" },
+                { field: "MaxCapacity", title: "Max Capacity" },
+                { field: "AvailableCapacity", title: "Available Capacity" }
+            ]
+        });
+
+    });
+
+</script>
+

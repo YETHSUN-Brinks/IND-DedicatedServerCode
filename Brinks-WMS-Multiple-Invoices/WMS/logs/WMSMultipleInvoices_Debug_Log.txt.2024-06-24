@@ -1,0 +1,61 @@
+ERROR 2024-06-24 11:16:06 Error : The source contains no DataRows.
+ERROR 2024-06-24 11:16:15 Error : The source contains no DataRows.
+ERROR 2024-06-24 11:38:44 Error : The source contains no DataRows.
+ERROR 2024-06-24 11:49:21 Error : The source contains no DataRows.
+ERROR 2024-06-24 12:22:02 Error : The source contains no DataRows.
+ERROR 2024-06-24 12:55:57 Error : The source contains no DataRows.
+ERROR 2024-06-24 01:24:30 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:05:46 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:13:06 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:15:00 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:16:20 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:16:37 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:16:56 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:17:14 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:17:50 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:18:00 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:18:13 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:18:26 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:18:26 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:30:42 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:35:00 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-06-24 02:35:00 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-06-24 02:37:39 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:37:45 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:40:37 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:44:28 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:50:46 Error : The source contains no DataRows.
+ERROR 2024-06-24 02:50:47 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:21:02 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:22:17 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:34:17 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:34:17 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:46:06 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:46:33 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:46:56 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:49:11 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:49:23 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:50:48 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:53:58 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:59:32 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:59:39 Error : The source contains no DataRows.
+ERROR 2024-06-24 03:59:46 Error : The source contains no DataRows.
+ERROR 2024-06-24 04:01:24 Error : The source contains no DataRows.
+ERROR 2024-06-24 04:41:28 Error : The source contains no DataRows.
+ERROR 2024-06-24 04:57:05 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:08:10 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:11:36 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:17:52 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:28:48 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:42:59 Error : The source contains no DataRows.
+ERROR 2024-06-24 06:58:23 Error : The source contains no DataRows.
+ERROR 2024-06-24 08:25:55 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.
+ERROR 2024-06-24 08:27:48 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.
+ERROR 2024-06-24 08:27:58 Error : Error converting data type nvarchar to numeric.
+The data for table-valued parameter "@invoiceList" doesn't conform to the table type of the parameter. SQL Server error is: 8114, state: 5
+The statement has been terminated.

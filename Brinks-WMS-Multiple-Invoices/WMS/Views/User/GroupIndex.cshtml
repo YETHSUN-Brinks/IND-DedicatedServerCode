@@ -1,0 +1,253 @@
+﻿
+@{
+    ViewBag.Title = "GroupIndex";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    }
+
+    function hidePageLoadingSpinner1(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1500);
+        }
+    }
+
+
+
+    function fnbtnNewGroup() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+                debugger;
+                $.ajax({
+                    url: '@Url.Action("GroupCreation", "User")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+                        debugger
+                        $('#myGroupModalMan .modal-body').html(data);
+                        $("#myGroupModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenGroup() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridGroupDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.GroupId;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("GroupCreation", "User")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            debugger
+                            $('#myGroupModalMan .modal-body').html(data);
+                            $("#myGroupModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myGroupModalManClose").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridGroupDetails').data('kendoGrid').dataSource.read();
+                    $('#gridGroupDetails').data('kendoGrid').refresh();
+                    $("#myGroupModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnGroupSearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var GroupName = $("#txtGroupName").val();
+
+                    var Details = {
+                        GroupName: GroupName
+                    }
+                    debugger;
+                    if (GroupName == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("GetGroupDetails", "User")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                debugger
+                                var entityGrid = $("#gridGroupDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                debugger;
+                            },
+                        });
+                    }
+                }
+            });
+        });
+
+
+
+
+</script>
+<div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+                                                                                                                                                                                        .Name("panelbar")
+                .TemplateId("panelbar-template")
+                .Items(panelbar =>
+                {
+                    panelbar.Add().Text("Group Details-Search Details")
+                                    .Expanded(false)
+                                    .Content(@<div>
+                                            <div class="row col-sm-12">
+                                                <br />
+                                                <div class="form-group">
+                                                    <div class="col-sm-2 form-group">
+                                                        <label style="display: inline-block;width: 180px;text-align:center"> Group Name:</label>
+                                                    </div>
+                                                    <div class="col-sm-3 form-group">
+                                                        <input id="txtGroupName" type="text" style=" height :15px" class="form-control">
+                                                    </div>
+                                                    <div class="col-sm-3 form-group">
+                                                        <button type="button" class="btn btn-primary" id="btnGroupSearchDetail">Search</button>
+                                                    </div>
+                                                </div>
+                                            </div>
+
+                                        </div>
+                                                                                                );
+                    })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+                @{
+                    if (ViewContext.Controller.HasPermission("ADD"))
+                    {
+                        <button type="button" id="btnNewGroup" onclick="return fnbtnNewGroup();" class="btn btn-primary" data-toggle="modal">
+                            Add Group
+                        </button>
+                    } }
+                @{
+                    if (ViewContext.Controller.HasPermission("EDIT"))
+                    {
+                        <button id="btnOpenGroup" type="button" class="btn btn-primary" onclick="return fnbtnOpenGroup();">
+                            Open Detail
+                        </button>
+                    } }
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.GroupMaster>()
+                                                                            .Name("gridGroupDetails")
+                                                                            .Columns(columns =>
+                                                                            {
+                                                                                columns.Bound(p => p.GroupId).Filterable(false).Width(80).Visible(false);
+                                                                                columns.Bound(p => p.GroupName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                columns.Bound(p => p.Remarks).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+                                                                            })
+                                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                        .NoRecords()
+                                                        .Sortable()
+                                                        .Scrollable()
+                                                        .Selectable(selectable => selectable
+                                        .Mode(GridSelectionMode.Single))
+                                        .PersistSelection(true)
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:700px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .ServerOperation(false)
+                                        .PageSize(20)
+                                            .Read(read => read.Action("GetGroupDetails", "User"))
+                                        // .Model(model => model.Id(p => p.shipmentid))
+                                        )
+                                        .ColumnMenu()
+                                        .Resizable(resize => resize.Columns(true))
+                                        .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="myGroupModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:1230px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myGroupModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myGroupModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

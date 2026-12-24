@@ -1,0 +1,309 @@
+﻿@model ShipmentModel.Delivery.DeliveryOutModel
+
+@{
+    ViewBag.Title = "FTWZReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>FTWZ Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> FTWZ Name<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlFTWZMaster")
+                                    .OptionLabel("--Select FTWZ Name--")
+                                    .DataTextField("Name")
+                                    .DataValueField("Guid")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("BindFTWZMasterListDropDown", "FTWZMaster");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                                )
+                            </div>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipper Name<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @*<input id="txtShipper" type="text" class="form-control">
+                                    <input type="hidden" id="hdnShipper" />
+                                    <span class="input-group-btn">
+                                        <button id="btnShipper" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>*@
+                                @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlRMShipper")
+                                    .OptionLabel("--Select Shipper--")
+                                    .DataTextField("Name")
+                                    .DataValueField("Guid")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                                )
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right">Vaul In From Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("VaulInFromDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Clearance From Date <span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("ClearanceFromDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Vaul In To Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("VaulInToDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Clearance To Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("ClearanceToDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 200px;text-align:right"> MAWB No :</label>
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        <input id="txtMawbNo" type="text" class="form-control" />
+                    </div>
+                    <div class="col-sm-3 form-group">
+                    </div>
+                    <div class="col-sm-3 form-group">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                            View Report
+                        </button>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="CreateWindow" style="display:none;">
+        @Html.Partial("TEST1")
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var myCreateWindow = $("#CreateWindow");
+        $("#txtShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnShipper").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+        myCreateWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Shipper List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnViewReport").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                $('#SSRReoprt').show();
+
+                var BranchId = $("#hdnBranch").val();
+                var FTWZGuid = $("#ddlFTWZMaster").val();// $("#hdnShipper").val();
+                var VaultInFromDate = $("#VaulInFromDate").val();
+                var VaultInToDate = $("#VaulInToDate").val();
+                var ClearanceFromDate = $("#ClearanceFromDate").val();
+                var ClearanceToDate = $("#ClearanceToDate").val();
+                var MawbNo = $("#txtMawbNo").val();
+                var CustId = $("#ddlRMShipper").val();
+
+                if ($("#ddlFTWZMaster").val() == "") {
+                    $('#ddlFTWZMaster').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                }
+                else {
+                    $('#ddlFTWZMaster').data("kendoDropDownList").wrapper.css("border", "none");
+                }
+                //if ($("#ddlRMShipper").val() == "") {
+                //    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                //}
+                //else {
+                //    $('#ddlRMShipper').data("kendoDropDownList").wrapper.css("border", "none");
+                //}
+                //if (($("#ClearanceFromDate").val() == "")) {
+                //    document.getElementById("ClearanceFromDate").style.border = "1px solid red";
+                //}
+                //else {
+                //    document.getElementById("ClearanceFromDate").style.border = "1px solid #cccccc";
+                //}
+                //if ($("#ClearanceToDate").val() == "") {
+                //    document.getElementById("ClearanceToDate").style.border = "1px solid red";
+                //}
+                //else {
+                //    document.getElementById("ClearanceToDate").style.border = "1px solid #cccccc";
+                //}
+                //if (FTWZGuid == "" || ClearanceFromDate == "" || ClearanceToDate == "") {
+
+                //    swal({
+                //        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+                //    });
+                //}
+                if (FTWZGuid == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("FTWZSSRSReport", "Report")',
+                        data: { BranchId: BranchId, FTWZGuid: FTWZGuid, VaultInFromDate: VaultInFromDate, VaultInToDate: VaultInToDate, MawbNo: MawbNo, ClearanceFromDate: ClearanceFromDate, ClearanceToDate: ClearanceToDate, CustId: CustId },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            debugger
+                            $('#SSRReoprt').html(data);
+                            $('#BottomHeaderDiv').show();
+                        }
+                    });
+                }
+            }
+        });
+    });
+</script>

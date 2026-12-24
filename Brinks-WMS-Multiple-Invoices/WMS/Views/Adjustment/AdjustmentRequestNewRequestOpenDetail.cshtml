@@ -1,0 +1,215 @@
+﻿@model ShipmentModel.VaultTransferNewRequest
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+
+
+
+<script>
+    $(document).ready(function () {
+        var table = $("#tblAdjustmentRequestOpenCommodity").DataTable({
+            //"autoWidth": false,
+            //scrollY: 300,
+            //"scrollX": true,
+            //columns: [{ data: "Commodity", title: "Commodity", width: "15%" },
+            //{ data: "SerialNumber", title: "Serial Number", width: "15%" },
+            //{ data: "Quantity", title: "Quantity", width: "15%" },
+            //{ data: "Value", title: "Value", width: "15%" },
+            //{ data: "Weight", title: "Weight", width: "15%" },
+            //  { data: "Currancy", title: "Currancy", width: "15%" },
+            //{ data: "UOM", title: "UOM", width: "10%" }
+            //]
+        });
+
+        $('#tblAdjustmentRequestOpenCommodity tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+        });
+        $('.ddlSelect').selectize();
+
+    });
+</script>
+<div id="WindowDetailData" style="" data-role="window" class="k-window-content k-content" tabindex="0" role="dialog" aria-labelledby="WindowDetailData_wnd_title">
+    <form class="form-horizontal ng-pristine ng-valid" id="adjustForm" name="adjustForm" data-toggle="validator" role="form" autocomplete="off">
+
+        <div class="col-md-12">
+
+            <div id="loadingGrid"></div>
+
+            <div class="row">
+                <div class="col-md-12" style="padding-bottom: 10px">
+
+                    <button ng-model="btnSave" type="button" class="btn btn-primary width-80 ng-pristine ng-untouched ng-valid ng-binding" data-ng-click="btnSaveDraft_Click()" ng-hide="CorrectionViewModel.ShipmentStatus_Code == 'X' || CorrectionViewModel.ShipmentStatus_Code == 'F' || CorrectionViewModel.ShipmentStatus_Code == 'C'">Save as Draft</button>
+
+                    <button aq-submit="" ng-model="btnFinalize" type="button" class="btn btn-primary width-80 ng-pristine ng-untouched ng-valid ng-binding" data-ng-click="btnSave_Click()" ng-hide="CorrectionViewModel.ShipmentStatus_Code == 'X' || CorrectionViewModel.ShipmentStatus_Code == 'F' || CorrectionViewModel.ShipmentStatus_Code == 'C'">Finalize</button>
+                    <button ng-model="btnCancel" type="button" class="btn btn-primary width-80 ng-pristine ng-untouched ng-valid ng-binding" ng-click="closeWindow()" data-dismiss="modal">Close Window</button>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label ng-binding">Adjustment ID</label>
+                            <div class="col-md-8">
+                                @*<input id="txtShipmentID" type="text" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" data-ng-model="CorrectionViewModel.ShipmentID" aq-readonly="" autocomplete="off" readonly="readonly">*@
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label ng-binding">Created User</label>
+                            <div class="col-md-8">
+                                @*<input id="txtCreatedUser" type="text" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" data-ng-model="CorrectionViewModel.CreatedUser" aq-readonly="" autocomplete="off" readonly="readonly">*@
+                            </div>
+                        </div>
+                        <div id="btnModalCustomerSearch" class="form-group">
+                            <label class="col-md-4 control-label required ng-binding">Customer</label>
+                            <div class="col-md-8">
+                                <select class="form-control ng-pristine ng-untouched ng-valid ddlSelect" id="ddDeliveryMethodDetail" ng-model="TransferViewModel.DeliveryMethod" ng-disabled="TransferViewModel.ShipmentStatus_Code == 'F' || TransferViewModel.ShipmentStatus_Code == 'Y' || TransferViewModel.ShipmentStatus_Code == 'V'">
+                                    <option value="0" selected="selected">-- Select --</option>
+                                    <option value="1">Allahabad Bank</option>
+                                    <option value="2">Bank of Baroda</option>
+                                    <option value="3"> Bank of Maharastra</option>
+                                    <option value="4">Central Bank of India</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label ng-binding">Remarks</label>
+                            <div class="col-md-8">
+                                <textarea id="txtRemark" rows="3" class="form-control ng-pristine ng-untouched ng-valid" data-ng-model="CorrectionViewModel.Remark" style="resize: none;" ng-disabled="CorrectionViewModel.ShipmentStatus_Code == 'X' || CorrectionViewModel.ShipmentStatus_Code == 'F' || CorrectionViewModel.ShipmentStatus_Code == 'C'"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-xs-12">
+                    <div class="form-horizontal">
+                        <div class="form-group">
+                            <label class="col-md-4 control-label ng-binding">Adjustment Status</label>
+                            <div class="col-md-8">
+                                @*<input id="txtStatus" type="text" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" data-ng-model="CorrectionViewModel.ShipmentStatus_Name" aq-readonly="" autocomplete="off" readonly="readonly">*@
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label ng-binding">Modified User</label>
+                            <div class="col-md-8">
+                                @*<input id="txtModifiedUser" type="text" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" data-ng-model="CorrectionViewModel.ModifiedUser" aq-readonly="" autocomplete="off" readonly="readonly">*@
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-md-4 control-label required">Adjustment Date</label>
+                            <div class="col-md-8">
+                                <div class="input-group date ng-pristine ng-untouched ng-valid" id="CorrectedDate" data-ng-model="CorrectionViewModel.EstimatedDateStr">
+                                    <input id="txtEstimatedDate" type="text" class="form-control datepicker" data-ng-model="CorrectionViewModel.EstimatedDateStr" aq-required="" aq-required-message="Please indicate required field." ng-disabled="CorrectionViewModel.ShipmentStatus_Code == 'X' || CorrectionViewModel.ShipmentStatus_Code == 'F' || CorrectionViewModel.ShipmentStatus_Code == 'C'" autocomplete="off">
+                                    <span class="input-group-addon">
+                                        <span class="glyphicon glyphicon-calendar"></span>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </form>
+</div>
+<div class="row">
+    <div class="col-md-12 col-xs-12 ManageButton form-group">
+        <button type="button" class="btn btn-primary" id="btnAddLine">  Add Line </button>
+        <button type="button" class="btn btn-primary" id="btnRemoveLine">Remove Line</button>
+        <button type="button" class="btn btn-primary" id="btnOpenDetails">Edit Adjustment Detail</button>
+    </div>
+</div>
+<div class="col-md-12">
+    <table class="table table-bordered" id="tblAdjustmentRequestOpenCommodity">
+        <thead>
+            <tr>
+                <th>Commodity Name</th>
+                <th>Commodity Type</th>
+                <th>Commodity Desc</th>
+                <th># of pkgs</th>
+                <th>Content Qty</th>
+                <th>Net Wt.</th>
+                <th>Net Wt. Type</th>
+                <th>Gross Wt.</th>
+                <th>Gross Wt. Type</th>
+                <th>Commodity UOM</th>
+                <th>Commodity Wt.</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>
+                    <select id="ddlCommodity" class="form-control ddlSelect">
+                        <option value="0">--SELECT--</option>
+                        <option value="1">Gold</option>
+                        <option value="2">silver</option>
+                    </select>
+                </td>
+                <td>
+                    <select id="ddlCommodity" class="form-control ddlSelect">
+                        <option value="0">--SELECT--</option>
+                        <option value="1">Bar</option>
+                        <option value="2">Coin</option>
+                    </select>
+                </td>
+              
+                <td>@Html.EditorFor(m => m.CommodityDesc, new { htmlAttributes = new { @class = "form-control" } })</td>
+                <td>@Html.EditorFor(m => m.NoOfPkg, new { htmlAttributes = new { @class = "form-control" } })</td>
+                <td>@Html.EditorFor(m => m.ContentQuantity, new { htmlAttributes = new { @class = "form-control" } })</td>
+                <td> @Html.EditorFor(m => m.NetWtKG, new { htmlAttributes = new { @class = "form-control" } }) </td>
+                <td>
+                    <select id="ddlNetType" class="form-control ddlSelect">
+                        <option value="0">--SELECT--</option>
+                        <option value="1">GMS</option>
+                        <option value="2">KGS</option>
+                        <option value="2">OUNCE</option>
+                        <option value="3">POUND</option>
+                    </select>
+                </td>
+                @*@Html.DropDownListFor(m => m.TypeID, new SelectList(ViewBag.ServiceType, "ServiceTypeID", "ServiceTypeName"), "---SELECT---", new { @class = "form-control" })</td>*@
+                <td>
+                    @Html.EditorFor(m => m.GrossWtKG, new { htmlAttributes = new { @class = "form-control" } })
+                </td>
+
+                <td>
+                    <select id="ddlGrossType" class="form-control ddlSelect">
+                        <option value="0">--SELECT--</option>
+                        <option value="1">GMS</option>
+                        <option value="2">KGS</option>
+                        <option value="2">OUNCE</option>
+                        <option value="3">POUND</option>
+                    </select>
+                    @*@Html.DropDownListFor(m => m.TypeID, new SelectList(ViewBag.ServiceType, "ServiceTypeID", "ServiceTypeName"), "---SELECT---", new { @class = "form-control" })*@
+                </td>
+
+                <td>
+                    <select id="ddlGrossType" class="form-control ddlSelect">
+                        <option value="0">--SELECT--</option>
+                        <option value="1">GMS</option>
+                        <option value="2">KGS</option>
+                        <option value="2">OUNCE</option>
+                        <option value="3">POUND</option>
+                    </select>
+                    @*@Html.DropDownListFor(m => m.CommodityUOMID, new SelectList(ViewBag.ServiceType, "ServiceTypeID", "ServiceTypeName"), "---SELECT---", new { @class = "form-control" })*@
+                </td>
+                <td>@Html.EditorFor(m => m.CommodityWT, new { htmlAttributes = new { @class = "form-control" } })</td>
+            </tr>
+        </tbody>
+    </table>
+</div>

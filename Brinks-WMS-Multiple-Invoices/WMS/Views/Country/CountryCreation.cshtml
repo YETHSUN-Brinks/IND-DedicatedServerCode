@@ -1,0 +1,272 @@
+﻿
+@{
+    ViewBag.Title = "Country Creation";
+    Layout = null;
+}
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationCode" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationName" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">ISOCode<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationISOCode" type="text" class="form-control">
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Default Weight Unit<span style="color:red"></span>:</label>
+                </div>
+
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                                                        .Name("ddlWeightUnit")
+                                                        .OptionLabel("--Select Weight Unit Group--")
+                                                        .DataTextField("name")
+                                                        .DataValueField("guid")
+                                                        .HtmlAttributes(new { style = "width:100%" })
+                                                        .Filter("contains")
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetCommodityBaseUOMList", "Country");
+                                                            })
+                                                            .ServerFiltering(false);
+                                                        })
+                    )
+
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Default Language<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                                                .Name("ddlLanguage")
+                                                .OptionLabel("--Select Langauge--")
+                                                .DataTextField("name")
+                                                .DataValueField("guid")
+                                                .HtmlAttributes(new { style = "width:100%" })
+                                                .Filter("contains")
+                                                .DataSource(source =>
+                                                {
+                                                    source.Read(read =>
+                                                    {
+                                                        read.Action("GetLanguagelist", "Country");
+
+                                                    })
+                                                    .ServerFiltering(false);
+                                                })
+                    )
+
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Default Currency<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+
+                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlCurrency1")
+                                        .OptionLabel("--Select Currency --")
+                                        .DataTextField("name")
+                                        .DataValueField("guid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetCurrencyList", "Country");
+
+                                            })
+                                            .ServerFiltering(false);
+                                        })
+                    )
+
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-sm-12 form-group">
+            <button type="Button" id="btn_SaveCountry" class="btn btn-primary">Save</button>
+            <button type="Button" id="btn_CloseCountry" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        debugger;
+        $("#btn_CloseCountry").click(function () {
+                var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridCountryDetails').data('kendoGrid').dataSource.read();
+                $('#gridCountryDetails').data('kendoGrid').refresh();
+                $("#myCountryModalManBody").modal('hide');
+            }
+        });
+
+        $("#btn_SaveCountry").click(function () {
+            var count = 0;
+
+            if (($("#txtCreationCode").val() == "")) {
+                document.getElementById("txtCreationCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationCode").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationName").val() == "")) {
+                document.getElementById("txtCreationName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationName").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtCreationISOCode").val() == "")) {
+                document.getElementById("txtCreationISOCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationISOCode").style.border = "1px solid #cccccc";
+            }
+
+            //if ($("#ddlWeightUnit").val() == "") {
+            //    $('#ddlWeightUnit').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+            //    count = count + 1;
+            //}
+            //else {
+            //    $('#ddlWeightUnit').data("kendoDropDownList").wrapper.css("border", "none");
+            //}
+
+            //if ($("#ddlLanguage").val() == "") {
+            //    $('#ddlLanguage').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+            //    count = count + 1;
+            //}
+            //else {
+            //    $('#ddlLanguage').data("kendoDropDownList").wrapper.css("border", "none");
+            //}
+
+            //if ($("#ddlCurrency1").val() == "") {
+            //    $('#ddlCurrency1').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+            //    count = count + 1;
+            //}
+            //else {
+            //    $('#ddlCurrency1').data("kendoDropDownList").wrapper.css("border", "none");
+            //}
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                Code: $("#txtCreationCode").val(),
+                Name: $("#txtCreationName").val(),
+                ISOCode: $("#txtCreationISOCode").val(),
+                UOM_Guid: $("#ddlWeightUnit").val(),
+                Langauge_Guid: $("#ddlLanguage").val(),
+                Currency_Guid: $("#ddlCurrency1").val(),
+                Guid: "@ViewBag.response"
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCountryData", "Country")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    var errorMessage = "";
+                    if (response == "0") {
+                        errorMessage = "Data Updated Successfully";
+                        $('#gridCountryDetails').data('kendoGrid').dataSource.read();
+                        $('#gridCountryDetails').data('kendoGrid').refresh();
+                        $("#myCountryModalMan").modal('hide');
+                    }
+                    else if (response == "-2") {
+                            errorMessage = "Duplicate Values";
+                        }
+                        else {
+                            errorMessage = "Contact To Admin";
+                    }
+                    if (errorMessage!="") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + errorMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                },
+            });
+        });
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+
+            $("#txtCreationCode").attr("disabled", "disabled");
+            $("#txtCreationName").attr("disabled", "disabled");
+
+            $.ajax({
+                url: "@Url.Action("getCountryDetails", "Country")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    $("#hdnGuidCountry").val(response[0].Guid);
+                    $("#txtCreationCode").val(response[0].Code);
+                    $("#txtCreationName").val(response[0].Name);
+                    $("#txtCreationISOCode").val(response[0].ISOCode);
+                    $("#ddlCurrency1").data('kendoDropDownList').value(response[0].Currency_Guid);
+                    $("#ddlLanguage").data('kendoDropDownList').value(response[0].Langauge_Guid);
+                    $("#ddlWeightUnit").data('kendoDropDownList').value(response[0].UOM_Guid);
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+
+            });
+        }
+    });
+</script>
+
+

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="faa42a7e-96f5-4828-8196-7c75564ae16b" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.195.20.20/GADLoginService/GADLoginService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GADLoginService.wsdl" MetadataType="Wsdl" ID="d47c4599-d2e6-4068-904b-48f588f7882c" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GADLoginService.xsd" MetadataType="Schema" ID="a891f05b-779d-4be3-8fa4-4210eb14d41b" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd1" />
+    <MetadataFile FileName="GADLoginService.disco" MetadataType="Disco" ID="bbd83fec-a06f-4c94-bd0a-2f3d82560cf1" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?disco" />
+    <MetadataFile FileName="GADLoginService1.wsdl" MetadataType="Wsdl" ID="a3b39e73-a6fe-4588-85e5-b5852cb04a8b" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?wsdl" />
+    <MetadataFile FileName="GADLoginService1.xsd" MetadataType="Schema" ID="69ac04d0-4006-45b2-bc4b-3f1cc0f1c74f" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd0" />
+    <MetadataFile FileName="GADLoginService2.xsd" MetadataType="Schema" ID="c5eff135-0ea0-44dd-9e19-e86930fd632f" SourceId="1" SourceUrl="http://indmbccscap01.apac.brinksgbl.com/GADLoginService/GADLoginService.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

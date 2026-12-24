@@ -1,0 +1,186 @@
+﻿
+@*@{
+    ViewBag.Title = "ColomnPermissionIndex";
+}
+
+<h2>ColomnPermissionIndex</h2>*@
+
+
+@{
+    ViewBag.Title = "UserIndex";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    }
+
+    function hidePageLoadingSpinner1(i) {
+        ;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1500);
+        }
+    }
+
+
+
+    function fnbtnNewColomnAccess() {
+            
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+                ;
+                $.ajax({
+                    url: '@Url.Action("ColomnPermissionCreation", "User")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+
+                        $('#myColomnModalMan .modal-body').html(data);
+                        $("#myColomnModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenColomnAccess() {
+            ;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridColomnDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.userid;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("ColomnPermissionCreation", "User")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+
+                            $('#myColomnModalMan .modal-body').html(data);
+                            $("#myColomnModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myColomnModalManClose").click(function () {
+                ;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridColomnDetails').data('kendoGrid').dataSource.read();
+                    $('#gridColomnDetails').data('kendoGrid').refresh();
+                    $("#myColomnModalMan").modal('hide');
+
+
+                }
+            });            
+        });
+
+
+
+
+</script>
+<div>
+    <form>
+      
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+                @*@{
+                    if (ViewContext.Controller.HasPermission("ADD"))
+                    {*@
+                        <button type="button" id="btnNewUser" onclick="return fnbtnNewColomnAccess();" class="btn btn-primary" data-toggle="modal">
+                            Add Colomn Permission
+                        </button>
+                    @*} }*@
+                @*@{
+                    if (ViewContext.Controller.HasPermission("EDIT"))
+                    {*@
+                        <button id="btnOpenUser" type="button" class="btn btn-primary" onclick="return fnbtnOpenColomnAccess();">
+                            Open Detail
+                        </button>
+                    @*} }*@
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.ColomnPermissionMaster>()
+                                                                            .Name("gridColomnDetails")
+                                                                            .Columns(columns =>
+                                                                            {
+                                                                                columns.Bound(p => p.userid).Filterable(false).Width(80).Visible(false);
+                                                                                columns.Bound(p => p.ColomnAccess).Filterable(false).Width(80).Visible(false);
+                                                                                columns.Bound(p => p.username).Title("User Name").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);                                                                                
+                                                                                columns.Bound(p => p.ColomnName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+                                                                            })
+                                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                        .NoRecords()
+                                                        .Sortable()
+                                                        .Scrollable()
+                                                        .Selectable(selectable => selectable
+                                        .Mode(GridSelectionMode.Single))
+                                        .PersistSelection(true)
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:700px;" })
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .ServerOperation(false)
+                                        .PageSize(20)
+                                            .Read(read => read.Action("getColomnPermissionDetails", "User"))
+                                        // .Model(model => model.Id(p => p.shipmentid))
+                                        )
+                                        .ColumnMenu()
+                                        .Resizable(resize => resize.Columns(true))
+                                        .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="myColomnModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myColomnModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myColomnModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

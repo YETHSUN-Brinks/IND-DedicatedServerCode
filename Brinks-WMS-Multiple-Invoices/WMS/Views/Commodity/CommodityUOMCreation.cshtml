@@ -1,0 +1,211 @@
+﻿
+
+@{
+    ViewBag.Title = "Commodity Group Creation";
+    Layout = null;
+}
+
+
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Code<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtUOMCode" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtUOMName" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Description<span style="color:red"></span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtUOMDescription" type="text" class="form-control">
+                </div>               
+             
+                <div>
+                    <label id="GuidUOM" style="display:none;"></label>
+                    <input type="hidden" id="hdnGuidUOM" />
+                </div>             
+
+            </div>
+        </div>
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_SaveCommodityUOM" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_CloseCommodityUOM" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+
+
+
+
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#btn_CloseCommodityUOM").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridCommodityUOM').data('kendoGrid').dataSource.read();
+                $('#gridCommodityUOM').data('kendoGrid').refresh();
+                $("#myCommodityUOMModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_SaveCommodityUOM").click(function () {
+            debugger;
+            var count = 0;
+
+            var checkSession = funCheckSession();
+
+            if (($("#txtUOMCode").val() == "")) {
+                document.getElementById("txtUOMCode").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtUOMCode").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtUOMName").val() == "")) {
+                document.getElementById("txtUOMName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtUOMName").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtUOMDescription").val() == "")) {
+                document.getElementById("txtUOMDescription").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtUOMDescription").style.border = "1px solid #cccccc";
+            }
+
+
+            
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+
+            var details = {
+                Code: $("#txtUOMCode").val(),
+                Name: $("#txtUOMName").val(),
+                Description: $("#txtUOMDescription").val(),               
+                guid: $("#GuidUOM").val(),
+
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCommodityUOMData", "Commodity")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getCommodityUOMDetails", "Commodity")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+
+                    //var CommodityTypepDetails = JSON.parse(response;
+
+                    $("#GuidUOM").val(response[0].guid);
+                    $("#txtUOMCode").val(response[0].code);
+                    $("#txtUOMName").val(response[0].name);
+                    $("#txtUOMDescription").val(response[0].description);                  
+                   debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+    });
+</script>
+
+

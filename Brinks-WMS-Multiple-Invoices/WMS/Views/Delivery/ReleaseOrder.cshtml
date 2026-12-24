@@ -1,0 +1,1258 @@
+﻿@{
+    /**/
+
+    ViewBag.Title = "ReleaseOrder";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    var Realeasestatus = TempData["statusid"];
+    var CountryId = "IND";
+
+}
+<head>
+    <style type="text/css">
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+        /*.k-grid td {
+            line-height: 0.6;
+        }*/
+    </style>
+</head>
+<body>
+    <script type="text/javascript">
+
+        function formatdate(str) {
+            var num = parseInt(str.replace(/[^0-9]/g, ""));
+            var date = new Date(num);
+            var Hr = date.getHours();
+            var minute = date.getMinutes();
+            Hr = Hr > 9 ? Hr : '0' + Hr;
+            minute = minute > 9 ? minute : '0' + minute;
+            var formatted = ("0" + date.getDate()).slice(-2) + "-" + ("0" + (date.getMonth() + 1)).slice(-2) + "-" + date.getFullYear()
+            + " " + Hr + ":" + minute;// + ":" + date.getSeconds();
+            return formatted;
+        }
+        function formatShortDate(str) {
+            var num = parseInt(str.replace(/[^0-9]/g, ""));
+            var date = new Date(num);
+            var formatted = ("0" + date.getDate()).slice(-2) + "-" + ("0" + (date.getMonth() + 1)).slice(-2) + "-" + date.getFullYear()
+            return formatted;
+        }
+        $(window).load(function () {
+            // executes when complete page is fully loaded, including all frames, objects and images
+            showPageLoadingSpinner();
+            $("#tabstrip-2").removeClass("k-content");//To remove the extra Space below tabstrip
+        });
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+        }
+        function cancelPartialReleaseOrder() {
+            ;
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+            if (cancelItem != null) {
+                var rej_status = cancelItem.statusname;
+                //if (rej_status == "Save As Draft" || rej_status == "Requested") {
+                var id = cancelItem.RO_Guid;
+                var pagetype = 'New';
+                var route = '@Url.Action("ReleaseOrderPartialCancel", "Delivery")?pagetype=' + pagetype;
+                $('#PartialRoCancelModalBody').load(route);
+                $("#PartialRoCancelModal").modal('show');
+                //}
+                //else {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\">System not allowed you to Cancel this Release order. Please Check Status.</small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+
+                //    });
+                //}
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+            }
+
+        }
+        function ViewCancelData() {
+            ;
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+            if (cancelItem != null) {
+                var rej_status = cancelItem.statusname;
+                var id = cancelItem.RO_Guid;
+                var pagetype = 'View';
+                var route = '@Url.Action("ReleaseOrderPartialCancel", "Delivery")?pagetype=' + pagetype;
+                $('#PartialRoCancelModalBody').load(route);
+                $("#PartialRoCancelModal").modal('show');
+
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+            }
+
+        }
+        function cancelReleaseOrder() {
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+            if (cancelItem != null) {
+                var rej_status = cancelItem.statusname;
+                if (rej_status == "Save As Draft" || rej_status == "Requested") {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                        text: "Your will not be able to recover this row!",
+                        //type: "warning",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-danger",
+                        confirmButtonText: "Yes, delete it!",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wide',
+                        html: true
+                    },
+
+                        function (isConfirm) {
+                            if (isConfirm) {
+                                $.ajax({
+                                    url: "./ROCancel",
+                                    type: "POST",
+                                    data: { RO_id: cancelItem.RO_Guid },
+                                    dataType: "json",
+                                    success: function (response) {
+                                        ;
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                        entityGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        // alert("Contact To Admin");
+                                        // swal("Contact To Admin");
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                    },
+                                })
+                            }
+                        });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\">System not allowed you to Cancel this Release order. Please Check Status.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+            }
+
+        }
+        function approvedReleaseOrder() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                ;
+                var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                var approvedItem = entityGrid.dataItem(entityGrid.select());
+                ;
+                if (approvedItem != null) {
+                    var rej_status = approvedItem.statusname;
+                    if (rej_status == "Requested") {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Are you sure want to approved? </small>",
+                            // text: "Your will not be able to recover this imaginary file!",
+                            // type: "warning",
+                            showCancelButton: true,
+                            confirmButtonClass: "btn-danger",
+                            confirmButtonText: "Yes!",
+                            closeOnConfirm: false,
+                            customClass: 'swal-wide',
+                            html: true
+                        },
+
+                            function (isConfirm) {
+                                if (isConfirm) {
+
+                                    $.ajax({
+                                        url: "./ROapproved",
+                                        type: "POST",
+                                        data: { RO_id: approvedItem.RO_Guid },
+                                        dataType: "json",
+                                        success: function (response) {
+                                            ;
+                                            swal({
+                                                title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+
+                                            });
+                                            entityGrid.dataSource.read();
+                                        },
+                                        error: function (response) {
+                                            // alert("Contact To Admin");
+                                            //swal("Contact To Admin");
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+
+                                            });
+                                        },
+                                    });
+                                }
+                            });
+
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\">System not allowed you to Approve this Release order. Please Check Status.</small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                }
+                else {
+                    //alert("Please select any row");
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+        }
+
+        function RejectRealeseOrder() {
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var RejectItem = entityGrid.dataItem(entityGrid.select());
+            var RejectionId = $("#ddlreason").val();
+            var Reject_Remarks = $("#txt_reasionremarks").val();
+            var count = 0;
+            if ($("#ddlreason").val() == "") {
+                document.getElementById("ddlreason").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("ddlreason").style.border = "1px solid #cccccc";
+            }
+            if ($("#txt_reasionremarks").val() == "") {
+                document.getElementById("txt_reasionremarks").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txt_reasionremarks").style.border = "1px solid #cccccc";
+            }
+            ;
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            if (RejectItem != null) {
+                var r = confirm("Are you sure You want to Reject?");
+                if (r == true) {
+                    $.ajax({
+                        url: "./RORejected",
+                        type: "POST",
+                        data: { RO_id: RejectItem.RO_Guid, RejectionId: RejectionId, Reject_Remarks: Reject_Remarks },
+                        dataType: "json",
+                        success: function (response) {
+                            swal({
+                                title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            ;
+                            $("#btnrejectRO").hide();
+                            $("#btnROSaveAsDraft").hide();
+                            $("#btnROSubmit").hide();
+                            $("#btnROSaveAndApproved").hide();
+                            $("#btnROApproved").hide();
+                            // alert(response);
+
+                            entityGrid.dataSource.read();
+                            // $("#myRORejectmodel").remove();
+                            $('#myRORejectmodel').modal('hide');
+                            $("#txt_reasionremarks").val(' ');
+                        },
+                        error: function (response) {
+                            // alert('Contact To Admin');
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        },
+                    })
+                }
+            }
+            else {
+                //alert('Please select any one row');
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+
+        //updated on 21052024 for release order
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                //var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime.split("-");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[1] - 1, date[0]);
+            }
+        }
+        function ViewDOData() {
+            ;
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+            if (cancelItem != null) {
+                var rej_status = cancelItem.statusname;
+                var id = cancelItem.RO_Guid;
+                var pagetype = 'View';
+                var route = '@Url.Action("DeliveryOrdersByRO", "Delivery")?pagetype=' + pagetype;
+                $('#DOListModalBody').load(route);
+                $("#DOListModal").modal('show');
+
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+            }
+
+        }
+
+        function hidePageLoadingSpinner1(i) {
+            ;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 500);
+            }
+        }
+        function gridReleaseOrderDetails_dataBound(e) {
+            var gridSelect = $("#ReleaseOrderGrid").data("kendoGrid");
+            for (var i = 0; i < gridSelect.columns.length; i++) {
+                if (gridSelect.columns[i].field == 'mawbno' || gridSelect.columns[i].field == 'releaseqty' || gridSelect.columns[i].field == 'releaseweight' || gridSelect.columns[i].field == 'BalanceStock' || gridSelect.columns[i].field == 'BalanceWeight') {
+
+                }
+                else {
+                    gridSelect.autoFitColumn(i);
+
+                }
+
+            }
+
+        }
+
+        function gridReleaseOrderInvoiceDetails(e) {
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            $.ajax({
+                url: "@Url.Action("ChildReleaseRead", "Delivery")",
+                type: "POST",
+                data: { shipmentid_Guid: selectedItem.shipmentid_Guid, releaseid_Guid: selectedItem.RO_Guid },
+                dataType: "json",
+                success: function (response) {
+                    var invoiceList = response.Data;
+                    invoiceList1 = invoiceList;
+                    //console.log(invoiceList)
+                }
+            })
+        }
+        function GetROAccordingToStatus(Id) {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                ;
+                var Details = {
+                    StatusId: Id,
+                    Mawbno: null,
+                    ShipperGuid: null,
+                    ConsigneeGuid: null,
+                    Branchid: null
+                }
+
+                $.ajax({
+
+                    url: "@Url.Action("SearchReleaseOrder", "Delivery")",
+                    type: "POST",
+                    data: { obj: Details },
+                    dataType: "json",
+                    success: function (response) {
+                        var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                        // var data = JSON.parse(response);
+                        var dataList = [];
+
+                        if (response.Data.length != 0) {
+                            for (var i = 0; i < response.Data.length; i++) {
+                                var d = response.Data[i];
+
+                                //d.releaseorderdate = ConvertJsonDateString(new Date(response.Data[i].releaseorderdate));
+                                d.releaseorderdate = new Date(response.Data[i].releaseorderdate.match(/\d+/)[0] * 1);
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            dataList.push(response.Data);
+                        }
+                        entityGrid.dataSource.data(dataList);
+
+                    },
+                    error: function (response) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        ;
+                    },
+                });
+
+            }
+        }
+
+        $(document).ready(function () {
+
+            //Open details
+            $('#btnROOpenDetail').click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    ;
+                    var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    if (selectedItem != null) {
+                        var id = selectedItem.RO_Guid;
+                        // showPageLoadingSpinner1();
+                        $("#myRORequestModal").modal('show');
+                        $("#myRORequestModal .modal-title").text("Open Request - Release Order");
+                        //  $("#myRORequestModal .modal-body").load("ReleaseOrderNewRequest/" + id + "");
+                        //hidePageLoadingSpinner1();
+                        $.ajax({
+                            url: '@Url.Action("ReleaseOrderNewRequest", "Delivery")',
+                            data: { id: id },
+                            cache: false,
+                            type: "POST",
+                            dataType: "html",
+                            success: function (data) {
+
+                                $('#myRORequestModal .modal-body').html(data);
+                            }
+                        });
+
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                        // alert("please select record");
+                    }
+                }
+
+            });
+
+
+            $("#btnNewModel").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    ;
+                    $("#myRORequestModal").modal('show');
+                    //  showPageLoadingSpinner1();
+                    $("#myRORequestModal .modal-title").text("New Request - Release Order");
+                    //hidePageLoadingSpinner1();
+                    $.ajax({
+                        url: '@Url.Action("ReleaseOrderNewRequest", "Delivery")',
+                        data: { id: null },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+
+                            $('#myRORequestModal .modal-body').html(data);
+                        }
+                    });
+                }
+            });
+
+            $("#btnreject").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                    var RejectItem = entityGrid.dataItem(entityGrid.select());
+                    if (RejectItem != null) {
+
+                        var rej_status = RejectItem.statusname;
+                        if (rej_status == "Save As Draft" || rej_status == "Requested" || rej_status == "Open") {
+                            $("#myRORejectmodel").modal('show');
+                            $("#myRORejectmodel .modal-body").load("_Rejection", "Delivery");
+                            //var dropdownlist = $("#ddlreason").data("kendoDropDownList").dataSource();
+                            //dropdownlist.refresh();
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\">System not allowed you to Reject this Release order. Please Check Status.</small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+
+                    }
+                }
+            });
+            //updated on 21052024 for release order
+            $("#FromDate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+            $("#ToDate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+
+            $("#btnROclose").click(function () {
+
+                @TempData["ReleaseOrder_Guid"]
+            })
+              $("#btnROsearch").click(function ()
+    {
+        var checkSession = funCheckSession();
+
+        if (checkSession == 'false') {
+
+            var mawbsearch = $("#txtROmwab").val();
+            var statusearch = $("#ddlROstatus").val();
+            //By Ashish
+            var Shippersearch = $("#hdnShipper").val();
+            var Consigneesearch = $("#hdnConsignee").val();
+            var Branchsearch = $("#ddlBranch").val();
+
+            //updated on 21052024 for release order
+            var ReleaseFromDate = $("#FromDate").val();
+            var ReleaseTodate = $("#ToDate").val();
+
+            //updated on 21052024 for release order
+            var Details =
+            {
+                IncludeStatusid: statusearch,
+                Mawbno: mawbsearch,
+                ShipperGuid: Shippersearch,
+                ConsigneeGuid: Consigneesearch,
+                Branchid: Branchsearch,
+                ReleaseFromDate: ReleaseFromDate,
+                ReleaseTodate: ReleaseTodate
+            };
+
+            //updated on 21052024 for release order
+            if (ReleaseFromDate == "" || ReleaseFromDate == null || ReleaseTodate == "" || ReleaseTodate == null) {
+                swal({
+                    title: "<small style=\"color: #000000;\">From Date and To Date is Mandotory. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            //updated on 21052024 for release order
+            var RelFromDate = toJSDate($("#FromDate").val());
+            var RelToDate = toJSDate($("#ToDate").val());
+
+            //updated on 21052024 for release order
+            if (RelFromDate > RelToDate) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> From date should not be greater than the To date  \" * \". </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+            else {
+                // To calculate the time difference of two dates
+                var Difference_In_Time = RelToDate.getTime() - RelFromDate.getTime();
+
+                // To calculate the no. of days between two dates
+                var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+
+                //if (Difference_In_Days > 31) {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\">From date and To date should not exceed 31 days.   \" * \". </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+                //    });
+                //    return false;
+                //}
+                showPageLoadingSpinner();
+                $.ajax({
+                    /**/
+                    url: "@Url.Action("SearchReleaseOrder", "Delivery")",
+                    /**/
+                    type: "POST",
+                    data: { obj: Details },
+                    dataType: "json",
+                    success: function (response) {
+                        hidePageLoadingSpinner();
+                        var dogrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                        //var data = JSON.parse(response);
+                        var dataList = [];
+
+                        if (response.Data.length != 0) {
+                            for (var i = 0; i < response.Data.length; i++) {
+                                var d = response.Data[i];
+                                d.releaseorderdate = new Date(response.Data[i].releaseorderdate.match(/\d+/)[0] * 1);
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            dataList.push(response.Data);
+                        }
+                        dogrid.dataSource.data(dataList);
+                    },
+                    error: function (response)
+                    {
+                        hidePageLoadingSpinner();
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+
+                    },
+                });
+            }
+        }
+    });
+});
+    </script>
+    <form>
+        <div class="row">
+            <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+                @(Html.Kendo().TabStrip()
+                        .Name("tabstrip")
+                        .Items(tabstrip =>
+                        {
+                            tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                            tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                            tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                            tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                            tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                            tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                        })
+                    .SelectedIndex(1)
+                )
+            </div>
+            <div>
+                <!-- View Render -->
+                @(Html.Kendo().PanelBar()
+                    .Name("panelbar")
+                    .TemplateId("panelbar-template")
+                    .Items(panelbar =>
+                    {
+                        panelbar.Add().Text("RELEASE ORDER - Search Details")
+                        .Expanded(false)
+                        .Content(@<div>
+                            <div class="row col-sm-12">
+                                <br />
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Shipper Name :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Branch Name :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtShipper" type="text" style=" height 15px" class="form-control">
+                                        <input type="hidden" id="hdnShipper" />
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtConsignee" type="text" style=" height 15px" class="form-control">
+                                        <input type="hidden" id="hdnConsignee" />
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DropDownList()
+                                            .Name("ddlBranch")
+                                            .OptionLabel("--Select Branch--")
+                                            .DataTextField("branchname")
+                                            .DataValueField("branchid")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetBranch", "Transfer");
+
+                                                })
+                                            .ServerFiltering(false);
+                                            })
+                                        )
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtROmwab" type="text" style=" height 15px" class="form-control">
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        @(Html.Kendo().DropDownList()
+                                            .Name("ddlROstatus")
+                                            .OptionLabel("--Select Status--")
+                                            .DataTextField("statusname")
+                                            .DataValueField("statusid")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .Filter("contains")
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.ReleaseOrder });
+                                                })
+                                            .ServerFiltering(false);
+                                            })
+                                        )
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row col-sm-12">
+                         @*updated on 21052024 for release order*@
+                         <div class="col-sm-3 form-group">
+                 <label style="display: inline-block; text-align:right">From Date<span style="color:red">*</span>:</label>
+
+                        @(Html.Kendo().DatePicker().Name("FromDate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                        )
+                    </div>
+               @*updated on 21052024 for release order*@
+                    <div class="col-sm-3 form-group">
+                        <label style="display: inline-block; text-align:right">To Date <span style="color:red">*</span>:</label>
+
+                        @(Html.Kendo().DatePicker().Name("ToDate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                        )
+                    </div>
+                                <div class="form-group">
+                                    <div class="col-sm-3 form-group">
+                                        <button type="button" class="btn btn-primary" id="btnROsearch">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    );
+                    })
+                )
+                <br />
+                <div class="row" style="text-align:left;">
+                    <div class="col-sm-12 form-group">
+                        @{
+                            if (ViewContext.Controller.HasPermission("ADD"))
+                            {
+                                <button type="button" class="btn btn-primary" data-toggle="modal" id="btnNewModel">
+                                    New Request
+                                </button>
+                            } }
+                        @{
+                            if (ViewContext.Controller.HasPermission("VIEW"))
+                            {
+                                <button type="button" id="btnROOpenDetail" class="btn btn-primary">
+                                    Open Detail
+                                </button>
+                            } }
+                    </div>
+                </div>
+            </div>
+            @(Html.Kendo().Grid<ShipmentModel.Delivery.ReleaseOrder>()
+        .Name("ReleaseOrderGrid")
+        .Columns(columns =>
+        {
+            columns.Bound(p => p.RO_Guid).Filterable(false).Visible(false);
+            columns.Bound(p => p.shipmentid_Guid).Filterable(false).Visible(false);
+            columns.Bound(p => p.mawbno).Width(180).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.InvoiceNumber).Width(120);
+            columns.Bound(p => p.hawbid_Guid).Filterable(false).Visible(false);
+            columns.Bound(p => p.ShipperName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.ConsigneeName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.CommodityType).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.releaseqty).Width(120);
+            columns.Bound(p => p.releaseweight).Width(120);
+            columns.Bound(p => p.BalanceStock).Width(120);
+            columns.Bound(p => p.BalanceWeight).Width(120);
+            columns.Bound(p => p.releaseorderdate).Width(120).Format("{0:dd-MM-yyyy}");
+            columns.Bound(p => p.referenceno).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.statusname).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.WeightType).Filterable(false).Visible(false);
+            columns.Bound(p => p.IsPackListMandatory).Filterable(false).Visible(false);
+        })
+        .ToolBar(toolbar =>
+        {
+        toolbar.Template(@<text>
+                <div class="refreshBtnContainer">
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Approved RO" id="btnROapproved" onclick="return approvedReleaseOrder();"><span class="fa fa-check"></span></a>
+                        }
+                    }
+                    @*@{
+                                if (ViewContext.Controller.HasPermission("CANCEL"))
+                                {
+                                <a class="k-pager-cancel k-link k-button" title="Cancel RO" id="btnROcancel" onclick="return cancelReleaseOrder();"><span class="fa fa-close"></span></a>
+                        }
+                                }*@
+                    @{
+                        if (ViewContext.Controller.HasPermission("CANCEL"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Partial Cancel RO" id="btnPartialROcancel" onclick="return cancelPartialReleaseOrder();"><span class="fa fa-close"></span></a>
+                        }
+                    }
+
+                    @{
+                        if (ViewContext.Controller.HasPermission("EDIT"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="View Partial Cancel RO" id="btnViewCancelData" onclick="return ViewCancelData();"><span class="fa fa-eye"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("REJECT"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Reject RO" id="btnreject"><span class="fa fa-window-close"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" title="RollBack RO" id="btnRollBack" onclick="return rollbackshipment();"><span class="fa fa-undo"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("COMPLETE ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" title="Complete RollBack RO" id="btnCompleteRollBack" onclick="return completerollbackshipment();"><span class="fa fa-undo fa-lg"></span></a>
+                        }
+                    }
+                    <a class="k-pager-rollback k-link k-button" style="border-right-color: white;border-right-width: medium;" title="View Delivery Orders" id="ViewDOData" onclick="return ViewDOData();"><span class="fa fa-search"></span></a>
+                    @*<a class="k-pager-cancel k-link k-button" onclick="return ViewDOData();"><span>View</span></a>*@
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetROAccordingToStatus(13)" title="Save As Draft" id="btns"><span>Save As Draft</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetROAccordingToStatus(14)" title="Requested" id="btns"><span>Requested</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetROAccordingToStatus(15)" title="Open" id="btns"><span>Open</span></a>
+                    
+                    
+                </div>
+        </text>);
+        })
+.Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+.NoRecords()
+.Sortable()
+.Scrollable()
+// .Groupable()
+.ClientDetailTemplateId("childtemplateReleaseOrder")
+.Selectable(selectable => selectable
+.Mode(GridSelectionMode.Single))
+.PersistSelection(true)
+.Filterable(f => f.Mode(GridFilterMode.Row))
+.HtmlAttributes(new { style = "height:500px;" })
+.DataSource(dataSource => dataSource
+.Ajax()
+.ServerOperation(false)
+.PageSize(10)
+.Read(read => read.Action("SearchReleaseOrder", "Delivery", new { @mawbno = "", statusid = Realeasestatus }))
+)
+.Events(events =>
+{
+    events.DataBound("gridReleaseOrderDetails_dataBound");
+    events.Change("gridReleaseOrderInvoiceDetails");
+}
+
+)
+        .Resizable(resize => resize.Columns(true))
+        .Reorderable(reorder => reorder.Columns(true))
+            )
+
+
+
+            <script id="childtemplateReleaseOrder" type="text/x-kendo-template">
+                @(Html.Kendo().Grid<ShipmentModel.InvoiceViewModel>()
+//.Name("Gridchild_#=shipmentid_Guid#")
+.Name("invoiceReleaseOrder#=RO_Guid#")
+.Columns(columns =>
+{
+    columns.Bound(p => p.shipmentId).Width(50).Visible(false);
+    columns.Bound(p => p.hawbid_Guid).Width(50).Visible(false);
+    columns.Bound(p => p.ro_guid).Width(50).Visible(false);
+    columns.Bound(p => p.shipmentInvocecommodityid).Width(50).Visible(false);
+    //columns.Bound(p => p.referenceno).Width(120);
+    //columns.Select().Width(50);
+    columns.Bound(p => p.InvoiceNumber).Width(120);
+    columns.Bound(p => p.CommodityName).Width(100);
+    columns.Bound(p => p.ROQty).Width(100);
+    columns.Bound(p => p.ROWeight).Width(100);
+    columns.Bound(p => p.AvailableQty).Width(100);
+    columns.Bound(p => p.AvailableWeight).Width(100);
+
+
+    // columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(150);
+})
+//.Selectable(selectable => selectable
+//   .Mode(GridSelectionMode.Multiple)
+//   .Type(GridSelectionType.Cell))
+//  .Filterable(f => f.Mode(GridFilterMode.Row))
+//.HtmlAttributes(new { style = "height:400px;" })
+.DataSource(dataSource => dataSource
+.Ajax()
+//  .PageSize(5)
+.Read(read => read.Action("ChildReleaseRead", "Delivery", new { shipmentid_Guid = "#=shipmentid_Guid#", releaseid_Guid = "#=RO_Guid#" }))
+//.Read(read => read.Action("ChildReleaseRead", "Delivery", new { shipmentid_Guid = "#=shipmentid_Guid#" }))
+.Update(update => update.Action("EditingInlineRelease_Update", "Delivery"))
+.Destroy(update => update.Action("EditingInlineRelease_Destroy", "Delivery"))
+.Model(model =>
+{
+    model.Id(p => p.shipmentId);
+
+    model.Field(p => p.InvoiceNumber).Editable(false);
+    model.Field(p => p.AvailableWeight).Editable(false);
+    model.Field(p => p.AvailableQty).Editable(false);
+    model.Field(p => p.CommodityName).Editable(false);
+
+})
+)
+.Resizable(resize => resize.Columns(true))
+.Events(events =>
+{
+    //events.Edit("onGridEdit");
+    //events.Cancel("onChildCancel");
+    //events.Save("onSaveChild");
+    //events.DataBound("ondataBoundChild");
+
+})
+.Pageable()
+.Sortable()
+.ToClientTemplate()
+
+                )
+
+            </script>
+
+
+
+            <div id="myRORequestModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" id="btnROclose" class="close btnROClose" data-dismiss="modal">&times;</button>
+
+                            <h4 class="modal-title">New Request-Release Order</h4>
+                        </div>
+                        <div class="modal-body">
+                            @*@Html.Action("ReleaseOrderNewRequest", "Delivery")*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <center>
+                <div id="myRORejectmodel" class="modal fade" role="dialog">
+                    <div class="modal-dialog" style="height:500px;width:50%;">
+                        <div class="modal-content">
+                            <div class="modal-header">
+                                <button type="button" id="RORejectClose" class="close" data-dismiss="modal">&times;</button>
+                                <h4 class="modal-title">Rejection Detail</h4>
+                            </div>
+                            <div class="modal-body">
+                                @Html.Partial("_Rejection")
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </center>
+            <div id="myShipmentModalMan" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" id="ROSHIPClose" class="close btnROClose" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Open Detail</h4>
+                        </div>
+                        <div class="modal-body">
+                            @*@Html.Action("Index", "Shipment")*@
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            <div id="myOutboundRequestModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <!-- Modal content-->
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" id="btnOBclose" class="close btnOBClose" data-dismiss="modal">&times;</button>
+
+                            <h4 class="modal-title">New Request - Outbound</h4>
+                        </div>
+                        <div class="modal-body">
+                            @*@Html.Action("OutboundNewRequest", "Shipment")*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="PartialRoCancelModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close btnROClose" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Partial Cancel</h4>
+                        </div>
+                        <div id="PartialRoCancelModalBody" class="modal-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="DOListModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close btnROClose" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">View Delivery Orders</h4>
+                        </div>
+                        <div id="DOListModalBody" class="modal-body">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="OpenShipper" style="display:none;">
+                @Html.Partial("_ShipperDetails")
+            </div>
+            <div id="OwnerSearchConsignee" style="display:none;">
+                @Html.Partial("_ConsigneeDetailsNew", CountryId)
+            </div>
+        </div>
+    </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var invoiceList1 = [];
+
+            var myCreateWindow = $("#OpenShipper");
+            $("#txtShipper").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myCreateWindow.data("kendoWindow").center().open();
+                }
+            });
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myOwnerSearchConsignee = $("#OwnerSearchConsignee");
+            $("#txtConsignee").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myOwnerSearchConsignee.data("kendoWindow").center().open();
+                }
+            });
+            myOwnerSearchConsignee.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+            hidePageLoadingSpinner();
+        });
+        function rollbackshipment() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                var rollItem = entityGrid.dataItem(entityGrid.select());
+                if (rollItem != null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+                    function (isConfirm) {
+                        if (isConfirm === false) return false;
+                        if (isConfirm === "") {
+                            swal.showInputError("You need to write remark!");
+                            return false
+                        }
+                        if (isConfirm) {
+                            $.ajax({
+                                url: "@Url.Action("RORollBack", "Delivery")",
+                                type: "POST",
+                                data:
+                                {
+                                    ro_id: rollItem.RO_Guid,
+                                    status: rollItem.statusname,
+                                    remark: isConfirm
+                                },
+                                dataType: "json",
+                                success: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                    entityGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            });
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+        }
+
+        function completerollbackshipment() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+                var rollItem = entityGrid.dataItem(entityGrid.select());
+                if (rollItem != null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to complete rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+                    function (isConfirm) {
+                        if (isConfirm === false) return false;
+                        if (isConfirm === "") {
+                            swal.showInputError("You need to write remark!");
+                            return false
+                        }
+                        if (isConfirm) {
+                            $.ajax({
+                                url: "@Url.Action("ROCompleteRollBack", "Delivery")",
+                                type: "POST",
+                                data:
+                                {
+                                    ro_id: rollItem.RO_Guid,
+                                    status: rollItem.statusname,
+                                    remark: isConfirm
+                                },
+                                dataType: "json",
+                                success: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                    entityGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            });
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+        }
+    </script>
+</body>

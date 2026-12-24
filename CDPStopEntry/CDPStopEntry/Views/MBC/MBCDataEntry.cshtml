@@ -1,0 +1,536 @@
+﻿@model CDPStopEntry.Models.mbcFinalizeModel
+@{
+    ViewBag.Title = "CDP Stop Entry";
+    string cdpSiteURL = @System.Configuration.ConfigurationManager.AppSettings["cdpSiteURL"].ToString();
+}
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script type="text/javascript" src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Content/assest/js/jquery-clockpicker.min.js"></script>
+<script src="~/Scripts/mbcDataEntry.js"></script>
+
+@*<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>*@
+
+<link href="~/Content/assest/css/style.css" rel="stylesheet" />
+@*<link rel="stylesheet" href="~/Content/assest/css/font-awesome.min.css">*@
+    <link href="~/Content/assest/css/sweetalert.css" rel="stylesheet" />
+<style type="text/css">
+    .table-scroll th, .table-scroll td {
+        padding: 2px 5px;
+        font-size: 1em !important;
+        vertical-align: top;
+    }
+
+    .btnsm {
+        padding: 4px 5px;
+        line-height: 16px;
+        font-size: 17px;
+    }
+
+    ul.gallery {
+        margin-left: 3vw;
+        margin-right: 3vw;
+    }
+
+    .ui-widget.ui-widget-content {
+        z-index: 1024 !important;
+    }
+
+    .tableEntry > tbody > tr > td, .tableEntry > tbody > tr > th {
+        padding: 4px;
+        line-height: 1.42857143;
+        vertical-align: top;
+        border-top: none !important;
+    }
+
+    .tableEntry {
+        width: 100%;
+    }
+
+    .card.bg-warning, .card .card-header-warning .card-icon, .card .card-header-warning .card-text {
+        background: linear-gradient( 60deg,#ffffff,#f5f5f5) !important;
+    }
+
+    .zoom {
+        -webkit-transition: all 0.35s ease-in-out;
+        -moz-transition: all 0.35s ease-in-out;
+        transition: all 0.35s ease-in-out;
+        cursor: -webkit-zoom-in;
+        cursor: -moz-zoom-in;
+        cursor: zoom-in;
+    }
+
+    /*capture time
+        deposite slip amount*/
+
+    .img-thumbnail .product-overlay {
+        width: 90%;
+        height: 90%;
+        position: absolute;
+        padding: 20px;
+        background: rgba(0, 0, 0, 0.7);
+        color: #fff;
+        top: 5%;
+        left: -100%;
+        transition-duration: 0.4s;
+        -webkit-transition: left 0.5s ease-in-out;
+    }
+
+    .zoom:hover,
+    .zoom:active,
+    .zoom:focus {
+        -ms-transform: scale(1.2);
+        -moz-transform: scale(1.5);
+        -webkit-transform: scale(1.5);
+        -o-transform: scale(1.5);
+        transform: scale(1.5);
+        position: relative;
+        z-index: 100;
+    }
+
+
+    .img-thumbnail {
+        display: inline-block;
+        height: 70px;
+        width: 70px;
+        padding: 4px;
+        line-height: 1.42857143;
+        background-color: #fff;
+        border: 1px solid #afadad;
+        border-radius: 4px;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out;
+    }
+
+    .imgthumbnail {
+        display: inline-block;
+        height: 400px;
+        width: 400px;
+        padding: 4px;
+        line-height: 1.42857143;
+        background-color: #fff;
+        border: 1px solid #afadad;
+        border-radius: 4px;
+        -webkit-transition: all .2s ease-in-out;
+        -o-transition: all .2s ease-in-out;
+        transition: all .2s ease-in-out;
+    }
+
+    .table-scroll {
+        position: relative;
+        width: 100%;
+        z-index: 1;
+        padding: .1em 0 .3em;
+        margin: unset;
+        overflow: auto;
+        height: 350px;
+    }
+
+    .tablescroll {
+        min-height: 200px !important;
+        max-height: 200px !important;
+        height: 200px !important;
+    }
+
+    .table-scroll table {
+        width: 100%;
+        margin: auto;
+        border-collapse: separate;
+        border-spacing: 0;
+    }
+
+    .table-wrap {
+        position: relative;
+    }
+
+    .table-scroll th,
+    .table-scroll td {
+        padding: 2px 5px;
+        font-size: .9em !important;
+        vertical-align: top;
+    }
+
+    .table-scroll1 th,
+    .table-scroll1 td {
+        font-size: .9em !important;
+        vertical-align: top;
+    }
+
+    .table-scroll thead {
+        /*background: linear-gradient( 120deg,#d3d3d3,#ababab) !important;*/
+        background: #75a0cb;
+        color: #000;
+    }
+
+        .table-scroll thead th {
+            /*background: #333;
+        color: #fff;*/
+            position: -webkit-sticky;
+            position: sticky;
+            background: #75a0cb !important;
+            top: 0;
+        }
+
+    .table-scroll1 thead {
+        background: linear-gradient( 120deg,#d3d3d3,#ababab) !important;
+        color: #000;
+    }
+
+        .table-scroll1 thead th {
+            /*background: #333;
+        color: #fff;*/
+            position: -webkit-sticky;
+            position: sticky;
+            background: #75a0cb !important;
+            top: 0;
+        }
+
+    .table-scroll tfoot,
+    .table-scroll tfoot th,
+    .table-scroll tfoot td {
+        position: -webkit-sticky;
+        position: sticky;
+        bottom: 0;
+        font-size: 1em !important;
+        background: #666;
+        color: #fff;
+        z-index: 4;
+    }
+
+    .tblHead {
+        width: 130px !important;
+    }
+
+    .tblBox {
+        width: 100px !important;
+    }
+</style>
+<script type="text/javascript">
+    $(function () {
+        $(".datepicker").datepicker({ dateFormat: 'dd-mm-yy' });
+        $('.clockpicker').clockpicker({
+            align: 'right',
+        });
+    });
+
+    $(document).ready(function () {
+        $(".menuLink").removeClass("active");
+        $("#MBC_NAV").removeClass("show");
+        $("#MBC_NAV").addClass("show");
+        $("#subMenu").addClass("active");
+        $("#MBCDataEntry").addClass("active");
+    });
+</script>
+@*<script src="~/Scripts/mbcDataEntry.js"></script>*@
+@*</head>
+    <body>
+        <section class="content-header">
+            <ul class="breadcrumb">
+                <li><a class="LinkData" href="#"><i class="fa fa-user-circle-o"></i> @ViewBag.username </a> &nbsp; &nbsp;  <a title="LogOut" class="bgBlack btn-primary btn-sm" style="padding: .2em;" href="@Url.Action("Logout","User")"><i class="fa fa-sign-out"></i></a>  </li>
+            </ul>
+        </section>
+        <div class="container-fluid">*@
+<div class="card card-stats goldBG">
+    <div class="card-header card-header-warning card-header-icon">
+        @*<div class="card-icon">
+                <img src="~/Content/assest/images/mbcIcon.png" width="45" height="50" />
+            </div>*@
+        <h3 class="card-Head"><a href="@Url.Action("Index","Home")">Home</a> >> MBC >> MBC Data Entry &nbsp;</h3>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Branch <i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                    @Html.DropDownListFor(m => m.branchid, new SelectList(Model.mbranchList, "branchid", "branchname"), "--Select--", new { @class = "form-control form-control-inverse", @onchange = "getMBCEmployee()", id = "ddlMBCBranch" })
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Bill To Customer</label>
+                    @Html.DropDownListFor(m => m.billtocustomerid, new SelectList(Model.mbillingcustomerList, "billtocustomerid", "billtocustomer"), "--Select--", new { @class = "form-control form-control-inverse", @onchange = "getMBCServiceCustomer()", id = "ddlMBCBillingCustomer" })
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Service Customer</label>
+                    <select id="ddlMBCCustomer" name="select" class="form-control form-control-inverse">
+                        <option value="">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group">
+                    <label>Run Date <i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                    @Html.TextBoxFor(m => m.pickupDate, new { @class = "datepicker form-control", autocomplete = "off", @placeholder = "Run Date", id = "txtMBCRunDate" })
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group">
+                    <label>Stop Name<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                    @Html.TextBoxFor(m => m.pickupDate, new { @class = "form-control", autocomplete = "off", @placeholder = "Stop", id = "txtStopName" })
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Employee Name<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                    @*@Html.DropDownListFor(m => m.employeeid, new SelectList(Model.mbillingEmpList, "employeeid", "employeename"), "--Select--", new { @class = "form-control form-control-inverse", id = "ddlMBCEmployee" })*@
+                    <select id="ddlMBCEmployee" name="select" class="form-control form-control-inverse">
+                        <option value="">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label><br></label>
+                    <a style="margin-top:1.2em" class="btn bgBlack btn-sm pull-right" href="#" id="SearchMBCDataEntry">Search</a>
+                </div>
+            </div>
+        </div>
+
+
+    </div>
+</div>
+
+@*</div>
+
+    <div class="container-fluid">*@
+
+<div class="card card-table" style="margin-bottom:1em;">
+    @*<div class="bg-light py-2 card-header">
+            <div class="row">
+                <div class="col"><h5 style="margin-left:1.5em; font-size:1.1em; font-weight:600">MBC Data Entry</h5></div>
+            </div>
+        </div>*@
+    <div class="card-body table-responsive cardbody">
+        <div class="row">
+            <div class="col-sm-6">
+                <div id="table-scroll" class="table-scroll tablescroll">
+                    <table id="main-table" class="table main-table" style="padding: 0px 0px 1.2em;">
+                        <thead>
+                            <tr>
+                                <th>&nbsp;</th>
+                                <th class="hdndisplayData" scope="col">dailyrunmbcheaderid</th>
+                                <th class="hdndisplayData" scope="col">dailyrunmbcid</th>
+                                <th class="hdndisplayData" scope="col">branchid</th>
+                                <th class="hdndisplayData" scope="col">branchname</th>
+                                <th class="hdndisplayData" scope="col">billtocustomerid</th>
+                                <th class="hdndisplayData" scope="col">customerid</th>
+                                <th class="hdndisplayData" scope="col">stopid</th>
+                                <th class="hdndisplayData" scope="col">arrivaldate</th>
+                                <th class="hdndisplayData" scope="col">arrivaltime</th>
+                                <th class="hdndisplayData" scope="col">departuredate</th>
+                                <th class="hdndisplayData" scope="col">departuretime</th>
+                                <th class="hdndisplayData" scope="col">employeeid</th>
+                                <th class="hdndisplayData" scope="col">roleid</th>
+                                <th class="hdndisplayData" scope="col">statusid</th>
+                                <th class="hdndisplayData" scope="col">dataentrystatus</th>
+                                <th class="hdndisplayData" scope="col">physical</th>
+                                <th class="hdndisplayData" scope="col">Machine</th>
+                                <th scope="col">Stop&nbsp;Name</th>
+                                <th scope="col">Stop&nbsp;Desc</th>
+                                <th scope="col">Role</th>
+                                <th scope="col">Customer</th>
+                                <th scope="col">Service&nbsp;Customer</th>
+                                <th scope="col">Employee&nbsp;Name</th>
+                                <th class="hdndisplayData" scope="col">DutyHourSetting</th>
+                                <th class="hdndisplayData" scope="col">isMBCBudelCountRequired</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="tbodyMBCDataEntry">
+                            <tr> <td colspan="6" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="col-sm-6" style="margin-left: -1em;">
+                <table class="tableEntry">
+                    <tr>
+                        <th>Stop&nbsp;Name</th>
+                        <th>Stop&nbsp;Desc</th>
+                        <th>Employee&nbsp;Name</th>
+                        <th>Billing&nbsp;Customer</th>
+                    </tr>
+                    <tr>
+                        <td><span id="lblStopName"></span> </td>
+                        <td><span id="lblStopDesc"></span></td>
+                        <td><span id="lblEmpName"></span></td>
+                        <td><span id="lblBillingCus"></span></td>
+                    </tr>
+                    <tr>
+                        <td><input type="hidden" id="hdnDailyrunmbcheaderid" class="form-control" value="" /></td>
+                        <td><input type="hidden" id="hdnDailyrunmbcid" class="form-control" value="" /></td>
+                        <td><input type="hidden" id="hdnDutyHourSetting" class="form-control" value="" /></td>
+                        <td><input type="hidden" id="hdnisMBCBudelCountRequired" class="form-control" value="" /></td>
+                        <td><input type="hidden" id="hdnCalculateHours" class="form-control" value="" /></td>
+                    </tr>
+                </table>
+                <table class="tableEntry" id="tblArrival1">
+                    <tr>
+                        <th>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></th>
+                        <th>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></th>
+                        <th>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></th>
+                        <th>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></th>
+                    </tr>
+                    <tr id="hours">
+                        <td>
+                            <div class="input-group">
+                                <input class="inptField datepicker form-control headerField" disabled="disabled" id="txtArrivalDate" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                            </div>
+                        </td>
+                        <td>
+                            <div class="input-group clockpicker" style="width: 80px;" data-align="top" data-autoclose="true">
+                                <input type="text" id="txtArrivalTime" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime(this)" class="form-control inptField headerField headerTime Time1" autocomplete="off">
+                            </div>
+                        </td>
+                        <td>
+                            <div class="input-group">
+                                <input class="inptField datepicker form-control headerField" id="txtDepartureDate" placeholder="Departure Date" onchange="DepartureDate(this)" type="text" autocomplete="off" />
+                            </div>
+                        </td>
+                        <td>
+                            <div class="input-group clockpicker" style="width: 80px;" data-align="top" data-autoclose="true">
+                                <input type="text" id="txtDepartureTime" onkeypress="return chkIsNumber(event)" onchange="DepartureTime(this)" class="form-control inptField headerField headerTime Time2" autocomplete="off">
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+
+                <span style="margin-left:1em;font-weight:bolder" id="txtDateTimeFor"></span>
+                <table class="tableEntry" id="tblArrival2">
+                    <tr>
+                        <th>Phy.Bundle</th>
+                        <th>Mac.Bundle</th>
+                        <th>Remark</th>
+                        <th>&nbsp;</th>
+                    </tr>
+                    <tr>
+                        <td width="60px"><input type="text" id="txtBundlePhysical" onkeypress="return isNumber(event)" class="form-control" placeholder="Physical" /></td>
+                        <td width="60px"><input type="text" id="txtBundleMachine" onkeypress="return isNumber(event)" class="form-control" placeholder="Machine" /></td>
+                        <td><textarea id="txtDataEntryRemark" class="inptField form-control" rows="2" placeholder="Remarks" cols="20"></textarea></td>
+                        <td>&nbsp;&nbsp;&nbsp;<a class="btn bgBlack btn-sm" href="#" id="submitMBCDataEntry">Submit</a> &nbsp;&nbsp;</td>
+                    </tr>
+                </table>
+                <table class="tableEntry hdndisplayData" id="tblArrivalCancel">
+                    <tr>
+                        <th>Reason</th>
+                        <th>Remark</th>
+                        <th>&nbsp;</th>
+                    </tr>
+                    <tr>
+                        @*<td width="120px"><input type="text" id="txtCancelReason" class="form-control" placeholder="Reason" /></td>*@
+                        <td width="270px">@Html.DropDownListFor(m => m.rejectedreasonid, new SelectList(Model.mbillingRejected, "rejectedreasonid", "rejectedreason"), "--Select--", new { @class = "form-control form-control-inverse", id = "ddlRejectedReason" })</td>
+                        <td><textarea id="txtCancelDataEntryRemark" class="inptField form-control" rows="2" placeholder="Remarks" cols="20"></textarea></td>
+                        <td>&nbsp;&nbsp;&nbsp;<a class="btn bgBlack btn-sm" href="#" id="submitCancelMBCDataEntry">Submit</a> &nbsp;&nbsp;</td>
+                    </tr>
+                </table>
+            </div>
+
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12" style="margin-top:1em">
+
+                @{
+                    Html.RenderAction("RenderDataEntry", "MBC");
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@*</div>*@
+
+
+<div class="md-overlay"></div>
+<input type="hidden" id="hdnCDPSiteURL" value="@cdpSiteURL" />
+<input type="hidden" id="hdntxtCDPFlag" class="form-control" value="" />
+<input type="hidden" id="hdntxtSubmitFlag" class="form-control" value="" />
+<script src="~/Content/assest/js/sweet-alert.min.js"></script>
+<div class="loaderGIF"></div>
+<script type="text/javascript">
+    function isNumber(evt) {
+        var txt = String.fromCharCode(evt.which);
+        console.log(txt + ' : ' + evt.which);
+        if (!txt.match("[0-9.]")) {
+            return false;
+        }
+    }
+    function chkIsNumber(evt) {
+        var txt = String.fromCharCode(evt.which);
+        if (!txt.match("[0-9:]")) {
+            return false;
+        }
+    }
+    $(window).load(function () {
+        getCurrentDate();
+    });
+    var regex = /^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+    var dtRegex = /^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/;
+    $(".datepicker").change(function () {
+        if (!dtRegex.test($(this).val())) {
+            swal("Error", "Please enter valid Date format like DD-MM-yyyy.", "error");
+            $(this).val('');
+        }
+    });
+    $(".headerTime").change(function () {
+        if (!regex.test($(this).val())) {
+            swal("Error", "Please enter valid time in 24 hour format.", "error");
+            $(this).val('');
+        }
+    });
+    $("#txtArrivalDate").change(function () {
+        var startDate = document.getElementById("txtArrivalDate").value;
+        var endDate = document.getElementById("txtDepartureDate").value;
+
+        if ((Date.parse(endDate) < Date.parse(startDate))) {
+            document.getElementById("txtArrivalDate").value = "";
+            swal("Error", "Arrival date should be less or equal than Departure date", "error");
+            return false;
+        }
+    });
+    $("#txtDepartureDate").change(function () {
+        var startDate = document.getElementById("txtArrivalDate").value;
+        var endDate = document.getElementById("txtDepartureDate").value;
+
+        if ((Date.parse(endDate) < Date.parse(startDate))) {
+            document.getElementById("txtDepartureDate").value = "";
+            swal("Error", "Departure date should be greater or equal than Arrival date", "error");
+            return false;
+        }
+    });
+
+    $('a#SearchMBCDataEntry').click(function () {
+        SearchMBC_DataEntry();
+    });
+    $('a#submitMBCDataEntry').click(function () {
+        submitMBCDataEntry_Data();
+    });
+    $('a#submitCancelMBCDataEntry').click(function () {
+        submitCancelMBCDataEntry_Data();
+    });
+    $('a#checkCalculate').click(function () {
+        calculateDutyHourSetting();
+    });
+
+    function getCurrentDate() {
+        var dNow = new Date();
+        var dd = dNow.getDate();
+        var mm = dNow.getMonth() + 1;
+        var yyyy = dNow.getFullYear();
+        if (dd < 10) {
+            dd = '0' + dd;
+        }
+        if (mm < 10) {
+            mm = '0' + mm;
+        }
+        var today = dd + '-' + mm + '-' + yyyy;
+        $("#txtMBCRunDate").val(today);
+    }
+</script>
+@*</body>
+    </html>*@

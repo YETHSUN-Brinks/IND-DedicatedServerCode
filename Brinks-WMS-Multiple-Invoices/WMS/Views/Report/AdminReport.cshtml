@@ -1,0 +1,269 @@
+﻿@model ShipmentModel.AdminReportModel
+@{
+    ViewBag.Title = "Compliance Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@using System.Web.Mvc.Html;
+
+<script type="text/javascript">
+
+    function OnYearMasterChange() {
+        
+        var YearID = $("#ddlYearMaster").val();
+        var Year = $("#ddlYearMaster").data("kendoDropDownList").text();
+        $("#ddlMonthMaster").data("kendoDropDownList").setDataSource(null);
+        //
+        $.ajax({
+            url: "@Url.Action("GetMonthMasterList", "Report")",
+            type: "POST",
+            data: { Year: Year },
+            dataType: "json",
+            success: function (response) {
+
+                $("#ddlMonthMaster").data('kendoDropDownList').setDataSource(response)
+
+            },
+            error: function (response) {
+                //
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                //
+            }
+        });
+    }
+</script>
+
+<div>
+    <form>
+        <h4>Compliance Report</h4>
+        <div class="row">
+            <div class="row col-sm-12">
+                <br />
+                <div class="form-group">
+                    @*<div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> From Date :</label>
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> To Date :</label>
+                    </div>*@
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> Year :</label>
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label style="display: inline-block;width: 180px;text-align:left"> Month :</label>
+                    </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Days :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Report Type:</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+
+                        </div>
+                    </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="form-group">
+                    @*<div class="col-sm-2 form-group">
+                        @(Html.Kendo().DatePicker().Name("FromDate").Format("dd-MM-yyyy"))
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        @(Html.Kendo().DatePicker().Name("ToDate").Format("dd-MM-yyyy"))
+                    </div>*@
+                    <div class="col-sm-2 form-group">
+                        @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlYearMaster")
+                                    .OptionLabel("--Select Year--")
+                                    .DataTextField("year")
+                                    .DataValueField("Id")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .Events(e => e.Change("OnYearMasterChange"))
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("GetYearMasterList", "Report");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                        )
+
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlMonthMaster")
+                                    .OptionLabel("--Select Month--")
+                                    .DataTextField("MonthName")
+                                    .DataValueField("MonthNo")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                        //.DataSource(source =>
+                        //{
+                        //    source.Read(read =>
+                        //    {
+                        //        read.Action("GetMonthMasterList", "Report");
+                        //    })
+                        //.ServerFiltering(false);
+                        //})
+                        .AutoBind(false)
+                        )
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <input id="txtDays" type="text" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        @(
+                            Html.Kendo().DropDownList()
+                            .Name("ddlSelectedReportType")
+                            .OptionLabel("--Select Report Type--")
+                            .DataTextField("ReportTypeValue")
+                            .DataValueField("ReportTypeKey")
+                            .HtmlAttributes(new { style = "width:100%" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                        {
+                                            read.Action("GetReportType", "Report");
+
+                                        })
+                                        .ServerFiltering(false);
+                            })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                            View Report
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row col-sm-12">
+                <hr noshade>
+            </div>
+            <div class="col-sm-12" id="SSRSReoprt" style="display:none;">
+
+            </div>
+            <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                <hr noshade>
+            </div>
+        </div>
+    </form>
+</div>
+<script>
+    $(document).ready(function () {
+        $("#btnViewReport").click(function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                ;
+                document.getElementById("txtDays").style.border = "1px solid #cccccc";
+                //document.getElementById("FromDate").style.border = "1px solid #cccccc";
+                //document.getElementById("ToDate").style.border = "1px solid #cccccc";
+                if ($("#ddlSelectedReportType").val() == "") {
+                    $('#ddlSelectedReportType').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                    swal({
+                        title: "<small style=\"color: #000000;\">Please Select any 1 Report Type.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else {
+                    $('#ddlSelectedReportType').data("kendoDropDownList").wrapper.css("border", "none");
+                    if ($("#ddlSelectedReportType").val() == "Dormant Account Report") {
+                        if (($("#txtDays").val() == "")) {
+                            document.getElementById("txtDays").style.border = "1px solid red";
+                            swal({
+                                title: "<small style=\"color: #000000;\">Please Enter no of Days.</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+                    }
+                    else if ($("#ddlSelectedReportType").val() == "Active Users Report" ) {
+                        if ($("#ToDate").val() == "") {
+                            document.getElementById("ToDate").style.border = "1px solid red";
+                            swal({
+                                title: "<small style=\"color: #000000;\">Please Enter To Date.</small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            return false;
+                        }
+                    }
+                    else if ($("#ddlSelectedReportType").val() == "Inactive Users Report") {
+                        //var count = 0;
+                        //if ($("#FromDate").val() == "") {
+                        //    document.getElementById("FromDate").style.border = "1px solid red";
+                        //    count = +1;
+                        //}
+                        //if ($("#ToDate").val() == "") {
+                        //    document.getElementById("ToDate").style.border = "1px solid red";
+                        //    count = +1;
+                        //}
+                        //if (count>0) {
+                        //    swal({
+                        //        title: "<small style=\"color: #000000;\">Please Enter Both Dates.</small>",
+                        //        customClass: 'swal-wide',
+                        //        html: true
+                        //    });
+                        //    return false;
+                        //}
+                    }
+                }
+                $('#SSRSReoprt').show();
+
+                //var reportModel = {
+                //    FromDate: $("#FromDate").val(),
+                //    ToDate: $("#ToDate").val(),
+                //    SelectedReportType: $("#ddlSelectedReportType").val(),
+                //    Days: $("#txtDays").val()
+                //}
+
+                var monthval = $("#ddlMonthMaster").val();
+                var month = $("#ddlMonthMaster").data("kendoDropDownList").text();
+                var shortmonth = $("#ddlMonthMaster").data("kendoDropDownList").text().substring(0, 3);
+                var year = $("#ddlYearMaster").data("kendoDropDownList").text();
+
+                var yearmonth = shortmonth + "-" + year;
+
+                var reportModel = {
+                    //FromDate: $("#FromDate").val(),
+                    //ToDate: $("#ToDate").val(),
+                    year: year,
+                    month: monthval,
+                    yearmonth: yearmonth,
+                    SelectedReportType: $("#ddlSelectedReportType").val(),
+                    Days: $("#txtDays").val()
+                }
+
+                $.ajax({
+                    url: '@Url.Action("AdminReport", "Report")',
+                    data: { reportModel: reportModel },
+                    cache: false,
+                    type: "POST",
+                    dataType: "html",
+                    success: function (data) {
+                        
+                        $('#SSRSReoprt').html(data);
+                        $('#BottomHeaderDiv').show();
+                    }
+                });
+            }
+        });
+    });
+</script>
+

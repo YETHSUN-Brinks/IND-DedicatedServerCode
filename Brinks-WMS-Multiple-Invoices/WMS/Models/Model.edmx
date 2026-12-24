@@ -1,0 +1,349 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="WMS_Multiple_Invoices_CommodityModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2008" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="tblChildMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SubChildMenu" Type="varchar" MaxLength="50" />
+          <Property Name="Controller" Type="varchar" MaxLength="50" />
+          <Property Name="Action" Type="varchar" MaxLength="50" />
+          <Property Name="SubMenuId" Type="int" />
+          <Property Name="ApplicationId" Type="int" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="addedby" Type="int" />
+          <Property Name="addedon" Type="datetime" />
+          <Property Name="modifiedby" Type="int" />
+          <Property Name="modifiedon" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tblChildSubMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ChildSubMenu" Type="varchar" MaxLength="50" />
+          <Property Name="Controller" Type="varchar" MaxLength="50" />
+          <Property Name="Action" Type="varchar" MaxLength="50" />
+          <Property Name="ChildMenuId" Type="int" />
+          <Property Name="ApplicationId" Type="int" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="addedby" Type="int" />
+          <Property Name="addedon" Type="datetime" />
+          <Property Name="modifiedby" Type="int" />
+          <Property Name="modifiedon" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tblMainMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MainMenu" Type="varchar" MaxLength="50" />
+          <Property Name="Controller" Type="varchar" MaxLength="50" />
+          <Property Name="Action" Type="varchar" MaxLength="50" />
+          <Property Name="ApplicationId" Type="int" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="addedby" Type="int" />
+          <Property Name="addedon" Type="datetime" />
+          <Property Name="modifiedby" Type="int" />
+          <Property Name="modifiedon" Type="datetime" />
+        </EntityType>
+        <EntityType Name="tblSubMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SubMenu" Type="varchar" MaxLength="50" />
+          <Property Name="Controller" Type="varchar" MaxLength="50" />
+          <Property Name="Action" Type="varchar" MaxLength="50" />
+          <Property Name="MainMenuId" Type="int" />
+          <Property Name="ApplicationId" Type="int" />
+          <Property Name="GroupId" Type="int" />
+          <Property Name="addedby" Type="int" />
+          <Property Name="addedon" Type="datetime" />
+          <Property Name="modifiedby" Type="int" />
+          <Property Name="modifiedon" Type="datetime" />
+        </EntityType>
+        <Association Name="FK_tblChildMenu_tblSubMenu">
+          <End Role="tblSubMenu" Type="Self.tblSubMenu" Multiplicity="0..1" />
+          <End Role="tblChildMenu" Type="Self.tblChildMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSubMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblChildMenu">
+              <PropertyRef Name="SubMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblChildSubMenu_tblChildMenu">
+          <End Role="tblChildMenu" Type="Self.tblChildMenu" Multiplicity="0..1" />
+          <End Role="tblChildSubMenu" Type="Self.tblChildSubMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblChildMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblChildSubMenu">
+              <PropertyRef Name="ChildMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSubMenu_tblMainMenu">
+          <End Role="tblMainMenu" Type="Self.tblMainMenu" Multiplicity="0..1" />
+          <End Role="tblSubMenu" Type="Self.tblSubMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblMainMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblSubMenu">
+              <PropertyRef Name="MainMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WMS_Multiple_Invoices_CommodityModelStoreContainer">
+          <EntitySet Name="tblChildMenu" EntityType="Self.tblChildMenu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblChildSubMenu" EntityType="Self.tblChildSubMenu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblMainMenu" EntityType="Self.tblMainMenu" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="tblSubMenu" EntityType="Self.tblSubMenu" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK_tblChildMenu_tblSubMenu" Association="Self.FK_tblChildMenu_tblSubMenu">
+            <End Role="tblSubMenu" EntitySet="tblSubMenu" />
+            <End Role="tblChildMenu" EntitySet="tblChildMenu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblChildSubMenu_tblChildMenu" Association="Self.FK_tblChildSubMenu_tblChildMenu">
+            <End Role="tblChildMenu" EntitySet="tblChildMenu" />
+            <End Role="tblChildSubMenu" EntitySet="tblChildSubMenu" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSubMenu_tblMainMenu" Association="Self.FK_tblSubMenu_tblMainMenu">
+            <End Role="tblMainMenu" EntitySet="tblMainMenu" />
+            <End Role="tblSubMenu" EntitySet="tblSubMenu" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="WMS_Multiple_Invoices_CommodityModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="tblChildMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubChildMenu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Controller" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="SubMenuId" Type="Int32" />
+          <Property Name="ApplicationId" Type="Int32" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="addedby" Type="Int32" />
+          <Property Name="addedon" Type="DateTime" Precision="3" />
+          <Property Name="modifiedby" Type="Int32" />
+          <Property Name="modifiedon" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tblSubMenu" Relationship="Self.FK_tblChildMenu_tblSubMenu" FromRole="tblChildMenu" ToRole="tblSubMenu" />
+          <NavigationProperty Name="tblChildSubMenus" Relationship="Self.FK_tblChildSubMenu_tblChildMenu" FromRole="tblChildMenu" ToRole="tblChildSubMenu" />
+        </EntityType>
+        <EntityType Name="tblChildSubMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ChildSubMenu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Controller" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ChildMenuId" Type="Int32" />
+          <Property Name="ApplicationId" Type="Int32" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="addedby" Type="Int32" />
+          <Property Name="addedon" Type="DateTime" Precision="3" />
+          <Property Name="modifiedby" Type="Int32" />
+          <Property Name="modifiedon" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tblChildMenu" Relationship="Self.FK_tblChildSubMenu_tblChildMenu" FromRole="tblChildSubMenu" ToRole="tblChildMenu" />
+        </EntityType>
+        <EntityType Name="tblMainMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MainMenu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Controller" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ApplicationId" Type="Int32" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="addedby" Type="Int32" />
+          <Property Name="addedon" Type="DateTime" Precision="3" />
+          <Property Name="modifiedby" Type="Int32" />
+          <Property Name="modifiedon" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tblSubMenus" Relationship="Self.FK_tblSubMenu_tblMainMenu" FromRole="tblMainMenu" ToRole="tblSubMenu" />
+        </EntityType>
+        <EntityType Name="tblSubMenu">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubMenu" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Controller" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Action" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="MainMenuId" Type="Int32" />
+          <Property Name="ApplicationId" Type="Int32" />
+          <Property Name="GroupId" Type="Int32" />
+          <Property Name="addedby" Type="Int32" />
+          <Property Name="addedon" Type="DateTime" Precision="3" />
+          <Property Name="modifiedby" Type="Int32" />
+          <Property Name="modifiedon" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="tblChildMenus" Relationship="Self.FK_tblChildMenu_tblSubMenu" FromRole="tblSubMenu" ToRole="tblChildMenu" />
+          <NavigationProperty Name="tblMainMenu" Relationship="Self.FK_tblSubMenu_tblMainMenu" FromRole="tblSubMenu" ToRole="tblMainMenu" />
+        </EntityType>
+        <Association Name="FK_tblChildMenu_tblSubMenu">
+          <End Role="tblSubMenu" Type="Self.tblSubMenu" Multiplicity="0..1" />
+          <End Role="tblChildMenu" Type="Self.tblChildMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblSubMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblChildMenu">
+              <PropertyRef Name="SubMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblChildSubMenu_tblChildMenu">
+          <End Role="tblChildMenu" Type="Self.tblChildMenu" Multiplicity="0..1" />
+          <End Role="tblChildSubMenu" Type="Self.tblChildSubMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblChildMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblChildSubMenu">
+              <PropertyRef Name="ChildMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_tblSubMenu_tblMainMenu">
+          <End Role="tblMainMenu" Type="Self.tblMainMenu" Multiplicity="0..1" />
+          <End Role="tblSubMenu" Type="Self.tblSubMenu" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="tblMainMenu">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="tblSubMenu">
+              <PropertyRef Name="MainMenuId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="WMS_Multiple_Invoices_CommodityEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="tblChildMenus" EntityType="Self.tblChildMenu" />
+          <EntitySet Name="tblChildSubMenus" EntityType="Self.tblChildSubMenu" />
+          <EntitySet Name="tblMainMenus" EntityType="Self.tblMainMenu" />
+          <EntitySet Name="tblSubMenus" EntityType="Self.tblSubMenu" />
+          <AssociationSet Name="FK_tblChildMenu_tblSubMenu" Association="Self.FK_tblChildMenu_tblSubMenu">
+            <End Role="tblSubMenu" EntitySet="tblSubMenus" />
+            <End Role="tblChildMenu" EntitySet="tblChildMenus" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblChildSubMenu_tblChildMenu" Association="Self.FK_tblChildSubMenu_tblChildMenu">
+            <End Role="tblChildMenu" EntitySet="tblChildMenus" />
+            <End Role="tblChildSubMenu" EntitySet="tblChildSubMenus" />
+          </AssociationSet>
+          <AssociationSet Name="FK_tblSubMenu_tblMainMenu" Association="Self.FK_tblSubMenu_tblMainMenu">
+            <End Role="tblMainMenu" EntitySet="tblMainMenus" />
+            <End Role="tblSubMenu" EntitySet="tblSubMenus" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="WMS_Multiple_Invoices_CommodityModelStoreContainer" CdmEntityContainer="WMS_Multiple_Invoices_CommodityEntities">
+          <EntitySetMapping Name="tblChildMenus">
+            <EntityTypeMapping TypeName="WMS_Multiple_Invoices_CommodityModel.tblChildMenu">
+              <MappingFragment StoreEntitySet="tblChildMenu">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SubChildMenu" ColumnName="SubChildMenu" />
+                <ScalarProperty Name="Controller" ColumnName="Controller" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="SubMenuId" ColumnName="SubMenuId" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="addedby" ColumnName="addedby" />
+                <ScalarProperty Name="addedon" ColumnName="addedon" />
+                <ScalarProperty Name="modifiedby" ColumnName="modifiedby" />
+                <ScalarProperty Name="modifiedon" ColumnName="modifiedon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblChildSubMenus">
+            <EntityTypeMapping TypeName="WMS_Multiple_Invoices_CommodityModel.tblChildSubMenu">
+              <MappingFragment StoreEntitySet="tblChildSubMenu">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="ChildSubMenu" ColumnName="ChildSubMenu" />
+                <ScalarProperty Name="Controller" ColumnName="Controller" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="ChildMenuId" ColumnName="ChildMenuId" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="addedby" ColumnName="addedby" />
+                <ScalarProperty Name="addedon" ColumnName="addedon" />
+                <ScalarProperty Name="modifiedby" ColumnName="modifiedby" />
+                <ScalarProperty Name="modifiedon" ColumnName="modifiedon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblMainMenus">
+            <EntityTypeMapping TypeName="WMS_Multiple_Invoices_CommodityModel.tblMainMenu">
+              <MappingFragment StoreEntitySet="tblMainMenu">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="MainMenu" ColumnName="MainMenu" />
+                <ScalarProperty Name="Controller" ColumnName="Controller" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="addedby" ColumnName="addedby" />
+                <ScalarProperty Name="addedon" ColumnName="addedon" />
+                <ScalarProperty Name="modifiedby" ColumnName="modifiedby" />
+                <ScalarProperty Name="modifiedon" ColumnName="modifiedon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="tblSubMenus">
+            <EntityTypeMapping TypeName="WMS_Multiple_Invoices_CommodityModel.tblSubMenu">
+              <MappingFragment StoreEntitySet="tblSubMenu">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="SubMenu" ColumnName="SubMenu" />
+                <ScalarProperty Name="Controller" ColumnName="Controller" />
+                <ScalarProperty Name="Action" ColumnName="Action" />
+                <ScalarProperty Name="MainMenuId" ColumnName="MainMenuId" />
+                <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+                <ScalarProperty Name="GroupId" ColumnName="GroupId" />
+                <ScalarProperty Name="addedby" ColumnName="addedby" />
+                <ScalarProperty Name="addedon" ColumnName="addedon" />
+                <ScalarProperty Name="modifiedby" ColumnName="modifiedby" />
+                <ScalarProperty Name="modifiedon" ColumnName="modifiedon" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="true" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

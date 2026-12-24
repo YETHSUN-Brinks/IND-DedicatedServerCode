@@ -1,0 +1,260 @@
+﻿
+@{
+    ViewBag.Title = "EODReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+
+    .k-dropdown {
+        width: 45vh;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>EOD Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right">EOD From Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("EODFromDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> EOD To Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("EODToDate").Format("dd-MM-yyyy")
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="col-sm-6 form-group">
+                        @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                        <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon" style="float:right">
+                            View Report
+                        </button>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRRprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetailEOD")
+    </div>
+    <div id="EODStatusWindow" style="display:none">
+        @Html.Action("EODStatusReport", "Report")
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+                    var OpenBranchWindow = $("#OpenBranch");
+                    $("#txtBranch").click(function () {
+                        var checkSession = funCheckSession();
+                        if (checkSession == 'false') {
+                            OpenBranchWindow.data("kendoWindow").center().open();
+                        }
+                    });
+                    $("#btnBranch").click(function () {
+                        var checkSession = funCheckSession();
+                        if (checkSession == 'false') {
+                            OpenBranchWindow.data("kendoWindow").center().open();
+                        }
+                    });
+                    OpenBranchWindow.kendoWindow({
+                        modal: true,
+                        width: "500px",
+                        title: "Branch List",
+                        visible: false,
+                        actions: [
+                            "Close"
+                        ],
+                    });
+
+                    function toJSDate(dateTime) {
+                        if (dateTime != '') {
+                            debugger;
+                            //var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                            var date = dateTime.split("-");
+                            //(year, month, day, hours, minutes, seconds, milliseconds)
+                            return new Date(date[2], date[1] - 1, date[0]);
+                        }
+                    }
+
+                    var presentDate = new Date();
+                    $("#EODToDate").kendoDatePicker({
+                        format: "dd-MM-yyyy",
+                        max: presentDate,
+                        disableDates: function (date) {
+                            return (date > new Date());
+                        }
+                    }).data("kendoDatePicker");
+                    $("#EODFromDate").kendoDatePicker({
+                        format: "dd-MM-yyyy",
+                        max: presentDate,
+                        disableDates: function (date) {
+                            return (date > new Date());
+                        }
+                    }).data("kendoDatePicker");
+
+
+        $("#btnViewReport").click(function ()
+        {
+                 var checkSession = funCheckSession();
+             if (checkSession == 'false') {
+                     debugger;
+                 $('#SSRRprt').show();
+                 if ($("#txtBranch").val() == "")
+                     $("#hdnBranch").val("");
+                     var BranchId = $("#hdnBranch").val();
+
+                     var EODFromDate = $("#EODFromDate").val();
+                     var EODToDate = $("#EODToDate").val();
+
+                     if (($("#EODFromDate").val() == "")) {
+                         document.getElementById("EODFromDate").style.border = "1px solid red";
+                     }
+                     else {
+                         document.getElementById("EODFromDate").style.border = "1px solid #cccccc";
+                     }
+                     if ($("#EODToDate").val() == "") {
+                         document.getElementById("EODToDate").style.border = "1px solid red";
+                     }
+                     else {
+                         document.getElementById("EODToDate").style.border = "1px solid #cccccc";
+                     }
+
+                     if (EODFromDate == "" || EODToDate == "") {
+                     swal({
+                         title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                         customClass: 'swal-wide',
+                         html: true
+                     });
+                 }
+                 else {
+                         var eodFromDate = toJSDate($("#EODFromDate").val());
+                         var eodToDate = toJSDate($("#EODToDate").val());
+
+                         if (eodFromDate > eodToDate) {
+                             swal({
+                                 title: "<small style=\"color: #000000;\">  EOD From date should not be greater than the EOD To date  \" * \". </small>",
+                                 customClass: 'swal-wide',
+                                 html: true
+                             });
+                         } else {
+                         // To calculate the time difference of two dates
+                         var Difference_In_Time = eodToDate.getTime() - eodFromDate.getTime();
+
+                         // To calculate the no. of days between two dates
+                         var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+                         if (Difference_In_Days > 31) {
+                             swal({
+                                 title: "<small style=\"color: #000000;\"> EOD From date and EOD To date should not exceed 31 days.   \" * \". </small>",
+                                 customClass: 'swal-wide',
+                                 html: true
+                             });
+                             return false;
+                         }
+                           $.ajax({
+                            url: '@Url.Action("EODStatReport", "Report")',
+                            data: { BranchId: BranchId, EODFromDate: EODFromDate, EODToDate: EODToDate },
+                            cache: false,
+                            type: "POST",
+                            dataType: "html",
+                            beforeSend: function () { showPageLoadingSpinner()  },
+                               success: function (data) {
+                                            var a = JSON.parse(data);
+                                   hidePageLoadingSpinner(true);
+                                /*   if (a.response == "Success") {*/
+                                       $.ajax({
+                                           url: '@Url.Action("EODStatSSRReport", "Report")',
+                                           data: { BranchId: BranchId, EODFromDate: EODFromDate, EODToDate: EODToDate },
+                                           cache: false,
+                                           type: "POST",
+                                           dataType: "html",
+                                           beforeSend: function () { showPageLoadingSpinner() },
+                                           success: function (data) {
+                                               debugger
+                                               $('#SSRRprt').html(data);
+                                               $('#BottomHeaderDiv').show();
+                                           }
+                                       });
+                                 //  }
+                                   //else if (a.response == "Failed") {
+                                   //    EODStatusWindow.data("kendoWindow").center().open();
+                                   //    //Following Branchs EOD Not Done. Hence system not allow to generate Consignee Report
+                                   //    EODStatusWindow.data("kendoWindow").title(a.responseMessage);
+                                   //    var BranchListGrid = $("#BranchListGrid").data("kendoGrid");
+                                   //    BranchListGrid.dataSource.data(a.BranchListGrid);
+                                   //}
+                               },
+                                    error: function (err) {
+                                        hidePageLoadingSpinner(true);
+                                            alert(err.statusText);
+                                    }
+                           });
+                     }
+                 }
+             }
+        });
+
+    });
+</script>
+

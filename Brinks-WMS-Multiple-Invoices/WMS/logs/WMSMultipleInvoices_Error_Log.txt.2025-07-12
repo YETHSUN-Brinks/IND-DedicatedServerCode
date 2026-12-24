@@ -1,0 +1,19 @@
+ERROR 2025-07-12 01:10:59 Error : Object reference not set to an instance of an object.
+ERROR 2025-07-12 02:45:35 Error : The source contains no DataRows.
+ERROR 2025-07-12 02:48:27 Error : The source contains no DataRows.
+ERROR 2025-07-12 03:08:19 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-07-12 03:08:19 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-07-12 03:08:23 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-07-12 03:08:23 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-07-12 03:08:31 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-07-12 03:08:31 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-07-12 03:08:42 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2025-07-12 03:08:42 Error : Value cannot be null.
+Parameter name: source
+ERROR 2025-07-12 04:47:05 Error : Value cannot be null.
+Parameter name: value
+ERROR 2025-07-12 08:25:43 Error : The source contains no DataRows.
+ERROR 2025-07-12 08:28:27 Error : The source contains no DataRows.

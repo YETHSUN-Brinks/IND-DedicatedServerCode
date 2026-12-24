@@ -1,0 +1,114 @@
+﻿@{
+    ViewBag.Title = "UserMaster";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var tableCommodity = $("#tblDeliveryoutRequest").DataTable({
+            scrollY: 300,
+            "scrollX": true
+        });
+
+        $('#tblDeliveryoutRequest tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                tableCommodity.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+
+            $('#btnRemoveLine').click(function () {
+                tableCommodity.row('.selected').remove().draw(false);
+            });
+        });
+    });
+</script>
+
+<div class="col-sm-12">
+    <!-- View Render -->
+
+    <h4>Service Type</h4>
+    <hr />
+
+
+    <div class="row">
+        <div class="col-sm-12 form-group">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myShipmentModal">
+                New Request
+            </button>
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myOpenDetailModal">
+                View Details
+            </button>
+
+
+        </div>
+    </div>
+
+
+
+
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered" id="tblDeliveryoutRequest" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+
+                    <th>Service Type</th>
+                    <th>Remark</th>
+
+
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Service Type</td>
+                    <td>Remark</td>
+
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@*<div style="height: 0px;"></div>
+    </div>*@
+<div id="myShipmentModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">Service Type</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("ServiceTypeIndex", "ServiceType")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myOpenDetailModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                    <h4 class="modal-title">View Details</h4>
+                </div>
+                <div class="modal-body">
+                    @Html.Action("ViewServicetypeDetails", "ServiceType")
+                </div>
+            </div>
+
+        </div>
+    </div>

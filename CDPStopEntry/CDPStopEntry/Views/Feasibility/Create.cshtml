@@ -1,0 +1,604 @@
+﻿@model IEnumerable<CDPStopEntry.Models.FeasibilityModel>
+@{
+    ViewBag.Title = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+<script type="text/javascript" src="~/Scripts/jquery-1.12.4.js"></script>
+<script type="text/javascript" src="~/Scripts/jquery-ui.js"></script>
+<link href="~/Content/assest/css/style.css" rel="stylesheet" />
+<script src="~/Content/assest/js/jquery-clockpicker.min.js"></script>
+<script src="~/Scripts/stopEntry.js"></script>
+<script src="~/Scripts/xlsx.full.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+
+<h2>Feasibility</h2>
+
+<nav>
+    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link active" id="nav_PickUp" data-toggle="tab" href="#nav_One" role="tab" aria-controls="nav_One" aria-selected="true">FEASIBILITY_REQUEST</a>
+        <a class="nav-item nav-link" id="nav_NillPickUp" data-toggle="tab" href="#nav_Two" role="tab" aria-controls="nav_Two" aria-selected="false">LOI</a>
+        <a class="nav-item nav-link" id="nav_NoPickUp" data-toggle="tab" href="#nav_Three" role="tab" aria-controls="nav_Three" aria-selected="false">ADHOC_PICKUP_REQ</a>
+    </div>
+</nav>
+
+<br />
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger alert-dismissible fade show custom-alert" role="alert">
+        @Html.Raw(TempData["ErrorMessage"].ToString())
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["SuccessMessage"]
+        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+        </button>
+    </div>
+}
+<hr />
+<div class="row mt-4">
+    <div class="col-md-2">
+        <div class="form-group">
+            <h4 class="search">Advance Search </h4>
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="form-group">
+            <label>From Date</label>
+            <input type="text" class="form-control" id="dateRangeFrom">
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="form-group">
+            <label>To Date</label>
+            <input type="text" class="form-control" id="dateRangeTo">
+        </div>
+    </div>
+    <div class="col-md-1">
+        <div class="form-group">
+            <label>ShopId</label>
+            <input type="text" class="form-control" id="stopid">
+        </div>
+    </div>
+    <div class="col-md-1">
+        <div class="form-group">
+            <label for="uniqueid">UniqueLeadId</label>
+            <input type="text" class="form-control" id="uniqueid">
+        </div>
+    </div>
+    <div class="col-md-2">
+        <div class="form-group">
+            <label for="status">Status</label>
+            <select class="form-control" id="status">
+                <option value="all">All</option>
+                <option value="pending" selected>Pending</option>
+                <option value="completed">Completed</option>
+            </select>
+        </div>
+
+    </div>
+    <div id="feasibleSection" class="col-md-2">
+        <div class="form-group">
+            <label>Feasible</label>
+            <div class="row mt-2">
+                <div class="col">
+                    <input type="radio" id="feasibleYes" name="feasible" value="yes" class="form-check-input">
+                    <label for="feasibleYes" class="form-check-label">Yes</label>
+                </div>
+                <div class="col">
+                    <input type="radio" id="feasibleNo" name="feasible" value="no" class="form-check-input">
+                    <label for="feasibleNo" class="form-check-label">No</label>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row mr-3">
+        <div class="col-lg-12 col-md-12 col-sm-12 text-end">
+            <div class="form-group btnapply">
+                <a class="btn bgBlack btn-sm" id="applyData">Apply</a>
+                <a class="btn bgBlack btn-sm" id="resetData">Reset</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<hr />
+<div class="row">
+    <div class="col-md-6">
+        <div class="form-group">
+            <a class="btn bgBlack btn-sm pull-right" href="#" id="downloadData" onclick="DownloadExcel()">
+                <i class="fa fa-download" aria-hidden="true"></i>
+                Download
+            </a>
+        </div>
+        <div class="form-group">
+            <a class="btn bgBlack btn-sm pull-right" href="#" id="Loiconfirm" onclick="ConfirmLoi()">
+                <i class="fa fa-save" aria-hidden="true"></i>
+                Confirm
+            </a>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="form-group">
+            <h5>Applied Filter: <span id="filterStatus">No filter applied</span></h5>
+        </div>
+    </div>
+</div>
+
+
+<hr />
+<div class="spinner-overlay" id="spinner-overlay">
+    <div class="spinner-border" role="status"></div>
+    <div class="loading-text"><b>Loading...</b></div>
+</div>
+<div id="tabContent">
+    @if (Model != null)
+    {
+        Html.RenderPartial("Details", Model);
+    }
+    else
+    {
+        <p>No data available</p>
+    }
+</div>
+
+
+<hr />
+<div class="row" id="uploadbutton">
+    <div class="col-lg-12 col-md-12 col-sm-12 text-end">
+        <div class="form-group">
+            @using (Html.BeginForm("UploadFile", "Feasibility", FormMethod.Post, new { enctype = "multipart/form-data", id = "uploadForm" }))
+            {
+                <span id="fileName" class="ms-2 text-dark"></span>
+                <label for="uploadFile" class="btn bgBlack btn-sm">
+                    <i class="fa fa-upload" aria-hidden="true"></i>
+                    Upload
+                    <input type="file" id="uploadFile" name="uploadFile" accept=".xlsx,.xls" style="display: none;" onchange="updateFileName(this)">
+                </label>
+                <input type="submit" value="Save" class="btn bgBlack btn-sm excelsave" id="saveButton" disabled />
+            }
+        </div>
+    </div>
+</div>
+
+
+
+<style>
+    .search {
+        margin-top: 33px;
+    }
+
+    .table-scroll {
+        overflow-x: auto;
+    }
+
+        .table-scroll table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table-scroll thead th {
+            position: sticky;
+            top: 0;
+            background: #75a0cb !important;
+            z-index: 1;
+        }
+
+    .btnapply {
+        margin-right: 2%;
+    }
+
+    .btnreset {
+        margin-top: 17%;
+    }
+
+    @@media (max-width: 768px) {
+        .btnapply, .btnreset {
+            margin-top: 0;
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+
+
+    .dataTables_filter {
+        display: none;
+    }
+
+    table, th, td {
+        border: 1px solid black;
+        border-collapse: collapse;
+    }
+
+    .extra-columns {
+        display: none;
+    }
+
+    .failure-link {
+        color: red;
+        text-decoration: underline;
+        cursor: pointer;
+    }
+
+    .spinner-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 9999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+
+    .spinner-border {
+        display: inline-block;
+        width: 5rem;
+        height: 5rem;
+        vertical-align: text-bottom;
+        border: 0.50em solid currentColor;
+        border-right-color: transparent;
+        border-radius: 65%;
+        animation: spinner-border 0.80s linear infinite;
+    }
+
+    @@keyframes spinner-border {
+        100% {
+            transform: rotate(360deg);
+        }
+    }
+
+    .loading-text {
+        margin-top: 1rem;
+        font-size: 2.0rem;
+        color: #333;
+    }
+
+    .modal-header .btn-group {
+        display: flex;
+        justify-content: flex-start;
+    }
+
+    table.dataTable thead th, table.dataTable thead td {
+        padding: 0px 5px;
+    }
+
+    .required-asterisk {
+        font-size: 2em;
+        color: red;
+        margin-left: 5px;
+        vertical-align: super;
+    }
+    .custom-alert {
+        max-height: 200px;
+        max-width: 100%;
+        overflow-y: auto;
+        overflow-x: auto;
+    }
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+<script>
+
+$(document).ready(function () {
+    var today = new Date();
+    var formattedToday = ('0' + today.getDate()).slice(-2) + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + today.getFullYear();
+    var yesterday = new Date();
+    yesterday.setDate(today.getDate() - 1);
+    var formattedYesterday = ('0' + yesterday.getDate()).slice(-2) + '-' + ('0' + (yesterday.getMonth() + 1)).slice(-2) + '-' + yesterday.getFullYear();
+    $('#dateRangeFrom').val(formattedYesterday);
+    $('#dateRangeTo').val(formattedToday);
+    var fromDate = $('#dateRangeFrom').val();
+
+    $('#dateRangeFrom, #dateRangeTo').datepicker({
+        format: 'dd-mm-yyyy',
+        autoclose: true,
+        todayHighlight: true,
+    });
+
+    $('#dateRangeTo').datepicker('option', 'minDate', fromDate);
+    var stopId = $('#stopid').val();
+    var uniqueId = $('#uniqueid').val();
+    var status = $('#status').val();
+
+    var feasible = document.querySelector('input[name="feasible"]:checked');
+    if (feasible) {
+        feasible = feasible.value;
+    } else {
+        feasible = '';
+    }
+
+    var status = document.getElementById("status").value;
+
+    function applyFilters() {
+        var fromDate = $('#dateRangeFrom').val().split("-").reverse().join("-");
+        var toDate = $('#dateRangeTo').val().split("-").reverse().join("-");
+        var selectedTabText = $('#nav-tab .nav-link.active').text().trim();
+        var initialApi = $('#nav-tab .nav-link.active').text().trim();
+        var fromDate = $('#dateRangeFrom').val();
+        var toDate = $('#dateRangeTo').val();
+        var stopId = $('#stopid').val();
+        var feasible = $('input[name="feasible"]:checked').val();
+        var uniqueId = $('#uniqueid').val();
+        var status = $('#status').val();
+
+        loadTabData(initialApi, fromDate, toDate, stopId, feasible, uniqueId, status);
+        $('tbody tr').each(function () {
+            var rowDateValue = $(this).find('td:last-child').text().trim();
+            var rowApiValue = $(this).data('api');
+
+            if (rowDateValue && rowApiValue === selectedTabText) {
+                var rowDate = moment(rowDateValue, "DD-MM-YYYY HH:mm:ss");
+                if (rowDate.isValid()) {
+                    var dateInRange = (!fromDate || rowDate.isSameOrAfter(moment(fromDate, "DD-MM-YYYY"))) &&
+                        (!toDate || rowDate.isSameOrBefore(moment(toDate, "DD-MM-YYYY").endOf('day')));
+
+                    if (dateInRange) {
+                        $(this).show();
+                    } else {
+                        $(this).hide();
+                    }
+                } else {
+                    $(this).hide();
+                }
+            } else {
+                $(this).hide();
+            }
+        });
+        updateFilterStatus();
+    }
+
+function loadTabData(api, fromDate, toDate, stopId, feasible, uniqueId, status, topN) {
+    showSpinner();
+    var table = $('#maintable').DataTable();
+    var lengthMenuSelection = table.page.len();
+    $.ajax({
+        url: '@Url.Action("Create", "Feasibility")',
+        type: 'GET',
+        data: {
+            api: api,
+            dateRangeFrom: fromDate,
+            dateRangeTo: toDate,
+            shopId: stopId,
+            feasible: feasible,
+            uniqueId: uniqueId,
+            status: status,
+            topN: lengthMenuSelection,
+        },
+        success: function (result) {
+            $('#tabContent').html(result);
+            if ($.fn.DataTable.isDataTable('#maintable')) {
+                $('#maintable').DataTable().destroy();
+
+            }
+            $('#maintable').DataTable({
+                responsive: true,
+                paging: true,
+                searching: true,
+                info: true,
+                lengthMenu: [[10, 25, 50, 100, 1000, 2000], [10, 25, 50, 100, 1000, 2000]],
+                pageLength: 100
+            });
+
+            hideSpinner();
+            updateFeasibleSection();
+
+        },
+        error: function () {
+            alert('Failed to load data.');
+            hideSpinner();
+        }
+    });
+}
+
+
+function showSpinner() {
+    document.getElementById('spinner-overlay').style.display = 'flex';
+}
+
+function hideSpinner() {
+    document.getElementById('spinner-overlay').style.display = 'none';
+}
+
+    var initialApi = $('#nav-tab .nav-link.active').text().trim();
+    var fromDate = $('#dateRangeFrom').val();
+    var toDate = $('#dateRangeTo').val();
+    var stopId = $('#stopid').val();
+    var feasible = $('input[name="feasible"]:checked').val();
+    var uniqueId = $('#uniqueid').val();
+    var status = $('#status').val();
+    loadTabData(initialApi, fromDate, toDate, stopId, feasible, uniqueId, status);
+    updateFilterStatus();
+
+    function updateFeasibleSection() {
+        var selectedTabText = $('#nav-tab .nav-link.active').text().trim();
+        if (selectedTabText === "LOI") {
+            $('#feasibleSection').hide();
+            $('#downloadData').hide();
+            $('#uploadbutton').hide();
+            $('#Loiconfirm').show();
+        } else {
+            $('#feasibleSection').show();
+            $('#downloadData').show();
+            $('#Loiconfirm').hide();
+            $('#uploadbutton').show();
+        }
+    }
+    updateFeasibleSection();
+
+    $('#nav-tab .nav-link').click(function () {
+        var fromDate = $('#dateRangeFrom').val();
+        var toDate = $('#dateRangeTo').val();
+        var stopId = $('#stopid').val();
+        var uniqueId = $('#uniqueid').val();
+        var selectedTabText = $(this).text().trim();
+        $('#nav-tab .nav-link').removeClass('active').removeAttr('disabled');
+        $(this).addClass('active').attr('disabled', 'disabled');
+        loadTabData(selectedTabText, fromDate, toDate, stopId, feasible, uniqueId);
+        updateFeasibleSection();
+
+    });
+
+    $('#applyData').click(applyFilters);
+
+    $('#resetData').click(function () {
+        $('#stopid').val('');
+        $('#Feasible').val('');
+        $('#uniqueid').val('');
+        $('#status').val('pending');
+        $('input[name="feasible"]').prop('checked', false);
+        var selectedTabText = $('#nav-tab .nav-link.active').text().trim();
+        var today = new Date();
+        var formattedToday = ('0' + today.getDate()).slice(-2) + '-' + ('0' + (today.getMonth() + 1)).slice(-2) + '-' + today.getFullYear();
+        var yesterday = new Date();
+        yesterday.setDate(today.getDate() - 1);
+        var formattedYesterday = ('0' + yesterday.getDate()).slice(-2) + '-' + ('0' + (yesterday.getMonth() + 1)).slice(-2) + '-' + yesterday.getFullYear();
+        $('#dateRangeFrom').val(formattedYesterday);
+        $('#dateRangeTo').val(formattedToday);
+        var fromDate = $('#dateRangeFrom').val();
+        var toDate = $('#dateRangeTo').val();
+        loadTabData(selectedTabText, fromDate, toDate);
+
+        $('tbody tr').each(function () {
+            var rowApiValue = $(this).data('api');
+            if (rowApiValue === selectedTabText) {
+                $(this).show();
+            } else {
+                $(this).hide();
+            }
+        });
+        updateFilterStatus();
+    });
+
+    function updateFilterStatus() {
+        var fromDate = $('#dateRangeFrom').val();
+        var toDate = $('#dateRangeTo').val();
+        var filterStatus = "No filter applied";
+        if (fromDate && toDate) {
+            filterStatus = fromDate + " to " + toDate + " filter applied";
+        } else if (fromDate) {
+            filterStatus = fromDate + " filter applied";
+        } else if (toDate) {
+            filterStatus = toDate + " filter applied";
+        }
+        $('#filterStatus').text(filterStatus);
+    }
+
+
+
+    $('#dateRangeFrom').datepicker({
+        onSelect: function (date) {
+            $('#dateRangeTo').datepicker('option', 'minDate', date);
+        }
+    });
+
+    $('#dateRangeTo').datepicker({
+        beforeShow: function () {
+            var minDate = $('#dateRangeFrom').datepicker('getDate');
+            $(this).datepicker('option', 'minDate', minDate);
+        }
+    });
+});
+    var dateRangeFromOpen = false;
+    $('#dateRangeFrom').datepicker({
+        dateFormat: 'dd-mm-yy',
+        onSelect: function () {
+            dateRangeFromOpen = false;
+            var selectedDate = $(this).val();
+            if (selectedDate) {
+                try {
+                    var parsedDate = $.datepicker.parseDate('dd-mm-yy', selectedDate);
+                    $('#dateRangeTo').datepicker('option', 'minDate', parsedDate);
+                } catch (e) {
+                    console.error('Error parsing date:', e);
+                }
+            }
+        },
+        onClose: function () {
+            dateRangeFromOpen = false;
+            var selectedDate = $(this).val();
+            if (selectedDate) {
+                var parsedDate = $.datepicker.parseDate('dd-mm-yy', selectedDate);
+                $('#dateRangeTo').datepicker('option', 'minDate', parsedDate);
+            } else {
+                $('#dateRangeTo').datepicker('option', 'minDate', null);
+            }
+        },
+        beforeShow: function () {
+            dateRangeFromOpen = true;
+        },
+        onHide: function () {
+            if (!dateRangeFromOpen) {
+                var minDate = $('#dateRangeFrom').val() ? $.datepicker.parseDate('dd-mm-yy', $('#dateRangeFrom').val()) : null;
+                $('#dateRangeTo').datepicker('option', 'minDate', minDate);
+            }
+        }
+    });
+    $('#dateRangeTo').datepicker({
+        dateFormat: 'dd-mm-yy',
+        beforeShow: function () {
+            if (dateRangeFromOpen) {
+                var minDate = $('#dateRangeFrom').val() ? $.datepicker.parseDate('dd-mm-yy', $('#dateRangeFrom').val()) : null;
+                $(this).datepicker('option', 'minDate', minDate);
+            } else {
+                var minDate = $('#dateRangeFrom').val() ? $.datepicker.parseDate('dd-mm-yy', $('#dateRangeFrom').val()) : new Date();
+                $(this).datepicker('option', 'minDate', minDate);
+            }
+        }
+    });
+    document.getElementById('uploadFile').addEventListener('change', function () {
+        const saveButton = document.getElementById('saveButton');
+        if (this.files.length > 0) {
+            saveButton.disabled = false;
+        } else {
+            saveButton.disabled = true;
+        }
+    });
+
+    document.getElementById('uploadFile').addEventListener('change', function () {
+        var fileInput = this;
+        var saveButton = document.getElementById('saveButton');
+
+        if (fileInput.files.length > 0) {
+            var file = fileInput.files[0];
+            var reader = new FileReader();
+
+            reader.onload = function (e) {
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+                var firstSheet = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheet];
+                var json = XLSX.utils.sheet_to_json(worksheet);
+
+                if (json.length > 0) {
+                    saveButton.disabled = false;
+                } else {
+                    saveButton.disabled = true;
+                }
+            };
+
+            reader.readAsArrayBuffer(file);
+        } else {
+            saveButton.disabled = true;
+        }
+    });
+
+    function updateFileName(input) {
+        var fileName = input.files[0] ? input.files[0].name : '';
+        document.getElementById('fileName').innerText = fileName;
+    }
+
+</script>

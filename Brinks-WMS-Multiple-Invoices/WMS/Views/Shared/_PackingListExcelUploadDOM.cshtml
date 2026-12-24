@@ -1,0 +1,357 @@
+﻿@{
+    Layout = null;
+}
+<br />
+<script type="text/javascript">
+
+    function onSelect(e) {
+        debugger;
+        try {
+            if (e.files[0].validationErrors) {
+                $("#btnExcelUpload1").hide();
+            }
+            else {
+                $("#btnExcelUpload1").show();
+            }
+        }
+        catch (err) {
+
+        }
+    }
+
+</script>
+<style>
+    .zind {
+        z-index:100000 !important;
+        width:500px !important;
+    }
+</style>
+
+<div class="row">
+    @Html.Hidden("ErrorMsg", (string)(ViewBag.LblErrormsg))
+    @if (ViewBag.LblErrormsg != null)
+    {
+
+        <span class="alert alert-warning"> @ViewBag.LblErrormsg</span>
+    }
+    <div id='ajaxLoaderDiv3' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Packing File :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @*<input type="file" id="filesPacking" accept="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet, application/vnd.ms-excel" />*@
+            @(Html.Kendo().Upload()
+                        .Name("filesPacking1")
+                        .HtmlAttributes(new { aria_label = "files" })
+                        .Async(a => a
+                        .AutoUpload(true)
+                        )
+                        .Events(events => events
+                        .Select("onSelect")
+                        )
+                        .Multiple(false)
+                        .Validation(validation => validation.AllowedExtensions(new string[] { ".xls", ".xlsx", ".csv" })
+                        )
+            )
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExcelUpload1" style="display:none;">Upload</button>
+    </div>
+</div>
+<br />
+<span id="TotalCount1"></span><br />
+<span id="NonProblematicCount1"></span><br />
+<span id="ProblematicCount1"></span><br /><br />
+<button id="exportIB1" style="display:none;">Export to Excel</button><br /><br />
+
+<div class="row" id="DivProblamatic" style="display:none">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.ImportShipmentPackingListExcelData>()
+            .Name("grdpackinglistExcel1")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.packinglistid_Guid).Visible(false);
+                columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                columns.Bound(p => p.hawbid_Guid).Visible(false);
+                columns.Bound(p => p.bar_type_Guid).Visible(false);
+                columns.Bound(p => p.weight_Unit).Visible(false);
+                columns.Bound(p => p.invoice);
+                columns.Bound(p => p.commoditytype);
+                columns.Bound(p => p.mawbNo);
+                columns.Bound(p => p.barno);
+               // columns.Bound(p => p.containerno);
+                columns.Bound(p => p.weight);
+                columns.Bound(p => p.weighttype);
+                //columns.Bound(p => p.brand);
+                //columns.Bound(p => p.boxmark);
+                columns.Bound(p => p.fineness);
+                columns.Bound(p => p.BarType).Title("bartype");
+                columns.Bound(p => p.InKgs);
+                columns.Bound(p => p.InOz);
+                columns.Bound(p => p.problem);
+            })
+            .Pageable(p =>
+            p.PageSizes(new List<object> { 5, 10, 20, 100 })
+            )
+            //.Pageable()
+            .Sortable()
+            .Scrollable()
+            //.Groupable()
+            //.Selectable(selectable => selectable
+            //.Mode(GridSelectionMode.Single))
+            .PersistSelection(false)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:400px;" })
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(20)
+            //.Events(e => e.RequestEnd("onRequestEnd"))
+            .ServerOperation(false)
+            .Model(model =>
+            {
+
+                model.Id(p => p.packinglistid_Guid);
+            })
+            // .Read(read => read.Action("MyPackinglist_Read", "Shipment", new { shipmentId = Model.shipmentid != null ? Model.shipmentid : "" }))
+            )
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    function showPageLoadingSpinner2() {
+        $('#ajaxLoaderDiv3').css("display", "");
+    }
+
+    function hidePageLoadingSpinner2(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv3').css("display", "none");
+            }, 1500);
+        }
+    }
+
+    $("#btnExcelUpload1").on('click', function () {
+        debugger
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var fileUpload = $("#filesPacking1").data("kendoUpload"),
+                fileUpload = fileUpload.getFiles();
+
+            if (fileUpload[0].length == 0) {
+                alert("Please select document");
+                return false;
+            }
+
+            // Create FormData object
+            var formData = new FormData();
+            var count = 0;
+            var docData = [];
+            var shipmentid = $("#shipmentid").val();
+            var hawbid = $("#HAWBID").val();
+
+            var ligrid = $("#grdpackinglist").data("kendoGrid");
+            var lidata = ligrid.dataSource.data();
+            var migrid = $("#grdmultipleinvoicelist").data("kendoGrid");
+            var midata = ligrid.dataSource.data();
+            var brinksamount = "0";
+            $.each(lidata, function (i, row) {
+                brinksamount = parseFloat(parseFloat(brinksamount) + parseFloat(row.weight)).toFixed(4);
+            });
+            var netweight = parseFloat($("#lblnetwt").text()).toFixed(4);
+
+            var MIgrid = $("#grdmultipleinvoicelist").data("kendoGrid");
+            var MIdata = MIgrid.dataSource.data();
+
+            //$.each(MIdata, function (i, row) {
+            //    row.InvoiceDate = "12-12-2019";
+            //});
+
+            // Looping over all files and add it to FormData object
+            for (var i = 0; i < fileUpload.length; i++) {
+                debugger
+                formData.append("shipmentid", shipmentid);
+                formData.append("hwabid", hawbid);
+                formData.append("netweight", netweight);
+                formData.append("brinksamount", brinksamount);
+                formData.append("SelectedModeTransfers", $(" input[name = 'SelectedModeTransfers']:checked").val());
+                formData.append("files", fileUpload[0].rawFile);
+                formData.append("out_bound_type", JSON.stringify(MIdata));
+                formData.append("packing_list", JSON.stringify(lidata));
+                formData.append("contentqty", $("#txtqty").val());
+            }
+            $.ajax({
+                url: './importExcelData_DOM',
+                type: "POST",
+                dataType: "json",
+                //contentType: 'multipart/form-data',
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                beforeSend: function () { showPageLoadingSpinner2(); },
+                async: true,
+                success: function (data) {
+                    debugger
+                    if (data.message == "Exception") {
+                        alert(data.result);
+                        hidePageLoadingSpinner2(true);
+                        return false;
+                    }
+                    else {
+                        //bind document details
+                        if (data.Result == "No rows in excel") {
+                            alert("Please insert data in excel");
+                        }
+                        else if (data.Result == "Uploaded Excel File is not in proper format.") {
+                            alert("Uploaded Excel File is not in proper format.");
+                        }
+                        else if (data.Result == "Uploaded Excel File is not correct") {
+                            alert("Uploaded Excel File is not correct");
+                        }
+                        else if (data.Result == "Exception") {
+                            var message = "<B>Contact to Admin</B>"
+                            message += "<br>";
+                            message += "Err Meaage: " + data.Error;
+                            swal({
+                                title: "",
+                                text: "<small style=\"color: red;font-size: 15px; width:100%;\"> " + message + " </small>",
+                                customClass: 'swal-wide zind',
+                                html: true
+                            });
+                        }
+                        else if (data.Result == "Please Upload Excel file") {
+                            alert("Please Upload Excel file");
+                        }
+                        else if (data.Result == "Uploaded Quantity is more than Shipment Quantity.") {
+                            alert(data.Error);
+                        }
+                            //var streetaddress = result.substr(0, result.indexOf('~'));
+                        else if (data.Result == "Uploaded Weight is more than Invoice Weight.") {
+                            alert(data.Error);
+                            //var msg = $('#ErrorMsg').val();
+                            //var msg = "";
+                            @*alert('@TempData["Message"]');
+                    alert('@ViewBag.LblErrormsg');*@
+                            //alert(streetaddress)
+                            //var string1 = result;
+                            //var string1 = result;
+                            //alert(string1.split("~")[1]);
+                            //alert(string1.split("~")[2]);
+                        }
+                        else {
+                            var data = JSON.parse(data.Result);
+                            var ProblematicData = [];
+                            var NonProblematicData = [];
+                            if (data.length != 0) {
+                                for (var i = 0; i < data.length; i++) {
+                                    if (data[i].isproblematic) {
+                                        ProblematicData.push(data[i]);
+                                    }
+                                    else if (data[i].shipment_invoice_commodity_id != undefined && data[i].shipment_invoice_id != undefined) {
+
+                                        var details = {
+                                            packinglistid: data[i].packinglistid_Guid,
+                                           // brand: data[i].brand,
+                                            //containerno: data[i].containerno,
+                                            //boxmark: data[i].boxmark,
+                                            barno: data[i].barno,
+                                            bar_type_Guid: data[i].bar_type_Guid,
+                                            weight: data[i].weight,
+                                            weight_Unit: data[i].weight_Unit,
+                                            weight_UOM_Guid: data[i].weight_UOM_Guid,
+                                            fineness: data[i].fineness,
+                                            InKgs: data[i].InKgs,
+                                            InOz: data[i].InOz,
+                                            statusid: 2,
+                                            dbStatus: "inserted",
+                                            action: "UPDATE",
+                                            shipment_invoice_commodity_id: data[i].shipment_invoice_commodity_id,
+                                            shipment_invoice_id: data[i].shipment_invoice_id,
+                                            shipment_commodity_id: data[i].shipment_commodity_id
+                                        }
+                                        NonProblematicData.push(details);
+                                       
+                                    }
+                                }
+                            }
+                            $("#TotalCount1").text("Total Records: " + data.length);
+                            $("#NonProblematicCount1").text("NonProblematic data count: " + NonProblematicData.length);
+                            $("#ProblematicCount1").text("Problematic data count: " + ProblematicData.length);
+
+                            var grdpackinglistExcel = $("#grdpackinglistExcel1").data("kendoGrid");
+                            grdpackinglistExcel.dataSource.data(ProblematicData);
+                            
+                            if (ProblematicData.length > 0) {
+                                $("#exportIB1").show();
+                            }
+
+                            if (NonProblematicData.length != 0) {
+                                //debugger;
+                                var grdpackinglist = $("#grdpackinglist").data("kendoGrid");
+                                if (grdpackinglist.dataSource.data().length !== 0) {
+                                    for (i = 0; i <= grdpackinglist.dataSource.data().length - 1; i++) {
+                                        debugger;
+                                        var list1 = {
+                                            packinglistid: grdpackinglist.dataSource.data()[i].packinglistid,
+                                            mawbno: grdpackinglist.dataSource.data()[i].mawbNo,
+                                           // brand: grdpackinglist.dataSource.data()[i].brand,
+                                            //containerno: grdpackinglist.dataSource.data()[i].containerno,
+                                            //boxmark: grdpackinglist.dataSource.data()[i].boxmark,
+                                            barno: grdpackinglist.dataSource.data()[i].barno,
+                                            bar_type_Guid: grdpackinglist.dataSource.data()[i].bar_type_Guid,
+                                            weight: grdpackinglist.dataSource.data()[i].weight,
+                                            weight_Unit: grdpackinglist.dataSource.data()[i].weight_Unit,
+                                            weight_UOM_Guid: grdpackinglist.dataSource.data()[i].weight_UOM_Guid,
+                                            fineness: grdpackinglist.dataSource.data()[i].fineness,
+                                            InKgs: grdpackinglist.dataSource.data()[i].InKgs,
+                                            InOz: grdpackinglist.dataSource.data()[i].InOz,
+                                            dbStatus: grdpackinglist.dataSource.data()[i].statusid,
+                                            action: grdpackinglist.dataSource.data()[i].action,
+                                            shipment_invoice_commodity_id: grdpackinglist.dataSource.data()[i].shipment_invoice_commodity_id,
+                                            shipment_invoice_id: grdpackinglist.dataSource.data()[i].shipment_invoice_id,
+                                            shipment_commodity_id: grdpackinglist.dataSource.data()[i].shipment_commodity_id
+                                        };
+                                        NonProblematicData.push(list1);
+                                    }
+                                }
+                                debugger;
+                                grdpackinglist.dataSource.data(NonProblematicData);
+                                funcTotal();
+                            }
+                            $("#DivProblamatic").show();
+
+                            $("#grdpackinglistExcel1 .k-grid-toolbar").hide();
+                            $("#grdpackinglistExcel1 .k-grid-edit").hide();
+                            $("#grdpackinglistExcel1 .k-grid-delete").hide();
+                        }
+                    }
+                    hidePageLoadingSpinner2(true);
+                },
+                error: function (err) {
+                    hidePageLoadingSpinner2(true);
+                    alert(err.statusText);
+                }
+            });
+            //debugger;
+            //if ($(".k-file-name").val() == "") {
+            //    alert("error.");
+            //}
+        }
+    });
+
+    $("#exportIB1").click(function (e) {
+        var grid = $("#grdpackinglistExcel1").data("kendoGrid");
+        grid.setOptions({
+            excel: {
+                allPages: true
+            }
+        });
+        grid.saveAsExcel({ allPages: true });
+    });
+
+    
+</script>

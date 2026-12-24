@@ -1,0 +1,85 @@
+﻿@model ShipmentModel.Shipment
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $(".chktoggle").click(function () {
+            if ($(this).is(':checked')) {
+                $(".lblActive").html("Active");
+            }
+            else {
+                $(".lblActive").html("InActive");
+
+            }
+        })
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @*<button type="button" class="btn btn-primary"> Void</button>*@
+        <button type="button" class="btn btn-primary"> Add To List </button>
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+    </div>
+</div>
+
+    <div>
+        <h3>Transport</h3>
+        
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Transport Name <span style="color:red">*</span> :</label>
+                </div>
+                <div class="col-sm-5 form-group">
+                    @Html.EditorFor(m => m.OrginSiteNo, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Remarks :</label>
+                </div>
+                <div class="col-sm-5 form-group">
+                    @Html.TextAreaFor(model => model.remarks, new { @class = "form-control" })
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Status :</label>
+                </div>
+                <div class="col-sm-5 form-group">
+                    <label class="switch">
+                        <input type="checkbox" class="chktoggle" checked>
+                        <span class="slider round"></span>
+                        <label class="lblActive">InActive</label>
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+
+
+

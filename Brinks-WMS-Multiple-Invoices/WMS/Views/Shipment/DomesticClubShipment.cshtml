@@ -1,0 +1,459 @@
+﻿
+@{
+    ViewBag.Title = "DomesticClubShipment";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<head>
+    <style type="text/css">
+
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .swal-wideconfirmP {
+            width: 600px !important;
+            height: 350px !important;
+        }
+
+            .swal-wideconfirmP table {
+                width: 100%;
+            }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+</head>
+<script type="text/javascript">
+
+    function openDetailModal(headerid) {
+
+        $("#AddClubShipment .modal-body").empty();
+        $("#AddClubShipment").modal('show');
+        $("#AddClubShipment .modal-title").text("Add Club Shipment");
+        $("#AddClubShipment .modal-body").load("ClubShipment", { headerid: headerid });
+
+    }
+
+    function toJSDate(dateTime) {
+        if (dateTime != '') {
+            debugger;
+            //var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+            var date = dateTime.split("-");
+            //(year, month, day, hours, minutes, seconds, milliseconds)
+            return new Date(date[2], date[1] - 1, date[0]);
+        }
+
+    }
+
+    function fnbtnAddClubbedShipment() {
+        showPageLoadingSpinner();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $.ajax({
+                    url: '@Url.Action("ClubShipment", "Shipment")',
+                    data: { id: null },
+                    cache: false,
+                    type: "Post",
+                    dataType: "html",
+                    success: function (data) {
+                        hidePageLoadingSpinner();
+                        $('#AddClubShipment .modal-body').html(data);
+                        $("#AddClubShipment").modal('show');
+
+                    },
+                    error: function (data) {
+                           hidePageLoadingSpinner();
+                    }
+                });
+            }
+    }
+
+
+    $(document).ready(function () {
+
+        var data = [
+            { text: "ALL", value: "ALL" },
+            { text: "Created", value: "Created" },
+            { text: "Approved", value: "Approved" }
+        ];
+
+        $("#ddCSearchType").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: data
+        });
+
+
+        $("#txtCSearchRequester").click(function () {
+            $("#ClientWindowCSearch").kendoWindow({
+                modal: true,
+                width: "1000px",
+                scrollable: true,
+                title: "Client List",
+                visible: false,
+                content: {
+                    url: "@Url.Action("clientDetailsCSearch", "Shipment")",
+                    data: {}
+                },
+                actions: [
+                    "Close"
+                ],
+                //close: OnCloseSelectDODetails_Window
+            });
+            $("#ClientWindowCSearch").data("kendoWindow").center().open();
+            $("#ClientWindowCSearch").data("kendoWindow").title("Client List");
+        });
+
+        $("#btnOpenDetailClubbedMovement").click(function () {
+            var grid = $("#grdClubbedMovemetListing").data("kendoGrid");
+            var selectedItem = grid.dataItem(grid.select());
+
+            if (selectedItem) {
+                // A row is selected, open the modal with the selected item's ID
+                openDetailModal(selectedItem.clubmovementheaderid);
+            } else {
+
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select a Record first. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        });
+
+        //$("#btnClubShipment").click(function () {
+        //    $("#AddClubShipment .modal-body").empty();
+        //    $("#AddClubShipment").modal('show');
+        //    $("#AddClubShipment .modal-title").text("Add Club Shipment");
+        //    $("#AddClubShipment .modal-body").load("ClubShipment", "Shipment");
+        //});
+
+        $("#CMFromDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+        $("#CMToDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            dateInput: true
+        }).data("kendoDatePicker");
+
+         $("#btnCSDOMsearch").click(function () {
+                             var checkSession = funCheckSession();
+                             debugger
+                             if (checkSession == 'false') {
+                                 var BilltoCust = $("#ddCSearchBillngCustomer").val();
+                                 var ClientId = $("#hdnshipperGuidClubSearch").val();
+                                 var BranchId = $("#ddCSearchBranch").val();
+                                 var fromDatePicker = $("#CMFromDate").data("kendoDatePicker");
+                                 var toDatePicker = $("#CMToDate").data("kendoDatePicker");
+                                 var StatuusId = $("#ddCSearchType").val();
+                                 // Get the selected dates (will be null if not selected)
+                                 var FromDate = fromDatePicker.value() ? kendo.toString(fromDatePicker.value(), "dd-MM-yyyy") : null;
+                                 var ToDate = toDatePicker.value() ? kendo.toString(toDatePicker.value(), "dd-MM-yyyy") : null;
+
+
+                                 if (FromDate == "" || FromDate == null || ToDate == "" || ToDate == null) {
+                                     swal({
+                                         title: "<small style=\"color: #000000;\">From Date and To Date is Mandotory. </small>",
+                                         customClass: 'swal-wide',
+                                         html: true
+                                     });
+                                     return false;
+                                 }
+
+                                 // Check if From Date is provided but To Date is missing
+                                 if (FromDate && !ToDate) {
+                                     swal({
+                                         title: "<small style=\"color: #000000;\">Please provide both From Date and To Date for the search.</small>",
+                                         customClass: 'swal-wide',
+                                         html: true
+                                     });
+                                     return;
+                                 }
+
+                                 var Details = {
+                                     BilltoCustomerId: BilltoCust,
+                                     ClientId: ClientId,
+                                     BranchId: BranchId,
+                                     FromDate: FromDate,
+                                     ToDate: ToDate,
+                                     StatusId: StatuusId
+                                 };
+
+                                 if (FromDate && ToDate) {
+                                     var DealInFromDate = toJSDate(FromDate);
+                                     var DealInToDate = toJSDate(ToDate);
+
+                                     if (DealInFromDate > DealInToDate) {
+                                         swal({
+                                             title: "<small style=\"color: #000000;\">From date should not be greater than the To date.</small>",
+                                             customClass: 'swal-wide',
+                                             html: true
+                                         });
+                                     } else {
+                                         // Proceed with the search
+                                         performSearch(Details);
+                                     }
+                                 } else {
+                                     // If both dates are null, proceed with the search
+                                     performSearch(Details);
+                                 }
+                             }
+         });
+
+                         function performSearch(Details) {
+                             showPageLoadingSpinner();
+                             $.ajax({
+                                 url: "@Url.Action("SearchClubShipDOMnDetails", "Shipment")",
+                                 type: "POST",
+                                 data: { obj: Details },
+                                 dataType: "json",
+                                 success: function (response) {
+                                     hidePageLoadingSpinner();
+                                     var CSgrid = $("#grdClubbedMovemetListing").data("kendoGrid");
+                                     var dataList = [];
+
+                                     if (response.Data.length != 0) {
+                                         for (var i = 0; i < response.Data.length; i++) {
+                                             var d = response.Data[i];
+                                             dataList.push(d);
+                                         }
+                                     } else {
+                                         dataList.push(response.Data);
+                                     }
+                                     CSgrid.dataSource.data(dataList);
+                                 },
+                                 error: function (response) {
+                                     hidePageLoadingSpinner();
+                                     swal({
+                                         title: "<small style=\"color: #000000;\">Error.</small>",
+                                         customClass: 'swal-wide',
+                                         html: true
+                                     });
+                                 },
+                             });
+                         }
+
+    });
+
+    $(window).load(function () {
+        $("#tabstrip-3").removeClass("k-content");
+    });
+
+</script>
+<div class="row">
+    <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+        @(
+                                          Html.Kendo().TabStrip()
+                                          .Name("tabstrip")
+                                          .Items(tabstrip =>
+                                          {
+                                              tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                                              tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                                              tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                                              tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                                              tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                                              tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                                          })
+                                          .SelectedIndex(2)
+      )
+    </div>
+    @(Html.Kendo().PanelBar()
+        .Name("panelbar")
+        .TemplateId("panelbar-template")
+        .Items(panelbar =>
+        {
+            panelbar.Add().Text("Clubbed Movement - Search Details")
+            .Expanded(false).Content(
+         @<div>
+                      <div class="row col-sm-12">
+                          <br />
+                         <div class="form-group">
+                             <div class="col-sm-2 form-group">
+                                 <label style="display: inline-block;width: 180px;text-align:left"> Billing Customer :</label>
+                             </div>
+                             <div class="col-sm-2 form-group">
+                                 <label style="display: inline-block;width: 180px;text-align:left">From Date<span style="color:red">*</span>:</label>
+                             </div>
+                             <div class="col-sm-2 form-group">
+                                 <label style="display: inline-block;width: 180px;text-align:left"> To Date<span style="color:red">*</span>:</label>
+                             </div>
+                              <div class="col-sm-2 form-group">
+                                 <label style="display: inline-block;width: 180px;text-align:left"> Client:</label>
+                             </div>
+                              <div class="col-sm-2 form-group">
+                               <label style="display: inline-block;width: 180px;text-align:left"> Branch :</label>
+                             </div>
+                         </div>
+                     </div>
+                         <div class="row col-sm-12">
+                                 <div class="form-group">
+                                                   <div class="col-sm-2 form-group" @*style="left:1%*@>
+                                                        @(Html.Kendo().DropDownList()
+                                                                 .Name("ddCSearchBillngCustomer")
+                                                                 .OptionLabel("--Select Customer--")
+                                                                 .DataTextField("name")
+                                                                 .DataValueField("guid")
+                                                                 //.HtmlAttributes(new { style = "width:40%" })
+                                                                 .Filter("contains")
+                                                                 .HtmlAttributes(new { style = "width:100%" })
+                                                                 .DataSource(source =>
+                                                                 {
+                                                                     source.Read(read =>
+                                                                     {
+                                                                         read.Action("GetCustomerGroupList", "Customer");
+
+                                                                     })
+
+                                                              .ServerFiltering(false);
+
+                                                                 })
+                                                         )
+                                                   </div>
+
+                                     <div class="col-sm-2 form-group">
+                                          @(Html.Kendo().DatePicker().Name("CMFromDate").Format("dd-MM-yyyy").Value("").DateInput(true)
+                                          )
+                                     </div>
+                                     <div class="col-sm-2 form-group">
+                                          @(Html.Kendo().DatePicker().Name("CMToDate").Format("dd-MM-yyyy").Value("").DateInput(true)
+                                          )
+                                     </div>
+                                       <div class="col-sm-2 form-group" @*style="left:2%*@>
+                                          <input id="txtCSearchRequester" @*ng-model="Shipment.txtRequester"*@ type="text" class="form-control">
+                                          <input type="hidden" id="hdnshipperGuidClubSearch" @*ng-model="shipment.shipper_customer_id"*@ />
+                                      </div>
+                                      <div class="col-sm-2 form-group" @*style="left:3%*@>
+                               @(Html.Kendo().DropDownList()
+                                                                                               .Name("ddCSearchBranch")
+                                                                                               .OptionLabel("--Select Branch--")
+                                                                                               .DataTextField("branchname")
+                                                                                               .DataValueField("branchid")
+                                                                                               .HtmlAttributes(new { style = "width:100%" })
+                                                                                               .Filter("contains")
+                                                                                               .DataSource(source =>
+                                                                                                   {
+                                                                                                        source.Read(read =>
+                                                                                                            {
+                                                                                                              read.Action("GetBranch", "Transfer");
+
+                                                                                                        })
+                                                                                                            .ServerFiltering(false);
+                                                                                               })
+                                          )
+                                    </div>
+                                 </div>
+                         </div>
+
+
+                <div class="row col-sm-12">
+                    <br />
+                    <div class="form-group">
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                         <div class="col-sm-2 form-group" @*style="left:5%*@>
+                             <div id="ddCSearchType" style="width:100%"></div>
+                         </div>
+                          <div class="col-sm-2 form-group" style="right:-60%; margin-bottom:50px">
+                              <button type="button" class="btn btn-primary" id="btnCSDOMsearch">Search</button>
+                          </div>
+                   </div>
+                </div>
+
+           </div>
+
+            );
+         })
+    )
+</div>
+
+
+<div class="row">
+    <div class="row col-sm-12">
+        <br />
+        <div class="col-sm-2 form-group" @*style="left:15%"*@>
+            <button type="button" id="btnClubShipment" onclick="return fnbtnAddClubbedShipment();" class="btn btn-primary">
+                Add Club Movement
+            </button>
+        </div>
+        <div class="col-sm-4" style="left:-6%">
+            <button type="button" id="btnOpenDetailClubbedMovement" class="btn btn-primary" data-toggle="modal">
+                Open Detail
+            </button>
+        </div>
+    </div>
+</div>
+<br />
+<div id="AddClubShipment" class="modal fade" role="dialog">
+    <div class="modal-dialog" style="width:auto">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" id="ClubShipClose" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Add Club Shipment</h4>
+            </div>
+            <div id="ClubShipBody" class="modal-body">
+                @*@Html.Action("Index", "Shipment")*@
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @(Html.Kendo().Grid<ShipmentModel.ClubbedShipmentListingGrid>()
+                .Name("grdClubbedMovemetListing")
+                .Columns(columns =>
+                {
+                    columns.Bound(p => p.clubmovementheaderid).Visible(false);
+                    columns.Bound(p => p.branchname).Title("Branch Name").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    columns.Bound(p => p.BillingCustomer).Title("Billing Customer").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    columns.Bound(p => p.ClientName).Title("Client Name").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    columns.Bound(p => p.ClubbedOn)
+     .Title("Clubbed On")
+     .Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)))
+     .Format("{0:dd-MM-yyyy HH:mm}")
+     .ClientTemplate("#= kendo.toString(kendo.parseDate(ClubbedOn), 'dd-MM-yyyy HH:mm') #");
+                    columns.Bound(p => p.StatusName).Title("Status").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    columns.Bound(p => p.ClubbedBy).Title("Clubbed By").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                })
+                                          .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+ .NoRecords()
+ .Sortable()
+ .Scrollable()
+ //  .ClientDetailTemplateId("childtemplateDeals")
+ .Selectable(selectable => selectable
+ .Mode(GridSelectionMode.Single))
+ .PersistSelection(true)
+ .Filterable(f => f.Mode(GridFilterMode.Row))
+ .HtmlAttributes(new { style = "height:500px;" })
+ .DataSource(dataSource => dataSource
+ .Ajax()
+ .ServerOperation(false)
+ .PageSize(10)
+ .Read(read => read.Action("SearchClubShipDOMnDetails", "Shipment"))
+ ))
+    </div>
+</div>
+<div id="ClientWindowCSearch">
+
+</div>
+
+
+
+

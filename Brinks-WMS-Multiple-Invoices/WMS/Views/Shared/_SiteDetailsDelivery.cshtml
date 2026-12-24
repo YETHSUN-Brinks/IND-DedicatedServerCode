@@ -1,0 +1,186 @@
+﻿
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+    Grid_OnRowSelect1 = function (e) {
+        debugger;
+        var Consignee = $("#txtconsigneecustomer_id");
+
+        var hdnconsigneeGuid = $("#hdnconsignee1");
+        //var deliveryuserId = $("#txtdeliveryuser");
+        // var deliveryGuid = $("#hdndeliveryuser");
+        var data = this.dataItem(this.select());
+
+        var txtConsignee = $("#txtConsignee");
+        var hdnConsignee = $("#hdnConsignee1");
+        var SiteName = $("#lblSiteName12");
+        var SiteCountry = $("#lblSiteCountry12");
+
+
+
+        Consignee.val(data.SiteCode);//IMP
+        hdnconsigneeGuid.val(data.GUID);//IMP
+        SiteName.val(data.SiteName);
+        SiteCountry.val(data.MasterCountryName)
+        //deliveryuserId.val(data.CustomerFullName);//IMP
+        //  deliveryGuid.val(data.GUID);//IMP
+
+
+
+
+
+        txtConsignee.val(data.SiteCode);//IMP
+        hdnConsignee.val(data.GUID);//IMP
+        SiteName.text(data.SiteName);
+        SiteCountry.text(data.MasterCountryName);
+
+
+        try {
+            $("#txtCityName1").val("");
+            $("#txtSiteName1").val("");
+
+
+            $("#OpenConsignee12").data("kendoWindow").close();
+
+        }
+        catch (err) {
+        }
+        try {
+            $("#ConsigneeWindow").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+    }
+
+    //function onchange(arg) {
+    //        var grid = $("#ship").data("KendoGrid");
+    //        var selectitem = grid.dataItem(grid.select());
+    //        alert("Your Item is"+selectitem.ShipperName+"Ther");
+    //}
+    //function onChange(arg) {
+    //    var selected = $.map(this.select(), function (item) {
+    //        alert( $(item).text());
+    //    });
+</script>
+
+
+
+<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Site Name <span style="color:red"></span>:</div>
+
+
+        <div class="col-md-2 form-group">City Name <span style="color:red">*</span>:</div>
+
+        <div class="col-md-1 from-group">
+
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtSiteName1" type="text" />
+            </div>
+        </div>
+
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtCityName1" type="text" />
+            </div>
+        </div>
+
+        <div class="col-md-1 from-group">
+            <button type="button" class="btn btn-primary" id="btnSiteSearch2">Search</button>
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.SiteViewModel>()
+                                    .Name("SiteList1")
+                                    .Columns(columns =>
+                                    {
+                                        columns.Bound(p => p.GUID).Visible(false).Width(80);
+                                        columns.Bound(p => p.SiteName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        columns.Bound(p => p.SiteCode).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        columns.Bound(p => p.City).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        columns.Bound(p => p.Address).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        columns.Bound(p => p.MasterCountryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                                    })
+                                    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                                    .Sortable()
+                                    .Scrollable()
+                                    // .Groupable()
+
+                                    .Selectable(selectable => selectable
+                                    .Mode(GridSelectionMode.Single))
+                                    .PersistSelection(false)
+                                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                                    .HtmlAttributes(new { style = "height:400px;" })
+                                    .DataSource(dataSource => dataSource
+                                    .Ajax()
+                                    .PageSize(5)
+                                    .ServerOperation(false)
+                                    //.Read(read => read.Action("GetConsigneeList_Reader", "Shipment"))
+
+                                    //.Model(model => model.Id(p => p.ShipperID))
+                                    )
+                                    .Events(events => events.Change("Grid_OnRowSelect1"))
+/// .Events(events => events.Change("onchange"))
+.ColumnMenu()
+                                    .Resizable(resize => resize.Columns(true))
+                                    .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+
+        $("#btnSiteSearch2").click(function () {
+            if ($("#txtCityName1").val() == '') {
+
+                alert('Please Enter City Name')
+                return
+            }
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var cityname = $("#txtCityName1").val();
+                var sitename = $("#txtSiteName1").val();
+                debugger;
+
+                    $.ajax({
+                        url: "@Url.Action("GetSiteCode", "Customer")",
+                        type: "POST",
+                        data: { CityName: cityname, SiteName: sitename},
+                        dataType: "json",
+                        success: function (response) {
+                            debugger
+                            var entityGrid1 = $("#SiteList1").data("kendoGrid");
+                            //var data = JSON.parse(response);
+                            entityGrid1.dataSource.data(response);
+
+                        },
+                        error: function (response) {
+                            alert('Error');
+                            debugger;
+                        },
+                    });
+
+            }
+        });
+    });
+</script>

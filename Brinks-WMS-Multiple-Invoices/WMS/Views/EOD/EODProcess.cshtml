@@ -1,0 +1,423 @@
+﻿
+@{
+    ViewBag.Title = "EOD Process";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+}
+<style type="text/css">
+    .k-button {
+        color: #ffffff !important;
+        background-color: #3f51b5;
+        border-color: #357ebd;
+    }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+        console.log("Script starting");
+
+        $("#ExportToEOD").click(function (e) {
+            console.log("ExportToEOD button clicked");
+            var grid = $("#gridInventoryDetails").data("kendoGrid");
+            if (!grid) {
+                console.error("Grid not initialized");
+                return;
+            }
+
+            var dataSource = grid.dataSource;
+            if (!dataSource || typeof dataSource.data !== 'function') {
+                console.error("Grid dataSource not available");
+                return;
+            }
+
+            var griddata = dataSource.data();
+            if (griddata.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">No data found to export </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return;
+            }
+
+            if (typeof grid.saveAsExcel !== 'function') {
+                console.error("saveAsExcel method not available");
+                return;
+            }
+
+            // Save current state
+            var currentPageSize = dataSource.pageSize();
+            var currentPage = dataSource.page();
+
+            // Export all data
+            grid.saveAsExcel({
+                allPages: true
+            });
+
+            // Restore previous state
+            dataSource.pageSize(currentPageSize);
+            dataSource.page(currentPage);
+        });
+
+    });
+
+</script>
+<h4>End Of Day Process</h4>
+<div class="row">
+    <div class="row col-sm-12">
+        <div class="form-group" style="margin-top:15px">
+
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block; width: 200px; text-align: right; padding-top: 3px;">EOD Date <span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group" id="Eoddate">
+                @(Html.Kendo().DatePicker().Name("VaulInFromDate").Format("dd-MM-yyyy"))
+
+            </div>
+
+
+            <div class="col-sm-2 form-group">
+                <label style="display: inline-block;width: 200px;text-align:right;padding-top:3px;"> Branch Name<span style="color:red"> *</span>:</label>
+            </div>
+            <div class="col-sm-2 form-group">
+                <div class="input-group">
+                    <input id="txtBranch" type="text" class="form-control">
+                    <input type="hidden" id="hdnBranch" />
+                    <span class="input-group-btn">
+                        <button id="btnBranch" class="btn btn-default" type="button">
+                            <i class="glyphicon glyphicon-search"></i>
+                        </button>
+                        @*<label id="headerid"> </label>*@
+                    </span>
+
+                </div>
+            </div>
+            <div class="col-sm-3 form-group">
+
+                <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                    search
+                </button>
+            </div>
+
+
+
+
+        </div>
+
+
+    </div>
+    <div class="row">
+        @*<button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                generated EOD
+                <li><a href="@Url.Action("CurrentVaultOutView", "Transfer")" onclick="Check(this)"><span class="fa fa-angle-right"></span> Generated EOD Button</a></li>
+                <li><a href="@Url.Action("EODProcess", "EOD")" onclick="Check(this)"><span class="fa fa-angle-right"></span> EOD Process</a></li>
+            </button>*@
+
+        <form style="margin-left:20px;">
+            @*<button class="k-pager-cancel k-link k-button" type="submit" class="btn btn-primary" formaction="http://localhost:53055/Transfer/CurrentVaultOutView"</button> Generated EOD</button>*@
+
+            @*<button class="k-pager-cancel k-link k-button" title="EOD" onclick="windows.location.href='@Url.Action("currentvaultoutview", "transfer")'">P </button>*@
+            @*<button class="k-pager-cancel k-link k-button" title="EOD" onclick="location.href='<%: Url.Action("currentvaultoutview","transfer") %>'">generated on</button>*@
+
+            <a href="@Url.Action("CurrentVaultOutView","Transfer")" onclick="Check(this)" class="k-pager-cancel k-link k-button text-white" title="EOD">Generated EOD</a>
+
+            <a onclick="fnbtnviewShipment()" class="k-pager-cancel k-link k-button text-white" title="EOD">View EOD</a>
+
+            @*<a onclick="fnbtnviewShipment(this)" class="k-pager-cancel k-link k-button text-white" title="EOD">View EOD</a>*@
+
+
+
+            <!--<button id="btnOpenShipment" type="button" class="k-pager-cancel k-link k-button text-white" onclick="return fnbtnOpenShipment();">-->
+            @*<button id="btnOpenShipment" type="button" class="btn btn-primary" ng-click="btnOpenShipment()">*@
+            <!--Open Detail
+    </button>-->
+            @*<button class="k-pager-cancel k-link k-button" title="EOD"><a href="@Url.Action("GeneratedViewEOD","Shipment")" onclick="Check(this)">viewEOD</a></button>*@
+            @*<button class="k-pager-cancel k-link k-button" title="view EOD" id="btnviewEOD" type="button" onclick="viewEOD(event);">View EOD</button>*@
+
+
+            <button class="k-pager-cancel k-link k-button" title="Cancel Shipment" id="btncancelEOD" type="button" onclick="cancelEOD(event);">cancel EOD</button>
+
+            <button type="button" id="ExportToEOD" class="btn btn-primary">
+                Export To Excel
+            </button>
+        </form>
+
+    </div>
+
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetailsView")
+    </div>
+
+</div>
+
+<div class="row" style="margin: 10px 10px 10px 10px;">
+    @(Html.Kendo().Grid<ShipmentModel.Inventry>()
+                                        .Name("gridInventoryDetails")
+                                        .Columns(columns =>
+                                        {
+                                            //columns.Bound(p => p.shipmentid).Filterable(false).Visible(false);
+                                            columns.Bound(p => p.headerid).Filterable(false).Visible(false);
+                                            //columns.Bound(p => p.headerid).Width(120).Title("Header Id");
+                                            columns.Bound(p => p.EOD_Date).Width(120).Title("EOD Date");
+                                            columns.Bound(p => p.BranchName).Width(120).Title("Branch Name");
+                                            columns.Bound(p => p.EodGenerated_on).Width(120).Title("EOD generated_on");
+                                            columns.Bound(p => p.EodGenerated_By).Width(120).Title("EOD generated_By");
+
+                                        })
+                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                        .Sortable()
+                                        .Scrollable()
+                                        .Excel(ex => ex.AllPages(true))
+                                        //.Groupable()
+                                        //.ClientDetailTemplateId("templateinventry")
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:400px;" })
+
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .PageSize(20)
+                                        //.Read(read => read.Action("GetEODSearchData", "Inventory"))
+                                        .ServerOperation(false)
+                                            )
+                                            //  .Events(events => events.DataBound("gridInventoryDetails_dataBound"))
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+                                            .Selectable(selectable => selectable
+                                            .Mode(GridSelectionMode.Single))
+                                            .PersistSelection(true)
+
+
+            )
+</div>
+
+
+<style>
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+</style>
+
+
+<script @*type="text/javascript"*@>
+    $(document).ready(function () {       
+
+        $("#VaulInFromDate").kendoDatePicker({
+            format: "dd-MM-yyyy",
+            disableDates: function (date) {
+                return date > new Date();
+            }
+        });
+
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+
+        //$("#VaulInFromDate").kendoDateTimePicker({
+        //    format: "dd-MM-yyyy"
+        //});
+
+    });
+</script>
+
+<script>
+          $("#btnViewReport").click(function (headerid) {
+              LoadEODSeachData();
+          });
+
+          function EOD(){
+
+
+              window.location.href = "/WMS_Merge_For_Live/currentvaultoutview/transfer";
+            /*  Shipment / ShipmentCreation*/
+
+               @*location.href = '@url.action("currentvaultoutview", "transfer")';*@
+          }
+          function viewEOD() {
+
+                swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+
+          }
+          function LoadEODSeachData() {
+
+              var branchids = $("#hdnBranch").val();
+         
+              var eoddate = $("#VaulInFromDate").val();
+
+              var Details = {
+                  eoddate: eoddate,
+                  branchids: branchids,
+                  //headerid: headerid,
+              }
+                 $.ajax({
+                url: "@Url.Action("GetEODSearchData", "Inventory")",
+                type: "POST",
+                data: { obj: Details},
+                dataType: "json",
+                success: function (response) {
+                    var dataSource = new kendo.data.DataSource({
+                        data: response.Data
+                    });
+                    console.log(response.Data);
+                    var grid = $("#gridInventoryDetails").data("kendoGrid");
+                    grid.setDataSource(dataSource);
+                    
+                },
+                error: function (response) {
+
+                },
+            });
+          }
+
+          function cancelEOD(e) {
+              e.preventDefault()
+              debugger;
+              console.log("call success");
+
+            var checkSession = funCheckSession();
+              if (checkSession == 'false') {
+                  debugger;
+                var entityGrid = $("#gridInventoryDetails").data("kendoGrid");
+                  var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+
+                  debugger;
+                  if (cancelItem != null) {
+
+                      swal({
+                          title: "<small style=\"color: #000000;\">Are you sure? do you want selected EOD cancelled </small>",
+
+                          //type: "input",
+
+                          confirmButtonClass: "btn-primary",
+                          showCancelButton: true,
+                          confirmButtonClass: "btn-danger",
+                          confirmButtonText: "Yes",
+                          cancelButtonText: "No",
+                          closeOnConfirm: false,
+                          //customClass: 'swal-wide',
+                          customClass: 'swal-wideconfirm',
+                          html: true
+                      },
+
+
+                          function (isConfirm) {
+                              debugger;
+                              if (isConfirm === false) return false;
+
+                              if (isConfirm === "") {
+                                  /* swal.showInputError("You need to write remark!");*/
+                                  return false
+                              }
+                              if (isConfirm) {
+
+                                  $.ajax({
+                                      url: "@Url.Action("EodDataCancel", "Shipment")",
+                                      type: "POST",
+                                      data:
+                                      {
+                                                   headerid: cancelItem.headerid, cancelledby: isConfirm
+
+                                          //headerid: cancelItem.headerid, cancelledby: UserId
+                                          //eoddata: EOD
+
+                                      /*     headerid: cancelItem.headerid, cancelledby: cancelItem.cancelledby*/
+                                      },
+                                      /*         data: { shipment_id: cancelItem.shipmentid, CancelRemarks: isConfirm },*/
+                                      dataType: "json",
+                                      success: function (response) {
+                                          console.log(response);
+                                          swal({
+                                              title: "<small style=\"color: #000000;\">" + response.Retmessage + "</small>",
+
+                                              customClass: 'swal-wide',
+                                              html: true
+                                          });
+
+                                          LoadEODSeachData();
+
+                                      },
+                                      error: function (response) {
+                                          swal({
+                                              title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                              customClass: 'swal-wide',
+                                              html: true
+                                          });
+                                      },
+                                  });
+                              }
+
+                          });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+          }
+
+
+          function fnbtnviewShipment(event) {
+              debugger;
+            /*  var branchids = $("#hdnBranch").val(); */
+               var prmbranchids = $("#txtBranch").val();
+             
+              var prmeoddate = $("#VaulInFromDate").val();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridInventoryDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem == null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    var headeridprm = selectedItem.headerid;
+                    //alert("BranchName=" + prmbranchids);
+                    //alert("EodDate=" + prmeoddate);
+
+                    //event.preventDefault();
+                    var url = '@Url.Action("GeneratedViewEOD", "Shipment", new { headerid = "headerid1" , EodDate = "eoddate1", BranchName = "branchids1" })'.replace("headerid1", headeridprm).replace("eoddate1", prmeoddate).replace("branchids1", prmbranchids).replace("amp;", '').replace("amp;", '');
+                    @*var url = '@Url.Action("GeneratedViewEOD", "Shipment", new {headerid = "headerid" , EodDate = "eoddate", BranchName = "branchids" })'.replace("headerid", headerid).replace("eoddate", EodDate).replace("branchids", branchids);*@
+                    //alert("Url=" + url);
+                    window.location.href = url;
+                    //window.location.href = '/Shipment/GeneratedViewEOD?headerid=' + headerid + "&EodDate=" + eoddate + "&BranchName=" + branchids;
+                            }
+                        }
+            else {
+                swal({
+                            title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                });
+            }
+          }
+        //}
+
+</script>
+

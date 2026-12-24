@@ -1,0 +1,229 @@
+﻿@{
+    Layout = null;
+}
+
+<script type="text/javascript">
+    
+    function Myfunction() {
+        alert("welcome")
+    }
+
+    Grid_OnRowSelect1 = function (e) {
+        debugger;
+        var Consignee = $("#txtconsignee_customer_id");
+        var Consignee1 = $("#txtconsignee_customer_id1");
+
+        var hdnconsigneeGuid = $("#hdnconsignee");
+        var hdnconsigneeGuid1 = $("#hdnconsignee1");
+        var deliveryuserId = $("#txtdeliveryuser");
+        var deliveryGuid = $("#hdndeliveryuser");
+        var data = this.dataItem(this.select());
+
+        var txtConsignee = $("#txtConsignee");
+        var hdnConsignee = $("#hdnConsignee");
+        var cityConsignee = $("#lblCityCreation");
+        var AddressConsignee = $("#lblAddressCreation");
+
+
+
+        Consignee.val(data.CustomerFullName);//IMP
+        hdnconsigneeGuid.val(data.GUID);//IMP
+        Consignee1.val(data.CustomerFullName);//IMP
+        hdnconsigneeGuid1.val(data.GUID);//IMP
+        deliveryuserId.val(data.CustomerFullName);//IMP
+        deliveryGuid.val(data.GUID);//IMP
+
+
+
+        ///To bind AuthorizationUser List in Delivery order
+        debugger;
+         $.ajax({
+            url: "@Url.Action("GetAuthorization_DeliveryCustomer", "Delivery")",
+            type: "POST",
+            data: { deliveryGuid: data.GUID },
+            dataType: "json",
+
+            success: function (response) {
+                debugger;
+                var delivery_type = [];
+                var data = response;
+                for (var i = 0; i < data.length; i++) {
+                    var obj = { authorizperson_Guid: data[i].authorizperson_Guid, personname: data[i].personname };
+                    delivery_type.push(obj);
+                }
+                var A_Guid = $("#ddlauthorize").data("kendoDropDownList");
+                if (A_Guid == null) {
+                    return
+                }
+                A_Guid.dataSource.data(delivery_type);
+                debugger;
+
+
+            },
+            error: function (response) {
+                debugger;
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                debugger;
+            }
+
+        });
+
+         txtConsignee.val(data.CustomerFullName);//IMP
+         hdnConsignee.val(data.Customer_Guid);//IMP
+         cityConsignee.text(data.CitryName);
+         AddressConsignee.text(data.CustomerAddress);
+
+
+         try {
+             $("#OpenConsignee").data("kendoWindow").close();
+         }
+         catch (err) {
+         }
+         try {
+             $("#ConsigneeWindow").data("kendoWindow").close();
+         }
+         catch (err) {
+         }
+    }
+
+    //function onchange(arg) {
+    //        var grid = $("#ship").data("KendoGrid");
+    //        var selectitem = grid.dataItem(grid.select());
+    //        alert("Your Item is"+selectitem.ShipperName+"Ther");
+    //}
+    //function onChange(arg) {
+    //    var selected = $.map(this.select(), function (item) {
+    //        alert( $(item).text());
+    //    });
+</script>
+
+<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Customer Name <span style="color:red">*</span>:</div>
+
+
+        <div class="col-md-2 form-group">City :</div>
+
+        <div class="col-md-1 from-group">
+
+        </div>
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtCustomerName1" type="text" />
+            </div>
+        </div>
+
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtCustomerCity1" type="text" />
+            </div>
+        </div>
+
+        <div class="col-md-1 from-group">
+            <button type="button" class="btn btn-primary" id="btnCustSearchCustomer">Search</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+                                            .Name("CustomerList")
+                                            .Columns(columns =>
+                                            {
+                                                columns.Bound(p => p.GUID).Visible(false).Width(80);
+                                                columns.Bound(p => p.CustomerFullName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.CustomerCodeExternalReference).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.CustomerAddress).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.CitryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.sitecode).Width(200).Visible(false).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.MasterCountryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                                                columns.Bound(p => p.CustomerEmail).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.TelephoneNo);
+                                            })
+                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                                            .Sortable()
+                                            .Scrollable()
+
+                                            .Selectable(selectable => selectable
+                                            .Mode(GridSelectionMode.Single))
+                                            .PersistSelection(false)
+                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                            .HtmlAttributes(new { style = "height:400px;" })
+                                            .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .PageSize(5)
+                                            .ServerOperation(false)
+
+                                            )
+                                            .Events(events => events.Change("Grid_OnRowSelect1"))
+
+        .ColumnMenu()
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#btnCustSearchCustomer").click(function () {
+
+            debugger;
+            if ($("#txtCustomerName1").val() == '') {
+
+                alert('Please Enter Customer Name')
+                return
+            }
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var customername = $("#txtCustomerName1").val();
+                var customercity = $("#txtCustomerCity1").val();
+                debugger;
+
+                    $.ajax({
+                        url: "@Url.Action("GetCustomer", "Customer")",
+                        type: "POST",
+                        data: { CustomerName: customername, CustomerCity: customercity},
+                        dataType: "json",
+                        success: function (response) {
+                            debugger
+                            var entityGrid = $("#CustomerList").data("kendoGrid");
+                            //var data = JSON.parse(response);
+                            entityGrid.dataSource.data(response);
+
+                        },
+                        error: function (response) {
+                            alert('Error');
+                            debugger;
+                        },
+                    });
+
+            }
+        });
+    });
+
+
+</script>
+
+
+

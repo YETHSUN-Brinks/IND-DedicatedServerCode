@@ -1,0 +1,133 @@
+﻿@model List<CDPStopEntry.Models.cdpStopList>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+@*<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css" />
+    <script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.js"></script>*@
+<div id="table-scroll" class="table-scroll tablescroll">
+    <table id="maintable" class="main-table table-bordered" style="padding: 0px 0px 1.2em;">
+        <thead>
+            @*<tr>
+                <th colspan="7">Stop Name</th>
+            </tr>*@
+            <tr>
+                <th class="hdndisplayData">stopid</th>
+                <th class="" style="width:10px;" scope="col">&nbsp;</th>
+                <th class="" style="width:30px;">StopName</th>
+                <th class="" style="width:30px;">PickupAmt.</th>
+                <th class="" style="width:200px;" scope="col">ServiceType</th>
+                <th class="" style="width:10px;" scope="col">RT#</th>
+                <th class="" style="width:70px;" scope="col">Pickuptype</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">customer</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunstopid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">billingcustomer</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">stopdesc</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">arrivalDate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">arrivaltime</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">departureDate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">departuretime</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">km</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">libamount</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">vehicletypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">addedit</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">rundate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">activity</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">activity1</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">drservicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">nil_servicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">no_servicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_isalphanumeric</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_minimum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_maximum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_isalphanumeric</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_minimum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_maximum_legth</th>
+                <th scope="col">entryFrom</th>
+
+            </tr>
+        </thead>
+        <tbody id="tbodyDepSlipDetails" class="stopListGrid">
+            @*<tr> <td colspan="7" valign="bottom" style="text-align: center">No Record Found</td></tr>*@
+
+        </tbody>
+    </table>
+</div>
+
+@*
+
+    other condition param will (NA) in pickup insert
+*@
+
+<script>
+
+
+    $(document).ready(function () {
+       
+        $('#maintable th').click(function () {
+            var table = $(this).parents('table').eq(0)
+            var rows = table.find('tr:gt(0)').toArray().sort(comparer($(this).index()))
+            this.asc = !this.asc
+            if (!this.asc) { rows = rows.reverse() }
+            for (var i = 0; i < rows.length; i++) { table.append(rows[i]) }
+        })
+        function comparer(index) {
+            return function (a, b) {
+                var valA = getCellValue(a, index), valB = getCellValue(b, index)
+                return $.isNumeric(valA) && $.isNumeric(valB) ? valA - valB : valA.toString().localeCompare(valB)
+            }
+        }
+        function getCellValue(row, index) { return $(row).children('td').eq(index).text() }
+
+        var aoColumnDefs = [
+            { "aTargets": [0], "bSortable": false },
+            { "aTargets": [1], "bSortable": true },
+            { "aTargets": [2], "bSortable": true },
+            { "aTargets": [3], "bSortable": true },
+            { "aTargets": [4], "bSortable": true },
+            { "aTargets": [5], "bSortable": true },
+            { "aTargets": [6], "bSortable": true },
+            { "aTargets": [7], "bSortable": false },
+            { "aTargets": [8], "bSortable": false },
+            { "aTargets": [9], "bSortable": false },
+            { "aTargets": [10], "bSortable": false },
+            { "aTargets": [11], "bSortable": false },
+            { "aTargets": [12], "bSortable": false },
+            { "aTargets": [13], "bSortable": false },
+            { "aTargets": [14], "bSortable": false },
+            { "aTargets": [15], "bSortable": false },
+            { "aTargets": [16], "bSortable": false },
+            { "aTargets": [17], "bSortable": false },
+            { "aTargets": [18], "bSortable": false },
+            { "aTargets": [19], "bSortable": false },
+            { "aTargets": [20], "bSortable": false },
+            { "aTargets": [21], "bSortable": false },
+            { "aTargets": [22], "bSortable": false },
+            { "aTargets": [23], "bSortable": false },
+            { "aTargets": [24], "bSortable": false },
+            { "aTargets": [25], "bSortable": false },
+            { "aTargets": [26], "bSortable": false },
+            { "aTargets": [27], "bSortable": false },
+            { "aTargets": [28], "bSortable": false },
+            { "aTargets": [29], "bSortable": false },
+            { "aTargets": [30], "bSortable": false },
+            { "aTargets": [31], "bSortable": true }
+
+        ];
+
+
+        $("#maintable")
+            .dataTable({
+               // "bServerSide": true,
+                "bPaginate": false,
+                //"bLengthChange": true,
+               // "bFilter": true,
+                "searching": false,
+                "ordering": false,
+                "aoColumnDefs": aoColumnDefs
+            });
+    });
+
+
+
+</script>

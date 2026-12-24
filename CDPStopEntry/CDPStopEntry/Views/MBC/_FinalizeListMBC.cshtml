@@ -1,0 +1,75 @@
+﻿
+
+<div class="bg-light py-2 card-header">
+    <div class="row">
+        <p> <b style="margin-left:1.5em"> RunDate - <span id="tdRunDateFinalize"></span> </b></p>
+    </div>
+</div>
+<div id="table-scroll" class="table-scroll tablescroll">
+
+    <table id="main-table" class="table main-table" style="padding: 0px 0px 1.2em;">
+        <thead>
+
+            <tr>
+                <th class="" scope="col">View</th>
+                <th class="hdndisplayData" scope="col">mbcroleid</th>
+                <th class="hdndisplayData" scope="col">mbcemployeeid</th>
+                <th class="hdndisplayData" scope="col">billtocustomerid</th>
+                <th class="hdndisplayData" scope="col">customerid</th>
+                <th class="hdndisplayData" scope="col">branchid</th>
+                <th class="hdndisplayData" scope="col">dailyrunmbcheaderid</th>
+                <th class="hdndisplayData" scope="col">dailyrunmbcid</th>
+                <th class="hdndisplayData" scope="col">stopid</th>
+                <th class="hdndisplayData" scope="col" style="width:90px">RunDate</th>
+                <th scope="col">Bill To Customer</th>
+                <th scope="col">Customer Name</th>
+                <th scope="col">Branch Name</th>
+                <th scope="col">Stop&nbsp;Name</th>
+                <th scope="col">Stop Desc</th>
+                <th scope="col">MBCrole</th>
+                <th scope="col">DataEntryStatus</th>
+                <th scope="col">Employee</th>
+            </tr>
+        </thead>
+        <tbody id="tbodyFinalizeDetails">
+            <tr> <td colspan="9" valign="bottom" style="text-align: center">No Record Found</td></tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="md-modal md-effect-1" id="MBCFinalizeImage">
+    <div class="box md-content">
+        <div class="modelHeader">
+            <h5><span><b>MBC Images</b> &nbsp;</span></h5>
+            <a class="close btnModelClose" id="closeMBCImage"><i class="fa-close fa"></i></a>
+        </div>
+        <div class="box-body row">
+            <div class="tableHeight tableResponsive">
+                <table class="tblOtpData table table-bordered table-striped table-sticky" id="tableMBCGallery">
+                    <thead>
+                        <tr>
+                            <th>SrNo.</th>
+                            <th class="hdndisplayData" scope="col">photoid</th>
+                            <th class="hdndisplayData" scope="col">dailyrunmbcid</th>
+                            <th scope="col">capturedon</th>
+                            <th scope="col">photoURL</th>
+                            <th scope="col">phototype</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyMBCFinalizeImage"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="md-overlay"></div>
+
+<script>
+    $(document).ready(function () {
+        $("a#closeMBCImage").click(function () {
+            $("#MBCFinalizeImage").removeClass("md-show");
+        });
+    });
+</script>

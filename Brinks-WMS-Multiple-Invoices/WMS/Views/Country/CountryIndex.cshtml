@@ -1,0 +1,232 @@
+﻿
+@{
+    ViewBag.Title = "Country Index";
+}
+<!DOCTYPE html>
+
+<div>
+    <form>
+
+        <h4></h4>
+        @(Html.Kendo().PanelBar()
+                    .Name("panelbar")
+                    .TemplateId("panelbar-template")
+                    .Items(panelbar =>
+                    {
+                        panelbar.Add().Text("Country - Search Details")
+                        .Expanded(false)
+                        .Content(@<div>
+                            <div class="row col-sm-12">
+                                <br />
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Code :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> Name :</label>
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <label style="display: inline-block;width: 180px;text-align:left"> ISOCode :</label>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div class="row col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtCode11" type="text" style=" height :15px" class="form-control">
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtName11" type="text" style=" height :15px" class="form-control">
+                                    </div>
+                                    <div class="col-sm-2 form-group">
+                                        <input id="txtISOCode11" type="text" style=" height :15px" class="form-control">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="row col-sm-12">
+                                <div class="form-group">
+                                    <div class="col-sm-2 form-group">
+                                        <button type="button" class="btn btn-primary" id="btnsearchCountry">Search</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                );
+                        })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewCountry" onclick="return fnOpenCountryWindow('new');" class="btn btn-primary" data-toggle="modal">
+                    Add to List
+                </button>
+
+                <button id="btnOpenCountry" type="button" class="btn btn-primary" onclick="return fnOpenCountryWindow('open');">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.COUNTRYViewModel>()
+                    .Name("gridCountryDetails")
+                    .Columns(columns =>
+                    {
+                        columns.Bound(p => p.Guid).Filterable(false).Width(80).Visible(false);
+                        columns.Bound(p => p.Code).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                        columns.Bound(p => p.Name).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                        columns.Bound(p => p.ISOCode).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+            //columns.Bound(p => p.WeightUnit).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+            columns.Bound(p => p.Language).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                        columns.Bound(p => p.Currency).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                    })
+                    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                    .NoRecords()
+                    .Sortable()
+                    .Scrollable()
+                    .Events(events =>
+                    {
+
+                    })
+                    .Selectable(selectable => selectable
+                    .Mode(GridSelectionMode.Single))
+                    .PersistSelection(true)
+                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                    .HtmlAttributes(new { style = "height:700px;" })
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .ServerOperation(false)
+                    .PageSize(10)
+                    .Read(read => read.Action("CountryBind", "Country"))
+                    )
+                    .ColumnMenu()
+                    .Resizable(resize => resize.Columns(true))
+                    .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+    <div id="myCountryModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myCountryModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">
+                        <label id="lblWindow">New Request</label>
+                    </h4>
+                </div>
+                <div id="myCountryModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        $("#myCountryModalManClose").click(function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#gridCountryDetails').data('kendoGrid').dataSource.read();
+                $('#gridCountryDetails').data('kendoGrid').refresh();
+                $("#myCountryModalMan").modal('hide');
+            }
+        });
+        $("#btnsearchCountry").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var Codesearch = $("#txtCode11").val();
+                    var Namesearch = $("#txtName11").val();
+                    var ISOCodesearch = $("#txtISOCode11").val();
+
+                    if (Codesearch == "" && Namesearch == "" && ISOCodesearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        var Details = {
+                            Code: Codesearch,
+                            Name: Namesearch,
+                            ISOCode: ISOCodesearch
+                        };
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchCountrySearchDetails", "Country")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                var entityGrid = $("#gridCountryDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+
+                            },
+                        });
+                    }
+                }
+            });
+    });
+
+    function fnOpenCountryWindow(windowType) {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var entityGrid = $("#gridCountryDetails").data("kendoGrid");
+            var selectedCountryGuid = entityGrid.dataItem(entityGrid.select());
+            selectedCountryGuid = selectedCountryGuid != null ? selectedCountryGuid.Guid : "";
+            if (windowType == "new") {
+                $('#lblWindow').text("New Request");
+                selectedCountryGuid = "";
+            } else {
+                $('#lblWindow').text("Open Detail");
+            }
+            if (windowType == 'open' && selectedCountryGuid == "") {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            } else {
+                showPageLoadingSpinner();
+                $.ajax({
+                    url: '@Url.Action("CountryCreation", "Country")',
+                    data: { id: selectedCountryGuid },
+                    cache: false,
+                    type: "POST",
+                    dataType: "html",
+                    success: function (data) {
+                        $('#myCountryModalMan .modal-body').html(data);
+                        $("#myCountryModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+    }
+</script>

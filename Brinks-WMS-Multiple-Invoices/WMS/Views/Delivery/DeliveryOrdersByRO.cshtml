@@ -1,0 +1,204 @@
+﻿@{
+    Layout = null;
+}
+<style>
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+
+        .swal-wideconfirmP table {
+            width: 100%;
+        }
+</style>
+<script>
+    
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+    }
+    function hidePageLoadingSpinner1(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 500);
+        }
+    }
+
+</script>
+<div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> MAWB No :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="MAWBNo"></label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Branch :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="Branch"></label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Shipper Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="shipperName"></label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> Consignee Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="ConsigneeName"></label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> RO REF. No :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="ROREFNo"></label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> RO Date :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="RODate"></label>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> RO QTY :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="ROQTY"></label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> RO Weight :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="ROWeight"></label>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label"> </label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label></label>
+        </div>
+    </div>
+</div>
+
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="col-sm-2 form-group">
+                <label class="control-label"> Delivery Order Detail : </label>
+            </div>
+            <div class="col-sm-4 form-group">
+                <label class="DeliveryOrderDetail : "></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-sm-12">
+        @(
+                    Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryDetails_ViewModel>()
+                .Name("DOGrid")
+                .Columns(columns =>
+                {
+                    
+                    columns.Bound(p => p.SelectedROQty).Width(120);
+                    columns.Bound(p => p.SelectedROWeight).Width(100);
+                    columns.Bound(p => p.deliveryorderqty).Width(120).Title("DO Qty");
+                    columns.Bound(p => p.deliveryorderweight).Width(100).Title("DO Weight");                    
+                    columns.Bound(p => p.deliverydate).Format("{0:dd-MM-yyyy}").Width(200);
+                    columns.Bound(p => p.doreferenceno).Width(100).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                    columns.Bound(p => p.statusname).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                })
+                    .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                    .Sortable()
+                    .Scrollable()
+                    .Selectable(selectable => selectable
+                    .Mode(GridSelectionMode.Single))
+                    .PersistSelection(true)
+                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                    .HtmlAttributes(new { style = "height:250px;" })
+                    .DataSource(dataSource => dataSource
+                    .Ajax()
+                    .PageSize(5)
+                    .ServerOperation(false)
+                    //.Read(read => read.Action("GetPartialCancelRoData", "Delivery"))
+                    )
+                    .AutoBind(false)
+                    .ColumnMenu()
+                    .Resizable(resize => resize.Columns(true))
+                    .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+
+    <script>
+
+    $(document).ready(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+
+            var PageType = "@ViewBag.PageType";
+            var entityGrid = $("#ReleaseOrderGrid").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            var modal = $("#DOListModal");
+            modal.find('.modal-title').text('View Delivery Orders')
+            $.ajax({
+                url: "@Url.Action("GetDeliveryOrdersByRO", "Delivery")",
+                type: "POST",
+                data: { releaseorder_Guid: selectedItem.RO_Guid },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                async: true,
+                success: function (response) {
+                    debugger;
+                    var Details = JSON.parse(response[0]);
+                    $(".MAWBNo").text(Details[0].mawbno);
+                    $(".Branch").text(Details[0].branchname);
+                    $(".shipperName").text(Details[0].ShipperName);
+                    $(".ConsigneeName").text(Details[0].ConsigneeName);
+                    $(".ROREFNo").text(Details[0].doreferenceno);
+                    $(".RODate").text(Details[0].RODate);
+                    $(".ROQTY").text(Details[0].releaseqty);
+                    $(".ROWeight").text(Details[0].releaseweight);
+                    var ROCancelShipmentDetails = JSON.parse(response[0]);
+                    var DOGrid = $("#DOGrid").data("kendoGrid");
+                    DOGrid.dataSource.data(ROCancelShipmentDetails);
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    debugger;
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+            });
+
+        }
+    });
+
+    </script>
+

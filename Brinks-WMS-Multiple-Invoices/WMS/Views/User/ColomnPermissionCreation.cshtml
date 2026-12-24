@@ -1,0 +1,236 @@
+﻿
+@*@{
+    ViewBag.Title = "ColomnPermissionCreation";
+}
+
+<h2>ColomnPermissionCreation</h2>*@
+
+@{
+    Layout = null;
+}
+<script type="text/javascript">
+    $("#btn_BrinksClose").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $('#gridColomnDetails').data('kendoGrid').dataSource.read();
+            $('#gridColomnDetails').data('kendoGrid').refresh();
+            $("#myColomnModalMan").modal('hide');
+        }
+    });
+
+   
+    function OnUserChange() {
+        var CountryID = $("#ddlUser").val();
+    }
+
+</script>
+<div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+<div class="container">
+    <div class="row">
+        
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Select User :<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlUser")
+                                    .OptionLabel("--Select User--")
+                                    .DataTextField("username")
+                                    .DataValueField("userid")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .Events(e => e.Change("OnUserChange"))
+                                    .DataSource(source => source
+                                        .Custom()
+                                        .Sort(s => s.Add("username"))
+                                        .Transport(tr => tr
+                                            .Read(read =>
+                                            {
+                                                read.Action("GetUsers", "User");
+                                            })
+                                        ).ServerFiltering(false)
+                                    )
+                        //.DataSource(source =>{source.Read(read =>{read.Action("GetBranch", "Transfer");}).ServerFiltering(false);})
+                        )
+                    </div>
+
+                </div>
+            </div>
+         
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Colomn Access <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="checkbox" id="chkAll" name="chkAll" /><label>Select All</label>
+                    </div>                    
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                    </div>
+                    <div class="col-sm-8 form-group" style="border-style: ridge;">
+                        @{
+                            <div class="row">
+                                @foreach (var item in ViewBag.ColomnList)
+                                    {
+                                        <div class="col-sm-4">
+                                            <input id="chkColomnList" name="chkColomnList" type="checkbox" value="@item.Id" />
+                                            <label style="display:inline">@item.ColomnName</label>
+                                        </div>
+                                    }                                
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-12 form-group">
+                        <button type="Button" id="btn_SaveColomnUser" class="btn btn-primary">Save</button>
+                        <button type="Button" id="btn_BrinksClose" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+  
+
+
+    $("#btn_SaveColomnUser").click(function () {
+
+        var ColomnList = [];
+        $.each($("input[name='chkColomnList']:checked"), function () {
+            ColomnList.push($(this).val());
+        });
+       
+        var UserID = $("#ddlUser").val();
+        var Details =
+        {
+            Userid: UserID,
+            UserName: "",
+            GroupId: 0,
+            EmployeeCode: "",
+            Remarks: "",
+            BranchId: 0,
+            EmployeeName: "",
+            UserStatus: "",
+            Password: "",
+            CountryGuid: 0
+        }
+      
+            if (UserID != "") {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("InsertUpdateColomnAccess", "User")",
+                    dataType: "json",
+                    data: { obj: Details, ColomnList: ColomnList, Userid: UserID },
+                    success: function (response) {
+                        debugger
+                        if (response.ReturnValue == "0") {
+                           
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                        else if (response.ReturnValue == -2) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Duplicate User Cannot Be Inserted. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                    },
+                    error: function (response) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    },
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All The Details. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+        
+    });
+    $("input[type=checkbox][name=chkAll]").change(function () {
+        $.each($("input[name='chkColomnList']"), function () {
+            if ($("input[type = checkbox][name = chkAll]").prop("checked") == true) {
+                item = $(this);
+                item.prop('checked', true);
+            }
+            else {
+                item = $(this);
+                item.prop('checked', false);
+            }
+        });
+    });
+    $(document).ready(function () {
+
+        var id = "@ViewBag.response";
+        if (id != ""){
+            $.ajax({
+                url: "@Url.Action("getColomnDetailsData", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                                        
+                    $("#ddlUser").data('kendoDropDownList').value(response[0].userid);
+                  
+                    var BranchIds = response[0].ColomnAccess;
+
+                    var str = response[0].ColomnAccess;
+                    var array = str.split(',');
+                    $.each($("input[name='chkColomnList']"), function () {
+                        item = $(this);
+                        if (jQuery.inArray(item.val(), array) !== -1) {
+                            item.prop('checked', true);
+                        }
+                    });
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    alert("Contact To Admin");
+                }
+            });
+        }
+    });
+    $('input[type=radio][name=UserStatus]').change(function () {
+        if (this.value == '0') {
+            $("#divRemarks").show();
+            $("#divRemarks1").show();
+        }
+        else {
+            $("#divRemarks").hide();
+            $("#divRemarks1").hide();
+        }
+    });
+</script>

@@ -1,0 +1,323 @@
+﻿
+@{
+    ViewBag.Title = "CustomerMasterCreation";
+    Layout = null;
+}
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#btn_CloseCustomerMaster").click(function () {
+
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                $('#gridCustomerMaster').data('kendoGrid').dataSource.read();
+                $('#gridCustomerMaster').data('kendoGrid').refresh();
+                $("#myCustomerMasteModalManBody").modal('hide');
+
+            }
+        });
+
+        $("#btn_SaveCustomerMaster").click(function () {
+            debugger;
+            var count = 0;
+
+            var checkSession = funCheckSession();
+
+            //if (($("#txtconsignee_customer_id").val() == "")) {
+            //    document.getElementById("txtconsignee_customer_id").style.border = "1px solid red";
+            //    count = count + 1;
+            //}
+            //else {
+            //    document.getElementById("txtconsignee_customer_id").style.border = "1px solid #cccccc";
+            //}
+
+            if ($("#ddlCustomerGroupName").val() == "") {
+                $('#ddlCustomerGroupName').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCustomerGroupName').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (($("#txtusername").val() == "")) {
+                document.getElementById("txtusername").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtusername").style.border = "1px solid #cccccc";
+            }
+
+            if (($("#txtuserid").val() == "")) {
+                document.getElementById("txtuserid").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtuserid").style.border = "1px solid #cccccc";
+            }
+            if (($("#txtpassword").val() == "")) {
+                document.getElementById("txtpassword").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtpassword").style.border = "1px solid #cccccc";
+            }
+
+
+
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+            debugger;
+            var details = {
+                username: $("#txtusername").val(),
+                //Customer_Guid: $("#hdnconsignee").val(),
+                Customer_Guid: $("#ddlCustomerGroupName").val(),
+                //username: $("#txtconsignee_customer_id").val(),
+                userid: $("#txtuserid").val(),
+                password: $("#txtpassword").val(),
+                guid: $("#Guid").val(),
+
+
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCustomerMasterGroupData", "Customer")",
+                dataType: "json",
+                data: { obj: details },
+                success: function (response) {
+                    debugger
+
+                    if (response == "0") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        $('#gridCustomerMaster').data('kendoGrid').dataSource.read();
+                        $('#gridCustomerMaster').data('kendoGrid').refresh();
+                        $("#myCustomerMasteModalMan").modal('hide');
+                    }
+                    //else
+                    //if (response == "-3") {
+                    //    swal({
+                    //        title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                    //        customClass: 'swal-wide',
+                    //        html: true
+
+                    //    });
+                    //}
+                    else
+                        if (response == "-2") {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Duplicate Values </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+
+                            });
+                        }
+
+                },
+                error: function (response) {
+                    debugger;
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+
+        });
+
+
+
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("GetCustomerMasterDetails", "Customer")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    debugger;
+
+
+                    $("#Guid").val(response[0].Guid);
+                    $("#txtconsignee_customer_id").val(response[0].CustomerName);
+                    //$("#hdnconsignee").val(response[0].Customer_Guid);
+                    
+                    $("#ddlCustomerGroupName").data('kendoDropDownList').value(response[0].Customer_Guid);
+                    $("#txtusername").val(response[0].username);
+                    $("#txtuserid").val(response[0].userid);
+                    $("#txtpassword").val(response[0].password);
+                   debugger;
+
+                },
+                error: function (response) {
+                    debugger;
+                    alert("Contact To Admin");
+                }
+
+            });
+        }
+    });
+</script>
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Customer Group Name <span style="color:red">*</span>:</label>
+                </div>
+                @*<div class="col-sm-4 form-group">
+
+                        <div class="input-group">
+                            <input id="txtconsignee_customer_id" type="text" class="form-control">
+                            <input type="hidden" id="hdnconsignee" />
+                            <span class="input-group-btn">
+                                <button id="btnconsignee1" class="btn btn-default" type="button">
+                                    <i class="glyphicon glyphicon-search"></i>
+                                </button>
+
+                            </span>
+                        </div>
+                    </div>*@
+
+                <div class="col-sm-4 form-group">
+
+
+                    @(Html.Kendo().DropDownList()
+                                    .Name("ddlCustomerGroupName")
+                                    .DataTextField("name")
+                                    .OptionLabel("--Select Group--")
+                                    .DataValueField("guid")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("GetCustomerGroupList", "Customer");
+
+                                        })
+                                        .ServerFiltering(false);
+                                    })
+                    )
+
+                </div>
+
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">User Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtusername" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">User ID<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtuserid" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Password<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtpassword" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+
+
+        <div>
+            <label id="Guid" style="display:none;"></label>
+            <input type="hidden" id="hdnGuid" />
+        </div>
+
+
+        <div class="row">
+
+            <div class="col-sm-12 form-group">
+                <button type="Button" id="btn_SaveCustomerMaster" class="btn btn-primary">Save</button>
+
+                <button type="Button" id="btn_CloseCustomerMaster" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="OpenConsignee" style="display:none;">
+    @Html.Partial("_CustomerDetailsNew")
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var myOpenConsignee = $("#OpenConsignee");
+        $("#btnconsignee1").click(function () {
+            var myOpenConsignee = $("#OpenConsignee");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myOpenConsignee.data("kendoWindow").center().open();
+            }
+        });
+
+        $("#txtconsignee_customer_id").click(function () {
+            var myOpenConsignee = $("#OpenConsignee");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myOpenConsignee.data("kendoWindow").center().open();
+            }
+        });
+
+        myOpenConsignee.kendoWindow({
+            modal: true,
+            width: "1200px",
+            hight: "500px",
+            title: "Customer List",
+            visible: false,
+            actions: [
+
+                "Close"
+            ],
+
+        });
+
+    });
+
+</script>
+

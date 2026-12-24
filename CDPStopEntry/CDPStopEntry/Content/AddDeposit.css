@@ -1,0 +1,343 @@
+﻿
+.modelHeader {
+    background-image: linear-gradient(0deg, #10547b, #93bbef);
+}
+
+.table-scroll {
+    position: relative;
+    width: 100%;
+    margin: unset;
+    overflow: auto;
+    height: 350px;
+}
+
+.table td, .table th {
+    padding: 0 .1em !important;
+}
+
+.table-scroll table {
+    width: 100%;
+    margin: auto;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.table-scroll thead th {
+    background-image: linear-gradient(0deg, #10547b, #93bbef);
+    color: #fff;
+    border: none;
+    position: sticky;
+    top: 0;
+}
+
+.table-scroll tfoot {
+    background: #666;
+    color: #fff;
+    font-size: 1em;
+    position: sticky;
+    bottom: 0;
+}
+
+.tableBox thead.head {
+    background-image: linear-gradient(0deg, #10547b, #93bbef) !important;
+}
+
+
+
+
+
+#addBillingCustomer {
+    font-weight: 400;
+    text-align: center;
+    padding: 8px 10px;
+    line-height: 16px;
+    font-size: 17px;
+    background-color: cornflowerblue;
+    color: white;
+}
+
+    #addBillingCustomer:hover {
+        background-color: black;
+        color: white;
+    }
+
+.iconbtn {
+    height: 15px;
+    width: 15px;
+    margin: 0px 2px 0px 0px;
+}
+
+#ModelBilingWise {
+    font-size: 0.9em;
+}
+
+#AddBurial {
+    font-size: 0.9em;
+}
+
+#SearchApproveCorrection {
+    margin: 0px 0px 10px 0px;
+    font-weight: 400;
+    text-align: center;
+    padding: 9px 10px;
+    line-height: 16px;
+    font-size: 17px;
+    background-color: #434852;
+    color: white;
+    margin-right: 80%;
+}
+
+    #SearchApproveCorrection:hover {
+        background-color: #45a049;
+    }
+
+#B_SearchApproveCorrection {
+    margin: 0px 0px 10px 0px;
+    font-weight: 400;
+    text-align: center;
+    padding: 9px 10px;
+    line-height: 16px;
+    font-size: 17px;
+    background-color: #434852;
+    color: white;
+    margin-right: 90%;
+}
+
+    #B_SearchApproveCorrection:hover {
+        background-color: #45a049;
+    }
+
+
+
+h5 {
+    margin-left: 10px;
+    color: white;
+}
+
+.box-footer > a {
+    margin-right: 0px;
+}
+
+    .box-footer > a:hover {
+        background-color: #45a049;
+    }
+
+.tableAssignHome {
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.tableBoxHome {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+    .tableBoxHome thead th {
+        background-color: #007bff;
+        color: #fff;
+        text-align: center;
+        padding: 10px;
+        border: 1px solid #ddd;
+    }
+
+    .tableBoxHome tbody tr {
+        transition: background-color 0.3s ease;
+        border: 1px solid #ddd;
+        text-align: center;
+    }
+
+        .tableBoxHome tbody tr:hover {
+            background-color: #f1f1f1;
+        }
+
+    .tableBoxHome tbody td {
+        padding: 2px;
+        text-align: center;
+        font-weight: bold;
+    }
+
+    .tableBoxHome tfoot td {
+        color: #0002ff;
+        background-color: #e9ecef;
+        text-align: center;
+        padding: 5px;
+        border: 1px solid #ddd;
+        font-weight: bold;
+    }
+
+
+.iconbtn {
+    width: 20px;
+    height: 20px;
+    margin: 0 5px;
+    cursor: pointer;
+    vertical-align: middle;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+    a:hover {
+        color: #0056b3;
+    }
+
+#header {
+    margin-left: 0px;
+}
+
+#addBillingCustomer {
+    font-weight: 400;
+    text-align: center;
+    padding: 8px 10px;
+    line-height: 16px;
+    font-size: 17px;
+    background-color: #434852;
+    border: none;
+    color: white !important;
+}
+
+    #addBillingCustomer:hover {
+        background-color: #45a049;
+    }
+
+
+.iconbtn {
+    height: 15px;
+    width: 15px;
+    margin: 0px 2px 0px 0px;
+}
+
+#ModelBilingWise {
+    font-size: 0.9em;
+}
+
+#AddBurial {
+    font-size: 0.9em;
+}
+
+.lg-modal, .md-modal {
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+.md-content {
+    height: 100%;
+}
+
+.md-contentburial {
+    height: 95%;
+    width: 70%;
+}
+
+.tableBox tr {
+    height: 0px;
+}
+
+.tableBox td, .tableBox th {
+    padding: 5px 10px;
+    font-weight: 700;
+    width: 80px;
+    border: 1px solid black;
+}
+
+
+
+.HeadData {
+    margin-top: 0px;
+}
+
+.tableBox1 tr {
+    height: 0px;
+}
+
+.tableBox1 td, .tableBox th {
+    padding: 5px 10px;
+    font-weight: 700;
+    width: 10px;
+}
+
+.tableBox1 input.form-control {
+    height: 25px;
+}
+
+
+.small-font {
+    font-size: 12px;
+}
+
+
+.overlayBlur {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.7);
+    z-index: 1000;
+    filter: blur(5px);
+    display: none;
+    pointer-events: none;
+}
+
+.loading-screen {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    z-index: 99999;
+}
+
+.loading-spinner {
+    border: 8px solid #f3f3f3;
+    border-top: 8px solid #3498db;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    margin: 20% auto;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.text-center {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.tablebox tr, #TblBilling td {
+    border: 1px solid black;
+}
+
+input[type="text"] {
+    border: 1px solid black;
+}
+
+
+
+
+   
+
+
+

@@ -1,0 +1,341 @@
+﻿
+@{
+    ViewBag.Title = "Authorize Person Index";
+}
+
+
+<script type="text/javascript">
+
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+
+        }
+
+        function hidePageLoadingSpinner1(i) {
+            debugger;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1500);
+            }
+        }
+
+        function fnbtnNewAuthorizePerson() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+
+                $.ajax({
+                    url: '@Url.Action("AuthorizePersonCreation", "Customer")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+                        debugger
+                        $('#myAuthorizePersonModalMan .modal-body').html(data);
+                        $("#myAuthorizePersonModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenAuthorizePerson() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridAuthorizePerson").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.Guid;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("AuthorizePersonCreation", "Customer")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            debugger
+                            $('#myAuthorizePersonModalMan .modal-body').html(data);
+                            $("#myAuthorizePersonModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myAuthorizePersonModalManClose").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridAuthorizePerson').data('kendoGrid').dataSource.read();
+                    $('#gridAuthorizePerson').data('kendoGrid').refresh();
+                    $("#myAuthorizePersonModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnAuthorizePersonsearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var Customersearch = $("#hdnconsignee1").val();
+                    var Citysearch = $("#txtAPCity").val();
+                    var Contactsearch = $("#txtAPContact").val();
+
+                    var Details = {
+                        Customer_Guid: Customersearch,
+                        CityName: Citysearch,
+                        Contact: Contactsearch,
+                    }
+                    debugger;
+                    if (Customersearch == "" && Citysearch == "" && Contactsearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchAuthorizePersonSearchDetails", "Customer")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                debugger
+                                var entityGrid = $("#gridAuthorizePerson").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+                                var dataList = [];
+                                if (response.Data.length != 0) {
+                                    for (var i = 0; i < response.Data.length; i++) {
+                                        var d = response.Data[i];
+                                        d.executiondate = new Date(response.Data[i].executiondate.match(/\d+/)[0] * 1);
+                                        dataList.push(d);
+                                    }
+                                }
+                                else {
+                                    dataList.push(response.Data);
+                                }
+                                entityGrid.dataSource.data(dataList);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                debugger;
+                            },
+                        });
+                    }
+                }
+            });
+        });
+</script>
+
+<div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+                                                                                                    .Name("panelbar")
+                                                                                                    .TemplateId("panelbar-template")
+                                                                                                    .Items(panelbar =>
+                                                                                                    {
+                                                                                                        panelbar.Add().Text("Authorize Person-Search Details")
+                                                                                                                    .Expanded(false)
+                                                                                                                    .Content(@<div>
+                                                                                                                        <div class="row col-sm-12">
+                                                                                                                            <br />
+                                                                                                                            <div class="form-group">
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Customer Name :</label>
+                                                                                                                                </div>
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> City :</label>
+                                                                                                                                </div>
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Contact :</label>
+                                                                                                                                </div>
+                                                                                                                            </div>
+                                                                                                                        </div>
+
+
+                                                                                                                        <div class="row col-sm-12">
+                                                                                                                            <div class="form-group">
+                                                                                                                                <div class="col-sm-2 form-group">
+
+                                                                                                                                    <div class="input-group">
+                                                                                                                                        <input id="txtconsignee_customer_id1" type="text" class="form-control">
+                                                                                                                                        <input type="hidden" id="hdnconsignee1" />
+                                                                                                                                        <span class="input-group-btn">
+                                                                                                                                            <button id="btnconsignee" class="btn btn-default" type="button">
+                                                                                                                                                <i class="glyphicon glyphicon-search"></i>
+                                                                                                                                            </button>
+
+                                                                                                                                        </span>
+                                                                                                                                    </div>
+                                                                                                                                </div>
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <input id="txtAPCity" type="text" style=" height :15px" class="form-control">
+                                                                                                                                    <input type="hidden" id="hdnCode" />
+                                                                                                                                </div>
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <input id="txtAPContact" type="text" style=" height :15px" class="form-control">
+                                                                                                                                    <input type="hidden" id="hdnGroup" />
+                                                                                                                                </div>
+                                                                                                                            </div>
+                                                                                                                        </div>
+
+                                                                                                                        <div class="row col-sm-12">
+                                                                                                                            <div class="form-group">
+
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <button type="button" class="btn btn-primary" id="btnAuthorizePersonsearchDetail">Search</button>
+                                                                                                                                </div>
+                                                                                                                            </div>
+                                                                                                                        </div>
+                                                                                                                    </div>
+                                                                                                                                                                );
+                                                                                                        })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewAuthorizePerson" onclick="return fnbtnNewAuthorizePerson();" class="btn btn-primary" data-toggle="modal">
+                    Add to List
+                </button>
+
+                <button id="btnOpenAuthorizePerson" type="button" class="btn btn-primary" onclick="return fnbtnOpenAuthorizePerson();">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.AuthorizePersonViewModel>()
+                                                                                                                                .Name("gridAuthorizePerson")
+                                                                                                                                .Columns(columns =>
+                                                                                                                                {
+                                                                                                                                    columns.Bound(p => p.Guid).Filterable(false).Width(80).Visible(false);
+                                                                                                                                    columns.Bound(p => p.CustomerName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                    columns.Bound(p => p.CityName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                    columns.Bound(p => p.CustomerAddress).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                    columns.Bound(p => p.AuthorizePerson).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                    columns.Bound(p => p.Contact).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                                                                                                                                })
+                                                                                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                                                                            .NoRecords()
+                                                                                                            .Sortable()
+                                                                                                            .Scrollable()
+                                                                                                            .Events(events =>
+                                                                                                            {
+                                                                                                            })
+                                                                                                            .Selectable(selectable => selectable
+                                                                                            .Mode(GridSelectionMode.Single))
+                                                                                            .PersistSelection(true)
+                                                                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                            .HtmlAttributes(new { style = "height:700px;" })
+                                                                                            .DataSource(dataSource => dataSource
+                                                                                            .Ajax()
+                                                                                            .ServerOperation(false)
+                                                                                            .PageSize(10)
+
+                                                                                             .Read(read => read.Action("AuthorizePersonBind", "Customer"))
+
+                                                                                            )
+                                                                                            .ColumnMenu()
+                                                                                            .Resizable(resize => resize.Columns(true))
+                                                                                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+    </form>
+
+    <div id="myAuthorizePersonModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myAuthorizePersonModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myAuthorizePersonModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="ConsigneeWindow" style="display:none;">
+    @Html.Partial("_CustomerDetails")
+</div>
+
+<script type="text/javascript">
+
+    $(document).ready(function () {
+        var myConsigneeWindow = $("#ConsigneeWindow");
+        $("#btnconsignee").click(function () {
+            var myConsigneeWindow = $("#ConsigneeWindow");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myConsigneeWindow.data("kendoWindow").center().open();
+            }
+        });
+
+        $("#txtconsignee_customer_id1").click(function () {
+            var myConsigneeWindow = $("#ConsigneeWindow");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myConsigneeWindow.data("kendoWindow").center().open();
+            }
+        });
+
+        myConsigneeWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            hight: "500px",
+            title: "Customer List",
+            visible: false,
+            actions: [
+
+                "Close"
+            ],
+
+        });
+
+    });
+
+</script>

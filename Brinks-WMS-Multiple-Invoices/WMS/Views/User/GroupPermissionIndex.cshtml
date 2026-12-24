@@ -1,0 +1,394 @@
+﻿
+@{
+    ViewBag.Title = "GroupPermissionIndex";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script type="text/javascript">
+
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').show();
+
+    }
+
+    function hidePageLoadingSpinner1(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').hide();
+            }, 1500);
+        }
+    }
+
+
+
+    function fnbtnNewGroupPermission() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                debugger;
+                $.ajax({
+                    url: '@Url.Action("GroupPermissionCreation", "User")',
+                    data: { id: null },
+                    cache: false,
+                    type: "get",
+                    dataType: "html",
+                    success: function (data) {
+                        debugger
+                        $('#myGroupPermissionModalMan .modal-body').html(data);
+                        $("#myGroupPermissionModalMan").modal('show');
+
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenGroupPermission() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridGroupPermissionDetails").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var PageID = selectedItem.PageID;
+                    var GroupID = selectedItem.GroupID;
+                    debugger
+                   $.ajax({
+                   url: '@Url.Action("GroupPermissionSearch", "User")',
+                   data: { PageID: PageID, GroupID: GroupID},
+                   cache: false,
+                   type: "post",
+                   async : false,
+                   dataType: "html",
+                   success: function (data) {
+                       debugger
+                       $('#myGroupPermissionModalMan .modal-body').html(data);
+                       $("#myGroupPermissionModalMan").modal('show');
+                       $('#divBody').show();
+                       $("#ddlGroup1").data('kendoDropDownList').value(GroupID);
+                       $("#ddlPage1").data('kendoDropDownList').value(PageID);
+                       debugger
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("GroupPagePermissionID", "User")",
+                            data: { PageID1: PageID, GroupID1: GroupID},
+                            dataType: "json",
+                            success: function (response) {
+                                debugger
+                                var obj = response.PagePermissionIds;
+                                var obj1 = response.permissionpageList;
+                                debugger
+
+                                var permissionpagelist = [];
+
+                                for (var i = 0; i < obj1.length; i++) {
+                                    var permisson = obj1[i].PageId;
+                                    permissionpagelist.push(permisson);
+                                }
+
+                                //var result = obj.map(function (val) {
+                                //    return val;
+                                //}).join('+');
+                                //var array = result.split('+');
+                                $.each($("input[name='chkPermissionList']"), function () {
+                                    item = $(this);
+                                    if (jQuery.inArray(item.val(), obj) !== -1) {
+                                        item.prop('checked', true);
+                                    }
+
+                                });
+                                debugger
+                                var result1 = permissionpagelist.map(function (val) {
+                                    return val;
+                                }).join('+');
+                                var array1 = result1.split('+');
+                                debugger
+                                $.each($("input[name='chkPageList']"), function () {
+                                    itemVal = $(this).val();
+                                    if (jQuery.inArray(itemVal, array1) !== -1) {
+                                        $(this).prop('checked', true);
+                                    }
+                                    else {
+                                        $.each($("input[name='chkPermissionList']"), function () {
+                                            item = $(this);
+                                            if (item.val().indexOf(itemVal) !== -1) {
+                                                item.prop('disabled', true);
+                                            }
+                                        });
+                                    }
+
+                                });
+                                debugger
+                                //$.each($("input[name='chkPageList']"), function () {
+                                //    if ($(this).prop("checked") == false) {
+                                //        itemVal = $(this).val();
+                                //        debugger
+                                //        $.each($("input[name='chkPermissionList']"), function () {
+                                //            item = $(this);
+                                //            if (item.val().indexOf(itemVal) !== -1) {
+                                //                item.prop('disabled', true);
+                                //            }
+                                //        });
+                                //    }
+                                //    });
+
+                            },
+                            error: function (response) {
+
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+
+                                });
+                            },
+                                    });
+
+                               }
+                           });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myGroupPermissionModalManClose").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridGroupPermissionDetails').data('kendoGrid').dataSource.read();
+                    $('#gridGroupPermissionDetails').data('kendoGrid').refresh();
+                    $("#myGroupPermissionModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnGroupPermissionsearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    var Group = $("#ddlGroup").val();
+                    var Page = $("#ddlPage").val();
+
+                    var Details = {
+
+                        GroupID: Group,
+                        PageID: Page,
+
+                    }
+                    debugger;
+                    if (Group == 0 && Page == 0) {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+
+                        $.ajax({
+                            url: "@Url.Action("GetGroupPermissionDetails", "User")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                debugger
+                                var entityGrid = $("#gridGroupPermissionDetails").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                debugger;
+                            },
+                        });
+                    }
+                }
+            });
+        });
+
+
+
+
+</script>
+<div>
+    <form>
+        <h6></h6>
+        @(Html.Kendo().PanelBar()
+                                                                                                                                                                                                        .Name("panelbar")
+                                .TemplateId("panelbar-template")
+                                .Items(panelbar =>
+                                {
+                                    panelbar.Add().Text("GroupPermission Details-Search Details")
+                                                    .Expanded(false)
+                                                    .Content(@<div>
+                                                            <div class="row col-sm-12">
+                                                                <br />
+                                                                <div class="form-group">
+                                                                    <div class="col-sm-2 form-group">
+                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Group :</label>
+                                                                    </div>
+                                                                    <div class="col-sm-2 form-group">
+                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Page:</label>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                            <div class="row col-sm-12">
+                                                                <div class="form-group">
+                                                                    <div class="col-sm-2 form-group">
+
+                                                                        @(Html.Kendo().DropDownList()
+.Name("ddlGroup")
+.OptionLabel("--Select Group--")
+.DataTextField("GroupName")
+.DataValueField("GroupId")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetGroupList", "User");
+
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                                                                        )
+
+                                                                    </div>
+                                                                    <div class="col-sm-2 form-group">
+                                                                        @(Html.Kendo().DropDownList()
+                           .Name("ddlPage")
+                           .OptionLabel("--Select Page--")
+                           .DataTextField("PageName")
+                           .DataValueField("PageId")
+                           .HtmlAttributes(new { style = "width:100%" })
+                           .Filter("contains")
+                           .DataSource(source =>
+                           {
+                                                       source.Read(read =>
+                                                       {
+                                                           read.Action("GetPageList", "User");
+
+                                                       })
+                                   .ServerFiltering(false);
+                                                   })
+                                                                        )
+
+
+                                                                    </div>
+                                                                </div>
+
+                                                                <div class="row col-sm-12">
+                                                                    <div class="form-group">
+
+                                                                        <div class="col-sm-2 form-group">
+                                                                            <button type="button" class="btn btn-primary" id="btnGroupPermissionsearchDetail">Search</button>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                                                                                        );
+                                    })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+                @{
+                    if (ViewContext.Controller.HasPermission("ADD"))
+                    {
+                        <button type="button" id="btnNewGroupPermission" onclick="return fnbtnNewGroupPermission();" class="btn btn-primary" data-toggle="modal">
+                            Add GroupPermission
+                        </button>
+                    } }
+                @{
+                    if (ViewContext.Controller.HasPermission("EDIT"))
+                    {
+                        <button id="btnOpenGroupPermission" type="button" class="btn btn-primary" onclick="return fnbtnOpenGroupPermission();">
+                            Open Detail
+                        </button>
+                    } }
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.GroupPermissionMaster>()
+                                                                                            .Name("gridGroupPermissionDetails")
+                                                                                            .Columns(columns =>
+                                                                                            {
+                                                                                                columns.Bound(p => p.GroupID).Filterable(false).Width(80).Visible(false);
+                                                                                                columns.Bound(p => p.PageID).Filterable(false).Width(80).Visible(false);
+                                                                                                columns.Bound(p => p.GroupName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                columns.Bound(p => p.PageName).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                                                                                            })
+                                                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                                        .NoRecords()
+                                                                        .Sortable()
+                                                                        .Scrollable()
+                                                                        .Selectable(selectable => selectable
+                                                        .Mode(GridSelectionMode.Single))
+                                                        .PersistSelection(true)
+                                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                        .HtmlAttributes(new { style = "height:700px;" })
+                                                        .DataSource(dataSource => dataSource
+                                                        .Ajax()
+                                                        .ServerOperation(false)
+                                                        .PageSize(20)
+                                                            .Read(read => read.Action("GetGroupPermissionDetails", "User"))
+                                                        // .Model(model => model.Id(p => p.shipmentid))
+                                                        )
+                                                        .ColumnMenu()
+                                                        .Resizable(resize => resize.Columns(true))
+                                                        .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+
+    </form>
+
+    <div id="myGroupPermissionModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:1230px">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myGroupPermissionModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myGroupPermissionModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

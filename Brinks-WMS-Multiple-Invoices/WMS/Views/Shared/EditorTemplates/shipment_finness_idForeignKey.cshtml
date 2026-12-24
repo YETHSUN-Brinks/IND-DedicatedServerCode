@@ -1,0 +1,13 @@
+﻿@model Guid?
+
+@(Html.Kendo().DropDownListFor(m => m)
+  .DataSource(source =>
+  {
+      source.Read(read =>
+      {
+          read.Action("GetFinnessListByCommodityGroup", "Shipment").Type(HttpVerbs.Post).Data("funcGetFinnessListOfShipmentInvoice");
+      }).ServerFiltering(false);
+  })
+  .DataValueField("finnessid")
+  .DataTextField("Finness")
+)

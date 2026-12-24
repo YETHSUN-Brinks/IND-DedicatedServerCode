@@ -1,0 +1,1577 @@
+﻿
+@{
+    ViewBag.Title = "Delivery Order";
+    var dstatus = TempData["Deliverystatusid"];
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+@*<script src="~/Scripts/processTracker/DeliveryOut.js"></script>*@
+<head>
+    <style type="text/css">
+        .swal-wide {
+            width: 300px !important;
+            height: 200px !important;
+        }
+
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+        /*.k-grid td {
+            line-height: 0.6;
+        }*/
+        /*.newmodal-body {
+            max-height: calc(100vh - 100px);
+            overflow-y: auto;
+        }*/
+        .progress-indicator {
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            padding: 0;
+            margin: 10px 0;
+        }
+
+            .progress-indicator li {
+                text-align: center;
+                position: relative;
+                flex: 1;
+            }
+
+            .progress-indicator .bubble {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #ccc;
+                display: inline-block;
+                margin-bottom: 5px;
+            }
+
+            .progress-indicator li.completed .bubble {
+                background: #28a745;
+            }
+
+            .progress-indicator li.completed button {
+                color: #28a745;
+            }
+
+        .btn-submit {
+            background: transparent;
+            border: none;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <script type="text/javascript">
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+        }
+        function hidePageLoadingSpinner1(i) {
+            ;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1000);
+            }
+        }
+        $(document).ready(function () {
+             //added by priyanka for Domestic
+            var data = [
+                { text: "--Select--", value: "0" },
+                { text: "Network", value: "1" },
+                { text: "Domestic", value: "2" }
+            ];
+
+            // Initialize the Kendo DropDownList
+            $("#ddlshipmenttype").kendoDropDownList({
+                dataTextField: "text",
+                dataValueField: "value",
+                dataSource: data
+            });
+            //end
+            //added by priyanka 01092023
+            var myCreateWindow = $("#OpenShipper");
+            $("#txtShipper").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myCreateWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var OpenConsigneeWindow = $("#OpenConsignee");
+            $("#txtConsignee").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    OpenConsigneeWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            OpenConsigneeWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var OpenBranchWindow = $("#OpenBranch");
+            $("#txtBranch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    OpenBranchWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            OpenBranchWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Branch List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+            //end
+
+            $("#deliveryOut_Tab").kendoTabStrip({
+                animation: {
+                    open: {
+                        effects: "fadeIn"
+                    }
+                }
+            });
+            $("#btnDOClose").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    //showPageLoadingSpinner();
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);
+                    $('#grddodetails').data('kendoGrid').dataSource.read();
+                    $('#grddodetails').data('kendoGrid').refresh();
+                    $("#mydoModal").modal('hide');
+                    $('#ddlstatus').data('kendoDropDownList').value([]);
+                }
+            });
+            $("#btnClose").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    //showPageLoadingSpinner();
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);
+                    $('#grddodetails').data('kendoGrid').dataSource.read();
+                    $('#grddodetails').data('kendoGrid').refresh();
+                    $("#mydoModal").modal('hide');
+                    $('#ddlstatus').data('kendoDropDownList').value([]);
+                }
+            });
+            $("#DeliveredFromDate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+            $("#DeliveredToDate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+
+            //pragati
+            var doutexpandedRow;
+            $("#btnupload").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var do_selectitem = $("#grddodetails").data("kendoGrid");
+                    var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+
+
+
+
+                    if (do_item != null && do_item.statusname == "Delivered") {
+                       //if (do_item != null) {
+                        $("#hdndeliveryid").val(do_item.DO_Guid);
+                        var route = '@Url.Action("PodDocument", "Shipment")?id=' + do_item.DO_Guid;
+                        $("#mydoModal").modal('show');
+                        $("#mydoModal .modal-title").text(" Upload POD Document");
+                        $('#mydoModal .modal-body').load(route);
+
+
+                    }
+                    else {
+                        if (do_item != null) {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                        if (do_item.statusname != "Delivered") {
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Please select any delivered  status  record </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                            return false;
+                        }
+                    }
+
+            });
+
+            function DoData(DO_Guid) {
+                  var item2 = DO_Guid;
+                $.ajax({
+                    url: "@Url.Action("GetDeliveryOutDocument", "Delivery")",
+                    type: "POST",
+                    async: false,
+                    data: { deliveryOutId: item2 },
+                    beforeSend: function () { showPageLoadingSpinner() },
+                    dataType: "json",
+                    success: function (result) {
+
+                        if (result.length > 0) {
+                            var PODDocGrid = $("#PODDocGridDO").data("kendoGrid");
+                            PODDocGrid.dataSource.data(result);
+                            PODDocGrid.refresh();
+
+                        }
+                        hidePageLoadingSpinner(true)
+                    },
+                    error: function (err) {
+                        hidePageLoadingSpinner(true)
+                        alert(err.statusText);
+                    }
+                });
+
+            }
+
+
+
+            //added by Priyanka 01092023
+
+            $("#exportToExcel").click(function (e) {
+                var grid = $("#grddodetails").data("kendoGrid");
+                var griddata = grid.dataSource.data();
+                if (griddata.length == 0) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">No data found to export </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return;
+                } else {
+                    grid.dataSource.pageSize(griddata.length);
+
+                    grid.saveAsExcel();
+
+                    grid.dataSource.pageSize(10);
+                }
+            });
+
+            //end
+
+
+
+
+            $("#btnnewrquestR").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    ;
+                    var route = '@Url.Action("DeliveryCreationRechemont", "Delivery")';
+                    $("#mydoModal").modal('show');
+                    $("#mydoModal .modal-title").text("New Request - Delivery Order Richemont");
+                    $('#mydoModal .modal-body').load(route);
+                    $("#btn_DoSave").show();//save as draft
+                    $("#btn_DoSubmit").hide();//Submit
+                    $("#btn_DoApproved").hide();//approved
+                    $("#btn_DoFinalized").hide();//save and approved
+                }
+            });
+            $("#btnopen_Do").click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var do_selectitem = $("#grddodetails").data("kendoGrid");
+                    var do_item = do_selectitem.dataItem(do_selectitem.select());
+                    if (do_item != null) {
+                        $("#hdndeliveryid").val(do_item.DO_Guid);
+                        var route = '@Url.Action("DeliveryCreationRechemont", "Delivery")?id=' + do_item.DO_Guid;
+                        $("#mydoModal").modal('show');
+                        $("#mydoModal .modal-title").text("Open Details - Delivery Order");
+                        $('#mydoModal .modal-body').load(route);
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        return false;
+                    }
+                }
+            });
+
+        });
+        function DindexGrid_dataBound(e) {
+
+            var grid = $("#grddodetails").data("kendoGrid");
+            for (var i = 0; i < grid.columns.length; i++) {
+                if (grid.columns[i].field != 'ShipperName' || grid.columns[i].field != 'ConsigneeName') {
+                    grid.autoFitColumn(i);
+                }
+            }
+        }
+
+        function toJSDate(dateTime) {
+
+            if (!dateTime) return null;
+
+            var parts = dateTime.split("-");
+
+            if (parts.length !== 3) return null;
+
+            return new Date(parts[2], parts[1] - 1, parts[0]);
+        }
+        function search_do() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var mawbsearch = $("#txtmwab").val();
+                var statusearch = $("#ddlstatus").val();
+                ch = $("#ddlstatus").val();
+                var Shippersearch = $("#hdnShipper").val();
+                var Consigneesearch = $("#hdnConsignee").val();
+                var Branchsearch = $("#hdnBranch").val();
+                var DeliveredFromDate = $("#DeliveredFromDate").val();
+                var DeliveredTodate = $("#DeliveredToDate").val();
+                if (DeliveredFromDate == "" || DeliveredFromDate == null || DeliveredTodate == "" || DeliveredTodate == null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Delivery From Date and To Date is Mandotory. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                var Shipmenttype = $("#ddlshipmenttype").val();
+
+                var DelFromDate = $("#DeliveredFromDate").val();
+                var DelToDate = $("#DeliveredToDate").val();
+                //if (DelFromDate > DelToDate) {
+                //    swal({
+                //        title: "<small style=\"color: #000000;\">  Delivered From date should not be greater than the Delivered To date  \" * \". </small>",
+                //        customClass: 'swal-wide',
+                //        html: true
+                //    });
+                //} else {
+                //    // To calculate the time difference of two dates
+                //    var Difference_In_Time = DelToDate.getTime() - DelFromDate.getTime();
+
+                //    // To calculate the no. of days between two dates
+                //    var Difference_In_Days = Difference_In_Time / (1000 * 3600 * 24);
+                //    if (Difference_In_Days > 31) {
+                //        swal({
+                //            title: "<small style=\"color: #000000;\"> Delivered From date and To date should not exceed 31 days.   \" * \". </small>",
+                //            customClass: 'swal-wide',
+                //            html: true
+                //        });
+                //        return false;
+                //    }
+                    $.ajax({
+                        /**/
+                        url: "@Url.Action("SearchDO_Richemont", "Delivery")",
+                        /**/
+                        type: "POST",
+                        data: { statusearch: statusearch, mawbno: mawbsearch, Shipper: Shippersearch, Consignee: Consigneesearch, Branch: Branchsearch, DeliveredFromDate: DeliveredFromDate, DeliveredTodate: DeliveredTodate, Shipmenttype: Shipmenttype },
+                        dataType: "json",
+                        success: function (response) {
+
+                            var dogrid = $("#grddodetails").data("kendoGrid");
+                            //var data = JSON.parse(response);
+                            var dataList = [];
+                            if (response.Data.length != 0) {
+                                for (var i = 0; i < response.Data.length; i++) {
+                                    var d = response.Data[i];
+                                    d.deliverydate = new Date(response.Data[i].deliverydate.match(/\d+/)[0] * 1);
+                                    dataList.push(d);
+                                }
+                            }
+                            else {
+                                dataList.push(response.Data);
+                            }
+                            dogrid.dataSource.data(dataList);
+                        },
+                        error: function (response) {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+
+                        },
+                    });
+               // }
+            }
+        }
+        function canceldo() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var entityGrid = $("#grddodetails").data("kendoGrid");
+                var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+                if (cancelItem != null) {
+                    var rej_status = cancelItem.statusname;
+                    if (rej_status == "Save As Draft" || rej_status == "Requested" || rej_status == "Open") {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                            //text: "Your will not be able to recover this row!",
+                            //type: "warning",
+                            type: "input",
+                            inputPlaceholder: "Write remark",
+                            confirmButtonClass: "btn-primary",
+                            showCancelButton: true,
+                            confirmButtonClass: "btn-danger",
+                            confirmButtonText: "Yes",
+                            cancelButtonText: "No",
+                            closeOnConfirm: false,
+                            //customClass: 'swal-wide',
+                            customClass: 'swal-wideconfirm',
+                            html: true
+                        },
+                            function (isConfirm) {
+                                if (isConfirm === false) return false;
+                                if (isConfirm === "") {
+                                    swal.showInputError("You need to write remark!");
+                                    return false
+                                }
+                                if (isConfirm) {
+                                    $.ajax({
+                                        url: "@Url.Action("DOcancel", "Delivery")",
+                                        type: "POST",
+                                        data: { DO_Guid: cancelItem.DO_Guid, CancelRemarks: isConfirm },
+                                        dataType: "json",
+                                        success: function (response) {
+
+                                            swal({
+                                                title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                            entityGrid.dataSource.read();
+                                        },
+                                        error: function (response) {
+                                            swal({
+                                                title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                                customClass: 'swal-wide',
+                                                html: true
+                                            });
+                                        },
+                                    })
+                                }
+                            });
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\">System not allowed you to Cancel this DO. Please Check Status.</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+        }
+        function approveddo() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var entityGrid = $("#grddodetails").data("kendoGrid");
+                var approvedItem = entityGrid.dataItem(entityGrid.select());
+
+                if (approvedItem != null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to approved? </small>",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-danger",
+                        confirmButtonText: "Yes!",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wide',
+                        html: true
+                    },
+                    function (isConfirm) {
+                        if (isConfirm) {
+                            $.ajax({
+                                /**/
+                                url: "@Url.Action("DOapproved", "Delivery")",
+                                /**/
+                                type: "POST",
+                                data: { DO_Guid: approvedItem.DO_Guid },
+                                dataType: "json",
+                                success: function (response) {
+
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                    entityGrid.dataSource.read();
+                                },
+                                error: function (response) {
+                                    swal({
+                                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                },
+                            });
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+
+            }
+        }
+        function parseDotNetDate(jsonDate) {
+            if (!jsonDate) return null;
+
+            if (typeof jsonDate === "string" && jsonDate.indexOf("/Date") >= 0) {
+                var timestamp = parseInt(jsonDate.replace(/\/Date\((\d+)\)\//, '$1'));
+                return new Date(timestamp);
+            } else {
+                return new Date(jsonDate); // handles normal date
+            }
+        }
+        function GetDOAccordingToStatus(id) {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+
+                $.ajax({
+                    url: "@Url.Action("SearchDO_Richemont", "Delivery")",
+                    type: "POST",
+                    data: { statusearch: id, mawbno: null },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner(); },
+                    success: function (response) {
+                        debugger
+                        var dogrid = $("#grddodetails").data("kendoGrid");
+                        //var data = JSON.parse(response);
+                        var dataList = [];
+                        if (response.Data.length != 0) {
+                            for (var i = 0; i < response.Data.length; i++) {
+                                var d = response.Data[i];
+                                // d.deliverydate = new Date(response.Data[i].deliverydate.match(/\d+/)[0] * 1);
+                                d.deliverydate = parseDotNetDate(response.Data[i].deliverydate);
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            dataList.push(response.Data);
+                        }
+                        dogrid.dataSource.data(dataList);
+                        hidePageLoadingSpinner(true);
+                    },
+                    error: function (response) {
+                        debugger
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinner(true);
+                    },
+                });
+            }
+        }
+        //hidePageLoadingSpinner();
+        $(window).load(function () {
+            $("#tabstrip-3").removeClass("k-content");//To remove the extra Space below tabstrip
+            //showPageLoadingSpinner();
+        });
+
+    </script>
+    <form>
+        <div class="row">
+            <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+                @(
+                                    Html.Kendo().TabStrip()
+                                    .Name("tabstrip")
+                                    .Items(tabstrip =>
+                                    {
+                                        tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+                                        tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+                                        tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+                                        tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+                                        tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+                                        tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+                                    })
+                                    .SelectedIndex(2)
+                )
+            </div>
+            @*added by priyanka 31082023*@
+            @(Html.Kendo().PanelBar()
+                                                                                                                     .Name("panelbar")
+                                                                                                                     .TemplateId("panelbar-template")
+                                                                                                                     .Items(panelbar =>
+                                                                                                                     {
+                                                                                                                         panelbar.Add().Text("DELIVERY ORDER - Search Details")
+                                                                                                                         .Expanded(false).Content(@<div>
+                                                                                                                            <div class="row col-sm-12">
+                                                                                                                                <br />
+                                                                                                                                <div class="form-group">
+
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                                                                                                                                    </div>
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Branch Name :</label>
+                                                                                                                                    </div>
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Invoice No :</label>
+                                                                                                                                    </div>
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                                                                                                                                    </div>
+                                                                                                                                </div>
+                                                                                                                            </div>
+                                                                                                                            <div class="row col-sm-12">
+                                                                                                                                <div class="form-group">
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <input id="txtShipper" type="text" style=" height :15px" class="form-control">
+                                                                                                                                        <input type="hidden" id="hdnShipper" />
+                                                                                                                                    </div>
+
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <input id="txtBranch" type="text" style=" height :15px" class="form-control">
+                                                                                                                                        <input type="hidden" id="hdnBranch" />
+                                                                                                                                    </div>
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        <input id="txtmwab" type="text" style=" height :15px" class="form-control">
+                                                                                                                                    </div>
+                                                                                                                                    <div class="col-sm-2 form-group">
+                                                                                                                                        @(Html.Kendo().DropDownList()
+                                                                                                                                                                                                                                                .Name("ddlstatus")
+                                                                                                                                                                                                                                                .OptionLabel("--Select Status--")
+                                                                                                                                                                                                                                                .DataTextField("statusname")
+                                                                                                                                                                                                                                                .DataValueField("statusid")
+                                                                                                                                                                                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                                                                                                                                                .Filter("contains")
+                                                                                                                                                                                                                                                .DataSource(source =>
+                                                                                                                                                                                                                                                {
+                                                                                                                                                                                                                                                               source.Read(read =>
+                                                                                                                                                                                                                                                       {
+                                                                                                                                                                                                                                                                          read.Action("GetStatuslist", "Delivery");
+                                                                                                                                                                                                                                                                      })
+                                                                                                                                                                                                                                                   .ServerFiltering(false);
+                                                                                                                                                                                                                                                           })
+                                                                                                                                        )
+                                                                                                                                    </div>
+                                                                                                                                </div>
+                                                                                                                            </div>
+                                                                                                                            <div class="row col-sm-12">
+                                                                                                                                @*added by priyanka*@
+                                                                                                                                <div class="col-sm-3 form-group">
+                                                                                                                                    <label style="display: inline-block; text-align:right">Delivered From Date <span style="color:red">*</span>:</label>
+
+                                                                                                                                    @(Html.Kendo().DatePicker().Name("DeliveredFromDate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                                                                                                                                    )
+                                                                                                                                </div>
+                                                                                                                                <div class="col-sm-3 form-group">
+                                                                                                                                    <label style="display: inline-block; text-align:right">Delivered To Date <span style="color:red">*</span>:</label>
+
+                                                                                                                                    @(Html.Kendo().DatePicker().Name("DeliveredToDate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                                                                                                                                    )
+                                                                                                                                </div>
+                                                                                                                                @*<div class="col-sm-2 form-group">
+                                                                                                                                    <label style="display: inline-block; text-align:right">shipment type :</label>
+                                                                                                                                    <div id="ddlshipmenttype"></div>
+                                                                                                                                </div>*@
+                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                    <button type="button" class="btn btn-primary" id="btndosearch" onclick="return search_do();">Search</button>
+                                                                                                                                </div>
+
+                                                                                                                            </div>
+                                                                                                                        </div>
+                                                                 );
+                                                                                                                    })
+            )
+            <br>
+            @*end*@
+            @*<div class="col-sm-12 form-group">
+                    <h4>DELIVERY ORDER</h4>
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label"> MAWB#/BL No :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <input id="txtmwab" type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label">Status :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(
+                                Html.Kendo().DropDownList()
+                                .Name("ddlstatus")
+                                .OptionLabel("--Select Status--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.DeliveryOrder });
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                            )
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <button type="button" class="btn btn-primary" id="btndosearch" onclick="return search_do();">Search</button>
+                        </div>
+                        <div class="col-sm-2">
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+        <div class="row">
+            <!-- View Render -->
+            <div class="row">
+                <div class="col-sm-12 form-group">
+                    @{
+                        if (ViewContext.Controller.HasPermission("ADD"))
+                        {
+                            <button type="button" class="btn btn-primary" id="btnnewrquestR">
+                                New Request
+                            </button>
+                        }
+                    }
+                    @{
+                        //if (ViewContext.Controller.HasPermission("EDIT"))
+                        if (ViewContext.Controller.HasPermission("VIEW"))
+                        {
+                            <button type="button" class="btn btn-primary" id="btnopen_Do">
+                                Open Details
+                            </button>
+                        }
+                    }
+                    @{
+                        //if (ViewContext.Controller.HasPermission("EDIT"))
+                        if (ViewContext.Controller.HasPermission("VIEW"))
+                        {
+                            <button type="button" class="btn btn-primary" id="btnViewDoChallan">
+                                View Delivery Challan
+                            </button>
+                        }
+                    }
+
+
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    @(
+        Html.Kendo().Grid<ShipmentModel.Delivery.Do_ViewModel>()
+        .Name("grddodetails")
+        .Columns(columns =>
+        {
+
+            columns.Bound(p => p.DO_Guid).Filterable(false).Width(120).Visible(false);
+            columns.Bound(p => p.shipmentid_Guid).Filterable(false).Width(120).Visible(false);
+            columns.Bound(p => p.DeliveryOrderGuid).Filterable(false).Width(120).Visible(false);
+            columns.Bound(p => p.Dorefno).Width(120);
+            columns.Bound(p => p.mawbno).Width(180).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Invoice No");
+            //columns.Bound(p => p.doreferenceno).Width(100).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Do Ref No.");
+            columns.Bound(p => p.branchname).Width(100).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.deliverydate).Width(120).Format("{0:dd-MM-yyyy}");
+            columns.Bound(p => p.ShipperName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Bill To Customer");
+            columns.Bound(p => p.ConsigneeName).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.CommodityType).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+            columns.Bound(p => p.deliveryorderqty).Width(120);
+            columns.Bound(p => p.deliveryorderweight).Width(100);
+
+            columns.Bound(p => p.BalanceStock).Width(100);
+            columns.Bound(p => p.parent_shipment_Guid).Width(100).Visible(false);
+            columns.Bound(p => p.Combine_Tracking_No).Width(100).Visible(false);
+            columns.Bound(p => p.DeliveryType).Width(120);
+
+            columns.Bound(p => p.statusname).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+        })
+        .ToolBar(toolbar =>
+        {
+        toolbar.Template(@<text>
+                <div class="refreshBtnContainer">
+                    @*@{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Approved DO" id="btndoapproved" onclick="return approveddo();">
+                                <span class="fa fa-check"></span>
+                            </a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("CANCEL"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Cancel DO" id="btndocancel" onclick="return canceldo();">
+                                <span class="fa fa-close"></span>
+                            </a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" title="RollBack DO" id="btnRollBack" onclick="return rollbackDO();">
+                                <span class="fa fa-undo"></span>
+                            </a>
+                        }
+                    }*@
+                    @{
+                        if (ViewContext.Controller.HasPermission("COMPLETE ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" style="border-right-color: white;border-right-width: medium;" title="Complete RollBack DO" id="btnCompleteRollBack" onclick="return completerollbackDO();">
+                                <span class="fa fa-undo fa-lg"></span>
+                            </a>
+                        }
+                    }
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetDOAccordingToStatus(19)" title="Save As Draft" id="btns"><span>Save As Draft</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetDOAccordingToStatus(20)" title="Requested" id="btns"><span>Requested</span></a>
+                    <a class="k-pager-cancel k-link k-button" onclick="return GetDOAccordingToStatus(21)" title="Open" id="btns"><span>Open</span></a>
+                </div>
+            </text>);
+        })
+        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+        .Sortable()
+        .Scrollable()
+        .NoRecords()
+        .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+        .PersistSelection(true)
+        .Filterable(f => f.Mode(GridFilterMode.Row))
+        .HtmlAttributes(new { style = "height:500px;" })
+        .DataSource(dataSource => dataSource
+            .Ajax()
+            .PageSize(10)
+            .ServerOperation(false)
+            .Read(read => read.Action("SearchDO_Richemont", "Delivery", new { @mawbno = "", statusearch = dstatus }))
+        )
+        .Events(events =>
+        {
+            events.DataBound("DindexGrid_dataBound");
+            events.DetailExpand("doTrackerExpand");
+        })
+        .ClientDetailTemplateId("doTracker")
+        .ColumnMenu()
+        .Resizable(resize => resize.Columns(true))
+        .Reorderable(reorder => reorder.Columns(true))
+    )
+                    <script type="text/x-kendo-template" id="doTracker">
+                        <input type="hidden" id="dohdnLastStatusId" />
+                        <input type="hidden" id="dohdnCurrentStatusId" />
+                        <ul class="progress-indicator" id="doProgress" style="width: 1250px;">
+                            <li id="doPrgVaultOut">
+                                <span class="bubble"></span>
+                                <button type="button" id="dobtnVaultOut" class="btn btn-submit">
+                                    <i class="fa fa-check-circle"></i>
+                                    Delivery Out<br />
+                                    <u id="dolblVaultOut"></u>
+                                </button>
+                            </li>
+                            <li id="doPrgTransit">
+                                <span class="bubble"></span>
+                                <button type="button" id="dobtnTransit" class="btn btn-submit">
+                                    <i class="fa fa-check-circle"></i>
+                                    In-transit<br />
+                                    <u id="dolblTransit"></u>
+                                </button>
+                            </li>
+                            <li id="doPrgDelivered">
+                                <span class="bubble"></span>
+                                <button type="button" id="dobtnDelivered" class="btn btn-submit">
+                                    <i class="fa fa-check-circle"></i>
+                                    Delivered<br />
+                                    <u id="dolblDelivered"></u>
+                                </button>
+                            </li>
+                        </ul>
+                    </script>
+                </div>
+            </div>
+            <div id="mydoModal" class="modal fade" role="dialog">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <button type="button" class="close" id="btnDOClose" data-dismiss="modal">&times;</button>
+                            <h4 class="modal-title">Open Detail</h4>
+                        </div>
+                        <div class="modal-body">
+                            @*@Html.Action("DeliveryCreation", "Delivery")*@
+                        </div>
+                    </div>
+                </div>
+            </div>
+            @*added by peiyanka 01092023*@
+            <div id="OpenShipper" style="display:none;">
+                @Html.Partial("_ShipperDetails")
+            </div>
+            <div id="OpenConsignee" style="display:none;">
+                @Html.Partial("_ConsigneeDetails")
+            </div>
+            <div id="OpenBranch" style="display:none;">
+                @Html.Partial("_BranchDetails")
+            </div>
+            <div id="docustomstatuswindow" style="display:none">
+                @Html.Action("Status_DeliveryOrderRichemont", "Delivery")
+            </div>
+            @*end*@
+            <input type="hidden" id="douthdnCurrentStatusId" />
+            <input type="hidden" id="hdnDeliveryType" />
+
+    </form>
+</body>
+
+
+<script>
+    var doexpandedRow;
+    function doTrackerExpand(e) {
+      var checkSession = funCheckSession();
+      if (checkSession == 'false') {
+          ;
+          if (doexpandedRow != null && doexpandedRow[0] != e.masterRow[0]) {
+              var grid = $('#grddodetails').data('kendoGrid');
+              grid.collapseRow(doexpandedRow);
+              var rw2Del = doexpandedRow.next(".k-detail-row");
+              rw2Del.remove();
+          }
+          doexpandedRow = e.masterRow;
+          e.sender.select(e.masterRow);
+
+
+          //Clear File Upload and Grid
+          var $el = $('#file1');
+          $el.wrap('<form>').closest('form').get(0).reset();
+          $el.unwrap();
+          $('#PODDocGrid_Status').data('kendoGrid').dataSource.data([]);
+          $('#PODDocGrid_Status').data('kendoGrid').refresh();
+          var entityGrid = $("#grddodetails").data("kendoGrid");
+          var selectedItem = entityGrid.dataItem(entityGrid.select());
+          //end
+
+          var item1 = selectedItem.DO_Guid;
+
+          $("#douthdndeliveryorder_Guid").val(item1);
+          var item2 = selectedItem.parent_shipment_Guid;;
+          $("#parentshipment_Guid").val(item2);
+
+          var statusname = selectedItem.statusId;
+          $("#doutstatusId").val(statusname);
+          $.ajax({
+              url: "@Url.Action("GetDeliveryOutDocument", "Delivery")",
+              type: "POST",
+              async: false,
+              data: { deliveryOutId: item2 },
+              beforeSend: function () { showPageLoadingSpinner()},
+              dataType: "json",
+              success: function (result) {
+
+                  if (result.length > 0) {
+                      var PODDocGrid = $("#PODDocGrid_Status").data("kendoGrid");
+                      var PODDocGriddata = result;
+                      PODDocGrid.dataSource.data(PODDocGriddata);
+                     // PODDocGrid.dataSource.data(result);
+                  }
+                  hidePageLoadingSpinner(true)
+              },
+              error: function (err) {
+                  hidePageLoadingSpinner(true)
+                  alert(err.statusText);
+              }
+          });
+
+          doutstatusdetails(item1)
+      }
+    }
+    function parseDotNetDate(jsonDate) {
+        if (!jsonDate) return null;
+        var timestamp = parseInt(jsonDate.replace(/\/Date\((\d+)\)\//, '$1'));
+        return new Date(timestamp);
+    }
+    function doutonClose() {
+        // undodelivery.fadeIn();
+        var item1 = '';
+        var item2 = '';
+        doutstatusdetails(item1);
+    }
+    function formatJSONdateTime(jsonDate) {
+
+        if (!jsonDate) return '';
+        var date;
+        if (typeof jsonDate === "string" && jsonDate.indexOf("/Date") >= 0) {
+            var timestamp = parseInt(jsonDate.replace(/\/Date\((\d+)\)\//, '$1'));
+            date = new Date(timestamp);
+        }
+        else if (typeof jsonDate === "string") {
+            date = new Date(jsonDate);
+        }
+        else {
+            date = jsonDate;
+        }
+
+        if (isNaN(date)) return '';
+        var day = ("0" + date.getDate()).slice(-2);
+        var month = ("0" + (date.getMonth() + 1)).slice(-2);
+        var year = date.getFullYear();
+
+        var hours = ("0" + date.getHours()).slice(-2);
+        var minutes = ("0" + date.getMinutes()).slice(-2);
+
+        return day + "-" + month + "-" + year + " " + hours + ":" + minutes;
+    }
+    function doutstatusdetails(item1) {
+    ;
+    var checkSession = funCheckSession();
+    if (checkSession == 'false') {
+        var deliveryorder_Guid = ''
+        var deliveryout_Guid = ''
+        if (item1 == '') {
+            deliveryorder_Guid = $("#douthdndeliveryorder_Guid").val()
+        }
+        else {
+            deliveryorder_Guid = item1;
+        }
+
+
+        var VaultOutDate = $("#doutVaultOutDate").data("kendoDateTimePicker");
+        var InTranStatusDate = $("#doutInTranStatusDate").data("kendoDateTimePicker");
+        var DeliveredDate = $("#doutDeliveredDate").data("kendoDateTimePicker");
+
+        doutsetinitialprop();
+
+       // $('#doPrgVaultOut').text('');
+       // $('#dolblTransit').text('');
+       // $('#dolblDelivered').text('');
+        VaultOutDate.value(null);
+        InTranStatusDate.value(null);
+        DeliveredDate.value(null);
+        $('#doPrgVaultOut').removeClass('completed');
+        $('#doPrgTransit').removeClass('completed');
+        $('#doPrgDelivered').removeClass('completed');
+        VaultOutDate.max("2099-12-30T18:30:00.000Z");
+        InTranStatusDate.min("1899-12-31T18:30:00.000Z");
+        DeliveredDate.min("1899-12-31T18:30:00.000Z");
+        InTranStatusDate.max("2099-12-30T18:30:00.000Z");
+
+
+        var entityGrid = $("#grddodetails").data("kendoGrid");
+        var selectedItem = entityGrid.dataItem(entityGrid.select());
+        if (selectedItem != null) {
+            VaultOutDate.min(selectedItem.deliverydate);
+            InTranStatusDate.min(selectedItem.deliverydate);
+            DeliveredDate.min(selectedItem.deliverydate);
+        }
+
+        $.ajax({
+            url: "@Url.Action("OutStatusRichemont", "Delivery")",
+            type: "POST",
+            data: { deliveryorder: deliveryorder_Guid},
+            dataType: "json",
+            success: function (response) {
+                var data = response[0];
+
+                var vaultDate = parseDotNetDate(response[0].VaultDate);
+                var transitDate = parseDotNetDate(response[0].TransitDate);
+                var deliveryDate = parseDotNetDate(response[0].DeliveryDate);
+
+                if (vaultDate) {
+
+                    $('#doPrgVaultOut').addClass('completed');
+                    $('#dolblVaultOut').text(formatJSONdateTime(response[0].VaultDate)).css('color', 'black').css('font-weight', 'normal');
+                    VaultOutDate.value(vaultDate);
+                    InTranStatusDate.min(vaultDate);
+                    $("#dohdnLastStatusId").val(23);
+
+                }
+
+                if (transitDate) {
+                    $('#doPrgVaultOut').addClass('completed');
+                    $('#doPrgTransit').addClass('completed');
+                    $('#dolblTransit').text(formatJSONdateTime(response[0].TransitDate)).css('color', 'black').css('font-weight', 'normal');
+                    InTranStatusDate.value(transitDate);
+                    InTranStatusDate.min(vaultDate);
+                    $("#dohdnLastStatusId").val(24);
+
+                }
+
+                if (deliveryDate) {
+                    $('#doPrgVaultOut').addClass('completed');
+                    $('#doPrgTransit').addClass('completed');
+                    $('#doPrgDelivered').addClass('completed');
+                    $('#dolblDelivered').text(formatJSONdateTime(response[0].DeliveryDate)).css('color', 'black').css('font-weight', 'normal');
+
+                    DeliveredDate.value(deliveryDate);
+
+                    InTranStatusDate.max(deliveryDate);
+                    InTranStatusDate.min(vaultDate);
+                    DeliveredDate.min(transitDate);
+                    $("#dohdnLastStatusId").val(25);
+
+                    $("#doutbtnRollBack1").hide();
+                    $("#doutbtnSave1").hide();
+                    $("#doutbtnClosed1").hide();
+                    $("#doutbtnPODUploadDO").hide();
+                }
+
+                    if (data.ModeofTransport == "Air") {
+
+                        $("#txtAirLineName").val(data.AirLineName);
+                        $("#txtDocketNo").val(data.DocketNo);
+                        //$("#txtBankRefNo").val(data.BankRefNo);
+                        $("#txtAWBNumber").val(data.AWBNumber);
+                        $('input[name="ModeOfTransport"][value="Air"]').prop("checked", true).trigger("change");
+                    }
+                    else if (data.ModeofTransport == "Road") {
+
+                        $("#txtTruckNumber").show();
+                        $("#txtDocketNo").show();
+                        //$("#txtBankRefNo").show();
+                        $("#txtAWBNumber").hide().val('');
+                        $("#txtAirLineName").hide().val('');
+                        $("#txtVendorname").hide().val('');
+                        $('input[name="ModeOfTransport"][value="Road"]').prop("checked", true).trigger("change");
+
+                    }
+                    else if (data.ModeofTransport == "MultiMode") {
+
+                        $("#txtTruckNumber").show();
+                        $("#txtAirLineName").show();
+                        $("#txtDocketNo").show();
+                       // $("#txtBankRefNo").show();
+                        $("#txtAWBNumber").show();
+                        $("#txtVendorname").show();
+
+                        $('input[name="ModeOfTransport"][value="MultiMode"]').prop("checked", true).trigger("change");
+
+                    }
+
+                    $("#txtTruckNumber").val(data.VehicleNo);
+                    $("#txtMode").val(data.ModeofTransport);
+                    $("#txtAirLineName").val(data.AirLineName);
+                    $("#txtDocketNo").val(data.DocketNo);
+                   // $("#txtBankRefNo").val(data.BankRefNo);
+                    $("#txtAWBNumber").val(data.AWBNumber);
+                    $("#txtVendorname").val(data.VendorName);
+                if (data.BrinksHired) {
+                    $("input[name='BrinksHired'][value='" + data.BrinksHired + "']").prop("checked", true);
+                }
+
+                    if (data.ReturnShipment == "True") {
+                        $("#chkreason").prop("checked", true);
+
+                        $("#rdbreject").show();
+                        $("#divReasonRemarks").show();
+
+                        if (data.ReturnType) {
+                            $("input[name='rdbvault'][value='" + data.ReturnType + "']").prop("checked", true);
+                        }
+
+                        $("#txtresonremarks").val(data.ReturnRemarks);
+                    }
+                    else {
+                        $("#chkreason").prop("checked", false);
+
+                        $("#rdbreject").hide();
+                        $("#divReasonRemarks").hide();
+
+                        $("input[name='rdbvault']").prop("checked", false);
+                        $("#txtresonremarks").val("");
+                    }
+
+
+                     $.ajax({
+                         url: "@Url.Action("GetDeliveryOutDocumentRichemont", "Delivery")",
+                         type: "POST",
+                         async: false,
+                         data: { deliveryId: item1 },
+                         beforeSend: function () { showPageLoadingSpinner() },
+                         dataType: "json",
+                         success: function (result) {
+
+                             if (result.length > 0) {
+                                 var PODDocGrid = $("#PODDocGrid_Status").data("kendoGrid");
+                                 PODDocGrid.dataSource.data(result);
+                                 PODDocGrid.refresh();
+
+                             }
+                             hidePageLoadingSpinner(true)
+                         },
+                         error: function (err) {
+                             hidePageLoadingSpinner(true)
+                             alert(err.statusText);
+                         }
+                     });
+
+
+            },
+            error: function (response) {
+
+            }
+        });
+    }
+    }
+    function doutsetinitialprop() {
+        $('#doutchkDeliveredDate').prop('checked', false);
+        $('#doutchkInTranStatusDate').prop('checked', false);
+
+        $('#doutchkDeliveredDate').removeAttr('disabled', true);
+        $('#doutchkInTranStatusDate').removeAttr('disabled', true);
+
+        $("#doutInTranStatusDate").data("kendoDateTimePicker").readonly(false);
+        $("#doutDeliveredDate").data("kendoDateTimePicker").readonly(false);
+
+        $("#doutbtnRollBack1").show();
+        $("#doutbtnSave1").show();
+        $("#doutbtnClosed1").show();
+        $("#doutbtnPODUploadDO").show();
+    }
+    $("#btnViewDoChallan").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            showPageLoadingSpinner1()
+            var do_selectitem = $("#grddodetails").data("kendoGrid");
+            var do_item = do_selectitem.dataItem(do_selectitem.select());
+            if (do_item != null) {
+                if (do_item.statusname == "Cancel" || do_item.statusname == "Save As Draft" || do_item.statusname == "Requested") {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Delivery Challan not available </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                var ViewDeliveryChallanModal = $("#ViewDeliveryChallanModal");
+                console.log("do_item.DeliveryOrderGuid",do_item.DeliveryOrderGuid);
+                ViewDeliveryChallanModal.kendoWindow({
+                    modal: true,
+                    width: "60%",
+
+                    height: "70%",
+                    title: "Delivery Challan",
+
+                    content: {
+                        url: "@Url.Action("DeliveryChallan", "Delivery")",
+                        data: { DeliveryOrderGuid: do_item.DeliveryOrderGuid }
+                    },
+                    visible: false,
+                    actions: [
+                        "Close"
+                    ]
+                });
+
+                selectedItem = null;
+                if (selectedItem === null) {
+                    var ViewDeliveryChallanModal = $("#ViewDeliveryChallanModal");
+                    ViewDeliveryChallanModal.data("kendoWindow").center().open();
+                }
+
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            hidePageLoadingSpinner1(true)
+        }
+    });
+
+    function rollbackDO() {
+        ;
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var entityGrid = $("#grddodetails").data("kendoGrid");
+            var rollItem = entityGrid.dataItem(entityGrid.select());
+            if (rollItem != null) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Are you sure want to rollback? </small>",
+                    type: "input",
+                    inputPlaceholder: "Write remark",
+                    confirmButtonClass: "btn-primary",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "No",
+                    closeOnConfirm: false,
+                    customClass: 'swal-wideconfirm',
+                    html: true
+                },
+                function (isConfirm) {
+                    if (isConfirm === false) return false;
+                    if (isConfirm === "") {
+                        swal.showInputError("You need to write remark!");
+                        return false
+                    }
+                    if (isConfirm) {
+                        $.ajax({
+                            url: "@Url.Action("DORollBack", "Delivery")",
+                            type: "POST",
+                            data:
+                            {
+                                do_id: rollItem.DO_Guid,
+                                status: rollItem.statusname,
+                                remark: isConfirm
+                            },
+                            dataType: "json",
+                            success: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                entityGrid.dataSource.read();
+                            },
+                            error: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            },
+                        });
+                    }
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+    var docustomstatuswindow = $("#docustomstatuswindow");
+
+    $("#grddodetails").on("click", "#dobtnVaultOut", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+             var do_selectitem = $("#grddodetails").data("kendoGrid");
+             var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+            if (do_item.statusname == "Requested" || do_item.statusname == "Save As Draft") {
+                alert("Only Open status allowed.");
+                return false;
+            }
+
+
+                docustomstatuswindow.data("kendoWindow").center().open();
+                $('#doutchkInTranStatusDate').attr('disabled', true);
+                $('#doutchkDeliveredDate').attr('disabled', true);
+
+                $("#doutInTranStatusDate").data("kendoDateTimePicker").readonly();
+                $("#doutDeliveredDate").data("kendoDateTimePicker").readonly();
+
+                $("#doutdivupload1").hide();
+                $("#doutdivupload2").hide();
+                $("#doutdivupload3").hide();
+                $("#doutdivupload4").hide();
+            $("#ModeVaultOut").hide();
+            $("#route").hide();
+
+
+                docustomstatuswindow.data("kendoWindow").title("Tracking Status-Vault Out");
+            $("#douthdnCurrentStatusId").val(23);
+
+                if ($("#douthdnLastStatusId").val() == 23) {
+                    $("#doutbtnRollBack1").prop('disabled', 'disabled');
+                }
+                else {
+                    $("#doutbtnRollBack1").prop('disabled', 'disabled');
+            }
+        }
+    });
+    $("#grddodetails").on("click", "#dobtnTransit", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            var do_selectitem = $("#grddodetails").data("kendoGrid");
+            var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+            if (do_item.statusname == "Requested" || do_item.statusname == "Save As Draft") {
+                alert("Only Open status allowed.");
+                return false;
+            }
+
+                docustomstatuswindow.data("kendoWindow").center().open();
+                $('#doutchkDeliveredDate').attr("disabled", true);
+
+                $("#doutDeliveredDate").data("kendoDateTimePicker").readonly();
+
+                $("#doutdivupload1").hide();
+                $("#doutdivupload2").hide();
+                $("#doutdivupload3").hide();
+                $("#doutdivupload4").hide();
+            $("#ModeVaultOut").show();
+            $("#route").show();
+
+            var grid = $("#grddodetails").data("kendoGrid");
+            var selectedItem = grid.dataItem(grid.select());
+
+            if (selectedItem) {
+                $("#hdnDeliveryType").val(selectedItem.DeliveryType);
+            }
+                docustomstatuswindow.data("kendoWindow").title("Tracking Status-In Transit");
+            $("#douthdnCurrentStatusId").val(24);
+
+                if ($("#douthdnLastStatusId").val() == 24) {
+                    $("#doutbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#doutbtnRollBack1").prop('disabled', 'disabled');
+                }
+        }
+    });
+
+    $("#grddodetails").on("click", "#dobtnDelivered", function () {
+        var checkSession = funCheckSession();
+
+        var do_selectitem = $("#grddodetails").data("kendoGrid");
+        var do_item = do_selectitem.dataItem(do_selectitem.select());
+
+        if (do_item.statusname == "Requested" || do_item.statusname == "Save As Draft") {
+            alert("Only Open status allowed.");
+            return false;
+        }
+
+                docustomstatuswindow.data("kendoWindow").center().open();
+                docustomstatuswindow.data("kendoWindow").title("Tracking Status-Delivered");
+
+                $("#doutdivupload1").show();
+                $("#doutdivupload2").show();
+                $("#doutdivupload3").show();
+                $("#doutdivupload4").show();
+        $("#ModeVaultOut").show();
+        $("#route").show();
+        var grid = $("#grddodetails").data("kendoGrid");
+        var selectedItem = grid.dataItem(grid.select());
+
+        if (selectedItem) {
+            $("#hdnDeliveryType").val(selectedItem.DeliveryType);
+        }
+        $("#douthdnCurrentStatusId").val(25);
+
+                if ($("#douthdnLastStatusId").val() == 25) {
+                    $("#doutbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#doutbtnRollBack1").prop('disabled', 'disabled');
+                }
+
+
+    });
+    function completerollbackDO() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var entityGrid = $("#grddodetails").data("kendoGrid");
+            var rollItem = entityGrid.dataItem(entityGrid.select());
+            if (rollItem != null) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Are you sure want to complete rollback? </small>",
+                    type: "input",
+                    inputPlaceholder: "Write remark",
+                    confirmButtonClass: "btn-primary",
+                    showCancelButton: true,
+                    confirmButtonText: "Yes",
+                    cancelButtonText: "No",
+                    closeOnConfirm: false,
+                    customClass: 'swal-wideconfirm',
+                    html: true
+                },
+                function (isConfirm) {
+                    if (isConfirm === false) return false;
+                    if (isConfirm === "") {
+                        swal.showInputError("You need to write remark!");
+                        return false
+                    }
+                    if (isConfirm) {
+                        $.ajax({
+                            url: "@Url.Action("DOCompleteRollBack", "Delivery")",
+                            type: "POST",
+                            data:
+                            {
+                                do_id: rollItem.DO_Guid,
+                                status: rollItem.statusname,
+                                remark: isConfirm
+                            },
+                            dataType: "json",
+                            success: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                entityGrid.dataSource.read();
+                            },
+                            error: function (response) {
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Contact To Admin</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                            },
+                        });
+                    }
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+    docustomstatuswindow.kendoWindow({
+        modal: true,
+        width: "600px",
+        title: "Tracking Status",
+        visible: false,
+        actions: [
+            //"Minimize",
+            //"Maximize",
+            "Close"
+        ],
+        close: doutonClose,
+    });
+</script>
+<div id="ViewDeliveryChallanModal" style="display:none"></div>

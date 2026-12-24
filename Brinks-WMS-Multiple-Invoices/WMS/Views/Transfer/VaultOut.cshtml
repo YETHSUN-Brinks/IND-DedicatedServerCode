@@ -1,0 +1,2014 @@
+﻿
+@{
+    ViewBag.Title = "VaultOut";
+    var CountryId = "IND";
+    var VTOpenstatusid = TempData["VTOpenstatusid"];
+    // Layout = "~/Views/Shared/_Layout.cshtml";
+}
+@*<script src="~/Scripts/CustomScript/CustomVaultTransfer.js"></script>*@
+<head>
+    <style type="text/css">
+        .k-tabstrip-items {
+            line-height: 0;
+            font-weight: bolder;
+        }
+    </style>
+    <script type="text/javascript">
+        function gridVaultgrid_dataBound(e) {
+            var gridSelect = $("#Vaultgrid").data("kendoGrid");
+            for (var i = 0; i < gridSelect.columns.length; i++) {
+                if (gridSelect.columns[i].field == 'mawbno' || gridSelect.columns[i].field == 'TransferWeight' || gridSelect.columns[i].field == 'TransferQty') {
+
+                }
+                else {
+                    gridSelect.autoFitColumn(i);
+                }
+            }
+        }
+
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+        }
+
+        function hidePageLoadingSpinner1(i) {
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1000);
+            }
+        }
+
+
+
+        $(document).ready(function () {
+
+
+
+               $("#btnViewVoCh1").click(function () {
+    var checkSession = funCheckSession();
+    if (checkSession == 'false') {
+        // Get selected item from grid
+        var vo_selectitem = $("#Vaultgrid").data("kendoGrid");
+        var selectedRows = vo_selectitem.select();
+
+        // Check if any row is selected
+        if (selectedRows.length === 0) {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return false;
+        }
+
+        var vo_item = vo_selectitem.dataItem(selectedRows);
+        var sHIPID = vo_item.shipmentid;
+
+        if (vo_item != null) {
+            // Convert status to lowercase and trim for consistent comparison
+            var currentStatus = (vo_item.status || '').toLowerCase().trim();
+            var restrictedStatuses = ['cancel', 'save as draft', 'requested'];
+
+            // Check if current status is in restricted list
+            if (restrictedStatuses.includes(currentStatus)) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Transfer Document not available for this status </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var ViewVODocument = $("#ViewTransferChallen");
+            ViewVODocument.kendoWindow({
+                modal: true,
+                width: "60%",
+                height: "70%",
+                title: "Transfer Challen",
+                content: {
+                    url: "@Url.Action("TransferChallan", "Report")",
+                    data: { ReportId: sHIPID }
+                },
+                visible: false,
+                actions: ["Close"],
+                refresh: function() {
+                    hidePageLoadingSpinner(true);
+                }
+            });
+
+            selectedItem = null;
+            if (selectedItem === null) {
+                ViewVODocument.data("kendoWindow").center().open();
+            }
+        }
+    }
+});
+
+            $("#btnNewModel").click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $("#myReleaseROModal .modal-body").empty();
+                    $("#myNewRequestModal").modal('show');
+                    $("#myNewRequestModal .modal-title").text("New Request - Vault Transfer");
+                    $("#myNewRequestModal .modal-body").load("VaultOutNewRequest", "Transfer");
+                    //hidePageLoadingSpinner1();
+                }
+            });
+
+            $("#btnVaultClose").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);
+                    //var a = $("#OwnerConsignee").data("kendoWindow");
+                    //a._closing = false;
+                    $('#Vaultgrid').data('kendoGrid').dataSource.read();
+                    $('#Vaultgrid').data('kendoGrid').refresh();
+                    $("#myNewRequestModal").modal('hide');
+                    $('#ddlVaultstatus').data('kendoDropDownList').value([]);
+                    $("#ddlCountry").data("kendoDropDownList").value([]);
+                    $('#ship').data('kendoGrid').dataSource.read();
+                    $('#ship').data('kendoGrid').refresh();
+                    //$('#ddlBranch').data('kendoDropDownList').value([]);
+                }
+            });
+            //var entityGrid = $("#grdopenvault").data("kendoGrid");
+            //var selectedItem = entityGrid.dataItem(entityGrid.select());
+            //if (selectedItem != null) {
+            //    $("#lblAvailableQty").val(selectedItem.AvailableQty);
+            //    $("#lblAvailableWt").val(selectedItem.AvailableWeight);
+            //}
+            //Show shipment details
+            $("#btnVaultOpenDetails").click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                    var selectedItem = entityGrid.dataItem(entityGrid.select());
+                    // var id = 'A8733DEB-C419-4F32-B5C1-B31A3D912978';
+                    if (selectedItem != null) {
+                        var id = selectedItem.shipmentid;
+                        var isReleasedTransferedShipment = selectedItem.isReleasedTransferedShipment;
+                        if (isReleasedTransferedShipment == true) {
+                            $("#myNewRequestModal .modal-body").empty();
+                            $("#myReleaseROModal").modal('show');
+                            $("#myReleaseROModal .modal-title").text("Details - Release Trasfer");
+                            $("#myReleaseROModal .modal-body").load("ReleaseROCreation/?id=" + id + "&parent_shipmentid=" + selectedItem.parent_shipmentId, "Transfer");
+                        } else {
+                            $("#myReleaseROModal .modal-body").empty();
+                            $("#myNewRequestModal").modal('show');
+                            $("#myNewRequestModal .modal-title").text("Details - Vault Transfer");
+                            $("#myNewRequestModal .modal-body").load("VaultOutNewRequest/" + id + "");
+                        }
+                        // showPageLoadingSpinner1();
+
+
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please select any one record </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                        return false;
+                        // alert("please select record");
+                    }
+                }
+
+            });
+
+            $("#exportToExcel").click(function (e) {
+                var grid = $("#Vaultgrid").data("kendoGrid");
+                var griddata = grid.dataSource.data();
+                if (griddata.length == 0) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">No data found to export </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return;
+                } else {
+                    grid.dataSource.pageSize(griddata.length);
+
+                    grid.saveAsExcel();
+
+                    grid.dataSource.pageSize(10);
+                }
+            });
+
+            $("#VTfromdate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+            $("#VTtodate").kendoDatePicker({
+                format: "dd-MM-yyyy",
+                dateInput: true
+            }).data("kendoDatePicker");
+
+            function toJSDate(dateTime) {
+                if (dateTime != '') {
+                    debugger;
+                    /*var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time*/
+                    var date = dateTime.split("-");
+                    //(year, month, day, hours, minutes, seconds, milliseconds)
+                    return new Date(date[2], date[1] - 1, date[0]);
+                }
+            }
+
+            //$("#btnVaultsearch").click(function () {
+            //    var checkSession = funCheckSession();
+            //    if (checkSession == 'false') {
+            //        var mawbsearch = $("#txtVaultmwab").val();
+            //        var statusearch = $("#ddlVaultstatus").val();
+            //        var Shippersearch = $("#hdnShipper").val();
+            //        var Consigneesearch = $("#hdnVaultConsignee").val();
+            //        var Branchsearch = $("#hdnBranch").val();
+            //        var ShipmentOrigin = $("#ddlShipmentOrigin").val();
+            //        var VaultFromDateSearch = $("#VTfromdate").val();
+            //        var VaultToDateSearch = $("#VTtodate").val();
+            //        if (ShipmentOrigin == "")
+            //        { ShipmentOrigin = 0;}
+
+            //        var Details = {
+            //            StatusId: statusearch,
+            //            Mawbno: mawbsearch,
+            //            ShipperGuid: Shippersearch,
+            //            ConsigneeGuid: Consigneesearch,
+            //            Branchid: Branchsearch,
+            //            ShipmentOrigin: ShipmentOrigin,
+            //            vaultFromDate: VaultFromDateSearch,
+            //            VaultToDate: VaultToDateSearch
+            //        }
+
+            //        if (VaultFromDateSearch == "" || VaultFromDateSearch == null || VaultToDateSearch == "" || VaultToDateSearch == null) {
+            //            swal({
+            //                title: "<small style=\"color: #000000;\">Vault From Date and Vault To Date is Mandotory. </small>",
+            //                customClass: 'swal-wide',
+            //                html: true
+            //            });
+            //            return false;
+            //        }
+
+            //        var VTFromDate = toJSDate($("#VTfromdate").val());
+            //        var VTToDate = toJSDate($("#VTtodate").val());
+
+            //        if (VTFromDate > VTToDate) {
+            //            swal({
+            //                title: "<small style=\"color: #000000;\"> Vault From date should not be greater than the Vault To date  \" * \". </small>",
+            //                customClass: 'swal-wide',
+            //                html: true
+            //            });
+            //        }
+
+            //        if (statusearch == "" && mawbsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "") {
+            //            swal({
+            //                title: "<small style=\"color: #000000;\">  Please select any one of the above or enter MAWB no. </small>",
+            //                //end
+            //                customClass: 'swal-wide',
+            //                html: true
+            //            });
+            //        }
+            //        else {
+            //            showPageLoadingSpinner();
+            //            $.ajax({
+            //                url: "./SearchVault_Status",
+            //                type: "POST",
+            //                data: { obj: Details },
+            //                dataType: "json",
+            //                success: function (response) {
+            //                    hidePageLoadingSpinner();
+
+            //                    var entityGrid = $("#Vaultgrid").data("kendoGrid");
+            //                    var data = JSON.parse(response);
+            //                    var dataList = [];
+            //                    if (response.length != 0) {
+            //                        for (var i = 0; i < data.length; i++) {
+            //                            var d = data[i];
+            //                            d.TransferDate = convertISTDate(new Date(data[i].TransferDate));
+            //                            dataList.push(d);
+            //                        }
+            //                    }
+            //                    else {
+            //                        dataList.push(response);
+            //                    }
+            //                    entityGrid.dataSource.data(dataList);
+
+            //                },
+            //                error: function (response) {
+            //                    hidePageLoadingSpinner();
+            //                    swal({
+            //                        title: "<small style=\"color: #000000;\"> Error. </small>",
+            //                        customClass: 'swal-wide',
+            //                        html: true
+            //                    });
+
+            //                },
+            //            });
+            //        }
+            //    }
+            //});
+
+            //$("#btnVaultsearch").click(function () {
+
+            //    var checkSession = funCheckSession();
+            //    if (checkSession == 'false') {
+            //        debugger
+            //        var mawbsearch = $("#txtVaultmwab").val();
+            //        var statusearch = $("#ddlVaultstatus").val();
+            //        var Shippersearch = $("#hdnShipper").val();
+            //        var Consigneesearch = $("#hdnVaultConsignee").val();
+            //        var Branchsearch = $("#hdnBranch").val();
+            //        var ShipmentOrigin = $("#ddlShipmentOrigin").val();
+            //        var VaultFromDateSearch = $("#VTfromdate").val();
+            //        var VaultToDateSearch = $("#VTtodate").val();
+
+            //        if (ShipmentOrigin == "") { ShipmentOrigin = 0; }
+
+            //        var Details = {
+            //            StatusId: statusearch,
+            //            Mawbno: mawbsearch,
+            //            ShipperGuid: Shippersearch,
+            //            ConsigneeGuid: Consigneesearch,
+            //            Branchid: Branchsearch,
+            //            ShipmentOrigin: ShipmentOrigin,
+            //            vaultFromDate: VaultFromDateSearch,
+            //            VaultToDate: VaultToDateSearch
+            //        }
+            //        if (VaultFromDateSearch == "" || VaultFromDateSearch == null || VaultToDateSearch == "" || VaultToDateSearch == null) {
+            //            swal({
+            //                title: "<small style=\"color: #000000;\">Vault From Date and Vault To Date is Mandotory. </small>",
+            //                customClass: 'swal-wide',
+            //                html: true
+            //            });
+            //            return false;
+            //        }
+            //        debugger
+            //        var VTFromDate = toJSDate($("#VTfromdate").val());
+            //        var VTToDate = toJSDate($("#VTtodate").val());
+
+            //        if (VTFromDate > VTToDate) {
+            //            swal({
+            //                title: "<small style=\"color: #000000;\"> Vault From date should not be greater than the Vault To date  \" * \". </small>",
+            //                customClass: 'swal-wide',
+            //                html: true
+            //            });
+            //        }
+
+            //        showPageLoadingSpinner();
+            //        $.ajax({
+            //            url: "./SearchVault_Status",
+            //            type: "POST",
+            //            data: { obj: Details },
+            //            dataType: "json",
+            //            success: function (response) {
+            //                hidePageLoadingSpinner();
+
+            //                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+            //                var data = JSON.parse(response);
+            //                var dataList = [];
+            //                if (response.length != 0) {
+            //                    for (var i = 0; i < data.length; i++) {
+            //                        var d = data[i];
+            //                        d.TransferDate = convertISTDate(new Date(data[i].TransferDate));
+            //                        dataList.push(d);
+            //                    }
+            //                }
+            //                else {
+            //                    dataList.push(response);
+            //                }
+            //                entityGrid.dataSource.data(dataList);
+
+            //            },
+            //            error: function (response) {
+            //                hidePageLoadingSpinner();
+            //                swal({
+            //                    title: "<small style=\"color: #000000;\"> Error. </small>",
+            //                    customClass: 'swal-wide',
+            //                    html: true
+            //                });
+
+            //            },
+            //        });
+
+
+            //    }
+            //});
+            $("#btnVaultsearch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var mawbsearch = $("#txtVaultmwab").val();
+                    var statusearch = $("#ddlVaultstatus").val();
+                    var Shippersearch = $("#hdnShipper").val();
+                    var Consigneesearch = $("#hdnVaultConsignee").val();
+                    var Branchsearch = $("#hdnBranch").val();
+                    var ShipmentOrigin = $("#ddlShipmentOrigin").val();
+                    if (ShipmentOrigin == "") { ShipmentOrigin = 0; }
+
+                    var Details = {
+                        StatusId: statusearch,
+                        Mawbno: mawbsearch,
+                        ShipperGuid: Shippersearch,
+                        ConsigneeGuid: Consigneesearch,
+                        Branchid: Branchsearch,
+                        ShipmentOrigin: ShipmentOrigin
+                    }
+                    if (statusearch == "" && mawbsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "" && Shippersearch == "" && Consigneesearch == "" && Branchsearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above or enter MAWB no. </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "./SearchVault_Status",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+
+                                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                                var data = JSON.parse(response);
+                                var dataList = [];
+                                if (response.length != 0) {
+                                    for (var i = 0; i < data.length; i++) {
+                                        var d = data[i];
+                                        d.TransferDate = convertISTDate(new Date(data[i].TransferDate));
+                                        dataList.push(d);
+                                    }
+                                }
+                                else {
+                                    dataList.push(response);
+                                }
+                                entityGrid.dataSource.data(dataList);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+
+                            },
+                        });
+                    }
+                }
+            });
+            hidePageLoadingSpinner();
+            /* New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */
+            $("#btnNewReleaseROModel").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $("#myNewRequestModal .modal-body").empty();
+                    $("#myReleaseROModal").modal('show');
+                    $("#myReleaseROModal .modal-title").text("New Request - Release Trasfer");
+                    $("#myReleaseROModal .modal-body").load("ReleaseROCreation", "Transfer")
+                    //$("#myReleaseROModal .modal-body").load("ReleaseROCreation", "Transfer");
+                    //hidePageLoadingSpinner1();
+                }
+            });
+            /* End Of New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */
+        });
+
+        function cancelVaultTransfer() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                var cancelItem = entityGrid.dataItem(entityGrid.select());
+
+                if (cancelItem != null) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure? </small>",
+                        //text: "Your will not be able to recover this row!",
+                        //type: "warning",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-danger",
+                        cancelButtonText: "No",
+                        confirmButtonText: "Yes",
+                        closeOnConfirm: false,
+                        //customClass: 'swal-wide',
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+
+                        function (isConfirm) {
+                            if (isConfirm === false) return false;
+                            if (isConfirm === "") {
+                                swal.showInputError("You need to write remark!");
+                                return false
+                            }
+                            if (isConfirm) {
+                                $.ajax({
+                                    //url: "./VaultTransferCancel",
+                                    url: "./ShipmentVaultTransferCancel",
+                                    type: "POST",
+                                    data: { shipmentId: cancelItem.shipmentid, CancelRemark: isConfirm },
+                                    dataType: "json",
+                                    success: function (response) {
+
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                        entityGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        // alert("Contact To Admin");
+                                        // swal("Contact To Admin");
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                    },
+                                })
+                            }
+                        });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+        }
+
+        function approvedVaultTransfer() {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                var approvedItem = entityGrid.dataItem(entityGrid.select());
+
+                if (approvedItem != null) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to approved? </small>",
+                        // text: "Your will not be able to recover this imaginary file!",
+                        // type: "warning",
+                        showCancelButton: true,
+                        confirmButtonClass: "btn-danger",
+                        confirmButtonText: "Yes!",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wide',
+                        html: true
+                    },
+
+                        function (isConfirm) {
+                            if (isConfirm) {
+
+                                $.ajax({
+                                    url: "./VaultTransferapproved",
+                                    type: "POST",
+                                    data: { shipmentId: approvedItem.shipmentid },
+                                    dataType: "json",
+                                    success: function (response) {
+
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                        entityGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        // alert("Contact To Admin");
+                                        //swal("Contact To Admin");
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                    },
+                                });
+                            }
+                        });
+                }
+                else {
+                    //alert("Please select any row");
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+
+            }
+        }
+
+        function rollbackVaultTransfer() {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                var rollItem = entityGrid.dataItem(entityGrid.select());
+                if (rollItem != null) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+
+                        function (isConfirm) {
+                            if (isConfirm === false) return false;
+                            if (isConfirm === "") {
+                                swal.showInputError("You need to write remark!");
+                                return false
+                            }
+                            if (isConfirm) {
+                                $.ajax({
+                                    url: "./VaultTransferRollBack",
+                                    type: "POST",
+                                    data: {
+                                        shipment_id: rollItem.shipmentid,
+                                        fromstatusid: rollItem.statusid,
+                                        remark: isConfirm
+                                    },
+                                    dataType: "json",
+                                    success: function (response) {
+
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                        entityGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        //   alert("Contact To Admin");
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                    },
+                                });
+                            }
+                        });
+                }
+                else {
+                    //alert("Please select any row");
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+        }
+
+        function completerollbackshipment() {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                var rollItem = entityGrid.dataItem(entityGrid.select());
+                if (rollItem != null) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Are you sure want to complete rollback? </small>",
+                        type: "input",
+                        inputPlaceholder: "Write remark",
+                        confirmButtonClass: "btn-primary",
+                        showCancelButton: true,
+                        confirmButtonText: "Yes",
+                        cancelButtonText: "No",
+                        closeOnConfirm: false,
+                        customClass: 'swal-wideconfirm',
+                        html: true
+                    },
+
+                        function (isConfirm) {
+                            if (isConfirm === false) return false;
+                            if (isConfirm === "") {
+                                swal.showInputError("You need to write remark!");
+                                return false
+                            }
+                            if (isConfirm) {
+                                $.ajax({
+                                    url: "./VaultTransferCompleteRollBack",
+                                    type: "POST",
+                                    data: {
+                                        shipment_id: rollItem.shipmentid,
+                                        fromstatusid: rollItem.statusid,
+                                        remark: isConfirm
+                                    },
+                                    dataType: "json",
+                                    success: function (response) {
+
+                                        swal({
+                                            title: "<small style=\"color: #000000;\">" + response + "</small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                        entityGrid.dataSource.read();
+                                    },
+                                    error: function (response) {
+                                        //   alert("Contact To Admin");
+                                        swal({
+                                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                                            customClass: 'swal-wide',
+                                            html: true
+
+                                        });
+                                    },
+                                });
+                            }
+                        });
+                }
+                else {
+                    //alert("Please select any row");
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Please select any one row </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                }
+            }
+        }
+
+        function GetVaultAccordingToStatus(id) {
+
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var Details = {
+                    StatusId: id,
+                    Mawbno: null,
+                    ShipperGuid: null,
+                    ConsigneeGuid: null,
+                    Branchid: null,
+                    ShipmentOrigin:0
+                }
+
+                $.ajax({
+                    url: "./SearchVault_Status",
+                    type: "POST",
+                    data: { obj: Details },
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner(); },
+                    success: function (response) {
+                        var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                        var data = JSON.parse(response);
+                        var dataList = [];
+                        if (response.length != 0) {
+                            for (var i = 0; i < data.length; i++) {
+                                var d = data[i];
+                                d.TransferDate = convertISTDate(new Date(data[i].TransferDate));
+                                dataList.push(d);
+                            }
+                        }
+                        else {
+                            dataList.push(response);
+                        }
+                        entityGrid.dataSource.data(dataList);
+                        hidePageLoadingSpinner();
+
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner();
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    },
+                });
+
+            }
+        }
+        $(window).load(function () {
+            $("#tabstrip-5").removeClass("k-content");//To remove the extra Space below tabstrip
+            //showPageLoadingSpinner();
+        });
+    </script>
+</head>
+<body>
+    <form>
+        <div class="row">
+            <div class="demo-section k-content wide" style="text-align:center;font-weight:bold">
+                @(Html.Kendo().TabStrip()
+        .Name("tabstrip")
+        .Items(tabstrip =>
+        {
+            tabstrip.Add().Text("SHIPMENT -" + @ViewBag.Shipcount).Action("ShipmentCreation", "Shipment");
+            tabstrip.Add().Text("RO -" + @ViewBag.ROcount).Action("ReleaseOrder", "Delivery");
+            tabstrip.Add().Text("DO -" + @ViewBag.DOcount).Action("DeliveryIndex", "Delivery");
+            tabstrip.Add().Text("D OUT -" + @ViewBag.DOutcount).Action("DeliveryOut", "Delivery");
+            tabstrip.Add().Text("VT -" + @ViewBag.VTcount).Action("VaultOut", "Transfer");
+            tabstrip.Add().Text("OT -" + @ViewBag.OTcount).Action("OwnerShip", "Transfer");
+        })
+        .SelectedIndex(4)
+                )
+            </div>
+            <div>
+                @(Html.Kendo().PanelBar()
+.Name("panelbar")
+.TemplateId("panelbar-template")
+.Items(panelbar =>
+{
+panelbar.Add().Text("VAULT TRANSFER - Search Details")
+.Expanded(false)
+.Content(
+            @<div>
+                <div class="row col-sm-12">
+                    <br />
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Shipper Name :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Branch Name :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Status :</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <input id="txtShipper" type="text" style="height :15px" class="form-control">
+                            <input type="hidden" id="hdnShipper" />
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <input id="txtVaultConsignee" type="text" style="height :15px" class="form-control">
+                            <input type="hidden" id="hdnVaultConsignee" />
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <input id="txtBranch" type="text" style="height :15px" class="form-control">
+                            <input type="hidden" id="hdnBranch" />
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <input id="txtVaultmwab" type="text" style="height :15px" class="form-control">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                .Name("ddlVaultstatus")
+                .OptionLabel("--Select Status--")
+                .DataTextField("statusname")
+                .DataValueField("statusid")
+                .HtmlAttributes(new { style = "width:100%" })
+                .Filter("contains")
+                .DataSource(source =>
+                {
+                    source.Read(read =>
+                    {
+                        read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.VaultTransfer });
+                    })
+                        .ServerFiltering(false);
+                })
+                            )
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 180px;text-align:left"> Shipment Origin Type :</label>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            @(Html.Kendo().DropDownList()
+                                                                                                                                                                                    .Name("ddlShipmentOrigin")
+                                                                                                                                                                                    .OptionLabel("--Select Status--")
+                                                                                                                                                                                    .DataTextField("shipmentname")
+                                                                                                                                                                                    .DataValueField("shipmentid")
+                                                                                                                                                                                    .HtmlAttributes(new { style = "width:100%" })
+                                                                                                                                                                                    .Filter("contains")
+                                                                                                                                                                                    .DataSource(source =>
+                                                                                                                                                                                    {
+                                                                                                                                                                                        source.Read(read =>
+                                                                                                                                                                                        {
+                                                                                                                                                                                            read.Action("GetShipmentOrigin", "Shipment");
+
+                                                                                                                                                                                        })
+                                                                                                                                                                                                    .ServerFiltering(false);
+                                                                                                                                                                                    })
+                            )
+                        </div>
+
+                         @*<div class="col-sm-2 form-group">
+                             <label style="display: inline-block; text-align:right">Vault From Date <span style="color:red">*</span>:</label>
+
+                                 @(Html.Kendo().DatePicker().Name("VTfromdate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                                 )
+                             </div>
+                             <div class="col-sm-2 form-group">
+                                 <label style="display: inline-block; text-align:right">Vault To Date <span style="color:red">*</span>:</label>
+
+                                 @(Html.Kendo().DatePicker().Name("VTtodate").Format("dd-MM-yyyy").Value(DateTime.Now.ToString()).DateInput(true)
+                                 )
+                             </div>*@
+
+                        <div class="col-sm-2 form-group">
+                            <button type="button" class="btn btn-primary" id="btnVaultsearch">Search</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+    );
+})
+            )
+            </div>
+        </div>
+        <br />
+        <div class="row">
+            @{if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" id="btnNewModel" class="btn btn-primary" data-toggle="modal">
+                        New Request
+                    </button>
+                }}
+            @{if (ViewContext.Controller.HasPermission("VIEW"))
+                {
+                    <button type="button" id="btnVaultOpenDetails" class="btn btn-primary">
+                        Open Detail
+                    </button>
+                }}
+            @{if (ViewContext.Controller.HasPermission("VIEW"))
+                {
+
+                    <button type="button" class="btn btn-primary" id="btnViewVoCh1">
+                        View Transfer Challan
+                    </button>
+                } }
+            @*/* New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */*@
+            @{
+                if (ViewContext.Controller.HasPermission("ADD"))
+                {
+                    <button type="button" class="btn btn-primary" data-toggle="modal" id="btnNewReleaseROModel">
+                        New Request RT
+                    </button>
+                } }
+            @*/* End of New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */*@
+            <button type="button" id="exportToExcel" class="btn btn-primary animateErrorIcon">
+                Export To Excel
+            </button>
+        </div>
+        <br />
+        <div class="row">
+            @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.VaultTransferListModel>().Name("Vaultgrid")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.shipmentid).Filterable(false).Visible(false);
+
+                columns.Bound(p => p.statusid).Filterable(false).Visible(false);
+                columns.Bound(p => p.hawbid).Filterable(false).Visible(false);
+                columns.Bound(p => p.mawbno).Title("MawbNo").Width(180);
+                columns.Bound(p => p.invoiceno).Title("Invoice No").Width(180);
+
+                columns.Bound(p => p.shippername).Width(120).Title("Shipper Name"); ;
+                columns.Bound(p => p.TransferQty).Width(120);
+                columns.Bound(p => p.TransferWeight).Width(120);
+                columns.Bound(p => p.TransferFromVault).Width(200);
+                columns.Bound(p => p.TransferToVault).Width(120);
+                columns.Bound(p => p.TransferDate).Width(120).Format("{0:dd-MM-yyyy}");
+                columns.Bound(p => p.status).Width(150).Title("Status");
+                columns.Bound(p => p.isReleasedTransferedShipment).Width(120).Title("Release Transfer").ClientTemplate("#: isReleasedTransferedShipment ? 'Yes' : 'No' #").Filterable(filterable => filterable.Messages(m => m.IsFalse("No")).Messages(m => m.IsTrue("Yes")));
+                columns.Bound(p => p.isReleasedTransferedShipment).Visible(false);
+            })
+            .ToolBar(toolbar =>
+            {
+                toolbar.Template(
+            @<text>
+                <div class="refreshBtnContainer">
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <a class="k-pager-cancel k-link k-button" title="Approved Vault" id="btnVaultapproved" onclick="return approvedVaultTransfer();"><span class="fa fa-check"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("CANCEL"))
+                        {
+                            <a  class="k-pager-cancel k-link k-button" title="Cancel Vault" id="btnVaultcancel" onclick="return cancelVaultTransfer();"><span class="fa fa-close"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("ROLLBACK"))
+                        {
+                            <a  class="k-pager-rollback k-link k-button" title="RollBack Vault" id="btnRollBack" onclick="return rollbackVaultTransfer();"><span class="fa fa-undo"></span></a>
+                        }
+                    }
+                    @{
+                        if (ViewContext.Controller.HasPermission("COMPLETE ROLLBACK"))
+                        {
+                            <a class="k-pager-rollback k-link k-button" style="border-right-color: white;border-right-width: medium;" title="Complete RollBack RO" id="btnCompleteRollBack" onclick="return completerollbackshipment();"><span class="fa fa-undo fa-lg"></span></a>
+                        }
+                    }
+                    <a  class="k-pager-cancel k-link k-button" onclick="return GetVaultAccordingToStatus(36)" title="Save As Draft" id="btns"><span>Save As Draft</span></a>
+                    <a  class="k-pager-cancel k-link k-button" onclick="return GetVaultAccordingToStatus(37)" title="Requested" id="btns"><span>Requested</span></a>
+                    <a  class="k-pager-cancel k-link k-button" onclick="return GetVaultAccordingToStatus(38)" title="Open" id="btns"><span>Open</span></a>
+                    <a  class="k-pager-cancel k-link k-button" onclick="return GetVaultAccordingToStatus(44)" title="Vault In" id="btns"><span>Vault In</span></a>
+                </div>
+            </text>);
+            })
+            //.ToolBar(toolbar => toolbar.Create())
+            // .Editable(editable => editable.Mode(GridEditMode.PopUp))
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .NoRecords()
+            .Selectable(selectable => selectable
+            .Mode(GridSelectionMode.Single))
+            .PersistSelection(true)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .ClientDetailTemplateId("TrackVaultTrasnfer")
+            .HtmlAttributes(new { style = "height:500px;" })
+            .DataSource(dataSource => dataSource
+            .Ajax()
+            .ServerOperation(false)
+            .PageSize(20)
+            .Read(read => read.Action("VaultOut_Read", "Transfer", new { @statusid = VTOpenstatusid }))
+            )
+            .Events(events =>
+            {
+            events.DataBound("gridVaultgrid_dataBound");
+            events.DetailExpand("vlttransonGroupExpand");
+            })
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+            )
+            <script type="text/x-kendo-template" id="TrackVaultTrasnfer">
+                <input type="hidden" id="vlttranshdnLastStatusId" />
+                <input type="hidden" id="vlttransstatusId" />
+                <input type="hidden" id="vlttranshdnCurrentStatusId" />
+                <ul class="progress-indicator" id="vlttransProgress" style="width: 1250px;">
+                    <li id="vlttransPrgOpen">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnOpen" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            Open<br />
+                            <u id="vlttranslblOpen"></u>
+                        </button>
+                    </li>
+                    @*<li id="vlttransPrgReady">
+                    <span class="bubble"></span>
+                    <button type="button" id="vlttransbtnReady" class="btn btn-submit">
+                    <i class="fa fa-check-circle"></i>
+                    Ready<br />
+                    <u id="vlttranslblReady"></u>
+                    </button>
+                    </li>*@
+                    <li id="vlttransPrgVaultOut">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnVaultOut" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            Vault Out<br />
+                            <u id="vlttranslblVaultOut"></u>
+                        </button>
+                    </li>
+                    <li id="vlttransPrgTransit">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnTransit" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            In-transit<br />
+                            <u id="vlttranslblTransit"></u>
+                        </button>
+                    </li>
+                    <li id="vlttransPrgArrived">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnArrived" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            Arrived At Branch<br />
+                            <u id="vlttranslblArrived"></u>
+                        </button>
+                    </li>
+                    <li id="vlttransPrgQuality">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnQuality" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            Quantity Check<br />
+                            <u id="vlttranslblQuality"></u>
+                        </button>
+                    </li>
+                    <li id="vlttransPrgVaultIn">
+                        <span class="bubble"></span>
+                        <button type="button" id="vlttransbtnVaultIn" class="btn btn-submit">
+                            <i class="fa fa-check-circle"></i>
+                            Vault In<br />
+                            <u id="vlttranslblVault"></u>
+                        </button>
+                    </li>
+                </ul>
+            </script>
+
+        </div>
+        <div id="myNewRequestModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" class="close" id="btnVaultClose" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">New Request</h4>
+                    </div>
+                    <div class="modal-body">
+                        @*@Html.Action("VaultOutNewRequest", "Transfer")*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="myShipmentModalMan" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="ROSHIPClose" class="close" data-dismiss="modal">&times;</button>
+                        <h4 class="modal-title">Open Detail</h4>
+                    </div>
+                    <div class="modal-body">
+                        @*@Html.Action("Index", "Shipment")*@
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        @*/* New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */*@
+        <div id="myReleaseROModal" class="modal fade" role="dialog">
+            <div class="modal-dialog">
+                <!-- Modal content-->
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <button type="button" id="btnROclose" class="close btnROClose" data-dismiss="modal">&times;</button>
+
+                        <h4 class="modal-title">NewRequest RO</h4>
+                    </div>
+                    <div class="modal-body">
+                        @*@Html.Action("ReleaseROCreation", "Transfer")*@
+                    </div>
+                </div>
+            </div>
+        </div>
+        @*/* New Request ReleaseTransfer - April 2023 - By Anitha BYVAL */*@
+
+        <div id="OpenShipper" style="display:none;">
+            @Html.Partial("_ShipperDetails")
+        </div>
+        <div id="OwnerVaultConsignee" style="display:none;">
+            @Html.Partial("_ConsigneeDetailsNew", CountryId)
+        </div>
+        <div id="OpenBranch" style="display:none;">
+            @Html.Partial("_BranchDetails")
+        </div>
+        <div id="Vaulttranscustomstatuswindow" style="display:none">
+            @Html.Action("Status_VaultOut", "Transfer")
+        </div>
+    </form>
+
+    <script type="text/javascript">
+        function dataBound() {
+            this.expandRow(this.tbody.find("tr.k-master-row").first());
+        }
+
+        $(document).ready(function () {
+            var OpenBranchWindow = $("#OpenBranch");
+            $("#txtBranch").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    OpenBranchWindow.data("kendoWindow").center().open();
+                }
+            });
+            OpenBranchWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Branch List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myCreateWindow = $("#OpenShipper");
+            $("#txtShipper").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myCreateWindow.data("kendoWindow").center().open();
+                }
+            });
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myOwnerVaultConsignee = $("#OwnerVaultConsignee");
+            $("#txtVaultConsignee").click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myOwnerVaultConsignee.data("kendoWindow").center().open();
+                }
+            });
+            myOwnerVaultConsignee.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                //actions: [
+                //    "Close"
+                //],
+            });
+
+
+            var myWindow = $("#window"),
+                undo = $(".status");
+            $("#grid").on("click", ".status", function () {
+                //  undo.click(function () {
+
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var status = $(this).text();
+                    myWindow.data("kendoWindow").center().open();
+                    undo.fadeOut();
+                }
+            });
+
+            function onClose() {
+                undo.fadeIn();
+            }
+
+            myWindow.kendoWindow({
+                modal: true,
+                width: "600px",
+                title: "Edit Status",
+                visible: false,
+                actions: [
+                    //"Minimize",
+                    //"Maximize",
+                    "Close"
+                ],
+                close: onClose
+            });//.data("kendoWindow").center().open();
+            hidePageLoadingSpinner(true);
+        });
+    var vlttrancustomstatuswindow = $("#Vaulttranscustomstatuswindow");
+    $("#Vaultgrid").on("click", "#vlttransbtnOpen", function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                //$('#vlttranschkReadyStatusDate').attr('disabled', true);
+                $('#vlttranschkVaultOutDate').attr('disabled', true);
+                $('#vlttranschkInTranStatusDate').attr('disabled', true);
+                $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+                $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+                //$("#vlttransReadyStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransVaultOutDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttranshdnCurrentStatusId").val(38);
+                $("#VTdivupload1").hide();
+                $("#VTdivupload2").hide();
+                $("#VTdivupload3").hide();
+                $("#VTdivupload4").hide();
+                $("#VTdivuploadInvalue").hide();
+                $("#ModeVaultOut").hide();
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Open");
+                if ($("#vlttranshdnLastStatusId").val() == 38) {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+    //$("#Vaultgrid").on("click", "#vlttransbtnReady", function () {
+    //    vlttrancustomstatuswindow.data("kendoWindow").center().open();
+    //    $('#vlttranschkVaultOutDate').attr('disabled', true);
+    //    $('#vlttranschkInTranStatusDate').attr('disabled', true);
+    //    $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+    //    $('#vlttranschkQualityStatusDate').attr('disabled', true);
+    //    $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+    //    $("#vlttransVaultOutDate").data("kendoDateTimePicker").readonly();
+    //    $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly();
+    //    $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+    //    $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+    //    $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+
+    //    vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Ready");
+    //    if ($("#vlttranshdnLastStatusId").val() == 5) {
+    //        $("#vlttransbtnRollBack1").prop('disabled', false);
+    //    }
+    //    else {
+    //        $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+    //    }
+    //});
+
+    $("#Vaultgrid").on("click", "#vlttransbtnVaultOut", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                $('#vlttranschkInTranStatusDate').attr('disabled', true);
+                $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+                $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+                $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttranshdnCurrentStatusId").val(40);
+                $("#VTdivupload1").hide();
+                $("#VTdivupload2").hide();
+                $("#VTdivupload3").hide();
+                $("#VTdivupload4").hide();
+                $("#VTdivuploadInvalue").hide();
+                $("#ModeVaultOut").hide();
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Vault Out");
+                if ($("#vlttranshdnLastStatusId").val() == 40) {
+                    $("#vlttransbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+    $("#Vaultgrid").on("click", "#vlttransbtnTransit", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+                $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+                $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttranshdnCurrentStatusId").val(41);
+                $("#VTdivupload1").hide();
+                $("#VTdivupload2").hide();
+                $("#VTdivupload3").hide();
+                $("#VTdivupload4").hide();
+                $("#VTdivuploadInvalue").hide();
+                $("#ModeVaultOut").show();
+                $("#ModesID").show();
+                $("#VaultinFields").show();
+                $("#VaultinFields").css("left", "");
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-In Transit");
+                if ($("#vlttranshdnLastStatusId").val() == 41) {
+                    $("#vlttransbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+        $("#Vaultgrid").on("click", "#vlttransbtnArrived", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+                $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttranshdnCurrentStatusId").val(42);
+                $("#VTdivupload1").hide();
+                $("#VTdivupload2").hide();
+                $("#VTdivupload3").hide();
+                $("#VTdivupload4").hide();
+                $("#VTdivuploadInvalue").hide();
+                $("#ModeVaultOut").hide();
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Arrived At Branch");
+                if ($("#vlttranshdnLastStatusId").val() == 42) {
+                    $("#vlttransbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+    $("#Vaultgrid").on("click", "#vlttransbtnQuality", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+                var status = $(this).text();
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                $('#vlttranschkVaultInStatusDate').attr("disabled", true);
+
+                $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+                $("#vlttranshdnCurrentStatusId").val(43);
+                $("#VTdivupload1").hide();
+                $("#VTdivupload2").hide();
+                $("#VTdivupload3").hide();
+                $("#VTdivupload4").hide();
+                $("#VTdivuploadInvalue").hide();
+                $("#ModeVaultOut").hide();
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Quantity Check");
+                if ($("#vlttranshdnLastStatusId").val() == 43) {
+                    $("#vlttransbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+    $("#Vaultgrid").on("click", "#vlttransbtnVaultIn", function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var s = $("#vlttransstatusId").val();
+            if (s == 38 || s == 40 || s == 41 || s == 42 || s == 43 || s == 44) {
+                vlttrancustomstatuswindow.data("kendoWindow").center().open();
+                vlttrancustomstatuswindow.data("kendoWindow").title("Tracking Status-Vault In");
+                $("#vlttranshdnCurrentStatusId").val(44);
+                $("#VTdivupload1").show();
+                $("#VTdivupload2").show();
+                $("#VTdivupload3").show();
+                $("#VTdivupload4").show();
+                $("#VTdivuploadInvalue").show();
+                $("#ModesID").hide();
+
+                console.log("VaultOutValue", vaultOutValue);
+                if (vaultOutValue == "MultiMode") {
+                    $("#VaultinFields").css("left", "35%");
+                    $("#ModesID").hide();
+                    $("#BHRadio").show();
+                    $("#VaultinFields").show();
+                    //$("#txtTruckNumber").val('');
+                    //$("#txtAWBNumber").val('');
+                    //$("#txtVendorname").val('');
+                    //$("#txtDocketNo").val('');
+                    //$("#txtAirLineName").val('');
+                    $("#txtTruckNumber").show();
+                    $("#txtAirLineName").show();
+/*                    $("#txtBankRefNo").val('');*/
+                    $("#txtBankRefNo").show();
+                    $("#txtDocketNo").show();
+                    $("#txtAWBNumber").show();
+                    $("#txtVendorname").show();
+                    // Show Brinks/Hired radio buttons for MultiMode
+                    $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').show();
+                } else {
+                    // For other modes or no selection, hide the fields initially
+                    $("#VaultinFields").css("left", "");
+                    $("#BHRadio").hide();
+                    $("#txtTruckNumber").hide();
+                    $("#txtAirLineName").hide();
+                    $("#txtBankRefNo").hide();
+                    $("#txtDocketNo").hide();
+                    $("#txtAWBNumber").hide();
+                    $("#txtVendorname").hide();
+                    $("#VaultinFields").hide();
+                    $("#ModesID").hide();
+                    $('input[name=BrinksHired]').closest('.col-sm-5').find('input[name=BrinksHired], label').hide();
+                }
+
+                if ($("#vlttranshdnLastStatusId").val() == 44) {
+                    $("#vlttransbtnRollBack1").prop('disabled', false);
+                }
+                else {
+                    $("#vlttransbtnRollBack1").prop('disabled', 'disabled');
+                }
+            }
+        }
+    });
+
+        function clearTransitFields() {
+            // Clear input fields
+            $("#txtTruckNumber").val('');
+            $("#txtAWBNumber").val('');
+            $("#txtVendorname").val('');
+            $("#txtDocketNo").val('');
+            $("#txtBankRefNo").val('');
+            $("#txtAirLineName").val('');
+            $("#txtVoInvoiceValue").val('');
+            vaultOutValue = null;
+            // Hide or reset all relevant fields
+            $("input[name='Vault-Out']").prop('checked', false);
+            $("input[name='BrinksHired']").prop('checked', false);
+
+            // Hide all input UI fields
+            $("#txtTruckNumber").hide();
+            $("#txtAirLineName").hide();
+            $("#txtBankRefNo").hide();
+            $("#txtDocketNo").hide();
+            $("#txtAWBNumber").hide();
+            $("#txtVendorname").hide();
+            $("#BHRadio").hide();
+            $("#VaultinFields").hide();
+        }
+
+
+    function vlttransonClose() {
+        var item1 = '';
+        vlttransstatusdetails(item1);
+
+
+    }
+
+    vlttrancustomstatuswindow.kendoWindow({
+        modal: true,
+        width: "600px",
+        title: "Tracking Status",
+        visible: false,
+        actions: [
+            //"Minimize",
+            //"Maximize",
+            "Close"
+        ],
+        close: vlttransonClose,
+    });
+
+
+
+    function vlttranssetinitialprop() {
+        // $('#vlttranschkReadyStatusDate').prop('checked', false);
+        $('#vlttranschkVaultOutDate').prop('checked', false);
+        $('#vlttranschkInTranStatusDate').prop('checked', false);
+        $('#vlttranschkArrAtBranchStatusDate').prop('checked', false);
+        $('#vlttranschkQualityStatusDate').prop('checked', false);
+        $('#vlttranschkVaultInStatusDate').prop('checked', false);
+
+        // $('#vlttranschkReadyStatusDate').removeAttr('disabled', true);
+        $('#vlttranschkVaultOutDate').removeAttr('disabled', true);
+        $('#vlttranschkInTranStatusDate').removeAttr('disabled', true);
+        $('#vlttranschkArrAtBranchStatusDate').removeAttr('disabled', true);
+        $('#vlttranschkQualityStatusDate').removeAttr('disabled', true);
+        $('#vlttranschkVaultInStatusDate').removeAttr("disabled");
+
+        // $("#vlttransReadyStatusDate").data("kendoDateTimePicker").readonly(false);
+        $("#vlttransVaultOutDate").data("kendoDateTimePicker").readonly(false);
+        $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly(false);
+        $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly(false);
+        $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly(false);
+        $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly(false);
+        $('#txtVoInvoiceValue').val('');
+        $("#vlttransbtnRollBack1").show();
+        $("#vlttransbtnSave").show();
+        $("#vlttransbtnClosed").show();
+        $("#btnVaultTransferfilenew").show();
+
+
+    }
+
+    var vlttransexpandedRow;
+        function vlttransonGroupExpand(e) {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            //$('#Vaulttranscustomstatuswindow').load("Status_customInRequest");
+            if (vlttransexpandedRow != null && vlttransexpandedRow[0] != e.masterRow[0]) {
+                var grid = $('#Vaultgrid').data('kendoGrid');
+                grid.collapseRow(vlttransexpandedRow);
+                var rw2Del = vlttransexpandedRow.next(".k-detail-row");
+                rw2Del.remove();
+            }
+            vlttransexpandedRow = e.masterRow;
+            e.sender.select(e.masterRow);
+            var entityGrid = $("#Vaultgrid").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            var item1 = selectedItem.shipmentid;
+            $("#vlttranshdnShipmentId").val(item1);
+            var item2 = selectedItem.hawbid;;
+            $("#vlttranshdnHawbId").val(item2);
+            var statusname = selectedItem.statusid;
+            $("#vlttransstatusId").val(statusname);
+
+            vlttransstatusdetails(item1)
+
+
+
+        }
+    }
+        var vaultOutValue;
+        function vlttransstatusdetails(item1) {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                //
+                var shipmentid = ''
+                var hawbid = ''
+                if (item1 == '') {
+                    shipmentid = $("#vlttranshdnShipmentId").val()
+                }
+                else {
+                    shipmentid = item1;
+                }
+
+                var OpenStatusDate = $("#vlttransOpenStatusDate").data("kendoDateTimePicker");
+                //var ReadyStatusDate = $("#vlttransReadyStatusDate").data("kendoDateTimePicker");
+                var VaultOutDate = $("#vlttransVaultOutDate").data("kendoDateTimePicker");
+                var InTranStatusDate = $("#vlttransInTranStatusDate").data("kendoDateTimePicker");
+                var ArrAtBranchStatusDate = $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker");
+                var QualityStatusDate = $("#vlttransQualityStatusDate").data("kendoDateTimePicker");
+                var VaultInStatusDate = $("#vlttransVaultInStatusDate").data("kendoDateTimePicker");
+
+                var VaultOut = $("#Vault-Out");
+                var TruckNumber = $("#txtTruckNumber");
+                var AWBNumber = $("#txtAWBNumber");
+                var BrinksHired = $("#BrinksHired");
+                var txtVendorname = $("#txtVendorname");
+                var txtDocketNo = $("#txtDocketNo");
+                var TotalInvoiceValue = $("#txtVoInvoiceValue");
+                var txtBankRefNo = $("#txtBankRefNo");
+                var txtAirLineName = $("#txtAirLineName");
+                vlttranssetinitialprop();
+                clearTransitFields();
+                $('#vlttranslblOpen').text('');
+                // $('#vlttranslblReady').text('');
+                $('#vlttranslblVaultOut').text('');
+                $('#vlttranslblTransit').text('');
+                $('#vlttranslblArrived').text('');
+                $('#vlttranslblQuality').text('');
+                $('#vlttranslblVault').text('');
+                OpenStatusDate.value(null);
+                // ReadyStatusDate.value(null);
+                VaultOutDate.value(null);
+                InTranStatusDate.value(null);
+                ArrAtBranchStatusDate.value(null);
+                QualityStatusDate.value(null);
+                VaultInStatusDate.value(null);
+                $('#vlttransPrgOpen').removeClass('completed');
+                //$('#vlttransPrgReady').removeClass('completed');
+                $('#vlttransPrgVaultOut').removeClass('completed');
+                $('#vlttransPrgTransit').removeClass('completed');
+                $('#vlttransPrgArrived').removeClass('completed');
+                $('#vlttransPrgQuality').removeClass('completed');
+                $('#vlttransPrgVaultIn').removeClass('completed');
+                // ReadyStatusDate.min("1899-12-31T18:30:00.000Z");
+                //VaultOutDate.min("1899-12-31T18:30:00.000Z");
+                //InTranStatusDate.min("1899-12-31T18:30:00.000Z");
+                //ArrAtBranchStatusDate.min("1899-12-31T18:30:00.000Z");
+                //QualityStatusDate.min("1899-12-31T18:30:00.000Z");
+                //VaultInStatusDate.min("1899-12-31T18:30:00.000Z");
+
+                OpenStatusDate.max("2099-12-30T18:30:00.000Z");
+                //ReadyStatusDate.max("2099-12-30T18:30:00.000Z");
+                VaultOutDate.max("2099-12-30T18:30:00.000Z");
+                InTranStatusDate.max("2099-12-30T18:30:00.000Z");
+                ArrAtBranchStatusDate.max("2099-12-30T18:30:00.000Z");
+                QualityStatusDate.max("2099-12-30T18:30:00.000Z");
+                showPageLoadingSpinner();
+
+                var entityGrid = $("#Vaultgrid").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    OpenStatusDate.min(selectedItem.TransferDate);
+                    VaultOutDate.min(selectedItem.TransferDate);
+                    InTranStatusDate.min(selectedItem.TransferDate);
+                    ArrAtBranchStatusDate.min(selectedItem.TransferDate);
+                    QualityStatusDate.min(selectedItem.TransferDate);
+                    VaultInStatusDate.min(selectedItem.TransferDate);
+                }
+
+            $.ajax({
+                url: "@Url.Action("VaultStatus", "Transfer")",
+                type: "POST",
+                data: { shipmentid: shipmentid },
+                dataType: "json",
+                success: function (response) {
+                    //
+                    if (response.length != 0) {
+                        if (response[0].OpenDate != null) {
+                            $('#vlttransPrgOpen').addClass('completed');
+                            $('#vlttranslblOpen').text(formatJSONdateTime(response[0].OpenDate));
+                            OpenStatusDate.value(response[0].OpenDate);
+                            var valOpenStatusDate = new Date(OpenStatusDate.value());
+                            VaultOutDate.min(valOpenStatusDate);
+                            $("#vlttranshdnLastStatusId").val(38);
+                        }
+
+                        //if (response[0].ReadyDate != null) {
+                        //     $('#vlttransPrgReady').addClass('completed');
+                        //     $('#vlttranslblReady').text(formatJSONdateTime(response[0].ReadyDate));
+                        //     ReadyStatusDate.value(response[0].ReadyDate);
+                        //     var valReadyStatusDate = new Date(ReadyStatusDate.value());
+                        //     ArrAtBranchStatusDate.min(valReadyStatusDate);
+                        //     OpenStatusDate.max(valReadyStatusDate);
+                        //     $("#vlttranshdnLastStatusId").val(39);
+                        // }
+                        if (response[0].VaultDate != null) {
+                            $('#vlttransPrgVaultOut').addClass('completed');
+                            $('#vlttranslblVaultOut').text(formatJSONdateTime(response[0].VaultDate));
+                            VaultOutDate.value(response[0].VaultDate);
+                            var valVaultOutDate = new Date(VaultOutDate.value());
+                            InTranStatusDate.min(valVaultOutDate);
+                            OpenStatusDate.max(valVaultOutDate);
+                            $("#vlttranshdnLastStatusId").val(40);
+                            VaultOut.val(response[0].VaultOut);
+                            TruckNumber.val(response[0].TruckNumber);
+                            AWBNumber.val(response[0].AWBNumber);
+                            BrinksHired.val(response[0].typeofvehicle);
+                            txtVendorname.val(response[0].vendorname);
+                            txtDocketNo.val(response[0].DocketNo);
+                            txtBankRefNo.val(response[0].BankRefNo);
+                            txtAirLineName.val(response[0].AirLineName);
+                            vaultOutValue = response[0].VaultOut;
+                            $("#ModesID").show();
+                            $("input[name='Vault-Out'][value='" + response[0].VaultOut + "']").prop('checked', true);
+                            if (response[0].VaultOut == "Air") {
+                                // By Air selected
+                                $("#txtTruckNumber").hide();
+                                $("#txtAirLineName").show();
+                                $("#txtDocketNo").show();
+                                $("#txtAWBNumber").show();
+                                $("#txtVendorname").hide();
+                                $("#txtBankRefNo").show();
+                                // Hide Brinks/Hired radio buttons for Air transport
+                                $("#BHRadio").hide();
+                            }
+                            else if (response[0].VaultOut == "Road")
+                            {
+                                // By Road selected
+                                $("#txtTruckNumber").show();
+                                $("#txtBankRefNo").show();
+                                $("#txtAWBNumber").hide();
+                                $("#txtAirLineName").hide();
+                                $("#txtVendorname").show();
+                                $("#txtDocketNo").show();
+
+                                // Show Brinks/Hired radio buttons for Road transport
+                                $("#BHRadio").show();
+
+                                // If you have BrinksHired data in response, set it here
+                                if (response[0].typeofvehicle) {
+                                    $("input[name='BrinksHired'][value='" + response[0].typeofvehicle + "']").prop('checked', true);
+                                    // Set vendor name based on selection
+                                    if (response[0].typeofvehicle == "Brinks") {
+                                        $("#txtVendorname").val('Brinks');
+                                        $("#txtVendorname").prop('readonly', true);
+                                    } else if (response[0].typeofvehicle == "Hired") {
+                                        $("#txtVendorname").val(response[0].vendorname || '');
+                                        $("#txtVendorname").prop('readonly', false);
+                                    }
+                                }
+                            }
+
+                            else if (response[0].VaultOut == "MultiMode")
+                            {
+                                // By Road selected
+                                $("#txtTruckNumber").show();
+                                $("#txtBankRefNo").show();
+                                $("#txtAWBNumber").show();
+                                $("#txtAirLineName").show();
+                                $("#txtVendorname").show();
+                                $("#txtDocketNo").show();
+
+                                // Show Brinks/Hired radio buttons for Road transport
+                                $("#BHRadio").show();
+
+                                // If you have BrinksHired data in response, set it here
+                                if (response[0].typeofvehicle) {
+                                    $("input[name='BrinksHired'][value='" + response[0].typeofvehicle + "']").prop('checked', true);
+                                    // Set vendor name based on selection
+                                    if (response[0].typeofvehicle == "Brinks") {
+                                        $("#txtVendorname").val('Brinks');
+                                        $("#txtVendorname").prop('readonly', true);
+                                    } else if (response[0].typeofvehicle == "Hired") {
+                                        $("#txtVendorname").val(response[0].vendorname || '');
+                                        $("#txtVendorname").prop('readonly', false);
+                                    }
+                                }
+                            }
+
+                        }
+
+                        if (response[0].TransitDate != null) {
+                            $('#vlttransPrgTransit').addClass('completed');
+                            $('#vlttranslblTransit').text(formatJSONdateTime(response[0].TransitDate));
+                            InTranStatusDate.value(response[0].TransitDate);
+                            var valInTranStatusDate = new Date(InTranStatusDate.value());
+                            ArrAtBranchStatusDate.min(valInTranStatusDate);
+                            VaultOutDate.max(valInTranStatusDate);
+                            $("#vlttranshdnLastStatusId").val(41);
+                        }
+
+                        if (response[0].ArrivedDate != null) {
+                            $('#vlttransPrgArrived').addClass('completed');
+                            $('#vlttranslblArrived').text(formatJSONdateTime(response[0].ArrivedDate));
+                            ArrAtBranchStatusDate.value(response[0].ArrivedDate);
+                            var valArrAtBranchStatusDate = new Date(ArrAtBranchStatusDate.value());
+                            QualityStatusDate.min(valArrAtBranchStatusDate);
+                            InTranStatusDate.max(valArrAtBranchStatusDate);
+                            $("#vlttranshdnLastStatusId").val(42);
+                        }
+
+                        if (response[0].QualityCheck != null) {
+                            $('#vlttransPrgQuality').addClass('completed');
+                            $('#vlttranslblQuality').text(formatJSONdateTime(response[0].QualityCheck));
+                            QualityStatusDate.value(response[0].QualityCheck);
+                            var valQualityStatusDate = new Date(QualityStatusDate.value());
+                            VaultInStatusDate.min(valQualityStatusDate);
+                            ArrAtBranchStatusDate.max(valQualityStatusDate);
+                            $("#vlttranshdnLastStatusId").val(43);
+                        }
+
+                        if (response[0].VaultInDate != null) {
+                            $('#vlttransPrgVaultIn').addClass('completed');
+                            $('#vlttranslblVault').text(formatJSONdateTime(response[0].VaultInDate));
+                            VaultInStatusDate.value(response[0].VaultInDate);
+                            TotalInvoiceValue.val(response[0].invoicevalue);
+                            var valVaultInStatusDate = new Date(VaultInStatusDate.value());
+                            QualityStatusDate.max(valVaultInStatusDate);
+                            $("#vlttranshdnLastStatusId").val(44);
+                            $("#vlttransbtnRollBack1").hide();
+                            $("#vlttransbtnSave").hide();
+                            $("#btnVaultTransferfilenew").hide();
+                            $("#vlttransbtnClosed").hide();
+
+                            VaultOut.val(response[0].VaultOut);
+                            TruckNumber.val(response[0].TruckNumber);
+                            AWBNumber.val(response[0].AWBNumber);
+                            BrinksHired.val(response[0].typeofvehicle);
+                            txtVendorname.val(response[0].vendorname);
+                            txtDocketNo.val(response[0].DocketNo);
+                            txtBankRefNo.val(response[0].BankRefNo);
+                            txtAirLineName.val(response[0].AirLineName);
+
+                            if (response[0].VaultOut == "MultiMode") {
+                                // By Road selected
+                                $("#ModesID").hide();
+                                $("#txtTruckNumber").show();
+                                $("#txtBankRefNo").show();
+                                $("#txtAWBNumber").show();
+                                $("#txtAirLineName").show();
+                                $("#txtVendorname").show();
+                                $("#txtDocketNo").show();
+
+                                // Show Brinks/Hired radio buttons for Road transport
+                                $("#BHRadio").show();
+
+                                // If you have BrinksHired data in response, set it here
+                                if (response[0].typeofvehicle) {
+                                    $("input[name='BrinksHired'][value='" + response[0].typeofvehicle + "']").prop('checked', true);
+                                    // Set vendor name based on selection
+                                    if (response[0].typeofvehicle == "Brinks") {
+                                        $("#txtVendorname").val('Brinks');
+                                        $("#txtVendorname").prop('readonly', true);
+                                    } else if (response[0].typeofvehicle == "Hired") {
+                                        $("#txtVendorname").val(response[0].vendorname || '');
+                                        $("#txtVendorname").prop('readonly', false);
+                                    }
+                                }
+                            }
+                        }
+
+                        else {
+
+                        }
+                        //Branch wise access to tracking vault out
+                        $.ajax({
+                            url: "@Url.Action("GetBranchwiseAccessToTrackingOB", "Shipment")",
+                            type: "POST",
+                        data: { shipid: shipmentid },
+                        dataType: "json",
+                        success: function (Branchresponse) {
+                            if (Branchresponse[0] == undefined) {
+                                return false;
+                            }
+                            if (Branchresponse[0].LoginUserBranch != "1") {
+                                if (Branchresponse[0].OutBoundFromBranch != Branchresponse[0].LoginUserBranch && Branchresponse[0].OutBoundToBranchID != Branchresponse[0].LoginUserBranch) {
+                                    $('#vlttranschkVaultOutDate').attr("disabled", true);
+                                    $('#vlttranschkInTranStatusDate').attr('disabled', true);
+                                    $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+                                    $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                                    $('#vlttranschkVaultInStatusDate').attr('disabled', true);
+
+                                    $("#vlttransOpenStatusDate").data("kendoDateTimePicker").readonly();
+                                    $("#vlttransVaultOutDate").data("kendoDateTimePicker").readonly();
+                                    $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly();
+                                    $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+                                    $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                                    $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+
+                                    $("#btnVaultTransferfilenew").prop('disabled', false);
+                                } else {
+                                    if (Branchresponse[0].OutBoundFromBranch == Branchresponse[0].LoginUserBranch) {
+                                        $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+                                        $('#vlttranschkQualityStatusDate').attr('disabled', true);
+                                        $('#vlttranschkVaultInStatusDate').attr('disabled', true);
+
+                                        $("#vlttransArrAtBranchStatusDate").data("kendoDateTimePicker").readonly();
+                                        $("#vlttransQualityStatusDate").data("kendoDateTimePicker").readonly();
+                                        $("#vlttransVaultInStatusDate").data("kendoDateTimePicker").readonly();
+
+                                        $("#btnVaultTransferfilenew").prop('disabled', 'disabled');
+                                    } else {
+                                        $('#vlttranschkVaultOutDate').attr("disabled", true);
+                                        $('#vlttranschkInTranStatusDate').attr('disabled', true);
+                                        $('#vlttranschkArrAtBranchStatusDate').attr('disabled', true);
+
+                                        $("#vlttransOpenStatusDate").data("kendoDateTimePicker").readonly();
+                                        $("#vlttransVaultOutDate").data("kendoDateTimePicker").readonly();
+                                        $("#vlttransInTranStatusDate").data("kendoDateTimePicker").readonly();
+
+                                        $("#btnVaultTransferfilenew").prop('disabled', false);
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    }
+                     //Clear File Upload and Grid
+                    var $el = $('#file1');
+                    $el.wrap('<form>').closest('form').get(0).reset();
+                    $el.unwrap();
+                    var $el2 = $('#file2');
+                    $el2.wrap('<form>').closest('form').get(0).reset();
+                    $el2.unwrap();
+
+                    //$('#grd_VaultdocumentNew').data('kendoGrid').dataSource.read();
+                    $('#grd_VaultdocumentNew').data('kendoGrid').dataSource.data([]);
+                    $('#grd_VaultdocumentNew').data('kendoGrid').refresh();
+                    //end
+
+                    $.ajax({
+                        url: "@Url.Action("GetVaultTransferDocument", "Transfer")",
+                        type: "POST",
+                        data: { shipmentId: shipmentid },
+                        dataType: "json",
+                        success: function (response) {
+                            debugger;
+                            showPageLoadingSpinner();
+                            var PODDocGrid = $("#grd_VaultdocumentNew").data("kendoGrid");
+                            var a = JSON.parse(response[0]);
+                            PODDocGrid.dataSource.data(a);
+                            hidePageLoadingSpinner();
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner();
+                        }
+                    });
+
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner();
+                }
+            });
+
+        }
+    }
+    </script>
+</body>
+<div id="myViewvaultChallanModal" style="display:none"></div>
+<div id="ViewTransferChallen" style="display:none"></div>
+

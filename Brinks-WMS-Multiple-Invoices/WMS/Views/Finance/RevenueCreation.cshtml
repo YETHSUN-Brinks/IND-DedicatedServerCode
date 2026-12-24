@@ -1,0 +1,800 @@
+﻿@model ShipmentModel.Finance.RevenueDetails
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<style type="text/css">
+    .rosize {
+        width: 10px;
+    }
+
+    .hrline {
+        border: solid 1px;
+    }
+
+    .headertext {
+        font-family: Arial;
+    }
+
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .k-grid td {
+        padding: 0.4em .6em;
+    }
+
+    .k-filter-row th, .k-grid-header th.k-header {
+        padding: 0px .6em;
+    }
+
+    .k-grid-header th.k-header {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .k-panel > .k-item > .k-link, .k-panelbar > .k-item > .k-link {
+        line-height: 2em;
+    }
+
+    .k-grid-header .k-header, .k-grid-header .k-header .k-link, .k-grid-header .k-link, .k-grid-header .k-link:link, .k-pager-info, .k-scheduler-agendaview .k-scheduler-datecolumn, .k-scheduler-header {
+        color: black;
+    }
+</style>
+
+<script type="text/javascript">
+    function grdGrdRevenue_dataBound(e) {
+        var gridSelect = $("#GrdRevenue").data("kendoGrid");
+        for (var i = 0; i < gridSelect.columns.length; i++) {
+            gridSelect.autoFitColumn(i);
+        }
+    }
+
+    $("#btn_AddRevenue").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var count = 0;
+            if ($("#txtInvoiceTo").val() == "") {
+                document.getElementById("txtInvoiceTo").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtInvoiceTo").style.border = "1px solid #cccccc";
+            }
+            if ($("#ddlCategoryType").val() == "") {
+                $('#ddlCategoryType').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCategoryType').data("kendoDropDownList").wrapper.css("border", "1px solid #cccccc");
+            }
+            if ($("#ddlBranch").val() == "") {
+                $('#ddlBranch').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlBranch').data("kendoDropDownList").wrapper.css("border", "1px solid #cccccc");
+            }
+            if ($("#txtTransAmount").val() == "") {
+                document.getElementById("txtTransAmount").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtTransAmount").style.border = "1px solid #cccccc";
+            }
+            if ($("#ddlTaxCategory").val() == "") {
+                $('#ddlTaxCategory').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlTaxCategory').data("kendoDropDownList").wrapper.css("border", "1px solid #cccccc");
+
+            }
+
+            if ($("#ddlTransAmountCurrency").val() == "") {
+                $('#ddlTransAmountCurrency').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlTransAmountCurrency').data("kendoDropDownList").wrapper.css("border", "1px solid #cccccc");
+
+            }
+            debugger
+            if (count > 0) {
+                //alert(count);
+                // swal("Information!", "Please Fill All Required Field.");
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+        }
+    });
+    $("#btnViewROShipment").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            debugger;
+            showPageLoadingSpinner1();
+            var entityGrid = $("#grdRevenueShipment").data("kendoGrid");
+            var selectedItem = entityGrid.dataItem(entityGrid.select());
+            // var id = 'A8733DEB-C419-4F32-B5C1-B31A3D912978';
+            if (selectedItem != null) {
+                $.ajax({
+                    /**/
+                    url: '@Url.Action("Index", "Shipment")',
+                    /**/
+                    data: { id: selectedItem.shipmentid },
+                    cache: false,
+                    type: "POST",
+                    dataType: "html",
+                    success: function (data) {
+                        debugger
+                        $('#myShipmentModalMan .modal-body').html(data);
+                        $("#myShipmentModalMan").modal('show');
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        //alert("Contact To Admin");
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                });
+            }
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            // alert("please select record");
+                hidePageLoadingSpinner1(true);
+            }
+        }
+    });
+</script>
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+
+        <div class="row">
+            <input type="hidden" id="hdnShipmentid" />
+            <div class="row">
+                <div class="col-sm-12" style="text-align: left">
+                    @(Html.Kendo().Grid<ShipmentModel.Finance.RevenueDetails>
+                        ()
+                        .Name("GrdRevenue")
+                        .Columns(columns =>
+                        {
+                            //columns.Bound(p => p.SHIPMENT_ID).Visible(false).Filterable(false);
+                            //columns.Bound(p => p.REVENUE_ID).Visible(false).Filterable(false);
+                            columns.Bound(p => p.INVOICE_NO).Title("INVOICE #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.RULE_ID).Title("RULE #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.INVOICE_TO).Title("INVOICE TO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.DISCOUNT_FLAG).Title("DISCOUNT FLAG").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.CATEGORY_TYPE).Title("CATEGORY TYPE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.TAX_CATEGORY).Title("TAX CATEGORY").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.BRANCH_ID).Title("BRANCH").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.ACCOUNT_NO).Title("ACCOUNT #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.TRANS_AMOUNT).Title("TRANSACTION AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.TRANS_TAX_AMOUNT).Title("TRANSACTION TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.TRANS_AMOUNT_CURRENCY).Visible(false).Filterable(false);
+                            columns.Bound(p => p.LOCAL_AMOUNT).Title("LOCAL AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.LOCAL_AMOUNT_TAX).Title("LOCAL TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.LOCAL_AMOUNT_CURRENCY).Visible(false).Filterable(false);
+                            columns.Bound(p => p.USD_AMOUNT).Title("USD AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.USD_AMOUNT_TAX).Title("USD TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.USD_AMOUNT_CURRENCY).Visible(false).Filterable(false);
+                            columns.Bound(p => p.INVOICE_AMOUNT).Title("INVOICE AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            columns.Bound(p => p.INVOICE_AMOUNT_TAX).Title("INVOICE TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.INVOICE_AMOUNT_CURRENCY).Visible(false).Filterable(false);
+                            //columns.Bound(p => p.EXPORT_BATCH_NO).Title("EXPORT BATCH #").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.TAX_PERIOD).Title("TAX PERIOD").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                            //columns.Bound(p => p.EXPORT_DATE).Title("EXPORT DATE").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                            //columns.Bound(p => p.ACCT_PERIOD).Title("ACCT PERIOD").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                            //columns.Bound(p => p.REVENUE_NATURE).Title("REVENUE NATURE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.TRANSIT_COLLECT).Title("TRANSIT COLLECT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.GLOBAL_ENTRY).Title("GLOBAL ENTRY").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.CH_BILL_FROM).Title("CH BILL FROM").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.CH_BILL_TO).Title("CH BILL TO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.DESCRIPTION).Title("DESCRIPTION").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            //columns.Bound(p => p.COMMENTS).Title("COMMENTS").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                        })
+                        .Pageable(p => p.PageSizes(new List<object>
+                        { 5, 10, 20, 100 }))
+                        .Sortable()
+                        .Scrollable()
+                        // .Groupable()
+                        .ToolBar(toolbar =>
+                        {
+                        toolbar.Template(@<text>
+                            <div class="refreshBtnContainer">
+                                <a id="btnViewROShipment" class="k-pager-view k-link k-button" title="View Shipment Details"><span class="fa fa-eye"></span></a>
+                                <a id="btnAddRevenue" class="k-pager-view k-link k-button" title="Add Revenue Details"><span class="fa fa-plus"></span></a>
+                                <a id="btnViewRevenue" class="k-pager-view k-link k-button" title="Open Revenue Details"><span class="fa fa-edit"></span></a>
+                                <a id="btnDelRevenue" class="k-pager-view k-link k-button" title="Delete Revenue"><span class="fa fa-close"></span></a>
+                                <a id="btnCalculateRule" class="k-pager-view k-link k-button" title="Calculate Rule"><span class="fa fa-calculator"></span></a>
+                                <a id="btnGenerateInvoice" class="k-pager-view k-link k-button" style="font-family: initial;font-weight: bold;font-size: medium;" title="Generate Invoice">I</a>
+                                <a id="btnCopyRule" class="k-pager-view k-link k-button" title="Copy Rule"><span class="fa fa-copy"></span></a>
+                            </div>
+                            </text>);
+                        })
+                        .Selectable(selectable => selectable
+                        .Mode(GridSelectionMode.Single))
+                        .PersistSelection(true)
+                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                        .Events(events =>
+                        {
+                        //events.Change("Grid_OnRowSelect");
+                        events.DataBound("grdGrdRevenue_dataBound");
+
+                        })
+                        .HtmlAttributes(new { style = "height:400px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .PageSize(10)
+                        .ServerOperation(false)
+                        .Read(read => read.Action("GetRevenueDetails", "Finance", new { @ShipmentId = @ViewBag.response }))
+                        )
+                        .ColumnMenu()
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+                    )
+                </div>
+            </div>
+            <hr class="hrline" />
+            <h4 class="headertext">Revenue Details</h4>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice #  :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceNo" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Rule Number :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtRuleNo" type="text" readonly class="form-control" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice To <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <div class="input-group">
+                            <input type="text" id="txtRequester" class="form-control" />
+                            <span class="input-group-btn">
+                                <button id="btnRequesterSearch" class="btn btn-default" type="button">
+                                    <i class="glyphicon glyphicon-search"></i>
+                                </button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Discount Flag :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlDiscountFlag")
+                        .DataTextField("name")
+                        .OptionLabel("--Select Discount Flag--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetNewCarrier", "Shipment");
+
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Category/Type <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlCategoryType")
+                        .DataTextField("name")
+                        .OptionLabel("--Select Category--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetNewCarrier", "Shipment");
+
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Tax Category <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlTaxCategory")
+                        .DataTextField("description")
+                        .OptionLabel("--Select Tax Category--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetNewServicetype", "Shipment");
+
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+
+
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Branch <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlBranch")
+                        .OptionLabel("--Select Branch--")
+                        .DataTextField("branchname")
+                        .DataValueField("branchid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+
+
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetBranch", "Transfer");
+
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Account # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" id="txtAccount" readonly class="form-control" />
+
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Trans. Amount <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtTransAmount" type="text" class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlTransAmountCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        //.Events(e => e.Change("funSetCurrency"))
+                        .HtmlAttributes(new { style = "width:40%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        })
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Trans. Tax :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtTransTax" type="text" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlTransTaxCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        }
+                        )
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Local Amount :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtLocalAmount" type="text" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlLoacalAmountCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .Value("81089fac-5d84-4e3f-904a-668341e40496")
+                        //.Events(e => e.Change("funSetCurrency"))
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        }
+                        )
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Local Tax:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtLocalTax" type="text" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlLocalTaxCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .Value("81089fac-5d84-4e3f-904a-668341e40496")
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        }
+                        )
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">USD Amount :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtUSDAmount" type="text" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlUSDAmountCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .Value("97574761-4d32-4953-b86c-057247478195")
+                        //.Events(e => e.Change("funSetCurrency"))
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        }
+                        )
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">USD Tax :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtUSDTax" type="text" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlUSDTaxCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .Value("97574761-4d32-4953-b86c-057247478195")
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        }
+                        )
+                        .ServerFiltering(false);
+                        }
+                        )
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Amount :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceAmount" readonly class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlInvoiceAmountCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        //.Events(e => e.Change("funSetCurrency"))
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        })
+                        .ServerFiltering(false);
+                        }
+                        ))
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Tax :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceTax" readonly type="text" class="form-control col-sm-2" style="width:50%;" />
+                        <div class="col-sm-1"></div>
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlInvoiceTaxCurrency")
+                        .OptionLabel("--Select Unit--")
+                        .DataTextField("Code")
+                        .DataValueField("Guid")
+                        .HtmlAttributes(new { style = "width:40%", @disabled = "disable" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetCurrencyList", "Shipment");
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Export Batch # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" readonly class="form-control" id="txtExportBatch" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Tax Period :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("TaxPeriod").Format("dd-MM-yyyy")
+                        .HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @disabled = "disable" })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Export Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("ExportDate").Format("dd-MM-yyyy")
+                        .HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @disabled = "disable" })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Acct. Period :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("AcctPeriod").Format("dd-MM-yyyy")
+                        .HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @disabled = "disable" })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Rev. Nature :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()
+                        .Name("ddlRevNature")
+                        .DataTextField("name")
+                        .OptionLabel("--Select Rev Nature--")
+                        .DataValueField("guid")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                        source.Read(read =>
+                        {
+                        read.Action("GetNewCarrier", "Shipment");
+                        })
+                        .ServerFiltering(false);
+                        })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">CH Bill From :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" class="form-control" id="txtChBillFrom" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Description :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" class="form-control" id="txtDescription" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">CH Bill To :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input type="text" class="form-control" id="txtChBillTo" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Comments :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <textarea rows="4" cols="50" class="form-control" id="txtComments"></textarea>
+                    </div>
+                    <div class="col-sm-2 form-group">
+                    </div>
+                    <div class="col-sm-4 form-group">
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="f1-buttons btnCommonButton">
+                <button type="submit" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close</button>
+                <button type="submit" id="btn_AddRevenue" class="btn btn-primary">ADD</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="CreateWindow" style="display:none;">
+    @Html.Partial("TEST1")
+</div>
+<div id="GenInvWindow" style="display:none;">
+    @Html.Partial("_GenInvWindow")
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var id = "@ViewBag.response";
+        $("#hdnShipmentid").val(id);
+
+        var myCreateWindow = $("#CreateWindow");
+        $("#btnRequesterSearch").click(function () {
+            // undo.click(function () {
+            var myCreateWindow = $("#CreateWindow");
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                myCreateWindow.data("kendoWindow").center().open();
+            }
+        });
+
+
+        myCreateWindow.kendoWindow({
+            modal: true,
+            width: "1200px",
+            title: "Customer List",
+            visible: false,
+            actions: [
+                //"Minimize",
+                //"Maximize",
+                "Close"
+            ],
+            // close: onClose
+        });
+
+
+        var myGenInvWindow = $("#GenInvWindow");
+        $("#btnGenerateInvoice").click(function (){
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var myGenInvWindow = $("#GenInvWindow");
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myGenInvWindow.data("kendoWindow").center().open();
+                }
+            }
+        });
+        myGenInvWindow.kendoWindow({
+            modal: true,
+            height: "70%",
+            width: "70%",
+            title: "Generate Invoice",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+    });
+
+    
+</script>

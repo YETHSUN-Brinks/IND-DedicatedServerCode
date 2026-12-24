@@ -1,0 +1,430 @@
+﻿
+@{
+    Layout = null;
+}
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .error-message {
+        display: block;
+        color: red;
+        font-size: 14px;
+        line-height: 1.5;
+        margin-top: 5px;
+        margin-bottom: 5px;
+        min-height: 20px;
+    }
+</style>
+
+<script type="text/javascript">
+
+    function setErrorMessage(message) {
+        console.log("Setting error message:", message);
+        $("#ErorMsg").text(message);
+        $("#ErorMsg").show();
+    }
+
+    function validatetotakeAlphaNumeric(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+
+        // Allow alphanumeric characters (A-Z, a-z, 0-9)
+        if ((charCode >= 65 && charCode <= 90) || (charCode >= 97 && charCode <= 122) || (charCode >= 48 && charCode <= 57)) {
+            return true;
+        }
+
+        return false;
+    }
+
+    function validateToTakeNumeric(evt) {
+        var charCode = (evt.which) ? evt.which : evt.keyCode;
+        var inputValue = evt.target.value;
+
+        // Allow only integers (0-9) and limit to 2 digits
+        if (charCode > 31 && (charCode < 48 || charCode > 57) || inputValue.length >= 2) {
+            return false;
+        }
+
+        return true;
+    }
+
+    function refreshGrids() {
+
+         var grdRackDetails = $("#grdRackDetails").data("kendoGrid");
+
+        if (grdRackDetails) {
+            grdRackDetails.dataSource.read();
+        }
+
+    }
+
+
+    var isSavingRack = false;
+    var rackId;
+
+    $(document).ready(function () {
+
+        $("#btnCloseRackETF").click(function () {
+            try {
+                $("#ViewRackWindowETF").data("kendoWindow").close();
+            }
+            catch (err) {
+            }
+        });
+
+        function updateFormDataAndCallAjax() {
+                    debugger
+                                 var formData = new FormData();
+            formData.append("ETFshipmentId", $("#ddlSubCommodity").val());
+                                 var selectedValue = $("input[name='rackType']:checked").val();
+                                 if (selectedValue) {
+                                     formData.set("ClickFrom", selectedValue);
+
+                                     // Call Ajax function
+                                     $.ajax({
+                                         url: "@Url.Action("RackDetailETF", "QRCodeGeneration")",
+                                         type: 'POST',
+                                         data: formData,
+                                         processData: false,
+                                         contentType: false,
+                                         success: function (response) {
+                                             if (response.success) {
+
+                                                 if (response.retStatus === "Success") {
+                                                     debugger
+
+                                                     var grid = $("#GrdVewRackGrd").data("kendoGrid");
+
+                                                     if (response.data && Array.isArray(response.data)) {
+                                                         grid.dataSource.data(response.data);
+                                                         grid.refresh();
+
+                                                         if (response.data.length > 0) {
+                                                             rackId = response.data[0].RackId;
+                                                             console.log("RackId:", rackId);
+
+                                                         } else {
+                                                             console.log("No data available to read RackId");
+                                                         }
+
+                                                     }
+
+
+                                                     $("#txtNewBoxNumber").val(response.newBoxNumber);
+
+
+                                                     $("#btnsaveButton").prop("disabled", false);
+                                                     $("#txtMaxCapacity").prop("readonly", false);
+                                                     $("#txtNewRackNumber").prop("readonly", false);
+                                                     $("#txtNewBinShelf").prop("readonly", false);
+                                                     $("#txtBoxMaxCapacity").prop("readonly", false);
+                                                     $("#txtRackManualBoxNumber").prop("readonly", false);
+                                                     $("#ErorMsg").hide();
+                                                 } else if (response.retStatus === "Failed") {
+
+                                                     //var grid = $("#GrdVewRackGrd").data("kendoGrid");
+                                                     //if (response.data && Array.isArray(response.data)) {
+                                                     //    grid.dataSource.data(response.data);
+                                                     //    grid.refresh();
+
+                                                     //    if (response.data.length > 0) {
+                                                     //        rackId = response.data[0].RackId;
+                                                     //        console.log("RackId:", rackId);
+                                                     //    } else {
+                                                     //        console.log("No data available to read RackId");
+                                                     //    }
+                                                     //}
+
+                                                     /*   $("#txtNewBoxNumber").val(response.newBoxNumber);*/
+
+                                                     $("#txtMaxCapacity").prop("readonly", true);
+                                                     $("#txtNewRackNumber").prop("readonly", true);
+                                                     $("#txtNewBinShelf").prop("readonly", true);
+                                                     $("#txtBoxMaxCapacity").prop("readonly", true);
+                                                     $("#txtRackManualBoxNumber").prop("readonly", true);
+                                                     $("#btnsaveButton").prop("disabled", true);
+
+
+                                                     console.error("Operation failed:", response.retMessage);
+                                                     alert(response.retMessage);
+                                                     /* setErrorMessage(response.retMessage || "Operation failed");*/
+                                                 } else {
+                                                     /* setErrorMessage("Unexpected return status: " + response.retStatus);*/
+                                                     alert(response.retStatus);
+                                                 }
+                                             } else {
+                                                 /*  setErrorMessage("Error in Ajax response");*/
+                                                 alert("Error in Ajax response");
+
+                                             }
+                                         },
+                                         error: function (xhr, status, error) {
+                                             console.error("Ajax request failed:", error);
+                                             /*setErrorMessage("Failed to communicate with the server. Please try again.");*/
+                                             alert("Failed to communicate with the server. Please try again.");
+                                         }
+                                     });
+                                 }
+                             }
+
+
+
+
+
+        $("input[name='rackType']").change(function () {
+            var selectedValue = $(this).val();
+            if (selectedValue === "NEW RACK") {
+                $("#newRackContainer").show();
+            } else {
+                $("#newRackContainer").hide();
+            }
+            updateFormDataAndCallAjax();
+        });
+
+
+
+                      $("#btnsaveRckButton").click(function (e) {
+
+
+                            e.preventDefault();
+
+                          if (isSavingRack) {
+                              //alert("A save operation is already in progress.");
+                              return;
+                          }
+
+                          isSavingRack = true;
+
+                                var count = 0;
+                              var selectedValue = $("input[name='rackType']:checked").val();
+
+                                 if (!selectedValue) {
+                                     alert("Please select a rack type.");
+                                     isSavingRack = false;
+                                      return;
+                                     }
+
+                                if (selectedValue === "NEW RACK") {
+                                    if ($("#txtNewRackNumber").val() == "") {
+                                        document.getElementById("txtNewRackNumber").style.border = "1px solid red";
+                                        count++;
+                                    } else {
+                                        document.getElementById("txtNewRackNumber").style.border = "1px solid #cccccc";
+                                    }
+
+                                    if ($("#txtMaxCapacity").val() == "") {
+                                        document.getElementById("txtMaxCapacity").style.border = "1px solid red";
+                                        count++;
+                                    } else {
+                                        document.getElementById("txtMaxCapacity").style.border = "1px solid #cccccc";
+                                    }
+                                    if ($("#txtRackManualBoxNumber").val() == "") {
+                                        document.getElementById("txtRackManualBoxNumber").style.border = "1px solid red";
+                                        count++;
+                                    } else {
+                                        document.getElementById("txtRackManualBoxNumber").style.border = "1px solid #cccccc";
+                                    }
+                                }
+
+                                if ($("#txtBoxMaxCapacity").val() == "") {
+                                    document.getElementById("txtBoxMaxCapacity").style.border = "1px solid red";
+                                    count++;
+                                } else {
+                                    document.getElementById("txtBoxMaxCapacity").style.border = "1px solid #cccccc";
+                                }
+
+                                if (count > 0) {
+                                    alert("Please Fill All * Required Fields.");
+                                    return false;
+                                } else {
+                                    var SaveData = new FormData();
+                                    SaveData.append("ETFshipmentId", $("#ddlSubCommodity").val());
+                                    SaveData.append("RackId", rackId);
+                                    SaveData.append("RackNo", $("#txtNewRackNumber").val());
+                                    SaveData.append("BinShelfNo", $("#txtNewBinShelf").val());
+                                    SaveData.append("RackMaxCapacity", $("#txtMaxCapacity").val());
+                                    SaveData.append("BoxMaxCapacity", $("#txtBoxMaxCapacity").val());
+                                    SaveData.append("BoxNo", $("#txtNewBoxNumber").val());
+                                    SaveData.append("ManualBoxNumberRack", $("#txtRackManualBoxNumber").val());
+                                    SaveData.append("ClickFrom", selectedValue === "NEW RACK" ? "ADD RACK" : selectedValue);
+
+                                    $.ajax({
+                                        url: "@Url.Action("Insert_RackdataDealIn_ETF", "QRCodeGeneration")",
+                                        type: 'POST',
+                                        data: SaveData,
+                                        processData: false,
+                                        contentType: false,
+                                        success: function (response) {
+                                            isSavingRack = false;
+                                            if (response.retStatus != "") {
+                                                if (response.retStatus === "Success") {
+                                                   alert(response.retMessage);
+                                                    refreshGrids();
+ $("#btnsaveRckButton").prop('disabled', true);
+                                                } else if (response.retStatus === "Failed") {
+                                                    alert(response.retMessage);
+                                                    isSavingRack = false;
+ $("#btnsaveRckButton").prop('disabled', true);
+                                                } else {
+                                                    alert("Unexpected response status");
+ $("#btnsaveRckButton").prop('disabled', true);
+                                                }
+                                            } else {
+                                                alert("Error in Ajax response");
+ $("#btnsaveRckButton").prop('disabled', true);
+                                            }
+                                        },
+                                        error: function (xhr, status, error) {
+                                            console.error("Ajax request failed:", error);
+                                            alert("Failed to communicate with the server. Please try again.");
+ $("#btnsaveRckButton").prop('disabled', true);
+                                        }
+                                    });
+                                }
+                            });
+
+    })
+
+</script>
+
+<div class="row col-sm-12">
+    <br />
+    <div class="form-group">
+        <div class="row">
+            <div class="col-sm-4 form-group">
+                <input type="radio" name="rackType" value="EXISTING RACK" id="rdbAPTER" /> <label for="rdbAPTER">Add Pallet To Existing Rack</label>
+            </div>
+            <div class="col-sm-4 form-group">
+                <input type="radio" name="rackType" value="NEW RACK" id="rdbNewRack"> <label for="rdbNewRack">New Rack</label>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                @(Html.Kendo().Grid<ShipmentModel.AddRackDetailToGrid>()
+                 .Name("GrdVewRackGrd")
+                 .Columns(columns =>
+                 {
+
+                     columns.Bound(p => p.RackId).Filterable(false).Visible(false);
+                     columns.Bound(p => p.RackNo).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Number").Width(60); ;
+                     columns.Bound(p => p.RackMaxCapacity).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack Max Capacity").Width(60); ;
+                     columns.Bound(p => p.BoxCount).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Box Count").Width(60);
+                     columns.Bound(p => p.ToBeaddedBox).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("To Be Added Box").Width(50);
+
+
+                 })
+                 .Pageable(p =>
+                  p.PageSizes(new List<object> { 5, 10, 20, 100 })
+                  )
+                  //.Pageable()
+                  .Sortable()
+                  .Scrollable()
+                  //.Groupable()
+                  //.Selectable(selectable => selectable
+                  //.Mode(GridSelectionMode.Single))
+                  .PersistSelection(false)
+                  .Filterable(f => f.Mode(GridFilterMode.Row))
+                  .HtmlAttributes(new { style = "height:200px;" })
+                  .DataSource(dataSource => dataSource
+                  .Ajax()
+                  .PageSize(20)
+                  //.Events(e => e.RequestEnd("onRequestEnd"))
+                  .ServerOperation(false)
+                  .Model(model =>
+                  {
+
+                      model.Id(p => p.RackId);
+                  })
+                  // .Read(read => read.Action("Openrackdetil", "Shipment"))
+                  )
+                  .ColumnMenu()
+                  .AutoBind(false)
+                  .Resizable(resize => resize.Columns(true))
+                  .Reorderable(reorder => reorder.Columns(true))
+
+                              )
+            </div>
+        </div>
+        <br />
+        <br />
+        <div id="newRackContainer" style="display: none;">
+            <div class="row col-sm-12">
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label class="control-label">New Rack Number<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group" style="left:-9%">
+                    <input class="form-control col-sm-2" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" id="txtNewRackNumber" onkeypress="return validatetotakeAlphaNumeric(event)" maxlength="5" />
+                </div>
+            </div>
+
+            <div class="row col-sm-12 ">
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label class="control-label">New Bin / Shelf:</label>
+                </div>
+                <div class="col-sm-4 form-group" style="left:-9%">
+                    <input id="txtNewBinShelf" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" class="form-control col-sm-2" onkeypress="return validatetotakeAlphaNumeric(event)" maxlength="5" />
+                </div>
+
+            </div>
+
+            <div class="row col-sm-12 ">
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label class="control-label">Rack Max Capacity<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group" style="left:-9%">
+                    <input id="txtMaxCapacity" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" class="form-control col-sm-2" onkeypress="return validateToTakeNumeric(event)" />
+                </div>
+            </div>
+
+            <div class="row col-sm-12 ">
+                <div class="col-sm-2 form-group" style="left:-6%">
+                    <label class="control-label">Manual Box Number<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group" style="left:-9%">
+                    <input id="txtRackManualBoxNumber" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" class="form-control col-sm-2" onkeypress="return validatetotakeAlphaNumeric(event)" maxlength="10" />
+                </div>
+
+            </div>
+        </div>
+
+        <div class="row col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-6%">
+                <label class="control-label">New Box Number<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-4 form-group" style="left:-9%">
+                <input class="form-control col-sm-2" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" id="txtNewBoxNumber" onkeypress="return validateToTakeNumeric(event)" readonly />
+            </div>
+        </div>
+
+        <div class="row col-sm-12">
+            <div class="col-sm-2 form-group" style="left:-6%">
+                <label class="control-label"> Box Max Capacity<span style="color:red">*</span>:</label>
+            </div>
+            <div class="col-sm-4 form-group" style="left:-9%">
+                <input class="form-control col-sm-2" style="height: 30px; width: 160px; padding-top: 2px; padding-bottom: 2px; transform: translateY(-5px);" id="txtBoxMaxCapacity" onkeypress="return validateToTakeNumeric(event)" />
+            </div>
+        </div>
+
+        <div class="row col-sm-12">
+            <div class="col-sm-12 form-group">
+                <span id="ErorMsg" class="error-message" style="display: block;"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            @*<div class="f1-buttons">*@
+            <div class="col-md-12 text-right">
+                <button class="btn btn-primary" id="btnsaveRckButton">Save</button>
+                <button type="submit" id="btnCloseRackETF" class="btn btn-primary">Close</button>
+            </div>
+            @*</div>*@
+        </div>
+
+    </div>
+</div>

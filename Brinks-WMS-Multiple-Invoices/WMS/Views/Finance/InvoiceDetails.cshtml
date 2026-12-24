@@ -1,0 +1,360 @@
+﻿@model ShipmentModel.Finance.InvoiceDetails
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<style type="text/css">
+    .rosize {
+        width: 10px;
+    }
+
+    .hrline {
+        border: solid 1px;
+    }
+
+    .headertext {
+        font-family: Arial;
+    }
+
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .k-grid td {
+        padding: 0.4em .6em;
+    }
+
+    .k-filter-row th, .k-grid-header th.k-header {
+        padding: 0px .6em;
+    }
+
+    .k-grid-header th.k-header {
+        padding-top: 6px;
+        padding-bottom: 6px;
+    }
+
+    .k-panel > .k-item > .k-link, .k-panelbar > .k-item > .k-link {
+        line-height: 2em;
+    }
+
+    .k-grid-header .k-header, .k-grid-header .k-header .k-link, .k-grid-header .k-link, .k-grid-header .k-link:link, .k-pager-info, .k-scheduler-agendaview .k-scheduler-datecolumn, .k-scheduler-header {
+        color: black;
+    }
+</style>
+<script type="text/javascript">
+    function grdGrdInvoice_dataBound(e) {
+        var gridSelect = $("#GrdInvoiceDetails").data("kendoGrid");
+        for (var i = 0; i < gridSelect.columns.length; i++) {
+            gridSelect.autoFitColumn(i);
+        }
+    }
+</script>
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice To  :</label>
+                    </div>
+                    <div class="col-sm-10 form-group">
+                        <textarea rows="2" class="form-control" readonly id="txtInvoiceTo"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceNo" readonly type="text" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Print Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("PrintDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @disabled = "disable" })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Preferred Currency :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()
+                             .Name("ddlPreferredCurrency")
+                             .OptionLabel("--Select Preferred Currency--")
+                             .DataTextField("statusname")
+                             .DataValueField("statusid")
+                             .HtmlAttributes(new { style = "width:100%" ,  @disabled = "disable"})
+                             .Filter("contains")
+                             .DataSource(source =>
+                             {
+                                 source.Read(read =>
+                                 {
+                                     read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+
+                                 })
+                                        .ServerFiltering(false);
+                             })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Date Created :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("DateCreated").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;",  @disabled = "disable" })
+                        )
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Exchange Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("ExchangeDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;",  @disabled = "disable" })
+                        )
+                    </div>
+
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Acct. Period Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("PeriodDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;",  @disabled = "disable" })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Header Comment :</label>
+                    </div>
+                    <div class="col-sm-10 form-group">
+                        <textarea rows="2" class="form-control" id="txtHeaderComment"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Footer Comment :</label>
+                    </div>
+                    <div class="col-sm-10 form-group">
+                        <textarea rows="2" class="form-control" readonly id="txtFooterComment"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Status :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtStatus" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Term :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceTerm" type="text" readonly class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Export Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("ExportDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;",  @disabled = "disable" })
+                        )
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Credit Reason :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DropDownList()    
+                            .Name("ddlCreditReason")
+                            .OptionLabel("--Select Credit Reason--")
+                            .DataTextField("statusname")
+                            .DataValueField("statusid")
+                            .HtmlAttributes(new { style = "width:100%", @disabled = "disable" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                                source.Read(read =>
+                                {
+                                    read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+
+                                })
+                                .ServerFiltering(false);
+                            })
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Export Batch No :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtExportBatchNo" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Account # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtAccountNo" type="text" readonly class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Invoice Batch # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtInvoiceBatchNo" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Branch :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtBranch" type="text" readonly class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Related Invoice # :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtRelatedInvoiceNo" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Atlas Sent Date :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @(Html.Kendo().DatePicker().Name("AtlasSentDate").Format("dd-MM-yyyy")
+.HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @disabled = "disable" })// @readonly = "true" 
+                        )
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Copy Emailed :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtCopyEmailed" type="text" readonly class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">BITS Comm Group :</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtBITSCommGroup" type="text" readonly class="form-control" />
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Document :</label>
+                    </div>
+                    <div class="col-sm-4 form-group" style="text-align:left">
+                        <input type="radio" name="rdDocument" value="Original" checked /><span>Original</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <input type="radio" name="rdDocument" value="Duplicate" /><span>Duplicate</span>
+                    </div>
+                </div>
+            </div>
+            <br />
+            <br />
+            <div class="row">
+                <div class="col-sm-12" style="text-align: left">
+                    @(Html.Kendo().Grid<ShipmentModel.Finance.InvoiceDetails>()
+                                        .Name("GrdInvoiceDetails")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(p => p.SHIPMENT_ID).Visible(false).Filterable(false);
+                                            columns.Bound(p => p.REVENUE_ID).Visible(false).Filterable(false);
+                                            columns.Bound(p => p.TYPE).Title("TYPE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.SHIPMENT_NO).Title("SHIPMENT_NO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.STATUS).Title("DESCRIPTION").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.INVOICE_AMOUNT).Title("INVOICE AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.INVOICE_AMOUNT_CURRENCY).Title("INVOICE CURRENCY").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.INVOICE_AMOUNT_TAX).Title("INVOICE TAX AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.TRANS_AMOUNT).Title("TRANSACTION AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.TRANS_AMOUNT_CURRENCY).Title("TRANSACTION CURRENCY").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.TRANS_TAX_AMOUNT).Title("TRANSACTION TAX AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            //columns.Bound(p => p.LOCAL_AMOUNT).Title("LOCAL AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            //columns.Bound(p => p.LOCAL_AMOUNT_CURRENCY).Title("LOCAL TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            //columns.Bound(p => p.LOCAL_AMOUNT_TAX).Visible(false).Filterable(false);
+                                            //columns.Bound(p => p.USD_AMOUNT).Title("USD AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            //columns.Bound(p => p.USD_AMOUNT_CURRENCY).Title("USD TAX").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            //columns.Bound(p => p.USD_AMOUNT_TAX).Visible(false).Filterable(false);
+                                        })
+
+                                        .Pageable(p => p.PageSizes(new List<object>
+                                            { 5, 10, 20, 100 }))
+                                            .Sortable()
+                                            .Scrollable()
+                                            // .Groupable()
+                                            .ToolBar(toolbar =>
+                                            {
+                                            toolbar.Template(@<text>
+                                                    <div class="refreshBtnContainer">
+                                                        <a id="btnReprint" class="k-pager-view k-link k-button" title="Reprint">Reprint</a>
+                                                        <a id="btnView" class="k-pager-view k-link k-button" title="View">View</a>
+                                                        <a id="btnSendToAtas" class="k-pager-view k-link k-button" title="Send To Atas">Send To Atas</a>
+                                                        <a id="btnEmail" class="k-pager-view k-link k-button" title="Email">Email</a>
+                                                        <a id="btnExport" class="k-pager-view k-link k-button" title="Export">Export</a>
+                                                        <a id="btnSendToTOC" class="k-pager-view k-link k-button" title="Send To TOC">Send To TOC</a>
+                                                        <a id="btnSendToSears" class="k-pager-view k-link k-button" title="Send To Sears">Send To Sears</a>
+                                                        <a id="btnClose" class="k-pager-view k-link k-button" title="Close">Close</a>
+                                                    </div>
+                                                </text>);
+                            })
+    .Selectable(selectable => selectable
+    .Mode(GridSelectionMode.Single))
+    .PersistSelection(true)
+    .Filterable(f => f.Mode(GridFilterMode.Row))
+    .Events(events =>
+    {
+            //events.Change("Grid_OnRowSelect");
+            events.DataBound("grdGrdInvoice_dataBound");
+
+    })
+    .HtmlAttributes(new { style = "height:400px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .ServerOperation(false)
+     .Read(read => read.Action("GetInvoiceDetails", "Finance"))
+    )
+    .ColumnMenu()
+    .Resizable(resize => resize.Columns(true))
+    .Reorderable(reorder => reorder.Columns(true))
+                    )
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

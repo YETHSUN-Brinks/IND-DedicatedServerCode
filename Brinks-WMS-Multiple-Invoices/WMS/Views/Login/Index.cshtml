@@ -1,0 +1,169 @@
+﻿@model ShipmentModel.Login
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<link href="~/Content/style.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/Login/Validations.js"></script>
+<style>
+    /* enable absolute positioning */
+    .inner-addon {
+        position: relative;
+    }
+
+        /* style icon */
+        .inner-addon .glyphicon {
+            position: absolute;
+            padding: 10px;
+            pointer-events: none;
+        }
+
+    /* align icon */
+    .left-addon .glyphicon {
+        left: 0px;
+    }
+
+    .right-addon .glyphicon {
+        right: 0px;
+    }
+
+    /* add padding  */
+    .left-addon input {
+        padding-left: 30px;
+    }
+
+    .right-addon input {
+        padding-right: 30px;
+    }
+</style>
+<style>
+    .button {
+        background-color: #41c1f4;
+        border: none;
+        color: white;
+        height: 45px;
+        padding: 5px 80px;
+        text-align: center;
+        text-decoration: none;
+        display: inline-block;
+        font-size: 20px;
+        margin: 4px 4px;
+        /*cursor: pointer;*/
+    }
+</style>
+<html>
+<head>
+    <title>LoginPage</title>
+    <script type="text/javascript" language="javascript">
+
+        $(document).ready(function () {
+
+            $.ajax({
+                url: "@Url.Action("GetCountries", "Common")",
+                type: "POST",
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner(); },
+                success: function (response) {
+                    debugger
+                    var dropdownlist = $("#ddlCountry").data("kendoDropDownList");
+                    dropdownlist.dataSource.data(response);
+                    //dropdownlist.value("C24DD380-EBB1-4C4F-A6D8-3DABDD56E0EE");
+                    dropdownlist.text("India");
+
+                    //$("#ddlCountry").data('kendoDropDownList').text('C24DD380-EBB1-4C4F-A6D8-3DABDD56E0EE');
+                    //$("#ddlCountry").data('kendoDropDownList').value('C24DD380-EBB1-4C4F-A6D8-3DABDD56E0EE');
+
+                    hidePageLoadingSpinner(true);
+                }
+            });
+
+        })
+
+        function ClearMessages() {
+            if (validate() == false) {
+                return false;
+            }
+            $("#loginform").submit();
+        }
+
+        function showPageLoadingSpinner() {
+            $('#ajaxLoaderDiv').show();
+        }
+        function hidePageLoadingSpinner() {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv').hide();
+            }, 1000);
+        }
+
+    </script>
+    <link href="~/Content/kendo/2018.1.221/kendo.common.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.common-material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.mobile.min.css" rel="stylesheet" />
+    <script src="~/Scripts/kendo/2018.1.221/angular.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/jszip.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.all.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.aspnetmvc.min.js"></script>
+</head>
+<body style="background: url(/wms/Content/Images/bg.png) ">
+    <div id="wrapper" style="vertical-align: middle;">
+        <form name="login-form" class="login-form" id="loginform" action="~/Login/Index" method="post">
+            <div class="header" style="padding: 10px 30px 10px 30px">
+                 <div class="panel-heading" style="color: steelblue; font-size:14px;">WAREHOUSE MANAGEMENT SYSTEM v 1.0</div>
+            </div>
+            @* <img src="~/Content/Images/logo1.png" style="position:static;padding-left:9% ;z-index:1;" />*@
+            <img src="~/Content/Images/Brinks.png" style="position:static;padding-left:9% ;z-index:1;" />
+            <br />
+            <div class="content">
+                <div class="col-sm-3 form-group">
+                    @(
+                                            Html.Kendo().DropDownList()
+                                            .Name("ddlCountry")
+                                            .OptionLabel("--Select Country--")
+                                            .DataTextField("name")
+                                            .DataValueField("guid")
+                                            .HtmlAttributes(new { style = "width:100%" })
+                                            .Filter("contains")
+                                             //.Events(e => e.Change("OnCountryChange"))
+                                             //.DataSource(source => source
+                                             //    .Custom()
+                                             //    .Sort(s => s.Add("name"))
+                                             //    .Transport(tr => tr
+                                             //        .Read(read =>
+                                             //        {
+                                             //            read.Action("GetCountries", "Common");
+                                             //        })
+                                             //    ).ServerFiltering(false))
+                    )
+                </div>
+                <br />
+                <input id="Username" name="username" style="width:251px" type="text" autofocus class="req input username" placeholder="Username" maxlength="50" />
+                <div class="user-icon">
+                </div>
+                <input name="password" type="password" style="width:251px" class="input password req" placeholder="Password"
+                       id="Password" @*onkeypress="capLock(event)"*@ ondragstart="return false" onselectstart="return false"
+                       maxlength="20" />
+                <div class="pass-icon">
+                </div>
+                <br /><br />
+                   <input type="submit" style="width:296px" value="Login" class="button btn btn-lg " @*onclick="Log();"*@>
+            </div>
+            <div style="font-family: 'Lato', Calibri, Arial, sans-serif; color: Red; font-size: 13px;
+            font-weight: 100; padding: 0px 20px 40px 20px;">
+            </div>
+        </form>
+		 
+        <div>
+            @if (ViewBag.Error != null)
+            {
+                @ViewBag.Error
+            }
+        </div>
+    </div>
+	 
+    <div class="gradient">
+    </div>
+</body>
+</html>

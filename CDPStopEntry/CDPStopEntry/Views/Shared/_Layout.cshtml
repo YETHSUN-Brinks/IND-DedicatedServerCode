@@ -1,0 +1,321 @@
+﻿@{
+
+    string cdpSiteURL = @System.Configuration.ConfigurationManager.AppSettings["cdpSiteURL"].ToString();
+}
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title</title>
+    @Styles.Render("~/Content/css")
+
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <script type="text/javascript" src="~/Scripts/jquery-1.12.4.js"></script>
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <link href="~/Content/assest/css/style.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/assest/css/font-awesome.min.css">
+    <link href="~/Content/assest/css/sweetalert.css" rel="stylesheet" />
+    <link rel="stylesheet" href="~/Content/bootstrap-table-expandable.css">
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+    <link href="~/Content/progress-wizard.min.css" rel="stylesheet" />
+    <link href="~/Content/bootstrap-table-expandable.css" rel="stylesheet">
+    <link href="~/Content/kendo/2018.1.221/kendo.common.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.common-material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.min.css" rel="stylesheet" />
+    <link href="~/Content/kendo/2018.1.221/kendo.material.mobile.min.css" rel="stylesheet" />
+    @*<link href="~/Content/Site.css" rel="stylesheet" type="text/css" />*@
+
+    <link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+    <script src="~/Scripts/jquery-ui.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/jszip.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.all.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/kendo.aspnetmvc.min.js"></script>
+    <script src="~/Scripts/jquery.dataTables.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/kendo.modernizr.custom.js"></script>
+    @*<script src="~/Scripts/bootstrap-table-expandable.js"></script>*@
+    <script src="~/Scripts/kendo/2018.1.221/kendo.datepicker.min.js"></script>
+    <script src="~/Scripts/kendo/2018.1.221/angular.min.js"></script>
+
+    <style>
+
+        #BgvsHeader {
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            color: #003380;
+            font-size: x-large;
+            font-weight: bolder;
+            padding-top: 20px;
+            /*padding-left: 534px;*/
+            TEXT-ALIGN: CENTER;
+        }
+
+        .footer {
+            position: fixed;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            background-color: lightgray;
+            /*color: white;*/
+            text-align: center;
+        }
+
+        iframe {
+            width: 60%;
+            height: 870px;
+        }
+
+        .navbar-collapse {
+            border-bottom: 2px solid #f38023;
+        }
+
+        .navbar-nav > li:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            background-color: #e7e7e7 !important;
+        }
+
+        .navbar-nav > li > a:hover {
+            color: black !important;
+        }
+
+       
+       
+        .navbar-nav > li > a {
+            font-size:15px;
+           }
+
+        #header {
+            color: darkblue;
+            text-align: center;
+            width: -1px;
+            margin-left: 150px;
+            font-weight: bolder;
+            margin-bottom:0px;
+        }
+
+        .nav > li > a {
+            position: relative;
+            display: block;
+            padding: 15px 10px 10px 10px !important;
+        }
+
+        a {
+            color: #134a7a !important;
+            text-decoration: none;
+        }
+
+        /* Reset */
+        ul, li {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+        }
+
+     
+        .menu-item {
+            position: relative;
+            display: inline-block;
+        }
+
+            .menu-item > a {
+                padding: 10px 15px;
+                display: block;
+                color: #000;
+                text-decoration: none;
+            }
+
+               
+
+            .menu-item > .submenu {
+                display: none;
+                position: absolute;
+                background: #f0f0f0;
+                min-width: 180px;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                top: 100%;
+                left: 0;
+                z-index: 999;
+                border-radius:3px;
+            }
+
+            .menu-item:hover > .submenu {
+                display: block;
+            }
+
+       
+        .has-submenu {
+            position: relative;
+        }
+
+            .has-submenu > .submenu {
+                display: none;
+                position: absolute;
+                background: #fff;
+                min-width: 180px;
+                top: 0;
+                left: 100%;
+                box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+                border-radius:3px;
+            }
+
+            .has-submenu:hover > .submenu {
+                display: block;
+                background: #f0f0f0;
+            }
+
+       
+        .submenu a {
+            display: block;
+            padding: 8px 12px;
+            color: #000;
+            text-decoration: none;
+        }
+
+            .submenu a:hover {
+                background: #b7b4b4;
+                border-radius: 4px;
+            }
+
+    </style>
+
+</head>
+<body>
+
+    <nav class="navbar fixed-top" style="background-color: #e7e7e7; margin-bottom:0px;">
+        <div class="container-fluid" id="navigation" style="padding:0px;">
+            <div class="collapse navbar-collapse js-navbar-collapse" style="background: linear-gradient(to bottom, #4ab4c1, #fdfdfd);">
+                <a class="navbar-brand"><img src="~/Content/assest/images/logo.png" alt="Brinks" style="height:20px;"></a>
+                <p class="navbar-brand" id="header">Brinks e CDP v 1.5 (Rel 1.1)</p>
+                <ul class="nav navbar-nav navbar-right" style="color:darkblue">
+                    <li class="dropdown">
+                        <a href="@Url.Action("Index","Home")"> <span class="fa fa-home"> </span> Home </a>
+                    </li>
+
+                    <li class="menu-item">
+                        <a href="#"><span class="fa fa-money"></span> Burial</a>
+                        <ul class="submenu">
+                            <li class="has-submenu">
+                                <a href="#"><span class="fa fa-angle-right"></span> Vault Entry</a>
+                                <ul class="submenu">
+                                    <li><a href="@Url.Action("Index", "BurialBranchEntry")">Branch Entry</a></li>
+                                    <li><a href="@Url.Action("Index", "BurialVaultEntry")">Customer Entry</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-submenu">
+                                <a href="#"><span class="fa fa-angle-right"></span> Reports</a>
+                                <ul class="submenu">
+
+                                    <li><a href="@Url.Action("Reports", "B_Deposit")">Deposit Reports</a></li>
+                                    <li><a href="@Url.Action("Reports", "BurialVaultEntry")">Customer Reports</a></li>
+                                    <li><a href="@Url.Action("Reports", "BurialBranchEntry")">Branch Reports</a></li>
+                                    <li><a href="@Url.Action("VCBReports", "BurialVaultEntry")">Vault Closing Reports</a></li>
+                                    <li><a href="@Url.Action("TransferReport", "BurialVaultEntry")">Transfer Reports</a></li>
+                                </ul>
+                            </li>
+                            <li><a href="@Url.Action("Index", "B_Deposit")">Deposit Entry</a></li>
+                            <li><a href="@Url.Action("Funding", "Burial")">Funding</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="@Url.Action("CDPList", "CDPStop")"> <span class="fa fa-map"> </span> CDP </a>
+                    </li>
+                    <li class="menu-item">
+						 <a href="#"><span class="fa fa-money"></span> Adhoc</a>
+                         <ul class="submenu">
+                             <li class="has-submenu">
+                                 <a href="@Url.Action("Adhoc", "Adhoc")"> <span class="fa fa-angle-right"> </span> Adhoc </a>
+                             </li>
+                             @*<li class="has-submenu">
+            <a href="@Url.Action("AdhocReport", "Adhoc")"> <span class="fa fa-angle-right"> </span> Report </a>
+        </li>*@
+                             <li class="has-submenu">
+                                 <a href="#">
+                                     <span class="fa fa-angle-right"></span> Report
+                                 </a>
+
+                                 <ul class="submenu">
+                                     <li>
+                                         <a href="@Url.Action("AdhocReport", "Adhoc")">
+                                             <span class="fa fa-angle-right"></span> MIS Report
+                                         </a>
+                                     </li>
+                                     <li>
+                                         <a href="@Url.Action("GetPendingReports", "Adhoc")">
+                                             <span class="fa fa-angle-right"></span> Pending Report
+                                         </a>
+                                     </li>
+                                 </ul>
+                             </li>
+
+                         </ul>
+					 </li>
+                    <li class="dropdown">
+                        <a href="@Url.Action("Index","CDPStop")"> <span class="fa fa-car"> </span> CDPStop </a>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" data-toggle="dropdown"> <span class="fa fa-database"> </span> MBC </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("MBCFinalize","MBC")" id="MBCFinalize"><span class="fa fa-angle-right"></span> Finalize</a></li>
+                            <li><a href="@Url.Action("MBCDataEntry","MBC")" id="MBCDataEntry"><span class="fa fa-angle-right"></span> Data Entry</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle LinkData" data-toggle="dropdown"> <span class="fa fa-user"> </span> @ViewBag.username </a>
+                        <ul class="dropdown-menu" role="menu">
+                            <li><a href="@Url.Action("Logout","User")" id="MBCFinalize"><span class="fa fa-angle-right"></span> LogOut</a></li>
+                        </ul>
+                    </li>
+
+
+                </ul>  @*ul ends here*@
+
+            </div>
+        </div>
+    </nav>
+
+    @RenderBody()
+
+
+    <input type="hidden" id="hdnCDPSiteURL" value="@cdpSiteURL" />
+
+    <script>
+        var timeoutDuration = 15 * 60 * 1000; 
+        var timeout;
+
+        function resetTimer() {
+            clearTimeout(timeout);
+            timeout = setTimeout(SessionEnd, timeoutDuration);
+        }
+
+        function SessionEnd() {
+            window.location.href = "http://10.195.20.173/CDPStopEntry/User/Login";
+        }
+
+        window.onload = resetTimer;
+        document.onmousemove = resetTimer;
+        document.onkeypress = resetTimer;
+        document.onclick = resetTimer;
+        document.onscroll = resetTimer;
+    </script>
+
+
+
+
+    @*@Scripts.Render("~/bundles/jquery")*@
+    @Scripts.Render("~/bundles/bootstrap")
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,187 @@
+﻿@model IEnumerable<ShipmentModel.ShipmentCreation>
+
+@{
+    ViewBag.Title = "ViewRack_pallet";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<div class="row col-sm-12">
+    <br />
+    <div class="form-group">
+        <div class="col-sm-2 form-group">
+            <label style="display: inline-block;"> Branch:</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label style="display: inline-block;"> Custodian Name :</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label style="display: inline-block;"> Mutual Fund :</label>
+        </div>
+        <div class="col-sm-2 form-group">
+            <label style="display: inline-block;"> Authorize Party :</label>
+        </div>
+    </div>
+</div>
+<div class="row col-sm-12">
+    <div class="form-group">
+        <div class="col-sm-2">
+            <div id="ddlbranch" style="width:100%"></div>
+        </div>
+        <div class="col-sm-2">
+            <div id="ddlCusId" style="width:100%"></div>
+        </div>
+        <div class="col-sm-2">
+            <div id="ddlmutual" style="width:100%"></div>
+        </div>
+        <div class="col-sm-2">
+            <div id="ddlauthorized" style="width:100%"></div>
+        </div>
+
+
+        <div class="col-sm-2 form-group">
+            <button type="button" class="btn btn-primary" id="btnsearch">Search</button>
+        </div>
+        <div class="col-sm-2 form-group">
+            <button type="button" class="btn btn-primary" id="btnexcel">Export To Excel</button>
+        </div>
+    </div>
+</div>
+
+<div class="row" style="padding-top:2px" id="divrack">
+    <div class="col-sm-12">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        @(Html.Kendo().Grid<ShipmentModel.ViewOrNewPalletModel>()
+                     .Name("gridVieworNewPallet")
+                     .Columns(columns =>
+                     {
+
+
+                         columns.Bound(p => p.Pallet_Guid).Filterable(false).Visible(false);
+                         columns.Bound(p => p.custodian).Width(100).Title("Custodian Name");
+                         columns.Bound(p => p.mutualfund).Width(100).Title("Mutual Fund");
+                         columns.Bound(p => p.Athrizeparty).Width(100).Title("Authorize Party");
+                         columns.Bound(p => p.Rack_Number).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Rack No").Width(100);
+                         columns.Bound(p => p.rackweight).Width(100).Title("Rack Weight");
+                         columns.Bound(p => p.Available_Weight).Width(100).Title("Qty in Rack");
+                         columns.Bound(p => p.Pallet_Number).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Title("Pallet No").Width(100);
+                         columns.Bound(p => p.pallet_weight).Width(100).Title("TotalWeight");
+                         columns.Bound(p => p.pallet_qty).Width(100).Title("Qty in Pallet");
+                     })
+                             .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                             .Sortable()
+                             .Scrollable()
+                             .Filterable(f => f.Mode(GridFilterMode.Row))
+                             .HtmlAttributes(new { style = "height:350px;" })
+                             .DataSource(dataSource => dataSource
+                             .Ajax()
+                             .PageSize(5)
+                             //.Read(read => read.Action("ShipmentDODetails_Read", "Shipment"))
+                             .ServerOperation(false)
+                             )
+                             .PersistSelection(true)
+                             .AutoBind(false)
+                             //.Events(events => events.DataBound("gridShipmentDeal_DODetail_dataBound"))
+                             .ColumnMenu()
+                             .Resizable(resize => resize.Columns(true))
+                             .Reorderable(reorder => reorder.Columns(true))
+                             .Selectable()
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        var data = [
+            { text: "--Select Branch--", value: "0" },
+            { text: "Mumbai-Byculla", value: "1" },
+            { text: "Pune", value: "2" },
+            { text: "Vizag", value: "3" }
+        ];
+
+        // Initialize the Kendo DropDownList
+        $("#ddlbranch").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: data
+        });
+        var cusdata = [
+            { text: "--Select Custodian--", value: "0" },
+            { text: "DB", value: "1" },
+            { text: "SBISG", value: "2" },
+            { text: "ORBIS", value: "3" }
+        ];
+
+        // Initialize the Kendo DropDownList
+        $("#ddlCusId").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: cusdata
+        });
+        var MFData = [
+            { text: "--Select Mutual Fund--", value: "0" },
+            { text: "Nippon", value: "1" },
+            { text: "ICICI", value: "2" },
+
+        ];
+        // Initialize the Kendo DropDownList
+        $("#ddlmutual").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: MFData
+        });
+
+        var AuParty = [
+            { text: "--Select Authorize Party--", value: "0" },
+            { text: "Augumont", value: "1" },
+            { text: "RSBL", value: "2" },
+            { text: "Amrapali", value: "2" },
+
+        ];
+        // Initialize the Kendo DropDownList
+        $("#ddlauthorized").kendoDropDownList({
+            dataTextField: "text",
+            dataValueField: "value",
+            dataSource: AuParty
+        });
+
+        showPageLoadingSpinner();
+        //$("#divrack").hide();
+        $("#btnexcel").hide();
+
+        $("#btnsearch").click(function () {
+            //$("#divrack").show();
+            $("#btnexcel").show();
+             $.ajax({
+            url: "@Url.Action("ViewOrNewPalletRack", "Shipment")",
+            type: "POST",
+            data: { },
+            dataType: "json",
+            beforeSend: function () { showPageLoadingSpinner(); },
+            success: function (response) {
+                var entityGrid = $("#gridVieworNewPallet").data("kendoGrid");
+                entityGrid.dataSource.data(response);
+                hidePageLoadingSpinner();
+            },
+            error: function (response) {
+                hidePageLoadingSpinner();
+                swal({
+                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+
+            },
+        });
+        });
+
+        hidePageLoadingSpinner();
+    });
+</script>
+
+

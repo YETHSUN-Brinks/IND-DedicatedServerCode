@@ -1,0 +1,77 @@
+﻿@{
+    Layout = null;
+}
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>*@
+<link href="~/Content/Custom.css" rel="stylesheet" />
+@*<link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />*@
+
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+    Grid_OnRowTransfer = function (e) {
+
+        var TraCustomer = $("#txttrnsfer");
+
+
+        var data = this.dataItem(this.select());
+
+        $("#myTransferWindow").data("kendoWindow").close();
+
+        TraCustomer.val(data.CustomerFullName);//IMP
+
+
+
+    }
+
+
+</script>
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+                                                                                                                                                                                            .Name("TransferOwnerList")
+                                                                                                                                                                                            .Columns(columns =>
+                                                                                                                                                                                            {
+                                                                                                                                                                                                columns.Bound(p => p.GUID).Visible(false).Width(80);
+                                                                                                                                                                                                columns.Bound(p => p.CustomerFullName).Width(150);
+                                                                                                                                                                                                columns.Bound(p => p.CustomerCodeExternalReference).Width(150);
+                                                                                                                                                                                                columns.Bound(p => p.CustomerAddress).Width(200);
+                                                                                                                                                                                                columns.Bound(p => p.CitryName).Width(150);
+                                                                                                                                                                                                columns.Bound(p => p.sitecode).Width(200).Visible(false);
+                                                                                                                                                                                                columns.Bound(p => p.MasterCountryName).Width(150);
+
+                                                                                                                                                                                                columns.Bound(p => p.CustomerEmail).Width(200);
+                                                                                                                                                                                                columns.Bound(p => p.TelephoneNo).Width(200);
+                                                                                                                                                                                            })
+                                                                                                                                                                                             .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                                                                                                                                                                                            .Sortable()
+                                                                                                                                                                                            .Scrollable()
+                                                                                                                                                                                           // .Groupable()
+
+                                                                                                                                                                                           .Selectable(selectable => selectable
+                                                                    .Mode(GridSelectionMode.Single))
+                                                                .PersistSelection(true)
+                                                                                                                                                                                           .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                                                                                                                           .HtmlAttributes(new { style = "height:400px;" })
+                                                                                                                                                                                           .DataSource(dataSource => dataSource
+                                                                                                                                                                                           .Ajax()
+                                                                                                                                                                                            .PageSize(5)
+                                                                                                                                                                                           .Read(read => read.Action("GetTransferCousterMerList_Reader", "Shipment"))
+
+                                                                                                                                                                                             //.Model(model => model.Id(p => p.ShipperID))
+                                                                                                                                                                                             )
+                                                                                                                                                                                             .Events(events => events.Change("Grid_OnRowTransfer"))
+                                                                                                                                     ///  .Events(events => events.Change("onchange"))
+                                                                                                                                     .ColumnMenu()
+                                                                                                                                                                                             .Resizable(resize => resize.Columns(true))
+                                                                                                                                                                                             .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>
+

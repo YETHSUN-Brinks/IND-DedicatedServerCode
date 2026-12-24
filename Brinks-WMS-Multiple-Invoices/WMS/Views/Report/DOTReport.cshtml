@@ -1,0 +1,240 @@
+﻿
+@{
+    ViewBag.Title = "DOTReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+
+    .k-dropdown {
+        width: 45vh;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>DOT Report</h4>
+            <div class="row">
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-1 form-group">
+                            <label style="display: inline-block;text-align:right"> From Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("DOTFromDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                                   {
+                                       @class = "form-control",
+                                           style = "width: 100%;"
+                                       })
+                            )
+                        </div>
+
+                        <div class="col-sm-1 form-group">
+                            <label style="display: inline-block;text-align:right"> To Date<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("DOTToDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                                   {
+                                       @class = "form-control",
+                                           style = "width: 100%;"
+                                       })
+                            )
+                        </div>
+
+                        <div class="col-sm-1 form-group">
+                            <label style="display: inline-block;text-align:right"> Branch Name:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                <input id="txtBranch" type="text" class="form-control">
+                                <input type="hidden" id="hdnBranch" />
+                                <span class="input-group-btn">
+                                    <button id="btnBranch" class="btn btn-default" type="button">
+                                        <i class="glyphicon glyphicon-search"></i>
+                                    </button>
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+
+                        <div class="col-sm-1 form-group">
+                            <label style="display: inline-block;text-align:right">DOT Number:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtDotNo" type="text" class="form-control" style="width: 100%;" />
+                        </div>
+
+                        <div class="col-sm-1 form-group">
+                            <label style="display: inline-block;text-align:right">Customer :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @(
+                                        Html.Kendo().DropDownList()
+                                        .Name("ddlCustomer")
+                                        .OptionLabel("--Select Customer--")
+                                        .DataTextField("Name")
+                                        .DataValueField("Guid")
+                                        .HtmlAttributes(new { style = "width: 360px;" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                            })
+                                        .ServerFiltering(false);
+                                        })
+                            )
+                            </div>
+
+                        </div>
+
+                        <div class="col-sm-1 form-group">
+
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <button type="button" id="btngenerateDOTReport" class="btn btn-primary animateErrorIcon">
+                                Generate
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div id="CreateWindow" style="display:none;">
+        @Html.Partial("TEST1")
+    </div>
+    <div id="OpenBranch" style="display:none;">
+        @Html.Partial("_BranchDetails")
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    $(document).ready(function () {
+        var OpenBranchWindow = $("#OpenBranch");
+        $("#txtBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        $("#btnBranch").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                OpenBranchWindow.data("kendoWindow").center().open();
+            }
+        });
+        OpenBranchWindow.kendoWindow({
+            modal: true,
+            width: "500px",
+            title: "Branch List",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+         $("#btngenerateDOTReport").click(function () {
+               var checkSession = funCheckSession();
+               if (checkSession == 'false') {
+                   $('#SSRReoprt').show();
+                   var Customer = $("#ddlCustomer").val();
+                   var Branch = $("#hdnBranch").val();
+                   var DOTNo = $("#txtDotNo").val();
+                   var FromDate = $("#DOTFromDate").val();
+                   var ToDate = $("#DOTToDate").val();
+
+                   if ((FromDate !== "" && ToDate === "") || (FromDate === "" && ToDate !== "")) {
+                       swal({
+                           title: "<small style=\"color: #000000;\">Please select both From Date and To Date.</small>",
+                           customClass: 'swal-wide',
+                           html: true
+                       });
+                       return false;
+                   } else if (FromDate == "" || ToDate == "") {
+                       swal({
+                           title: "<small style=\"color: #000000;\">  Please select all the fields marked with \" * \". </small>",
+                           customClass: 'swal-wide',
+                           html: true
+                       });
+                   }
+                   else
+                   {
+                       $.ajax({
+                           url: '@Url.Action("DOT_Report", "Report")',
+                           data: {
+                               Customer: Customer, Branch: Branch, DOTNo: DOTNo, FromDate: FromDate, ToDate: ToDate
+                           },
+                           cache: false,
+                           type: "POST",
+                           dataType: "html",
+                           beforeSend: function () { showPageLoadingSpinner() },
+                           success: function (data) {
+                               $('#ajaxLoaderDiv4').hide();
+                               $('#SSRReoprt').html(data);                             
+                               $('#BottomHeaderDiv').show();
+                               hidePageLoadingSpinner(true);
+                           },
+                           error: function (data) {
+                               hidePageLoadingSpinner(true);
+                           }
+                       });
+                   }
+               }
+           });
+
+    });
+</script>
+

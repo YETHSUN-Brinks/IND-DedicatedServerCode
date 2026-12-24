@@ -1,0 +1,126 @@
+﻿
+@{
+    ViewBag.Title = "ETFInventory_Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    .k-grid tbody tr {
+        height: 30px;
+    }
+
+    .modal-body {
+        overflow-y: unset;
+        /*max-height:unset;*/
+    }
+
+    a {
+        color: black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>Inventory Report</h4>
+            <div class="row">
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Report Date :<span style="color:red">*</span></label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+
+                            @(Html.Kendo().DatePicker().Name("ETFReportDate").Format("dd-MM-yyyy").HtmlAttributes(new { style = "width: 100%" })
+         )
+
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <button type="button" id="btnViewInventoryReport" class="btn btn-primary animateErrorIcon">
+                                View Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRRrt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDivETF" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+
+</body>
+</html>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+        $("#btnViewInventoryReport").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#SSRRrt').show();
+                var ReportDate = $("#ETFReportDate").val();
+
+
+                if (ReportDate == "" ) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select Report Date. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+               else {
+                    $.ajax({
+                        url: '@Url.Action("Inventory_Report_ETF", "Report")',
+                        data: {
+                            ReportDate: ReportDate
+                        },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            $('#SSRRrt').html(data);
+                            $('#BottomHeaderDivETF').show();
+                        },
+                        error: function (data) {
+                        }
+                    });
+                }
+            }
+        });
+
+    });
+</script>
+
+

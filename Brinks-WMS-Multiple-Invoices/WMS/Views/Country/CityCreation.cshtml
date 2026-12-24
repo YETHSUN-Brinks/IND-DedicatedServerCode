@@ -1,0 +1,191 @@
+﻿
+@{
+    ViewBag.Title = "City Creation";
+    Layout = null;
+}
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Country<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+                                .Name("ddlCreationCountry")
+                                .DataTextField("name")
+                                .OptionLabel("--Select Country--")
+                                .DataValueField("guid")
+                                .HtmlAttributes(new { style = "width:100%" })
+                                .Filter("contains")
+                                .Events(e => e.Change("BindState"))
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetCountrylist", "Country");
+
+                                    })
+                                    .ServerFiltering(false);
+                                })
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">State<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlCreationState")
+                                        .DataTextField("name")
+                                        .OptionLabel("--Select State--")
+                                        .DataValueField("guid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .AutoBind(false)
+                                        .Enable(false)
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">City Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtCreationCityName" type="text" class="form-control">
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Airport Code:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    <input id="txtAirportCode" type="text" class="form-control">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+
+        <div class="col-sm-12 form-group">
+            <button type="Button" id="btn_Save" class="btn btn-primary">Save</button>
+
+            <button type="Button" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+        </div>
+    </div>
+</div>
+
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        debugger;
+        $("#btn_Save").click(function () {
+            var count = 0;
+            if ($("#ddlCreationCountry").val() == "") {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCreationCountry').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if ($("#ddlCreationState").val() == "") {
+                $('#ddlCreationState').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+                count = count + 1;
+            }
+            else {
+                $('#ddlCreationState').data("kendoDropDownList").wrapper.css("border", "none");
+            }
+
+            if (($("#txtCreationCityName").val() == "")) {
+                document.getElementById("txtCreationCityName").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("txtCreationCityName").style.border = "1px solid #cccccc";
+            }
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\">Please Fill All * Required Field.</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var details = {
+                Country_Guid: $("#ddlCreationCountry").val(),
+                State_Guid: $("#ddlCreationState").val(),
+                Guid: "@ViewBag.response",
+                City: $("#txtCreationCityName").val(),
+                AirportCode: $("#txtAirportCode").val()
+            }
+
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCityData", "Country")",
+                dataType: "json",
+                data: { cityModel: details },
+                success: function (response) {
+                    var errorMessage = "";
+                    if (response == "0") {
+                        errorMessage = "Data Updated Successfully";
+                        $('#gridCityDetails').data('kendoGrid').dataSource.read();
+                        $('#gridCityDetails').data('kendoGrid').refresh();
+                        $("#myCityModalMan").modal('hide');
+                    }
+                    else if (response == "-2") {
+                        errorMessage = "Duplicate Values";
+                    }
+                    else {
+                        errorMessage = "Contact To Admin";
+                    }
+                    if (errorMessage != "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + errorMessage + "</small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                },
+            });
+        });
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getCityDetails", "Country")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                success: function (response) {
+                    $("#ddlCreationCountry").data('kendoDropDownList').value(response[0].Country_Guid);
+                    $("#ddlCreationState").data('kendoDropDownList').setDataSource(response[0].StateList);
+                    $("#ddlCreationState").data('kendoDropDownList').value(response[0].State_Guid);
+                    $("#ddlCreationState").data('kendoDropDownList').enable(true);
+                    $("#txtCreationCityName").val(response[0].City)
+                    $("#txtAirportCode").val(response[0].AirportCode)
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            });
+        }
+    });
+
+    
+</script>
+

@@ -1,0 +1,35 @@
+﻿
+@{
+    ViewBag.Title = "TransferReport";
+    Layout = null;
+}
+
+@using ReportViewerForMvc
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title></title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+</head>
+<body>
+    <div id="ajaxLoaderDiv2"></div>
+
+    <div>
+        @if (ViewBag.ReportViewer != null)
+        {
+            @Html.ReportViewer(ViewBag.ReportViewer as Microsoft.Reporting.WebForms.ReportViewer)
+        }
+        else
+        {
+            <iframe src="~/TransferReport.aspx" style="height: 500px; width: 100%; border: solid 1px #ccc;"></iframe>
+        }
+    </div>
+
+
+</body>
+</html>
+
+

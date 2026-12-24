@@ -1,0 +1,255 @@
+ERROR 2024-07-29 09:40:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:40:39 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:42:46 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:19:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:24:53 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:30:36 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:31:00 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:31:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:31:12 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:31:42 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:35:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:38:07 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:39:15 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:39:15 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:42:40 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-07-29 11:43:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:47:33 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2024-07-29 11:49:51 Error : Cannot continue the execution because the session is in the kill state.
+A severe error occurred on the current command.  The results, if any, should be discarded.
+The statement has been terminated.
+ERROR 2024-07-29 11:51:51 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:02:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:03:23 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:15:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:15:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:20:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:23:06 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:32:48 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:32:49 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:38:43 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:51:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:56:12 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:57:30 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:58:35 Error : The source contains no DataRows.
+ERROR 2024-07-29 12:58:46 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:02:51 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:03:43 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:04:14 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:04:14 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:04:59 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:06:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:07:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:07:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:08:13 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:08:13 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:11:06 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:11:10 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:12:18 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:12:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:14:48 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:21:31 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:22:11 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:24:51 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:24:57 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:35:49 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:41:06 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:41:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:41:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:42:46 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:44:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:47:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:49:47 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:50:40 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:51:51 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:52:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:53:33 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:54:35 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:55:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:56:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 01:59:42 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:01:17 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:02:18 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:08:44 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:20:28 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:33:14 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:33:14 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:38:05 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:40:34 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:43:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:46:34 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:52:32 Error : The source contains no DataRows.
+ERROR 2024-07-29 02:58:35 Error : Transaction (Process ID 83) was deadlocked on lock resources with another process and has been chosen as the deadlock victim. Rerun the transaction.
+ERROR 2024-07-29 03:05:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:13:21 Error : Cannot continue the execution because the session is in the kill state.
+ERROR 2024-07-29 03:13:21 Error : Cannot continue the execution because the session is in the kill state.
+A severe error occurred on the current command.  The results, if any, should be discarded.
+ERROR 2024-07-29 03:16:43 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:16:59 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:17:14 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:17:28 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:17:40 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:17:44 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:19:42 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:23:36 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:23:41 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:30:49 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:39:16 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:44:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:47:49 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:49:54 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:50:24 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:53:37 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:53:37 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:55:27 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:55:53 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:56:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:56:55 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:58:59 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:59:32 Error : The source contains no DataRows.
+ERROR 2024-07-29 03:59:43 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:00:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:00:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:09:04 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:09:33 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:18:22 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:22:22 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:28:35 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:28:45 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:29:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:37:21 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:45:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:45:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 04:54:54 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:08:52 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:17:45 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:19:15 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:20:12 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:20:17 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:20:28 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:21:33 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:22:10 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:23:27 Error : The request failed with HTTP status 503: Service Unavailable.
+ERROR 2024-07-29 05:23:30 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:23:30 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:23:34 Error : The request failed with HTTP status 503: Service Unavailable.
+ERROR 2024-07-29 05:23:46 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:23:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:23:58 Error : .NET Framework runtime has been stopped.
+ERROR 2024-07-29 05:24:08 Error : Unable to connect to the remote server
+ERROR 2024-07-29 05:24:13 Error : Cannot continue the execution because the session is in the kill state.
+A severe error occurred on the current command.  The results, if any, should be discarded.
+ERROR 2024-07-29 05:24:13 Error : Cannot continue the execution because the session is in the kill state.
+A severe error occurred on the current command.  The results, if any, should be discarded.
+ERROR 2024-07-29 05:24:14 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:15 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:15 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:18 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:18 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:18 Error : A connection was successfully established with the server, but then an error occurred during the pre-login handshake. (provider: TCP Provider, error: 0 - The specified network name is no longer available.)
+ERROR 2024-07-29 05:24:33 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:25:03 Error : Unable to connect to the remote server
+ERROR 2024-07-29 05:25:19 Error : Unable to connect to the remote server
+ERROR 2024-07-29 05:28:41 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:28:42 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:28:42 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:28:42 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:28:42 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:28:49 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-29 05:32:54 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:34:47 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:36:04 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:40:02 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:40:04 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:40:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:40:49 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:40:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:41:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:41:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:41:25 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:42:52 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:43:02 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:47:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:54:45 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-07-29 05:54:45 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-07-29 05:56:54 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:58:16 Error : The source contains no DataRows.
+ERROR 2024-07-29 05:59:21 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:01:44 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:03:26 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:03:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:03:38 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:08:59 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:12:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:12:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:14:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:14:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:17:56 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:23:46 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:24:11 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:31:39 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:39:59 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:40:08 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:44:11 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:45:21 Error : The source contains no DataRows.
+ERROR 2024-07-29 06:58:13 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:01:01 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:02:23 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:07:03 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:07:15 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:13:05 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:14:41 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:25:32 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:25:58 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:26:23 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:26:25 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:26:39 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:28:25 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:28:34 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:30:26 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:33:33 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:33:51 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:54:55 Error : The source contains no DataRows.
+ERROR 2024-07-29 07:59:44 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:02:00 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:02:00 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:07:12 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:07:19 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:08:21 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:09:11 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:11:42 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:17:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:21:06 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:21:20 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:21:28 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:21:40 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:21:54 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:22:35 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:35:57 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:36:21 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:36:47 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:36:53 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:51:45 Error : The source contains no DataRows.
+ERROR 2024-07-29 08:56:28 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:13:00 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:20:45 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:27:27 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:27:44 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:27:50 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:33:32 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:33:53 Error : The source contains no DataRows.
+ERROR 2024-07-29 09:39:16 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:09:26 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:09:40 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:09:57 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:19:27 Error : The source contains no DataRows.
+ERROR 2024-07-29 10:26:12 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:37:55 Error : The source contains no DataRows.
+ERROR 2024-07-29 11:42:24 Error : The source contains no DataRows.

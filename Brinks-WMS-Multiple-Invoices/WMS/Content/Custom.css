@@ -1,0 +1,525 @@
+﻿      .navbar-collapse {
+    float: left;
+    width: 100%;
+    clear: both;
+}
+.k-button {
+    color: #ffffff;
+    background-color: #3f51b5;
+    border-color: #357ebd;
+}
+
+@media (min-width: 768px) {
+    .navbar-right {
+        margin-top: -50px;
+    }
+}
+.navbar-inverse{
+    background-color:gray;
+}
+.dropdown-submenu {
+    position: relative;
+}
+
+.dropdown-submenu>.dropdown-menu {
+    top: 0;
+    left: 90%;
+    margin-top: -6px;
+    margin-left: -1px;
+    -webkit-border-radius: 0 6px 6px 6px;
+    -moz-border-radius: 0 6px 6px;
+    border-radius: 0 6px 6px 6px;
+}
+
+.dropdown-submenu:hover>.dropdown-menu {
+    display: block;
+}
+
+.dropdown-submenu>a:after {
+    display: block;
+    content: " ";
+    float: right;
+    width: 0;
+    height: 0;
+    border-color: transparent;
+    border-style: solid;
+    border-width: 5px 0 5px 5px;
+    border-left-color: #ccc;
+    margin-top: 5px;
+    margin-right: -10px;
+}
+
+.dropdown-submenu:hover>a:after {
+    border-left-color: #fff;
+}
+
+.dropdown-submenu.pull-left {
+    float: none;
+}
+
+.dropdown-submenu.pull-left>.dropdown-menu {
+    left: -100%;
+    margin-left: 10px;
+    -webkit-border-radius: 6px 0 6px 6px;
+    -moz-border-radius: 6px 0 6px 6px;
+    border-radius: 6px 0 6px 6px;
+}
+
+/* To Dropdown navbar dropdown on hover */
+.navbar-nav > li:hover > .dropdown-menu {
+   display: block;
+}
+
+.modal-dialog {
+  width: 99%;
+  height: 99%;
+  margin: 0;
+  padding: 10px;
+}
+
+.modal-content {
+  height: auto;
+  min-height: 100%;
+  border-radius: 0;
+ background-color:#f2f2f2 ;
+}
+.modal-body {
+    max-height: calc(100vh - 100px);
+    overflow-y: auto;
+    
+}
+.modal-header{
+    color:white;
+     background-color:#003380 ;
+}
+.btn-primary{
+     background-color:#003380 ;
+}
+
+/*thead th{
+    color:white;
+}*/
+ #tblVaultTransferIn, #tblVaultTransferInRequest, #tblVaultTransferOut, #tblVaultTransferOutRequest, #tblVaultTransferOutReserve, #tblCustomerTransferRequest,
+#tblCustomerTransferReserve, #tblCustomerTransfer, #tblInventorySearch, #tblDeliveryInRequest, #tblDeliveryoutRequest {
+    width: 2000px;
+}
+
+    @media (min-width: 1200px) {
+  .container {
+    max-width: 1800px;
+  }
+}
+
+ .ScrollStyle
+{
+    max-height: 200px;
+    overflow-y: scroll;
+}
+
+
+ a{
+     color:black;
+ }
+
+.nav .caret {
+    border-top-color: black;
+}
+/*increase dropdown li width*/
+.dropdown-menu li {
+    /*width: 210px !important;*/
+    height: 35px !important;
+}
+
+ .navbar-nav > li {border-right: 1px solid lightgray;}
+  /*.navbar-nav {border-left: 1px solid #666;}*/
+
+
+  
+/* Form Module */
+.form-module {
+  position: relative;
+  background: #ffffff;
+  max-width: 320px;
+  width: 100%;
+  border: 5px solid #003380;/*#33b5e5;*/
+  box-shadow: 0 0 3px rgba(0, 0, 0, 0.1);
+  margin: 0 auto;
+}
+.form-module .toggle {
+  cursor: pointer;
+  position: absolute;
+  top: -0;
+  right: -0;
+  background: #33b5e5;
+  width: 30px;
+  height: 30px;
+  margin: -5px 0 0;
+  color: #ffffff;
+  font-size: 12px;
+  line-height: 30px;
+  text-align: center;
+}
+.form-module .toggle .tooltip {
+  position: absolute;
+  top: 5px;
+  right: -65px;
+  display: block;
+  background: rgba(0, 0, 0, 0.6);
+  width: auto;
+  padding: 5px;
+  font-size: 10px;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.form-module .toggle .tooltip:before {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: -5px;
+  display: block;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-right: 5px solid rgba(0, 0, 0, 0.6);
+}
+.form-module .form {
+  display: none;
+  padding: 40px;
+}
+.form-module .form:nth-child(2) {
+  display: block;
+}
+.form-module h2 {
+  margin: 0 0 20px;
+ color: #003380 ;/*#33b5e5;*/
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1;
+}
+.form-module input {
+  outline: none;
+  display: block;
+  width: 100%;
+  border: 1px solid #d9d9d9;
+  margin: 0 0 20px;
+  padding: 10px 15px;
+  box-sizing: border-box;
+  font-wieght: 400;
+  -webkit-transition: 0.3s ease;
+  transition: 0.3s ease;
+}
+.form-module input:focus {
+  border: 1px solid #33b5e5;
+  color: #333333;
+}
+.form-module button {
+  cursor: pointer;
+  background:#003380; /*#33b5e5;*/
+  width: 100%;
+  border: 0;
+  padding: 10px 15px;
+  color: #ffffff;
+  -webkit-transition: 0.3s ease;
+  transition: 0.3s ease;
+}
+.form-module button:hover {
+  background: #178ab4;
+}
+.form-module .cta {
+  background: #f2f2f2;
+  width: 100%;
+  padding: 15px 40px;
+  box-sizing: border-box;
+  color: #666666;
+  font-size: 12px;
+  text-align: center;
+}
+.form-module .cta a {
+  color: #333333;
+  text-decoration: none;
+}
+.form-group {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.form-group .fa {
+  position: absolute;
+  right: 15px;
+  top: 17px;
+  color: #999;
+}
+
+.control-label {
+    display: inline-block;
+    width: 180px;
+    text-align: right;
+}
+/*toggle */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 28px;
+}
+
+.switch input {display:none;}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  -webkit-transition: .4s;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  -webkit-transform: translateX(26px);
+  -ms-transform: translateX(26px);
+  transform: translateX(26px);
+}
+
+/* Rounded sliders */
+.slider.round {
+  border-radius: 34px;
+}
+
+.slider.round:before {
+  border-radius: 50%;
+}
+.lblActive{
+    padding-left:65px;
+ padding-top:5px
+
+}
+
+#tblVaultTransfer,#tblCommodity1, #tblCommodity, #tblAdjustmentRequestOpenCommodity, #tblAdjustmentOpenCommodity, #tblAdjustmentRequestCommodity {
+    width: 2000px;
+}
+
+ .dropdown-menu {
+    float:right;
+}
+
+ /* Home Page Carousel */
+
+header.carousel {
+    height: 50%;
+}
+
+header.carousel .item,
+header.carousel .item.active,
+header.carousel .carousel-inner {
+    height: 100%;
+}
+
+header.carousel .fill {
+    width: 100%;
+    height: 100%;
+    background-position: center;
+    background-size: cover;
+}
+
+div#tblCommodity1_wrapper {
+    width: 1175px;
+    margin: 0 auto;
+}
+
+/*modal css*/
+
+.modal-contentnew {
+    align-items: center;
+    height: auto;
+    width: 60%;
+    min-height: 50%;
+    border-radius: 0;
+    background-color: #f2f2f2;
+}
+
+.modal-dialognew {
+    transform: translate(0px, 80px);
+}
+
+div#tblShipmentCreation_wrapper {
+    width: 1175px;
+    margin: 0 auto;
+}
+
+.k-textbox{
+    width:100%;
+}
+
+#WmsHeader {
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: #003380;
+    font-size: x-large;
+    font-weight: bolder;
+    padding-top: 20px;
+    /*padding-left: 534px;*/
+    TEXT-ALIGN: CENTER;
+}
+
+.footer {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: lightgray;
+    /*color: white;*/
+    text-align: center;
+}
+
+iframe {
+    width: 60%;
+    height: 870px;
+}
+
+.navbar-nav > li > a {
+    color: black;
+}
+
+.nav > li > a:hover, .nav > li > a:focus {
+    color: #5588D5;
+}
+
+.nav .caret {
+    border-top-color: black;
+}
+
+.btn-primary {
+    background-color: #003380;
+}
+
+
+.rosize {
+    width: 10px;
+}
+
+.hrline {
+    border: solid 1px;
+}
+
+.headertext {
+    font-family: Arial;
+}
+
+.swal-wide {
+    width: 300px !important;
+    height: 200px !important;
+}
+
+.k-grid td {
+    padding: 0.4em .6em;
+}
+
+.k-filter-row th, .k-grid-header th.k-header {
+    padding: 0px .6em;
+}
+
+.k-grid-header th.k-header {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+.k-panel > .k-item > .k-link, .k-panelbar > .k-item > .k-link {
+    line-height: 2em;
+    font-size: large;
+}
+
+.k-grid-header .k-header, .k-grid-header .k-header .k-link, .k-grid-header .k-link, .k-grid-header .k-link:link, .k-pager-info, .k-scheduler-agendaview .k-scheduler-datecolumn, .k-scheduler-header {
+    color: black;
+}
+
+.k-panelbar > li.k-state-default > .k-link.k-state-selected, .k-panelbar > li > .k-state-selected, .k-state-selected > .k-link {
+    color: black;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

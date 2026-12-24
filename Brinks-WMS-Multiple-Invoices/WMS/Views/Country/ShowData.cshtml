@@ -1,0 +1,89 @@
+﻿
+@{
+    ViewBag.Title = "ShowData";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var table = $("#tblCountry").DataTable({
+            scrollY: 300,
+            "scrollX": true,
+            columns: [{ data: "Abbreviation", title: "Abbreviation"},
+            { data: "Name", title: "Country" },
+            { data: "ISOCode", title: "ISO Code" },
+            { data: "WeightUnit", title: "Weight Unit" },
+            { data: "Language", title: "Language" },
+            { data: "Currency", title: "Currency" }
+            ]
+        });
+
+        $('#tblCountry tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+        });
+        $('#ddCurrency').selectize();
+        $('#ddWeight').selectize();
+        $('#ddLanguage').selectize();
+    });
+</script>
+<h4>Country</h4>
+<hr />
+<div class="row">
+    <div class="col-sm-12 form-group">
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myAddCountryModal">
+           Add
+        </button>
+        <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myOpenDetailModal">
+            Open Detail
+        </button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table id="tblCountry" class="display table table-bordered" cellspacing="0" width="100%">         
+        </table>
+    </div>
+</div>
+
+<div id="myAddCountryModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">New Detail</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("Add", "Country")
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="myOpenDetailModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">Edit Detail</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("ViewDetail", "Country")
+            </div>
+        </div>
+
+    </div>
+</div>
+

@@ -1,0 +1,193 @@
+﻿@model List<CDPStopEntry.Models.cdpStopList>
+
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.css" />
+<script type="text/javascript" src="https://cdn.datatables.net/v/dt/dt-1.10.24/datatables.min.js"></script>
+
+<div id="table-scroll" class="table-scroll tablescroll">
+    <table id="maintable" class="main-table table-bordered" style="padding: 0px 0px 1.2em">
+        <thead>
+            <tr>
+                <th colspan="7">Stop Name</th>
+            </tr>
+            <tr>
+                <th class="hdndisplayData">stopid</th>
+                <th class="" style="width:10px;" scope="col">&nbsp;</th>
+                <th class="" style="width:30px;" scope="col">StopName</th>
+                <th class="" style="width:70px;" scope="col">PickupAmt.</th>
+                <th class="" style="width:70px;" scope="col">Pickuptype</th>
+                <th class="" style="width:10px;" scope="col">RT#</th>
+                <th class="" style="width:0px;" scope="col">ServiceType</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">customer</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunstopid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">billingcustomer</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">stopdesc</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">arrivalDate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">arrivaltime</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">departureDate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">departuretime</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">km</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">libamount</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">vehicletypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">addedit</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">rundate</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">activity1</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">drservicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">nil_servicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">no_servicetypeid</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_isalphanumeric</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_minimum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">depslip_maximum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_isalphanumeric</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_minimum_legth</th>
+                <th class="hdndisplayData" style="width:0px;" scope="col">scratchcard_maximum_legth</th>
+                <th scope="col">entryFrom</th>
+
+            </tr>
+        </thead>
+        <tbody id="tbodyDepSlipDetails">
+
+
+            @foreach (var stopList in Model)
+            {
+
+                var clickViewData = "";
+                var activity = stopList.activity;
+                if (activity == "CIT")
+                {
+                    clickViewData = "ViewbyCIT(this)";
+                }
+                else if (activity == "ATM")
+                {
+                    clickViewData = "ViewbyATM(this)";
+                }
+                var serviceType = "";
+                Double pickupamount = 0;
+                Double vpickupamount = 0;
+                pickupamount = string.IsNullOrEmpty(stopList.pickupamount) ? 0 : Convert.ToDouble(stopList.pickupamount);
+                vpickupamount = Math.Round(pickupamount, 2);
+                //var pickupamount = "";
+                //var vpickupamount = "";
+                //pickupamount = stopList.pickupamount;
+                //vpickupamount = "roundVal(pickupamount , 2)";
+                if (stopList.servicetype.Length > 10)
+                {
+                    serviceType = stopList.servicetype.Substring(0, 10) + "..";
+                }
+                else
+                {
+                    serviceType = stopList.servicetype;
+                }
+                var activeClass = "";
+                var addedit = stopList.addedit;
+
+                <tr class="@activeClass">
+                    <td class="hdndisplayData">@stopList.stopid</td>
+                    <td>
+                        @if (addedit == "Add")
+                        {
+                            <a href="#" class="btnsm btnedit" title="Add" onclick="@clickViewData"><i class="fa fa-plus"></i></a>
+                        }
+                        else
+                        {
+                            <a href="#" class="btnsm btnedit" title="Edit" onclick="@clickViewData"><i class="fa fa-eye"></i></a>
+                        }
+                    </td>
+                    <td>@stopList.stopname</td>
+                    <td>@vpickupamount</td>
+                    <td>@stopList.pickuptypenew</td>
+                    <td>@stopList.routeno</td>
+                    <td title="@stopList.servicetype">@serviceType</td>
+                    <td class="hdndisplayData">@stopList.customer</td>
+                    <td class="hdndisplayData">@stopList.dailyrunstopid</td>
+                    <td class="hdndisplayData">@stopList.dailyrunid</td>
+                    <td class="hdndisplayData">@stopList.billingcustomer</td>
+                    <td class="hdndisplayData">@stopList.stopdesc</td>
+                    <td class="hdndisplayData">@stopList.arrival_date</td>
+                    <td class="hdndisplayData">@stopList.arrival_time</td>
+                    <td class="hdndisplayData">@stopList.departure_date</td>
+                    <td class="hdndisplayData">@stopList.departure_time</td>
+                    <td class="hdndisplayData">@stopList.km</td>
+                    <td class="hdndisplayData">@stopList.libamount</td>
+                    <td class="hdndisplayData">@stopList.vehicletypeid</td>
+                    <td class="hdndisplayData">@stopList.addedit</td>
+                    <td class="hdndisplayData">@stopList.rundate</td>
+                    <td class="hdndisplayData">@stopList.activity1</td>
+                    <td class="hdndisplayData">@stopList.drservicetypeid</td>
+                    <td class="hdndisplayData">@stopList.nil_servicetypeid</td>
+                    <td class="hdndisplayData">@stopList.no_servicetypeid</td>
+                    <td class="hdndisplayData">@stopList.depslip_isalphanumeric</td>
+                    <td class="hdndisplayData">@stopList.depslip_minimum_legth</td>
+                    <td class="hdndisplayData">@stopList.depslip_maximum_legth</td>
+                    <td class="hdndisplayData">@stopList.scratchcard_isalphanumeric</td>
+                    <td class="hdndisplayData">@stopList.scratchcard_minimum_legth</td>
+                    <td class="hdndisplayData">@stopList.scratchcard_maximum_legth</td>
+                    <td> @stopList.entryFrom </td>
+                </tr>
+
+            }
+        </tbody>
+
+    </table>
+</div>
+
+@*
+
+    other condition param will (NA) in pickup insert
+*@
+
+<script>
+
+
+    $(document).ready(function () {
+        var aoColumnDefs = [
+            { "aTargets": [0], "bSortable": false },
+            { "aTargets": [1], "bSortable": false },
+            { "aTargets": [2], "bSortable": true },
+            { "aTargets": [3], "bSortable": true },
+            { "aTargets": [4], "bSortable": true },
+            { "aTargets": [5], "bSortable": true },
+            { "aTargets": [6], "bSortable": true },
+            { "aTargets": [7], "bSortable": false },
+            { "aTargets": [8], "bSortable": false },
+            { "aTargets": [9], "bSortable": false },
+            { "aTargets": [10], "bSortable": false },
+            { "aTargets": [11], "bSortable": false },
+            { "aTargets": [12], "bSortable": false },
+            { "aTargets": [13], "bSortable": false },
+            { "aTargets": [14], "bSortable": false },
+            { "aTargets": [15], "bSortable": false },
+            { "aTargets": [16], "bSortable": false },
+            { "aTargets": [17], "bSortable": false },
+            { "aTargets": [18], "bSortable": false },
+            { "aTargets": [19], "bSortable": false },
+            { "aTargets": [20], "bSortable": false },
+            { "aTargets": [21], "bSortable": false },
+            { "aTargets": [22], "bSortable": false },
+            { "aTargets": [23], "bSortable": false },
+            { "aTargets": [24], "bSortable": false },
+            { "aTargets": [25], "bSortable": false },
+            { "aTargets": [26], "bSortable": false },
+            { "aTargets": [27], "bSortable": false },
+            { "aTargets": [28], "bSortable": false },
+            { "aTargets": [29], "bSortable": false },
+            { "aTargets": [30], "bSortable": false },
+            { "aTargets": [31], "bSortable": true }
+
+        ];
+
+
+        $("#maintable")
+            .dataTable({
+                "bPaginate": false,
+                //"bLengthChange": true,
+                "bFilter": true,
+                "aoColumnDefs": aoColumnDefs
+            });
+    });
+
+    function roundVal(num, n) {
+        return parseFloat(Math.round(num * Math.pow(10, n)) / Math.pow(10, n)).toFixed(n);
+    }
+
+</script>

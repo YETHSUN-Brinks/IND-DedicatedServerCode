@@ -1,0 +1,378 @@
+﻿@{
+    Layout = null;
+}
+<script type="text/javascript">
+    $("#btn_BrinksClose").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $('#gridCustomerUserDetails').data('kendoGrid').dataSource.read();
+            $('#gridCustomerUserDetails').data('kendoGrid').refresh();
+            $("#myCustomerUserModalMan").modal('hide');
+        }
+    });
+
+    function onChangeShipmentListDropdownForCustomer() {
+
+        var Customer_Group_Guid = $("#ShipmentListDropdownForCustomer").val();
+
+    }
+
+    var category = null;
+    $("input[name='IsOTPRequired']").click(function () {
+        
+        category = this.value;
+        if (category == "1")
+        {
+            $("#ClassEmailId").show();            
+            $("#ClassUserId").hide();
+        }
+        else
+        {
+            $("#ClassEmailId").hide();
+            $("#ClassUserId").show();
+        }
+
+    });
+
+    function IsDigit(evt, elementId) {
+        var charCode = evt.charCode;
+        if (evt.type == 'paste') {
+            var len = evt.clipboardData.getData('Text').length;
+            if (len > 11) {
+                return false;
+            }
+            var index = evt.clipboardData.getData('Text').indexOf('.');
+            if (index > 0 && charCode == 46) {
+                return false;
+            }
+            if (index > 0) {
+                var CharAfterdot = (len) - index;
+                if (CharAfterdot > 5) {
+                    return false;
+                }
+            }
+        }
+        if (charCode > 31 && (charCode < 48 || charCode > 57) && charCode != 46 && charCode != 0) {
+            return false;
+        }
+        else {
+            var len = document.getElementById(elementId).value.length;
+            if (len > 20) {
+                return false;
+            }
+            var index = document.getElementById(elementId).value.indexOf('.');
+            if (charCode == 0) {
+                return true;
+            }
+            if (index > 0 && charCode == 46) {
+                return false;
+            }
+            if (index > 0) {
+                var CharAfterdot = (len + 1) - index;
+                if (CharAfterdot > 5) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+</script>
+<div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+<div class="container">
+    <div class="row">
+        <input type="hidden" id="hiddenCustomerUserID" />
+        <input type="hidden" id="UserMasterUserId" />
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Select Customer :<span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+
+                        @(Html.Kendo().DropDownList()
+                                                                            .Name("ShipmentListDropdownForCustomer")
+                                                                            .OptionLabel("--Select Group Name--")
+                                                                            .DataTextField("Shipper_Name")
+                                                                            .DataValueField("Shipper_Guid")
+                                                                            .HtmlAttributes(new { style = "width:100%" })
+                                                                            .Filter("contains")
+                                                                             .Events(e =>
+                                                                             {
+                                                                                 e.Change("onChangeShipmentListDropdownForCustomer");
+                                                                             })
+                                                                            .DataSource(source =>
+                                                                            {
+                                                                                source.Read(read =>
+                                                                                {
+                                                                                    read.Action("GetShipmentListForOutbound", "Shipment");
+                                                                                })
+                                                                               .ServerFiltering(false);
+                                                                            })
+                        )
+
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div id="ClassUserId">
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label">User Id <span style="color:red">*</span>:</label>
+                        </div>
+                    </div>
+                    <div id="ClassEmailId" hidden>
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label">User Id (Email Id) <span style="color:red">*</span>:</label>
+                        </div>
+                    </div>
+                        <div class="col-sm-4 form-group">
+                            <input id="txtuserid" type="text" class="form-control">
+                        </div>                   
+                   
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Password <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtPassword" type="text" class="form-control">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">User Name <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="UserName" name="UserName" type="text" class="form-control">
+                    </div>                   
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label">Email Id :</label>
+                        </div>
+                        <div class="col-sm-4 form-group">
+                            <input id="txtEmailId" type="text" class="form-control">
+                        </div>                    
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Contact No <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        @*<input id="txtcontactno" type="text" class="form-control" maxlength="20">*@
+                        <input id="txtcontactno" onpaste="return IsDigit(event,this.id)" type="number" min="0" onkeypress="return IsDigit(event,this.id)" class="form-control" />
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Is OTP Required <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label><input type="radio" name="IsOTPRequired" value="1">Yes</label>
+                        <label><input type="radio" name="IsOTPRequired" value="0">No</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Employee Code <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <input id="txtEmpCode" type="text" class="form-control"  maxlength="50">
+                    </div>
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label">Is Authontication <span style="color:red">*</span>:</label>
+                    </div>
+                    <div class="col-sm-4 form-group">
+                        <label><input type="radio" name="AuthenticationStatus" value="1" checked disabled>Yes</label>
+                        <label><input type="radio" name="AuthenticationStatus" value="0" disabled>No</label>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-12 form-group">
+                        <button type="Button" id="btn_SaveBrinksUser" class="btn btn-primary">Save</button>
+                        <button type="Button" id="btn_BrinksClose" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+
+    $("#btn_SaveBrinksUser").click(function () {
+        debugger
+        var Customer_Group_Guid = $("#ShipmentListDropdownForCustomer").val();
+        var UserName = $("#UserName").val();
+        var Userid = $("#txtuserid").val();
+        var Password = $("#txtPassword").val();
+        var EmailId = $("#txtEmailId").val();
+        var ContactNo = $("#txtcontactno").val();
+        var EmployeeCode = $("#txtEmpCode").val();
+        var isauthonticationval = $("input[name='AuthenticationStatus']:checked").parent('label').text()
+        var IsOTPRequiredval = $("input[name='IsOTPRequired']:checked").parent('label').text()
+             
+
+        var Details =
+        {
+            UserMasterUserId: $("#UserMasterUserId").val(),
+            Guid:  $("#hiddenCustomerUserID").val(),
+            Customer_GUID: Customer_Group_Guid,
+            UserName: UserName,
+            Userid: Userid,
+            Password: Password,
+            EmailId: EmailId,
+            ContactNo: ContactNo,
+            EmployeeCode: EmployeeCode,
+            isauthonticationval: isauthonticationval,
+            IsOTPRequiredval: IsOTPRequiredval
+
+        }
+        debugger
+        var emailReg = /^([\w-\.]+\u0040([\w-]+\.)+[\w-]{2,4})?$/; 
+
+        var emailaddressVal = $("#txtuserid").val();
+       if (!emailReg.test(emailaddressVal) && IsOTPRequiredval == "Yes") {
+           $("#txtuserid").focus();
+          swal({
+              title: "<small style=\"color: #000000;\"> Enter a valid email address. </small>",
+              customClass: 'swal-wide',
+              html: true
+          });
+          
+          
+    }
+       else if ($("#txtEmailId").val() != "" && !emailReg.test($("#txtEmailId").val())) {
+           $("#txtEmailId").focus();
+           swal({
+               title: "<small style=\"color: #000000;\"> Enter a valid email address. </small>",
+               customClass: 'swal-wide',
+               html: true
+           });
+           
+           
+       }
+       else if (Customer_Group_Guid != "" && Userid != "" && Password != "" && UserName != "" && ContactNo != "" && EmployeeCode != "") {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertCustomerUser", "User")",
+                dataType: "json",
+                data: { obj: Details },
+                success: function (response) {
+                    
+                    //if (response == "0") {
+                    //    //$("#hiddenCustomerUserID").val(response.ReturnID);
+                    //    swal({
+                    //        title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                    //        customClass: 'swal-wide',
+                    //        html: true
+                    //    });
+                    //}
+                    if (response == "-2") {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Duplicate User Name Cannot Be Inserted. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else if (response == "-1") {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        $("#hiddenCustomerUserID").val(response);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+
+                },
+                error: function (response) {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                },
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please Fill All The Details. </small>",
+                customClass: 'swal-wide',
+                html: true
+            });
+            return false;
+        }
+    });
+
+    $(document).ready(function () {
+
+        var id = "@ViewBag.response";
+        if (id != "") {
+            $.ajax({
+                url: "@Url.Action("getCustomerUserDetailsData", "User")",
+                type: "POST",
+                data: { id: id },
+                dataType: "json",
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                    
+                    $("#UserMasterUserId").val(response[0].UserMasterUserId);
+                    $("#hiddenCustomerUserID").val(response[0].GUID);
+                    $("#ShipmentListDropdownForCustomer").data('kendoDropDownList').value(response[0].Customer_GUID);
+
+                    $("#txtuserid").val(response[0].Userid);
+                    $("#txtPassword").val(response[0].Password);
+                    $("#UserName").val(response[0].UserName);
+                    $("#txtEmailId").val(response[0].EmailID);
+                    $("#txtcontactno").val(response[0].ContactNo);
+                    $("#txtEmpCode").val(response[0].EmployeeCode);
+                    if (response[0].isauthontication == 1) {
+                        $("input[name=AuthenticationStatus][value='1']").prop("checked", true);
+                    }
+                    else {
+                        $("input[name = AuthenticationStatus][value = '0']").prop("checked", true);
+                    }
+
+                    if (response[0].isOTPRequired == 1) {
+                        $("input[name=IsOTPRequired][value='1']").prop("checked", true);
+                        $("#ClassEmailId").show();
+                        $("#ClassUserId").hide();
+                    }
+                    else {
+                        $("input[name = IsOTPRequired][value = '0']").prop("checked", true);
+                        $("#ClassEmailId").hide();
+                        $("#ClassUserId").show();
+                    }
+
+
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    alert("Contact To Admin");
+                }
+            });
+        }
+    });
+
+
+</script>

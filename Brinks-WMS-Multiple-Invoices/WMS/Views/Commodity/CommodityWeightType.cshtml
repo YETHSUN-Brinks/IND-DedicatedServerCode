@@ -1,0 +1,109 @@
+﻿
+@{
+    ViewBag.Title = "CommodityWeightType";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script>
+    $(document).ready(function () {
+        var table = $("#tblCommodityUOM").DataTable({
+            scrollY: 300,
+            "scrollX": true
+        });
+
+        $('#tblCommodityUOM tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                table.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+        });
+    });
+</script>
+
+<form>
+    <div class="col-sm-12">
+        <!-- View Render -->
+        <h4>Commodity UOM</h4>
+        <hr />
+
+        <div class="row">
+            <div class="col-sm-12 form-group">
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myAddUOMModal">
+                   Add To List
+                </button>
+                <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myOpenDetailModal">
+                    Open Detail
+                </button>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="row">
+        <div class="col-sm-12">
+            <table class="table table-bordered" id="tblCommodityUOM" cellspacing="0" width="100%">
+                <thead>
+                    <tr>
+                        <th>Code</th>
+                        <th>Name</th>
+                        <th>Description</th>
+                      
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Code</td>
+                        <td>Name</td>
+                        <td>Description</td>
+                       
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+</form>
+<div id="myAddUOMModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">New Request</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("CommodityWeightTypeAdd", "Commodity")
+            </div>
+        </div>
+
+    </div>
+</div>
+<div id="myOpenDetailModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">Edit Detail</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("CommodityWeightTypeOpenDetails", "Commodity")
+            </div>
+        </div>
+
+    </div>
+</div>

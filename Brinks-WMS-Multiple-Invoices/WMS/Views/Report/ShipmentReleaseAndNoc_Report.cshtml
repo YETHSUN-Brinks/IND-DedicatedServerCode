@@ -1,0 +1,242 @@
+﻿
+@{
+    ViewBag.Title = "ShipmentReleaseAndNoc_Report";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>Shipment Release & NOC. Report</h4>
+            <div class="row">
+                <div id='ajaxLoaderDiv4' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> AWB No:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input type="text" id="txtAWBNo" class="form-control" onkeypress="return event.charCode !== 32" />
+                        </div>
+
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Invoice No:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input type="text" id="txtInvoiceNo" class="form-control" onkeypress="return event.charCode !== 32" />
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+
+                            @(Html.Kendo().DropDownList()
+                             .Name("ddlBranch")
+                             .OptionLabel("ALL")
+                             .DataTextField("branchname")
+                             .DataValueField("branchid")
+
+                             .Filter("contains")
+                             .HtmlAttributes(new { style = "width:100%" })
+                          .DataSource(source =>
+                          {
+                              source.Read(read =>
+                              {
+                                  read.Action("GetBranch", "Transfer");
+                              })
+                              .ServerFiltering(false);
+                          })
+                          )
+
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Shipper<span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+
+                            @(
+                                     Html.Kendo().DropDownList()
+                                     .Name("ddlShipper")
+                                     .OptionLabel("--Select Shipper--")
+                                     .DataTextField("Name")
+                                     .DataValueField("Guid")
+                                     .HtmlAttributes(new { style = "width:100%" })
+                                     .Filter("contains")
+                                     .DataSource(source =>
+                                     {
+                                         source.Read(read =>
+                                         {
+                                             read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                         })
+                                     .ServerFiltering(false);
+                                     })
+                         )
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12 ">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> From Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("FromDate").Format("dd-MM-yyyy").HtmlAttributes(new
+           {
+               @class = "form-control",
+               style = "width: 100%;"
+           })
+)
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> To Date:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("ToDate").Format("dd-MM-yyyy").HtmlAttributes(new
+           {
+               @class = "form-control",
+               style = "width: 100%;"
+           })
+)
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <button type="button" id="btnGenShipRelNOCRprt" class="btn btn-primary">
+                                Generate
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="ssrRrt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+
+</body>
+</html>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnGenShipRelNOCRprt").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                $('#ssrRrt').show();
+                var AwbNo = $("#txtAWBNo").val();
+                var InvoiceNo = $("#txtInvoiceNo").val();
+                var Branch = $("#ddlBranch").val();
+                var Shipper = $("#ddlShipper").val();
+                var FromDate = $("#FromDate").val();
+                var ToDate = $("#ToDate").val();
+
+                if ((FromDate !== "" && ToDate === "") || (FromDate === "" && ToDate !== "")) {
+                    swal({
+                        title: "<small style=\"color: #000000;\">Please select both From Date and To Date.</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+   var count = 0;
+   if ($("#ddlShipper").val() == "") {
+       $('#ddlShipper').data("kendoDropDownList").wrapper.css("border", "1px solid red");
+       count = count + 1;
+   }
+   else {
+       $('#ddlShipper').data("kendoDropDownList").wrapper.css("border", "none");
+   }
+
+   if (count > 0) {
+       swal({
+           title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+           customClass: 'swal-wide',
+           html: true
+       });
+       return false;
+   }
+
+                if (AwbNo == "" && InvoiceNo == "") {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select either AWB No or Invoice No. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+
+               else {
+                    $.ajax({
+                        url: '@Url.Action("Ship_Release_Noc_Report", "Report")',
+                        data: {
+                            AwbNo: AwbNo, InvoiceNo: InvoiceNo, Branch: Branch, Shipper: Shipper, FromDate: FromDate, ToDate: ToDate
+                        },
+                        beforeSend: function () { $('#ajaxLoaderDiv4').show(); },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            $('#ajaxLoaderDiv4').hide();
+                            $('#ssrRrt').html(data);
+                            $('#BottomHeaderDiv').show();
+                        },
+                        error: function (data) {
+                        }
+                    });
+                }
+            }
+        });
+
+    });
+</script>
+
+
+
+

@@ -1,0 +1,13 @@
+ERROR 2026-08-08 03:13:49 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-08 03:13:53 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-08 03:14:02 Error : Error converting data type nvarchar to uniqueidentifier.
+ERROR 2026-08-08 06:22:51 Error : Procedure or function 'usp_InsertDeliveryOrderHeader' expects parameter '@doreferenceno', which was not supplied.
+ERROR 2026-08-08 11:10:35 Error : The source contains no DataRows.
+ERROR 2026-08-08 12:47:59 Error : The source contains no DataRows.
+ERROR 2026-08-08 01:00:12 Error : The source contains no DataRows.
+ERROR 2026-08-08 01:00:40 Error : The source contains no DataRows.
+ERROR 2026-08-08 02:26:24 Error : The source contains no DataRows.
+ERROR 2026-08-08 03:52:21 Error : The source contains no DataRows.
+ERROR 2026-08-08 05:13:22 Error : The source contains no DataRows.
+ERROR 2026-08-08 05:20:11 Error : The source contains no DataRows.
+ERROR 2026-08-08 05:20:14 Error : The source contains no DataRows.

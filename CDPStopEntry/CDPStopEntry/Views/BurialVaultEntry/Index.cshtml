@@ -1,0 +1,3606 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Vault Entry</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/Content/bootstrap.css" rel="stylesheet" />
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/jquery-3.4.1.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <link href="~/Content/Depositstyle.css" rel="stylesheet" />
+    <link href="~/Content/font-awesome.min.css" rel="stylesheet" />
+
+    <style type="text/css">
+
+
+        #vaultinburial_ADD {
+            background-color: green;
+            width: 7%;
+            margin-top: 10px;
+            margin-bottom: 10px;
+        }
+
+        #BurialVaultinconversion input {
+            padding: 3px;
+            width: 69px;
+            font-size: 13px;
+            text-align: left;
+        }
+
+
+        .hiddenColumn {
+            display: none;
+        }
+
+        .statusTD {
+            min-width: 270px !important;
+        }
+
+        .boxbody {
+            padding: .2em;
+            font-size: .9em;
+        }
+
+        .form-control {
+            border: 1px solid #94979a;
+        }
+
+        .table-scroll {
+            position: relative;
+            width: 100%;
+            z-index: 1;
+            margin: unset;
+            overflow: auto;
+            height: 350px;
+        }
+
+        .table-bordered td, .table-bordered th {
+            border: 1px solid #676666 !important;
+        }
+
+        .card.bg-warning, .card .card-header-warning .card-icon, .card .card-header-warning .card-text {
+            background: linear-gradient( 60deg,#092896,#2a3458) !important;
+        }
+
+        .tablescroll {
+            min-height: 500px !important;
+            max-height: 500px !important;
+            height: 500px !important;
+        }
+
+        .table-scroll table {
+            width: 100%;
+            margin: auto;
+            border-collapse: separate;
+            border-spacing: 0;
+        }
+
+        .table-wrap {
+            position: relative;
+        }
+
+        .table-scroll th,
+        .table-scroll td {
+            padding: 2px 5px;
+            font-size: .9em !important;
+            vertical-align: top;
+        }
+
+        .table-scroll1 th,
+        .table-scroll1 td {
+            font-size: .9em !important;
+            vertical-align: top;
+        }
+
+        .table-scroll thead th {
+            background-image: linear-gradient( 0deg,#10547b,#93bbef);
+            color: #fff;
+            border: none;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+        .tableBox thead.head {
+            background-image: linear-gradient( 0deg,#70a0de,#06334c);
+            color: #FFF !important;
+        }
+
+        .tableBox th.head {
+            border: 1px solid #ffffff !important;
+        }
+
+        .table-scroll1 thead th {
+            background: #333;
+            color: #fff;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 0;
+        }
+
+        .table-scroll tfoot,
+        .table-scroll tfoot th,
+        .table-scroll tfoot td {
+            position: -webkit-sticky;
+            position: sticky;
+            bottom: 0;
+            font-size: 1em !important;
+            background: #666;
+            color: #fff;
+            z-index: 4;
+        }
+
+        .tblHead {
+            width: 130px !important;
+        }
+
+        .tblBox {
+            width: 100px !important;
+        }
+
+        .DepositWal {
+            height: 30px !important;
+            font-size: .9em;
+        }
+
+        .button span {
+            height: 31px !important;
+            font-size: 20px !important;
+            left: 5px !important;
+            width: 20px !important;
+        }
+
+        #SearchApproveCorrection {
+            margin: 0px 0px 10px 0px;
+            font-weight: 400;
+            text-align: center;
+            padding: 8px 10px;
+            line-height: 16px;
+            font-size: 17px;
+            background-color: #434852;
+            color: white;
+            margin-right: 285px;
+            margin-top: 2px;
+        }
+
+            #SearchApproveCorrection:hover {
+                background-color: #45a049;
+            }
+
+        #BTN {
+            font-weight: 400;
+            text-align: center;
+            padding: 7px 10px;
+            line-height: 16px;
+            font-size: 17px;
+            background-color: #434852;
+            color: white !important;
+            margin-left: 5%;
+        }
+
+            #BTN:hover {
+                background-color: #45a049;
+            }
+
+        .box-footer {
+            min-height: 55px;
+        }
+
+        #Mainlistsearch {
+            display: block;
+            margin-top: 1%;
+            width: 99%;
+            margin-left: 10px;
+            position: relative;
+            z-index: 20;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .blur-bg::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(5px);
+            z-index: 10;
+        }
+
+        .negative-cell {
+            background-color: #ffcccc !important;
+            color: #a94442;
+            font-weight: bold;
+        }
+
+
+        #modalShortageDISC .md-content,
+        #modalSuspectDISC .md-content,
+        #modalExcessDISC .md-content {
+            width: 50%;
+            margin: 50px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+            padding: 11px;
+            text-align: center;
+        }
+
+
+        #modalShortageDISC .modelHeader h5,
+        #modalSuspectDISC .modelHeader h5,
+        #modalExcessDISC .modelHeader h5 {
+            text-align: center;
+            font-size: 20px;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+
+        #modalShortageDISC .tableBox th,
+        #modalSuspectDISC .tableBox th,
+        #modalExcessDISC .tableBox th {
+            text-align: center;
+            padding: 12px;
+        }
+
+
+        #modalShortageDISC .tableBox td,
+        #modalSuspectDISC .tableBox td,
+        #modalExcessDISC .tableBox td {
+            text-align: center;
+            padding: 12px;
+            vertical-align: middle;
+            font-weight: 900;
+        }
+
+
+        #modalShortageDISC .box-footer,
+        #modalSuspectDISC .box-footer,
+        #modalExcessDISC .box-footer {
+            text-align: right;
+            margin-top: 20px;
+        }
+
+            #modalShortageDISC .box-footer .btn,
+            #modalSuspectDISC .box-footer .btn,
+            #modalExcessDISC .box-footer .btn {
+                background-color: red;
+                color: white;
+                border: none;
+                padding: 6px 14px;
+                font-size: 14px;
+                border-radius: 4px;
+                cursor: pointer;
+            }
+
+                #modalShortageDISC .box-footer .btn:hover,
+                #modalSuspectDISC .box-footer .btn:hover,
+                #modalExcessDISC .box-footer .btn:hover {
+                    background-color: darkred;
+                }
+
+
+        #lblPickupCustomer,
+        #lblPickupBranch,
+        #lblPickupDate {
+            font-weight: bold;
+        }
+
+
+        #tblPickupDetailsBody td {
+            padding: 3px 6px;
+            vertical-align: middle;
+            font-weight: 700;
+            max-width: 180px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            width: auto !important; 
+            white-space: nowrap; 
+            padding: 4px 6px; 
+            vertical-align: middle;
+        }
+
+       
+        
+        #modelViewStopDetails .tableBox {
+            table-layout: fixed;
+            width: 100%;
+        }
+
+
+       
+
+    </style>
+</head>
+<body>
+
+    <div class="overlayBlur" id="overlayBlur"></div>
+
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-spinner"></div>
+        <p>Loading Please Wait..!</p>
+    </div>
+
+
+    <div class="container-fluid">
+        <div class="row">
+
+            <div class="card-body">
+                <div class="panelSearch" id="Mainlistsearch">
+                    <div class="box box-primary boxprimary">
+                        <div class="box-body">
+                            <div class="row d-flex align-items-center">
+
+                                <div class="col-sm-9 col-xl-2">
+                                    <div class="form-group">
+                                        <label>Branch</label>
+                                        <select id="ddlBranchMain" name="select" class="form-control form-control-inverse">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-9 col-xl-2">
+                                    <div class="form-group">
+                                        <label>Biling Customer</label>
+                                        <select id="ddlBillingcustomerMain" name="select" class="form-control form-control-inverse">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-9 col-xl-2">
+                                    <div class="form-group">
+                                        <label>From Date</label>
+                                        <input type="date" id="Fromdatemain" class="form-control" />
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-9 col-xl-2">
+                                    <div class="form-group">
+                                        <label>To Date</label>
+                                        <input type="date" id="Todatemain" class="form-control" />
+                                    </div>
+                                </div>
+
+
+                                <div class="col-sm-12 col-xl-4 d-flex justify-content-end">
+                                    <div class="form-group mb-0 mx-2" style="margin-top: 16px;">
+                                        <a class="btn btn-primary" id="GetVaultEntryMailListing" onclick="GetVaultEntryMailList()">Search</a>
+                                    </div>
+                                    <div class="form-group mb-0" style="margin-top: 16px; ">
+                                        <a class="btn btn-primary" href="#" id="Closesearchpanel" style="background-color: red;">Close</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+
+
+    <div class="container-fluid">
+        <div class="row">
+            <div class="card-header card-header-warning card-header-icon">
+
+                <div class="col-sm-3">
+                    <div class="form-group" style="display:flex; margin:10px;">
+                        <br />
+                        <a title="Filter Record" id="SearchPanel" class="btn btn-primary btn-sm" href="#" style="margin-left:290%;">
+                            <i class="fa fa-search"></i>
+                        </a>
+                        <a class="btn BurialVault DepositWal" id="BTN"> Customer Vault Entry</a>
+
+                    </div>
+                </div>
+
+            </div>
+
+
+
+            <div class="col-sm-12">
+                <div id="table-scroll" class="table-scroll tablescroll">
+                    <table id="Vaultmainlisting" class="main-table table-striped table-bordered">
+                        <thead>
+                            <tr>
+                                <th colspan="7" style="text-align:center; color:black;">Vault Entry List</th>
+                            </tr>
+                            <tr>
+                                <th class="" style="width:30px;" scope="col">BranchName</th>
+                                <th class="" style="width:70px;" scope="col">Billtocustomer</th>
+                                <th class="" style="width:70px;" scope="col">Date</th>
+                                <th class="" style="width:10px;" scope="col">Opening Balance</th>
+                                <th class="" style="width:0px;" scope="col">Closing Balance</th>
+                                <th class="" style="width:10px;" scope="col">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="Mainlistdata">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="lg-modal md-modal md-effect-1" id="ModelBurial">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5><span>Customer Vault Closing Balance</span></h5>
+
+            </div>
+            <div class="box-body">
+                <div class="row" style="display:flex;">
+                    <div class="col-sm-12 col-md-8">
+                        <div class="form-group">
+                            <label>
+                                Branch &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i>
+                            </label>
+                            <select id="ddlBranchburial" name="select" class="form-control form-control-inverse">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-2">
+                        <div class="form-group">
+                            <label>Biling Customer</label>
+                            <select id="ddlBillingburial" name="select" class="form-control form-control-inverse">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-md-6">
+                        <div class="form-group">
+                            <label>Run Date &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                            <input type="date" id="txtRundate" class="form-control" />
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-2">
+                        <div class="form-group">
+                            <br />
+                            <a class="btn btn-primary btn-sm searchburialdata" id="BTN" style=" margin-right: 65%;" onclick="Getburialvaultdetail()">Search</a>
+                            <input type="hidden" id="burialvaultid_last" name="burialvaultid_last" value="" />
+                            <input type="hidden" id="burialvaultid_Edit" name="burialvaultid_Edit" value="" />
+                            <input type="hidden" id="isOpBalUseNextVCB" name="isOpBalUseNextVCB" value="" />
+                        </div>
+                    </div>
+                </div>
+                <div class="tableAssign">
+                    <table class="table table-striped table-bordered tableBox">
+                        <thead class="head" style="font:bold;">
+                            <tr>
+                                <th class="head" rowspan="2" style="vertical-align:middle;text-align:center; width:160px;" colspan="1">Status</th>
+                                <th class="head" style="text-align:center; width: 80px;">Total<i></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">500 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">200 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">100 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">50 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">20 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">10 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">5 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">2 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">1 <i class="fa fa-inr"></i></th>
+                                <th class="head" style="text-align:center; width: 55px;">20 Coin</th>
+                                <th class="head" style="text-align:center; width: 55px;">10 Coin</th>
+                                <th class="head" style="text-align:center; width: 55px;">5 Coin</th>
+                                <th class="head" style="text-align:center; width: 55px;">2 Coin</th>
+                                <th class="head" style="text-align:center; width: 55px;">1 Coin</th>
+                                <th class="head" style="text-align:center; width: 55px;">Paisa</th>
+                            </tr>
+                            <tr>
+                                <th style="text-align:center;" class="head">Amount</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                                <th style="text-align:center;" class="head">Pcs</th>
+                            </tr>
+
+                        </thead>
+                        <tbody id="Mainbodyvaultburial">
+                            <tr>
+                                <td>Customer Vault Open Bal</td>
+                                <td id="OpBal_Total"></td>
+                                <td id="OpBal_500N"></td>
+                                <td id="OpBal_200N"></td>
+                                <td id="OpBal_100N"></td>
+                                <td id="OpBal_50N"></td>
+                                <td id="OpBal_20N"></td>
+                                <td id="OpBal_10N"></td>
+                                <td id="OpBal_5N"></td>
+                                <td id="OpBal_2N"></td>
+                                <td id="OpBal_1N"></td>
+                                <td id="OpBal_20C"></td>
+                                <td id="OpBal_10C"></td>
+                                <td id="OpBal_5C"></td>
+                                <td id="OpBal_2C"></td>
+                                <td id="OpBal_1C"></td>
+                                <td id="OpBal_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Cash Received From Non-Burial</td>
+                                <td id="cashReceivedFromNonBurialVault_Total"></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_500N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_200N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_100N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_50N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_20N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_10N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_5N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_2N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_1N" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_20C" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_10C" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_5C" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_2C" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_1C" class="form-control" autocomplete="off" /></td>
+                                <td><input type="text" id="cashReceivedFromNonBurialVault_01C" class="form-control" autocomplete="off" /></td>
+
+                            </tr>
+
+                            <tr>
+                                <td>
+                                    Burial Cash Pickup &nbsp; <a class="viewPickup" href="#" title="Change Pickup Deno"><span class="badge badge-danger"> <i class="fa fa-sign-in"></i></span></a>
+                                    <a class="viewPickupDetails" href="#" title="View Stop Details"><span class="badge badge-danger"> <i class="fa fa-eye"></i></span></a>
+                                </td>
+                                <td id="CashPickup_Total"></td>
+                                <td id="CashPickup_500N"></td>
+                                <td id="CashPickup_200N"></td>
+                                <td id="CashPickup_100N"></td>
+                                <td id="CashPickup_50N"></td>
+                                <td id="CashPickup_20N"></td>
+                                <td id="CashPickup_10N"></td>
+                                <td id="CashPickup_5N"></td>
+                                <td id="CashPickup_2N"></td>
+                                <td id="CashPickup_1N"></td>
+                                <td id="CashPickup_20C"></td>
+                                <td id="CashPickup_10C"></td>
+                                <td id="CashPickup_5C"></td>
+                                <td id="CashPickup_2C"></td>
+                                <td id="CashPickup_1C"></td>
+                                <td id="CashPickup_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Overage  <a class="modalExcessDISC" href="#" title="Overage Details"><span class="badge badge-danger"> <i class=" fa fa-address-book"></i></span></a></td>
+                                <td id="Overage_Total"></td>
+                                <td id="Overage_500N"></td>
+                                <td id="Overage_200N"></td>
+                                <td id="Overage_100N"></td>
+                                <td id="Overage_50N"></td>
+                                <td id="Overage_20N"></td>
+                                <td id="Overage_10N"></td>
+                                <td id="Overage_5N"></td>
+                                <td id="Overage_2N"></td>
+                                <td id="Overage_1N"></td>
+                                <td id="Overage_20C"></td>
+                                <td id="Overage_10C"></td>
+                                <td id="Overage_5C"></td>
+                                <td id="Overage_2C"></td>
+                                <td id="Overage_1C"></td>
+                                <td id="Overage_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Shortage CCV  <a class="modalShortageDISC" href="#" title="Shortage Details"><span class="badge badge-danger"> <i class=" fa fa-address-book"></i></span></a></td>
+                                <td id="Shortage_Total"></td>
+                                <td id="Shortage_500N"></td>
+                                <td id="Shortage_200N"></td>
+                                <td id="Shortage_100N"></td>
+                                <td id="Shortage_50N"></td>
+                                <td id="Shortage_20N"></td>
+                                <td id="Shortage_10N"></td>
+                                <td id="Shortage_5N"></td>
+                                <td id="Shortage_2N"></td>
+                                <td id="Shortage_1N"></td>
+                                <td id="Shortage_20C"></td>
+                                <td id="Shortage_10C"></td>
+                                <td id="Shortage_5C"></td>
+                                <td id="Shortage_2C"></td>
+                                <td id="Shortage_1C"></td>
+                                <td id="Shortage_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Shortage Recovered CCV &nbsp; <a class="viewShortage" href="#" title="Shortage Recovered Entry"><span class="badge badge-danger"> <i class="fa fa-dollar"></i></span></a> </td>
+                                <td id="ShortRecovered_Total"></td>
+                                <td id="ShortRecovered_500N"></td>
+                                <td id="ShortRecovered_200N"></td>
+                                <td id="ShortRecovered_100N"></td>
+                                <td id="ShortRecovered_50N"></td>
+                                <td id="ShortRecovered_20N"></td>
+                                <td id="ShortRecovered_10N"></td>
+                                <td id="ShortRecovered_5N"></td>
+                                <td id="ShortRecovered_2N"></td>
+                                <td id="ShortRecovered_1N"></td>
+                                <td id="ShortRecovered_20C"></td>
+                                <td id="ShortRecovered_10C"></td>
+                                <td id="ShortRecovered_5C"></td>
+                                <td id="ShortRecovered_2C"></td>
+                                <td id="ShortRecovered_1C"></td>
+                                <td id="ShortRecovered_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Suspect/mutilated CCV  <a class="modalSuspectDISC" href="#" title="Suspect Details"><span class="badge badge-danger"> <i class=" fa fa-address-book"></i></span></a></td>
+                                <td id="Suspected_Total"></td>
+                                <td id="Suspected_500N"></td>
+                                <td id="Suspected_200N"></td>
+                                <td id="Suspected_100N"></td>
+                                <td id="Suspected_50N"></td>
+                                <td id="Suspected_20N"></td>
+                                <td id="Suspected_10N"></td>
+                                <td id="Suspected_5N"></td>
+                                <td id="Suspected_2N"></td>
+                                <td id="Suspected_1N"></td>
+                                <td id="Suspected_20C"></td>
+                                <td id="Suspected_10C"></td>
+                                <td id="Suspected_5C"></td>
+                                <td id="Suspected_2C"></td>
+                                <td id="Suspected_1C"></td>
+                                <td id="Suspected_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Suspect/mutilated Recovered CCV <a class="ViewSuspected" href="#" title="Suspect Recovered Entry"><span class="badge badge-danger"> <i class="fa fa-money"></i></span></a> </td>
+                                <td id="SuspectedRecovered_Total"></td>
+                                <td id="SuspectedRecovered_500N"></td>
+                                <td id="SuspectedRecovered_200N"></td>
+                                <td id="SuspectedRecovered_100N"></td>
+                                <td id="SuspectedRecovered_50N"></td>
+                                <td id="SuspectedRecovered_20N"></td>
+                                <td id="SuspectedRecovered_10N"></td>
+                                <td id="SuspectedRecovered_5N"></td>
+                                <td id="SuspectedRecovered_2N"></td>
+                                <td id="SuspectedRecovered_1N"></td>
+                                <td id="SuspectedRecovered_20C"></td>
+                                <td id="SuspectedRecovered_10C"></td>
+                                <td id="SuspectedRecovered_5C"></td>
+                                <td id="SuspectedRecovered_2C"></td>
+                                <td id="SuspectedRecovered_1C"></td>
+                                <td id="SuspectedRecovered_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Shortage Non CCV</td>
+                                <td id="Shortage_NONCCV_Total"></td>
+                                <td id="Shortage_NONCCV_500N"></td>
+                                <td id="Shortage_NONCCV_200N"></td>
+                                <td id="Shortage_NONCCV_100N"></td>
+                                <td id="Shortage_NONCCV_50N"></td>
+                                <td id="Shortage_NONCCV_20N"></td>
+                                <td id="Shortage_NONCCV_10N"></td>
+                                <td id="Shortage_NONCCV_5N"></td>
+                                <td id="Shortage_NONCCV_2N"></td>
+                                <td id="Shortage_NONCCV_1N"></td>
+                                <td id="Shortage_NONCCV_20C"></td>
+                                <td id="Shortage_NONCCV_10C"></td>
+                                <td id="Shortage_NONCCV_5C"></td>
+                                <td id="Shortage_NONCCV_2C"></td>
+                                <td id="Shortage_NONCCV_1C"></td>
+                                <td id="Shortage_NONCCV_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Suspect/mutilated Non CCV</td>
+                                <td id="Suspected_NONCCV_Total"></td>
+                                <td id="Suspected_NONCCV_500N"></td>
+                                <td id="Suspected_NONCCV_200N"></td>
+                                <td id="Suspected_NONCCV_100N"></td>
+                                <td id="Suspected_NONCCV_50N"></td>
+                                <td id="Suspected_NONCCV_20N"></td>
+                                <td id="Suspected_NONCCV_10N"></td>
+                                <td id="Suspected_NONCCV_5N"></td>
+                                <td id="Suspected_NONCCV_2N"></td>
+                                <td id="Suspected_NONCCV_1N"></td>
+                                <td id="Suspected_NONCCV_20C"></td>
+                                <td id="Suspected_NONCCV_10C"></td>
+                                <td id="Suspected_NONCCV_5C"></td>
+                                <td id="Suspected_NONCCV_2C"></td>
+                                <td id="Suspected_NONCCV_1C"></td>
+                                <td id="Suspected_NONCCV_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>Transfer To Branch Vault </td>
+                                <td id="TransferToBranch_Total"></td>
+                                <td id="TransferToBranch_500N"></td>
+                                <td id="TransferToBranch_200N"></td>
+                                <td id="TransferToBranch_100N"></td>
+                                <td id="TransferToBranch_50N"></td>
+                                <td id="TransferToBranch_20N"></td>
+                                <td id="TransferToBranch_10N"></td>
+                                <td id="TransferToBranch_5N"></td>
+                                <td id="TransferToBranch_2N"></td>
+                                <td id="TransferToBranch_1N"></td>
+                                <td id="TransferToBranch_20C"></td>
+                                <td id="TransferToBranch_10C"></td>
+                                <td id="TransferToBranch_5C"></td>
+                                <td id="TransferToBranch_2C"></td>
+                                <td id="TransferToBranch_1C"></td>
+                                <td id="TransferToBranch_01C"></td>
+                            </tr>
+
+                            <tr>
+                                <td>ClosingBalance in (Pcs)</td>
+                                <td id="ClBalVault_Total"></td>
+                                <td id="ClBalVault_500N"></td>
+                                <td id="ClBalVault_200N"></td>
+                                <td id="ClBalVault_100N"></td>
+                                <td id="ClBalVault_50N"></td>
+                                <td id="ClBalVault_20N"></td>
+                                <td id="ClBalVault_10N"></td>
+                                <td id="ClBalVault_5N"></td>
+                                <td id="ClBalVault_2N"></td>
+                                <td id="ClBalVault_1N"></td>
+                                <td id="ClBalVault_20C"></td>
+                                <td id="ClBalVault_10C"></td>
+                                <td id="ClBalVault_5C"></td>
+                                <td id="ClBalVault_2C"></td>
+                                <td id="ClBalVault_1C"></td>
+                                <td id="ClBalVault_01C"></td>
+
+                            </tr>
+
+                            <tr>
+                                <td>ClosingBalance in (Amt)</td>
+                                <td id="ClBalamtVault_Total"></td>
+                                <td id="ClBalamtVault_500N"></td>
+                                <td id="ClBalamtVault_200N"></td>
+                                <td id="ClBalamtVault_100N"></td>
+                                <td id="ClBalamtVault_50N"></td>
+                                <td id="ClBalamtVault_20N"></td>
+                                <td id="ClBalamtVault_10N"></td>
+                                <td id="ClBalamtVault_5N"></td>
+                                <td id="ClBalamtVault_2N"></td>
+                                <td id="ClBalamtVault_1N"></td>
+                                <td id="ClBalamtVault_20C"></td>
+                                <td id="ClBalamtVault_10C"></td>
+                                <td id="ClBalamtVault_5C"></td>
+                                <td id="ClBalamtVault_2C"></td>
+                                <td id="ClBalamtVault_1C"></td>
+                                <td id="ClBalamtVault_01C"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="box-footer">
+                <h6 class="HeadData">
+                    <a href="javascript:;" id="CloseMainEntry" class="btn btn-primary btn-sm pull-right" style="background-color:red;">Close</a>
+                    <a href="javascript:;" id="InsertMainEntry" onclick="SubmitVaultEntry()" style="display:none;" class="btn btn-primary btn-sm pull-right">Submit Now</a>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="ModelSuspected">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5><span id="transferCashHead">Suspected/Mutilated Recovered</span></h5>
+            </div>
+            <div class="box-body boxbody">
+
+                <div class="tableAssign" id="BurialSuspected">
+                    <table class="table table-striped table-bordered tableBox">
+                        <thead class="head">
+                            <tr>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center;width: 50px;">Date</th>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center;width: 60px;" colspan="1">Recovery Pending</th>
+                                <th class="head" style="text-align:center" colspan="14">Suspected/Mutilated Recovered</th>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center; width:90px" colspan="1">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="head" style="text-align:center">500 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">200 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">100 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">50 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">10 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">5 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">2 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">1 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 Coin</th>
+                                <th class="head" style="text-align:center">10 Coin</th>
+                                <th class="head" style="text-align:center">5 Coin</th>
+                                <th class="head" style="text-align:center">2 Coin</th>
+                                <th class="head" style="text-align:center">1 Coin</th>
+                            </tr>
+
+                        </thead>
+                        <tbody id="BurialSuspecteddata">
+                            <tr>
+                                <td rowspan="2" id="SuspectedDate"></td>
+                                <td class="head1" style="font-weight:bolder;" id="Rec_PendingSuspected">0</td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="SuspectAmount"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="SuspectIDInput"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="burialvaultidInput"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="recoveryidSuspect"></td>
+                                <td><input type="text" id="Suspectedinput_500N" class="form-control suspected-input" data-deno="500" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_200N" class="form-control suspected-input" data-deno="200" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_100N" class="form-control suspected-input" data-deno="100" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_50N" class="form-control suspected-input" data-deno="50" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_20N" class="form-control suspected-input" data-deno="20" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_10N" class="form-control suspected-input" data-deno="10" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_5N" class="form-control suspected-input" data-deno="5" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_2N" class="form-control suspected-input" data-deno="2" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_1N" class="form-control suspected-input" data-deno="1" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_20C" class="form-control suspected-input" data-deno="20" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_10C" class="form-control suspected-input" data-deno="10" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_5C" class="form-control suspected-input" data-deno="5" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_2C" class="form-control suspected-input" data-deno="2" autocomplete="off" /></td>
+                                <td><input type="text" id="Suspectedinput_1C" class="form-control suspected-input" data-deno="1" autocomplete="off" /></td>
+                                <td class="Suspectedinput_total"></td>
+                            </tr>
+
+
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 0;">
+                            <label for="SuspectRemarks" style="font-weight: bold;">
+                                Remarks: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i>
+                            </label>
+                            <textarea id="SuspectRemarks" class="form-control remark-input" rows="2" style="width: 37%; height:60px;" placeholder="Enter remarks here..."></textarea>
+                        </div>
+
+                        <div style="flex-shrink: 0;">
+                            <a href="javascript:;" id="Addsuspectbtn" onclick="AddSuspectedburial()" class="btn btn-primary btn-sm pull-right" style="width:100px;">ADD</a>
+
+                        </div>
+                    </div>
+                </div>
+
+                <table class="table table-striped table-bordered tableBox" style="margin-top:10px;">
+                    <thead class="head">
+                        <tr>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 60px;" colspan="1">Date</th>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 50px;" colspan="1">Type</th>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 50px;" colspan="1">Amount</th>
+                            <th class="head" style="text-align:center">500 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">200 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">100 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">50 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">20 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">10 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">5 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">2 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">1 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">20 Coin</th>
+                            <th class="head" style="text-align:center">10 Coin</th>
+                            <th class="head" style="text-align:center">5 Coin</th>
+                            <th class="head" style="text-align:center">2 Coin</th>
+                            <th class="head" style="text-align:center">1 Coin</th>
+                            <th>Action</th>
+                        </tr>
+
+
+                    </thead>
+                    <tbody id="SuspectedRow">
+                    </tbody>
+
+
+                </table>
+
+            </div>
+            <div class="box-footer">
+                <h6 class="HeadData">
+                    <a href="javascript:;" id="SuspectedClose" class="btn btn-primary btn-sm pull-right" style="background-color:red;">Close</a>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modelshortage">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5><span id="transferCashHead">Shortage Recovered</span></h5>
+            </div>
+            <div class="box-body boxbody">
+
+                <div class="tableAssign" id="BurialShortage">
+                    <table class="table table-striped table-bordered tableBox">
+                        <thead class="head">
+                            <tr>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center;width: 50px;">Date</th>
+                                <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 50px;" colspan="1">Recovery Pending</th>
+                                <th class="head" style="text-align:center" colspan="14">Shortage Recovered</th>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center; width:90px" colspan="1">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="head" style="text-align:center">500 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">200 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">100 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">50 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">10 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">5 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">2 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">1 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 Coin</th>
+                                <th class="head" style="text-align:center">10 Coin</th>
+                                <th class="head" style="text-align:center">5 Coin</th>
+                                <th class="head" style="text-align:center">2 Coin</th>
+                                <th class="head" style="text-align:center">1 Coin</th>
+                            </tr>
+
+                        </thead>
+                        <tbody id="BurialShortagedata">
+
+                            <tr>
+                                <td rowspan="2" id="ShortageDate"></td>
+                                <td class="head1" style="font-weight:bolder;" id="Rec_PendingShortage">0</td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="ShortageAmount"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="ShortageIDInput"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="burialvaultidInput"></td>
+                                <td class="head1 hiddenColumn" style="font-weight:bolder;" id="recoveryidShortage"></td>
+                                <td><input type="text" id="Shortageinput_500N" class="form-control Shortage-input" data-deno="500" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_200N" class="form-control Shortage-input" data-deno="200" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_100N" class="form-control Shortage-input" data-deno="100" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_50N" class="form-control Shortage-input" data-deno="50" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_20N" class="form-control Shortage-input" data-deno="20" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_10N" class="form-control Shortage-input" data-deno="10" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_5N" class="form-control Shortage-input" data-deno="5" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_2N" class="form-control Shortage-input" data-deno="2" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_1N" class="form-control Shortage-input" data-deno="1" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_20C" class="form-control Shortage-input" data-deno="20" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_10C" class="form-control Shortage-input" data-deno="10" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_5C" class="form-control Shortage-input" data-deno="5" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_2C" class="form-control Shortage-input" data-deno="2" autocomplete="off" /></td>
+                                <td><input type="text" id="Shortageinput_1C" class="form-control Shortage-input" data-deno="1" autocomplete="off" /></td>
+                                <td class="Shortageinput_total"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+
+                    <div style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 0;">
+                            <label for="ShortageRemarks" style="font-weight: bold;">
+                                Remarks: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i>
+                            </label>
+                            <textarea id="ShortageRemarks" class="form-control remark-input" rows="2" style="width: 37%; height:60px;" placeholder="Enter remarks here..."></textarea>
+                        </div>
+
+                        <div style="flex-shrink: 0;">
+                            <a href="javascript:;" id="Adddshortagebtn" onclick="AddShortageburial()" class="btn btn-primary btn-sm pull-right" style="width:100px;">ADD</a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+                <table class="table table-striped table-bordered tableBox" style="margin-top:10px;">
+                    <thead class="head">
+                        <tr>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 60px;" colspan="1">Date</th>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 50px;" colspan="1">Type</th>
+                            <th class="head" rowspan="2" style="vertical-align:middle;text-align:center;width: 50px;" colspan="1">Amount</th>
+                            <th class="head" style="text-align:center">500 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">200 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">100 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">50 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">20 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">10 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">5 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">2 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">1 <i class="fa fa-inr"></i> Pcs</th>
+                            <th class="head" style="text-align:center">20 Coin</th>
+                            <th class="head" style="text-align:center">10 Coin</th>
+                            <th class="head" style="text-align:center">5 Coin</th>
+                            <th class="head" style="text-align:center">2 Coin</th>
+                            <th class="head" style="text-align:center">1 Coin</th>
+                            <th>Action</th>
+                        </tr>
+
+
+                    </thead>
+                    <tbody id="Shortagerow">
+                    </tbody>
+
+                </table>
+
+            </div>
+            <div class="box-footer">
+                <h6 class="HeadData">
+                    <a href="javascript:;" id="ShortageClose" class="btn btn-primary btn-sm pull-right" style="background-color:red;">Close</a>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modelChangePickupDeno">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5><span id="transferCashHead">Change Pickup Deno</span></h5>
+            </div>
+            <div class="box-body boxbody">
+
+                <div class="tableAssign" id="tblChangePickupDeno">
+                    <table class="table table-striped table-bordered tableBox">
+                        <thead class="head">
+                            <tr>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center;width: 60px;" colspan="1">Type</th>
+                                <th class="head" style="text-align:center" colspan="15">Change Pickp Deno Wise</th>
+                                <th class="head" rowspan="3" style="vertical-align:middle;text-align:center; width:90px" colspan="1">Total</th>
+                            </tr>
+                            <tr>
+                                <th class="head" style="text-align:center">500 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">200 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">100 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">50 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">10 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">5 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">2 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">1 <i class="fa fa-inr"></i> Pcs</th>
+                                <th class="head" style="text-align:center">20 Coin</th>
+                                <th class="head" style="text-align:center">10 Coin</th>
+                                <th class="head" style="text-align:center">5 Coin</th>
+                                <th class="head" style="text-align:center">2 Coin</th>
+                                <th class="head" style="text-align:center">1 Coin</th>
+                                <th class="head" style="text-align:center">Paisa</th>
+                            </tr>
+
+                        </thead>
+                        <tbody id="ChangePickupDeno">
+                            <tr>
+                                <td class="head1">Old</td>
+                                <td id="OldPickup_500N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_200N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_100N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_50N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_20N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_10N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_5N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_2N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_1N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_20C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_10C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_5C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_2C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_1C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="OldPickup_01C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td class="OldPickup_total" style="font-weight: bold;"></td>
+                            </tr>
+                            <tr>
+                                <td class="head1">New</td>
+                                <td id="NewPickup_500N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_200N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_100N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_50N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_20N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_10N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_5N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_2N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_1N"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_20C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_10C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_5C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_2C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_1C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td id="NewPickup_01C"><input type="text" class="form-control" autocomplete="off" /></td>
+                                <td class="NewPickup_total" style="font-weight: bold;"></td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                    <div class="box-footer">
+                        <div class="HeadData" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 15px;">
+
+                            <div style="display: flex; align-items: center; gap: 10px; flex: 1; max-width: 500px;">
+                                <label for="ChangePickupRemarks" style="font-weight: bold; white-space: nowrap;">Remarks: &nbsp;<i style="color: red; font-size: .7em" class="fa fa-star"></i></label>
+                                <textarea id="ChangePickupRemarks" class="form-control" rows="1" style="flex: 1; height:60px;" placeholder="Enter remarks here..."></textarea>
+                            </div>
+
+                            <div style="display: flex; gap: 10px;">
+                                <a href="javascript:;" id="ChangePickupDeno_ADD" onclick="AddChangePickupDeno()" class="btn btn-primary btn-sm">ADD</a>
+                                <a href="javascript:;" id="CloseChangePickupDeno" class="btn btn-sm" style="background-color:red; color:white !important;">Close</a>
+                            </div>
+                        </div>
+                    </div>
+
+
+
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modelViewStopDetails">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5>
+                    <span>Pickup Details (Stop-wise)</span>
+                </h5>
+
+
+            </div>
+
+            <div>
+                <h5>
+                </h5>
+            </div>
+
+            <div style="display: flex; gap: 30px; flex-wrap: wrap; padding: 0 5px 5px 5px;">
+                <div><label style="font-weight:bold;">Date:</label> <span id="lblPickupDate"></span></div>
+                <div><label style="font-weight:bold;">Billing Customer:</label> <span id="lblPickupCustomer"></span></div>
+                <div><label style="font-weight:bold;">Branch:</label> <span id="lblPickupBranch"></span></div>
+
+            </div>
+
+            <div class="box-body boxbody">
+
+                <div class="tableAssign" id="PickupDetails">
+                    <table class="table table-striped table-bordered tableBox">
+                        <thead class="head">
+                            <tr>
+                                <th class="head" style="text-align:center; width: 50px;">Stop Name</th>
+                                <th class="head" style="text-align:center; width: 50px;">Pickup Date</th>
+                                <th class="head" style="text-align:center; width: 50px;">Dep Slip No</th>
+                                <th class="head" style="text-align:center; width: 50px;">Scratch Card No</th>
+                                <th class="head" style="text-align:center; width: 70px;">Branch</th>
+                                <th class="head" style="text-align:center; width: 50px;">Pickup Amount</th>
+                                <th class="head" style="text-align:center; width: 120px;">Customer</th>
+                                <th class="head" style="text-align:center; width: 200px;">Stop Desc</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tblPickupDetailsBody">
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th class="head" colspan="7" style=" text-align: right; font-size: 20px; color: black;">Total:</th>
+                                <th class="head" id="tdPickupTotal" style=" text-align: center; font-size: 20px; color: red;">0.00</th>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+            </div>
+
+            <div class="box-footer">
+                <h6 class="HeadData">
+                    <button id="btnExportExcel" class="btn btn-success btn-sm pull-right"
+                            onclick="exportPickupDetailsToCsv()">
+                        Export to Excel
+                    </button>
+                    <a href="javascript:;" id="btnClosePickupDetails" class="btn btn-primary btn-sm pull-right" style="background-color:red;">
+                        Close
+                    </a>
+                </h6>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="SuspectRemarksModal" tabindex="-1" role="dialog" aria-labelledby="SuspectRemarksModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document" style="margin: 13% auto;">
+            <div class="modal-content" style="border-radius: 8px;">
+                <div class="modal-body">
+                    <textarea id="SuspectRemarksModalInput" class="form-control remark-input" rows="4" placeholder="Enter remarks..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="CloseSuspectRemarksModal" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm submitsuspectremarks" onclick="submitSuspectRemarks()">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ShortRemarksModal" tabindex="-1" role="dialog" aria-labelledby="ShortRemarksModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document" style="margin: 13% auto;">
+            <div class="modal-content" style="border-radius: 8px;">
+                <div class="modal-body">
+                    <textarea id="ShortRemarksModalInput" class="form-control remark-input" rows="4" placeholder="Enter remarks..."></textarea>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="CloseShortRemarksModal" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary btn-sm submitshortremarks" onclick="submitShortRemarksModal()">Submit</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modalShortageDISC">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5>Shortage</h5>
+            </div>
+            <div class="box-body boxbody" style="padding:0px;">
+                <table class="table table-striped table-bordered tableBox">
+                    <thead class="head">
+                        <tr>
+                            <th>Stop Name</th>
+                            <th>Branch Name</th>
+                            <th style="text-align: right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ShortageTableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="box-footer">
+                <button type="button" id="CloseShortageDISC" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modalSuspectDISC">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5>Suspect</h5>
+            </div>
+            <div class="box-body boxbody" style="padding:0px;">
+                <table class="table table-striped table-bordered tableBox">
+                    <thead class="head">
+                        <tr>
+                            <th>Stop Name</th>
+                            <th>Branch Name</th>
+                            <th style="text-align: right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="SuspectTableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="box-footer">
+                <button type="button" id="CloseSuspectDISC" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="lgmodal md-modal md-effect-1" id="modalExcessDISC">
+        <div class="box md-content">
+            <div class="modelHeader">
+                <h5>Excess</h5>
+            </div>
+            <div class="box-body boxbody" style="padding:0px;">
+                <table class="table table-striped table-bordered tableBox">
+                    <thead class="head">
+                        <tr>
+                            <th>Stop Name</th>
+                            <th>Branch Name</th>
+                            <th style="text-align: right;">Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ExcessTableBody">
+                    </tbody>
+                </table>
+            </div>
+            <div class="box-footer">
+                <button type="button" id="CloseExcessDISC" class="btn btn-secondary btn-sm" data-dismiss="modal">Close</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Delete Vault Entry Modal -->
+    <div class="modal fade" id="deleteVaultModal" tabindex="-1" role="dialog" aria-labelledby="deleteVaultModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+
+                <div class="modal-body">
+                    <h3>Do you really want to delete this vault entry?</h3>
+
+                    <div class="form-group">
+                        <label for="deleteRemarks">Remarks (required)</label>
+                        <textarea id="deleteRemarks" class="form-control" rows="3" placeholder="Enter remarks..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                    <button type="button" id="btnConfirmDeleteVault" class="btn btn-danger">Delete</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <input type="hidden" id="hdnBranch" name="hdnBranch" />
+    <input type="hidden" id="hdnBillingCustomer" name="hdnBillingCustomer" />
+    <input type="hidden" id="hdnRunDate" name="hdnRunDate" />
+    <input type="hidden" id="hdnBranchName" name="hdnBranchName" />
+    <input type="hidden" id="hdnBillingCustomerName" name="hdnBillingCustomerName" />
+
+
+
+
+
+
+    <div class="md-overlay"></div>
+
+    <script>
+
+        $(document).ready(function () {
+
+            loadBranches(["ddlBranchburial", "ddltransferBranch", "ddlBranchMain"]);
+            loadBillingCustomers();
+
+            $("#Mainbodyvaultburial").on("contextmenu", function (e) {
+                e.preventDefault();
+            });
+
+            $(".remark-input").on("paste", function (e) {
+                let pasteData = e.originalEvent.clipboardData.getData('text');
+                if (/[^a-zA-Z0-9 ]/.test(pasteData)) {
+                    e.preventDefault();
+                    alert("Only letters, numbers, and spaces are allowed.");
+                }
+            });
+
+
+            $("#ModelBurial").css({
+                "user-select": "none",
+                "-moz-user-select": "none",
+                "-webkit-user-select": "none",
+                "-ms-user-select": "none"
+            });
+
+
+
+
+
+            //$(document).keydown(function (e) {
+            //    if (e.keyCode === 123 || // F12
+            //        (e.ctrlKey && e.shiftKey && e.keyCode === 73) ||
+            //        (e.ctrlKey && e.keyCode === 85) ||
+            //        (e.ctrlKey && e.keyCode === 83)
+            //    ) {
+            //        e.preventDefault();
+            //    }
+            //});
+
+
+            $(document).on("input", "input[type='text']", function () {
+                let val = $(this).val();
+                const id = $(this).attr("id");
+
+                if (id.endsWith("01C")) {
+                    val = val.replace(/[^0-9.]/g, '');
+                    if ((val.match(/\./g) || []).length > 1) {
+                        val = val.substring(0, val.lastIndexOf('.'));
+                    }
+                    val = val.replace(/^(\d*\.\d{0,2}).*$/, '$1');
+                } else {
+                    val = val.replace(/^0+(?=\d)/, '');
+                    val = val.replace(/[^0-9]/g, '');
+                }
+
+                $(this).val(val);
+            });
+
+            $(document).on("paste", "input[type='text']", function (e) {
+                const id = $(this).attr("id");
+                const pasteData = e.originalEvent.clipboardData.getData('text');
+
+                if (id.endsWith("01C")) {
+                    if (!/^\d*(\.\d{0,2})?$/.test(pasteData)) {
+                        e.preventDefault();
+                    }
+                } else {
+                    if (!/^\d+$/.test(pasteData)) {
+                        e.preventDefault();
+                    }
+                }
+            });
+
+
+
+            $("#Mainlistsearch").hide();
+
+            $("#SearchPanel").click(function (e) {
+
+                e.preventDefault();
+                $("#Mainlistsearch").toggle();
+                $("body").toggleClass("blur-bg", $("#Mainlistsearch").is(":visible"));
+                $("#ddlBranchMain").val('');
+                $("#ddlBillingcustomerMain").val('');
+                $("#Fromdatemain").val('');
+                $("#Todatemain").val('');
+
+            });
+
+            $("#Closesearchpanel").click(function (e) {
+                e.preventDefault();
+                $("#Mainlistsearch").hide();
+                $("body").removeClass("blur-bg");
+            });
+
+
+
+
+            $('.suspected-input').on('input', function () {
+                let total = 0;
+
+                $('.suspected-input').each(function () {
+                    let deno = parseFloat($(this).data('deno')) || 0;
+                    let qty = parseInt($(this).val()) || 0;
+                    total += deno * qty;
+                });
+
+                $('.Suspectedinput_total').text(total.toLocaleString('en-IN'));
+            });
+
+            $('.Shortage-input').on('input', function () {
+                let total = 0;
+
+                $('.Shortage-input').each(function () {
+                    let deno = parseFloat($(this).data('deno')) || 0;
+                    let qty = parseInt($(this).val()) || 0;
+                    total += deno * qty;
+                });
+
+                $('.Shortageinput_total').text(total.toLocaleString('en-IN'));
+            });
+
+
+
+
+        });
+
+        const denominations = {
+            cashReceivedFromNonBurialVault_500N: 500,
+            cashReceivedFromNonBurialVault_200N: 200,
+            cashReceivedFromNonBurialVault_100N: 100,
+            cashReceivedFromNonBurialVault_50N: 50,
+            cashReceivedFromNonBurialVault_20N: 20,
+            cashReceivedFromNonBurialVault_10N: 10,
+            cashReceivedFromNonBurialVault_5N: 5,
+            cashReceivedFromNonBurialVault_2N: 2,
+            cashReceivedFromNonBurialVault_1N: 1,
+            cashReceivedFromNonBurialVault_20C: 20,
+            cashReceivedFromNonBurialVault_10C: 10,
+            cashReceivedFromNonBurialVault_5C: 5,
+            cashReceivedFromNonBurialVault_2C: 2,
+            cashReceivedFromNonBurialVault_1C: 1,
+            cashReceivedFromNonBurialVault_01C: 'direct'
+        };
+
+        function calculateTotal() {
+            let total = 0;
+            for (const [id, value] of Object.entries(denominations)) {
+                const input = document.getElementById(id);
+                let val = input.value.trim();
+                let count = parseFloat(val) || 0;
+                if (value === 'direct') {
+                    total += count;
+                } else {
+                    total += count * value;
+                }
+            }
+            document.getElementById("cashReceivedFromNonBurialVault_Total").innerText = total.toFixed(2);
+            setTimeout(function () {
+                calculateVault();
+            }, 200);
+        }
+
+
+
+        window.addEventListener("DOMContentLoaded", () => {
+            for (const id in denominations) {
+                const input = document.getElementById(id);
+                input.addEventListener("input", calculateTotal);
+            }
+        });
+
+        function loadBranches(dropdownIds) {
+
+             $.ajax({
+                 url: '@Url.Action("DDLBranch", "BurialVaultEntry")',
+                 type: 'GET',
+                 dataType: 'json',
+                 success: function (data) {
+
+                     if (Array.isArray(data) && data.length > 0) {
+                         dropdownIds.forEach(function (dropdownId) {
+                             var dropdown = $('#' + dropdownId);
+                             dropdown.empty().append('<option value="">--Select--</option>');
+
+                             $.each(data, function (index, item) {
+                                 dropdown.append(`<option value="${item.BranchId}">${item.BranchName}</option>`);
+                             });
+
+                         });
+                     } else {
+                     }
+                 },
+                 error: function (xhr, status, error) {
+                     console.error("Error loading branches:", xhr.responseText || error);
+                 }
+             });
+         }
+
+        function loadBillingCustomers() {
+             $.ajax({
+                 url: '@Url.Action("DDLBillingCustomer", "BurialVaultEntry")',
+                 type: 'GET',
+                 success: function (data) {
+                     var ddlBillingburial = $('#ddlBillingburial');
+                     var ddlBillingcustomerMain = $('#ddlBillingcustomerMain');
+
+                     ddlBillingburial.empty();
+                     ddlBillingcustomerMain.empty();
+
+                     ddlBillingburial.append('<option value="">--Select--</option>');
+                     ddlBillingcustomerMain.append('<option value="">--Select--</option>');
+
+                     $.each(data, function (index, item) {
+                         var option = '<option value="' + item.BillingCustomerId + '">' + item.BillingCustomerName + '</option>';
+                         ddlBillingburial.append(option);
+                         ddlBillingcustomerMain.append(option);
+                     });
+                 },
+                 error: function () {
+                     alert('Failed to load billing customers.');
+                 }
+             });
+         }
+
+
+
+    </script>
+
+
+    @*Burial Script*@
+<script type="text/javascript">
+
+
+        var branch = 0;
+        var billingcustomer = 0;
+        var runDate = 0;
+        var EditedShortageRow = [];
+        var EditedSuspectRow = [];
+        var EditedBurialVaultId = null;
+        var burialvaulttransferids = "0";
+        var Mode = "ADD";
+
+
+        function isNumber(evt) {
+            var txt = String.fromCharCode(evt.which);
+            if (!txt.match("[0-9.]")) {
+                return false;
+            }
+        }
+
+
+        $(document).on('click', 'a.BurialVault', function () {
+
+
+            $("#ddlBranchburial").prop("disabled", false);
+            $("#ddlBillingburial").prop("disabled", false);
+            $("#txtRundate").prop("disabled", false);
+            $("#InsertMainEntry").css("display", "none");
+            $(".searchburialdata").css("display", "block");
+
+            $("#Mainbodyvaultburial tr td[id]").each(function () {
+
+                if ($(this).children().length > 0) {
+                    $(this).children().remove();
+                }
+
+                $(this).text("0");
+            });
+
+            $("#Mainbodyvaultburial tr input").each(function () {
+                $(this).val('');
+            });
+
+            $(".viewShortage, .ViewSuspected , .viewPickup , .modalSuspectDISC,.modalExcessDISC,.modalShortageDISC,.viewPickupDetails").hide();
+            $("#ModelBurial").addClass("md-show");
+            EditedShortageRow = [];
+            EditedSuspectRow = [];
+        });
+
+        $('#CloseMainEntry').click(function () {
+            $("#ModelBurial").removeClass("md-show");
+            $("#ddlBranchburial").val('');
+            $("#ddlBillingburial").val('');
+            $("#txtRundate").val('');
+            $("#Mainbodyvaultburial tr input").each(function () {
+                $(this).val('');
+            });
+            $("#InsertMainEntry").prop("disabled", false);
+        });
+
+
+
+        $('a.modalShortageDISC').click(function () {
+            $("#ModelBurial").removeClass("md-show");
+            $("#modalShortageDISC").addClass("md-show");
+        });
+
+        $('#CloseShortageDISC').click(function () {
+            $("#modalShortageDISC").removeClass("md-show");
+            $("#ModelBurial").addClass("md-show");
+        });
+
+
+        $('a.modalSuspectDISC').click(function () {
+            $("#ModelBurial").removeClass("md-show");
+            $("#modalSuspectDISC").addClass("md-show");
+        });
+
+        $('#CloseSuspectDISC').click(function () {
+            $("#modalSuspectDISC").removeClass("md-show");
+            $("#ModelBurial").addClass("md-show");
+        });
+
+        $('a.modalExcessDISC').click(function () {
+            $("#ModelBurial").removeClass("md-show");
+            $("#modalExcessDISC").addClass("md-show");
+        });
+
+        $('#CloseExcessDISC').click(function () {
+            $("#ModelBurial").addClass("md-show");
+            $("#modalExcessDISC").removeClass("md-show");
+        });
+
+
+
+        $('a.ViewSuspected').click(function () {
+
+            $("#ModelBurial").removeClass("md-show");
+            $("#ModelSuspected").addClass("md-show");
+            $("#BurialSuspecteddata input").val('');
+            $("#BurialSuspecteddata input").prop("disabled", false);
+            $(".Suspectedinput_total").text('');
+            $("#Rec_PendingSuspected").text('');
+            $("#SuspectedDate").html('');
+
+        });
+
+        $('#SuspectedClose').click(function () {
+            $("#ModelSuspected").removeClass("md-show");
+            $("#ModelBurial").addClass("md-show");
+
+            setTimeout(function () {
+                calculateVault();
+            }, 200);
+        });
+
+        $('a.viewShortage').click(function () {
+
+            $("#ModelBurial").removeClass("md-show");
+            $("#modelshortage").addClass("md-show");
+            $("#BurialShortagedata input").val('');
+            $("#BurialShortagedata input").prop("disabled", false);
+            $(".Shortageinput_total").text('');
+            $("#Rec_PendingShortage").text('');
+            $("#ShortageDate").html('');
+
+        });
+
+        $('#ShortageClose').click(function () {
+            $("#modelshortage").removeClass("md-show");
+            $("#ModelBurial").addClass("md-show");
+            setTimeout(function () {
+                calculateVault();
+            }, 200);
+
+        });
+
+
+
+
+
+        $('#CloseChangePickupDeno').click(function () {
+            $("#modelChangePickupDeno").removeClass("md-show");
+            $("#ModelBurial").addClass("md-show");
+
+            setTimeout(function () {
+                calculateVault();
+            }, 200);
+
+        });
+
+        $('#CloseSuspectRemarksModal').click(function () {
+
+            $("#SuspectRemarksModal").modal("hide");
+            $("#ModelSuspected").addClass("md-show");
+        });
+
+        $('#CloseShortRemarksModal').click(function () {
+
+            $("#ShortRemarksModal").modal("hide");
+            $("#modelshortage").addClass("md-show");
+        });
+
+        function showLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'block';
+        }
+
+        function hideLoadingScreen() {
+            document.getElementById('loading-screen').style.display = 'none';
+        }
+
+        $('a.viewPickup').click(function () {
+            let mode = Mode;
+
+            $("#ModelBurial").removeClass("md-show");
+            $("#modelChangePickupDeno").addClass("md-show");
+
+            const denoms = [
+                "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+                "20C", "10C", "5C", "2C", "1C", "01C"
+            ];
+
+            let newTotal = 0;
+
+            denoms.forEach(function (deno) {
+                const cashValText = $(`#CashPickup_${deno}`).text().trim() || "0";
+                const cashVal = parseFloat(cashValText);
+
+                const oldInput = $(`#OldPickup_${deno} input`);
+                const newInput = $(`#NewPickup_${deno} input`);
+
+                if (!oldInput.data("initialized")) {
+                    oldInput.val(cashValText).prop("disabled", true);
+                    oldInput.data("initialized", true);
+                }
+
+                newInput.val(cashValText).prop("disabled", mode === "VIEW");
+
+                if (deno === "01C") {
+                    newTotal += (isNaN(cashVal) ? 0 : cashVal);
+                } else {
+                    let multiplier = 0;
+                    if (deno.endsWith("C")) {
+                        multiplier = parseFloat(deno.replace("C", ""));
+                    } else if (deno.endsWith("N")) {
+                        multiplier = parseFloat(deno.replace("N", ""));
+                    }
+                    newTotal += (isNaN(cashVal) ? 0 : cashVal) * multiplier;
+                }
+            });
+
+            $(".OldPickup_total").text(newTotal.toFixed(2));
+            $(".NewPickup_total").text(newTotal.toFixed(2));
+        });
+
+
+
+
+         $('a.viewPickupDetails').off('click').on('click', function (e) {
+    e.preventDefault();
+
+          showLoadingScreen();
+    $("#ModelBurial").removeClass("md-show");
+
+    let branchId = $('#hdnBranch').val();
+    let billToCustomerId = $('#hdnBillingCustomer').val();
+    let vaultDate = $('#hdnRunDate').val();
+
+    $('#lblPickupCustomer').html('<b>' + ($('#hdnBillingCustomerName').val() || '') + '</b>');
+    $('#lblPickupBranch').html('<b>' + ($('#hdnBranchName').val() || '') + '</b>');
+    $('#lblPickupDate').html('<b>' + ($('#hdnRunDate').val() || '') + '</b>');
+
+    var $tbody = $('#tblPickupDetailsBody');
+    $tbody.empty();
+    $('#tdPickupTotal').text('0.00');
+
+    function formatPickupDate(dateVal) {
+        if (!dateVal) return '';
+        if (typeof dateVal === 'string' && dateVal.indexOf('/Date(') === 0) {
+            var ticks = parseInt(dateVal.replace(/[^0-9]/g, ''), 10);
+            var d = new Date(ticks);
+            var dd = ('0' + d.getDate()).slice(-2);
+            var mm = ('0' + (d.getMonth() + 1)).slice(-2);
+            var yyyy = d.getFullYear();
+            return dd + '/' + mm + '/' + yyyy;
+        }
+        var d2 = new Date(dateVal);
+        var dd2 = ('0' + d2.getDate()).slice(-2);
+        var mm2 = ('0' + (d2.getMonth() + 1)).slice(-2);
+        var yyyy2 = d2.getFullYear();
+        return dd2 + '/' + mm2 + '/' + yyyy2;
+    }
+
+    $.ajax({
+        url: '@Url.Action("GetPickupDetailStopWise", "BurialVaultEntry")',
+        type: 'GET',
+        dataType: 'json',
+        data: {
+            billToCustomerId: billToCustomerId,
+            branchId: branchId,
+            vaultDate: vaultDate
+        },
+        success: function (res) {
+            if (!res || !res.success) {
+                $tbody.append('<tr><td colspan="8" class="text-center">Error loading data.</td></tr>');
+            } else if (!res.data || res.data.length === 0) {
+                $tbody.append('<tr><td colspan="8" class="text-center">No records found.</td></tr>');
+            } else {
+                var total = 0;
+                $.each(res.data, function (i, row) {
+                    var pickupDate = formatPickupDate(row.PickupDate);
+                    var tr = '<tr>' +
+                        '<td>' + row.StopName + '</td>' +
+
+                        '<td>' + pickupDate + '</td>' +
+                        '<td>' + (row.DepSlipNo || '') + '</td>' +
+                        '<td>' + (row.ScratchCardNo || '') + '</td>' +
+                        '<td>' + (row.BranchName || '') + '</td>' +
+                        '<td style="text-align:right;">' + parseFloat(row.PickupAmount).toFixed(2) + '</td>' +
+                        '<td>' + (row.CustomerName || '') + '</td>' +
+                        '<td>' + (row.StopDesc || '') + '</td>' +
+                        '</tr>';
+                    $tbody.append(tr);
+                    total += parseFloat(row.PickupAmount || 0);
+                });
+                $('#tdPickupTotal').text(total.toFixed(2));
+            }
+            $("#modelViewStopDetails").addClass("md-show");
+            hideLoadingScreen();
+        },
+        error: function () {
+            $tbody.append('<tr><td colspan="8" class="text-center">Error loading data.</td></tr>');
+            $("#modelViewStopDetails").addClass("md-show");
+            hideLoadingScreen()
+        }
+    });
+});
+
+
+
+         $('#btnClosePickupDetails').on('click', function () {
+             $("#modelViewStopDetails").removeClass("md-show");
+             $("#ModelBurial").addClass("md-show");
+         });
+
+
+
+        const denoms = [
+            "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+            "20C", "10C", "5C", "2C", "1C", "01C"
+        ];
+
+        denoms.forEach(function (deno) {
+            $(`#NewPickup_${deno} input`).on("input", function () {
+                let val = $(this).val();
+
+                if (deno === "01C") {
+
+                    const valid = /^\d*\.?\d{0,2}$/.test(val);
+                    if (!valid) {
+                        val = val.slice(0, -1);
+                        $(this).val(val);
+                    }
+                } else {
+                    val = val.replace(/[^0-9]/g, '');
+                    $(this).val(val);
+                }
+
+                calculateNewPickupTotal();
+            });
+
+        });
+
+        function exportPickupDetailsToCsv() {
+
+        var tbody = document.getElementById("tblPickupDetailsBody");
+        if (!tbody || tbody.rows.length === 0) {
+            alert("No data available to export.");
+            return;
+        }
+
+        var rows = [];
+        rows.push([
+            "Stop Name",
+            "Pickup Date",
+            "Dep Slip No",
+            "Scratch Card No",
+            "Branch",
+            "Pickup Amount",
+            "Customer",
+            "Stop Desc"
+        ]);
+
+        for (var i = 0; i < tbody.rows.length; i++) {
+            var cells = tbody.rows[i].cells;
+            rows.push([
+                cells[0].innerText.trim(),
+                cells[1].innerText.trim(),
+                cells[2].innerText.trim(),
+                cells[3].innerText.trim(),
+                cells[4].innerText.trim(),
+                cells[5].innerText.trim(),
+                cells[6].innerText.trim(),
+                cells[7].innerText.trim()
+            ]);
+        }
+
+
+        var totalText = document.getElementById("tdPickupTotal")
+            ? document.getElementById("tdPickupTotal").innerText.trim()
+            : "0.00";
+
+        rows.push([
+            "", "", "", "", "", "", "Total", totalText
+        ]);
+
+        var csvContent = "";
+        rows.forEach(function (rowArray) {
+            var row = rowArray.map(function (val) {
+
+                val = val.replace(/"/g, '""');
+                return '"' + val + '"';
+            }).join(",");
+            csvContent += row + "\r\n";
+        });
+
+        var blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+        var url = URL.createObjectURL(blob);
+
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "PickupDetails.csv";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+    }
+
+        function calculateNewPickupTotal() {
+            const denoms = [
+                "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+                "20C", "10C", "5C", "2C", "1C", "01C"
+            ];
+
+            let total = 0;
+
+            denoms.forEach(function (deno) {
+                let input = $(`#NewPickup_${deno} input`);
+                let val = input.val().trim();
+                val = val === "" ? "0" : val;
+
+                let count = parseFloat(val);
+                if (isNaN(count)) count = 0;
+
+                if (deno === "01C") {
+
+                    total += count;
+                } else {
+                    let multiplier = 0;
+
+                    if (deno.endsWith("C")) {
+                        multiplier = parseFloat(deno.replace("C", ""));
+                    } else if (deno.endsWith("N")) {
+                        multiplier = parseFloat(deno.replace("N", ""));
+                    }
+
+                    total += count * multiplier;
+                }
+            });
+
+            $(".NewPickup_total").text(total.toFixed(2));
+        }
+
+        function AddChangePickupDeno() {
+            const denoms = [
+                "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+                "20C", "10C", "5C", "2C", "1C", "01C"
+            ];
+
+            let oldTotal = parseFloat($(".OldPickup_total").text().trim()) || 0;
+            let newTotal = parseFloat($(".NewPickup_total").text().trim()) || 0;
+
+            if (oldTotal !== newTotal) {
+                alert("Total does not match! Please check the values.");
+                return;
+            }
+
+            let remarks = $("#ChangePickupRemarks").val().trim();
+            if (remarks === "" || remarks.length < 2 || /^[\d\s]+$/.test(remarks)) {
+                alert("Please enter valid remarks (at least 2 non-numeric characters).");
+                return;
+            }
+
+            denoms.forEach(function (deno) {
+                let newVal = $(`#NewPickup_${deno} input`).val().trim() || "0";
+                $(`#CashPickup_${deno}`).text(newVal);
+            });
+
+            $("#CashPickup_Total").text(newTotal.toFixed(2));
+            alert("Record Changed Successfully...");
+        }
+
+        function GetBurialDescripencyDetail() {
+
+                let branch = $('#ddlBranchburial').val();
+                let billingcustomer = $('#ddlBillingburial').val();
+                let runDate = $('#txtRundate').val();
+
+                $.ajax({
+                    type: "POST",
+                    url: '@Url.Action("GetBurialDescripencyDetail", "BurialVaultEntry")',
+                    data: JSON.stringify({ branch: branch, billingCustomer: billingcustomer, runDate: runDate }),
+                    contentType: "application/json; charset=utf-8",
+                    dataType: "json"
+                }).done(function (response) {
+                    $('#ShortageTableBody').empty();
+                    $('#SuspectTableBody').empty();
+                    $('#ExcessTableBody').empty();
+
+
+                    if (response && response.Data && response.Data.length > 0) {
+                        response.Data.forEach(item => {
+                            if (item.Short > 0) {
+
+                                $('#ShortageTableBody').append(`
+                        <tr>
+                            <td>${item.StopName}</td>
+                            <td>${item.BranchName}</td>
+                            <td style="text-align:right;">${item.Short}</td>
+                        </tr>`);
+                            }
+
+                            if (item.Suspect > 0) {
+
+                                $('#SuspectTableBody').append(`
+                        <tr>
+                            <td>${item.StopName}</td>
+                            <td>${item.BranchName}</td>
+                            <td style="text-align:right;">${item.Suspect}</td>
+                        </tr>`);
+                            }
+
+                            if (item.Excess > 0) {
+
+                                $('#ExcessTableBody').append(`
+                        <tr>
+                            <td>${item.StopName}</td>
+                            <td>${item.BranchName}</td>
+                            <td style="text-align:right;">${item.Excess}</td>
+                        </tr>`);
+                            }
+                        });
+
+
+                    } else {
+                    }
+
+                }).fail(function (xhr) {
+                    console.error("Error:", xhr.responseText);
+                    alert("An error occurred while fetching discrepancy data.");
+                });
+        }
+
+        function Getburialvaultdetail() {
+
+            showLoadingScreen();
+
+            let branch = $('#ddlBranchburial').val();
+            let billingcustomer = $('#ddlBillingburial').val();
+            let runDate = $('#txtRundate').val();
+
+            let branchName = $('#ddlBranchburial option:selected').text();
+            let billingCustomerName = $('#ddlBillingburial option:selected').text();
+            $('#hdnBranchName').val(branchName);
+            $('#hdnBillingCustomerName').val(billingCustomerName);
+
+            $('#hdnBranch').val(branch);
+            $('#hdnBillingCustomer').val(billingcustomer);
+            $('#hdnRunDate').val(runDate);
+
+            $("#Mainbodyvaultburial td").removeClass("negative-cell");
+            $("[id^='OldPickup_'] input").each(function () {
+                $(this).val("").removeData("initialized");
+            });
+            document.querySelectorAll("input[id^='cashReceivedFromNonBurialVault_']").forEach(input => input.disabled = false);
+            $("[id^='NewPickup_'] input").prop("disabled", false);
+
+
+            function clearVaultTable() {
+                $("#Mainbodyvaultburial tr td[id]").each(function () {
+                    $(this).empty().text("0");
+                });
+
+                $("#Mainbodyvaultburial tr input").val('');
+            }
+
+            clearVaultTable();
+            const $suspectedRow = $('#SuspectedRow');
+            $suspectedRow.empty();
+
+            const $shortageRow = $('#Shortagerow');
+            $shortageRow.empty();
+            EditedShortageRow = [];
+            EditedSuspectRow = [];
+            window.EditedShortageRow = [];
+            window.EditedSuspectRow = [];
+            window.UpdatedSuspectRecovered = {};
+            window.OriginalSuspectDenominations = {};
+            window.OriginalSuspectRecovered = {};
+            window.OriginalSuspectPending = {};
+
+
+            if (!branch || !billingcustomer || !runDate) {
+                alert("Please select all required fields.");
+                hideLoadingScreen();
+                return;
+            }
+
+            let detailSuccess = false;
+
+            let burialVaultDetailRequest = $.ajax({
+                type: "POST",
+                url: '@Url.Action("GetBurialVaultDetail", "BurialVaultEntry")',
+                data: JSON.stringify({ branch: branch, billingCustomer: billingcustomer, runDate: runDate }),
+                contentType: "application/json; charset=utf-8",
+                dataType: "json"
+            }).done(function (response) {
+                if (response.Status === "Failed") {
+                    alert(response.Message);
+                    $("#InsertMainEntry").css("display", "none");
+                } else {
+                    if (response.Data && response.Data.length > 0) {
+                        detailSuccess = true;
+                        BindVaultData(response.Data);
+                        $("#burialvaultid_last").val(response.Data[0].burialvaultid_last);
+                        $("#isOpBalUseNextVCB").val(response.Data[0].isOpBalUseNextVCB);
+
+                    } else {
+                        alert("No data found");
+                        clearVaultTable();
+                        $("#InsertMainEntry").css("display", "none");
+                    }
+                }
+            }).fail(function (xhr) {
+                console.error("Error:", xhr.responseText);
+                alert("An error occurred while fetching data.");
+                $("#InsertMainEntry").css("display", "none");
+            });
+
+
+           $.when(burialVaultDetailRequest).done(function () {
+               if (detailSuccess) {
+
+                   $.ajax({
+                       type: "POST",
+                       url: '@Url.Action("GetPendingShortageAndSuspect", "BurialVaultEntry")',
+                       data: JSON.stringify({ branch: branch, billingCustomer: billingcustomer, runDate: runDate,Action:'ADD' }),
+                       contentType: "application/json; charset=utf-8",
+                       dataType: "json"
+                   }).done(function (response) {
+                       if (response.Shortages && response.Shortages.length > 0) {
+                           bindShortageTable(response.Shortages);
+                       }
+
+                       if (response.Suspect && response.Suspect.length > 0) {
+                           bindSuspectTable(response.Suspect);
+                       }
+
+                       $("#InsertMainEntry").css("display", "block");
+                       $(".viewShortage, .ViewSuspected , .viewPickup , .modalSuspectDISC,.modalExcessDISC,.modalShortageDISC,.viewPickupDetails").show();
+                       $("#ShortageRemarks").prop("disabled", false);
+                       $("#ShortRemarksModalInput").prop("disabled", false);
+                       $(".submitshortremarks").css("display", "block");
+
+                       $("#SuspectRemarks").prop("disabled", false);
+                       $("#SuspectRemarksModalInput").prop("disabled", false);
+                       $(".submitsuspectremarks").css("display", "block");
+                       GetBurialDescripencyDetail();
+
+                   }).fail(function (xhr) {
+                       console.error("Error:", xhr.responseText);
+                       alert("An error occurred while fetching shortage/suspect data.");
+                   }).always(function () {
+                       hideLoadingScreen();
+
+                   });
+
+               } else {
+                   hideLoadingScreen();
+               }
+           });
+
+
+        }
+
+        function BindVaultData(data) {
+
+
+          if (!data || data.length === 0) {
+              return;
+          }
+
+          $("#Mainbodyvaultburial").show();
+          const entry = data[0];
+
+          if (!entry) {
+              return;
+          }
+
+          const updateText = (id, value) => $("#" + id).text(value !== undefined ? value : 0);
+
+          const categories = [
+              "OpBal", "cashReceivedFromNonBurialVault", "CashPickup", "Overage","Shortage","Suspected",
+              "ShortRecovered", "SuspectedRecovered", , "TransferToBranch", "ClBalVault", "ClBalamtVault", "Shortage_NONCCV","Suspected_NONCCV"
+          ];
+
+          const denominations = [
+              "Total", "500N", "200N", "100N", "50N", "20N", "10N",
+              "5N", "2N", "1N", "20C", "10C", "5C", "2C", "1C","01C"
+          ];
+
+          categories.forEach(category =>
+              denominations.forEach(denomination =>
+                  updateText(`${category}_${denomination}`, entry[`${category}_${denomination}`])
+              )
+            );
+
+
+        }
+
+        function bindSuspectTable(Suspect) {
+
+            const $suspectedRow = $('#SuspectedRow');
+            $suspectedRow.empty();
+
+            Suspect.forEach(item => {
+
+                const row = `
+                <tr class="SuspectDetailRow">
+                    <td class="hiddenColumn" id="SuspectID">${item.SuspectID ?? ''}</td>
+                    <td class="hiddenColumn" id="burialvaultid">${item.VaultID ?? ''}</td>
+                    <td class="hiddenColumn" id="recoveryidSuspect">${item.recoveryidSuspect ?? ''}</td>
+                    <td class="dateCell">${item.VaultDate}</td>
+                    <td class="Type"> Suspect: <br> Recovered: </td>
+                    <td class="Suspect">${item.Amount ?? 0} <br> <span class="recoveryamount_Suspect">${item.PendingAmount ?? 0}</span></td>
+                    <td class="Suspect_500N">${item.Suspect_500N ?? 0}<br><span class="SuspectRec_500N">${item.SuspectRec_500N ?? 0}</span></td>
+                    <td class="Suspect_200N">${item.Suspect_200N ?? 0}<br><span class="SuspectRec_200N">${item.SuspectRec_200N ?? 0}</span></td>
+                    <td class="Suspect_100N">${item.Suspect_100N ?? 0}<br><span class="SuspectRec_100N">${item.SuspectRec_100N ?? 0}</span></td>
+                    <td class="Suspect_50N">${item.Suspect_50N ?? 0}<br><span class="SuspectRec_50N">${item.SuspectRec_50N ?? 0}</span></td>
+                    <td class="Suspect_20N">${item.Suspect_20N ?? 0}<br><span class="SuspectRec_20N">${item.SuspectRec_20N ?? 0}</span></td>
+                    <td class="Suspect_10N">${item.Suspect_10N ?? 0}<br><span class="SuspectRec_10N">${item.SuspectRec_10N ?? 0}</span></td>
+                    <td class="Suspect_5N">${item.Suspect_5N ?? 0}<br><span class="SuspectRec_5N">${item.SuspectRec_5N ?? 0}</span></td>
+                    <td class="Suspect_2N">${item.Suspect_2N ?? 0}<br><span class="SuspectRec_2N">${item.SuspectRec_2N ?? 0}</span></td>
+                    <td class="Suspect_1N">${item.Suspect_1N ?? 0}<br><span class="SuspectRec_1N">${item.SuspectRec_1N ?? 0}</span></td>
+                    <td class="Suspect_20C">${item.Suspect_20C ?? 0}<br><span class="SuspectRec_20C">${item.SuspectRec_20C ?? 0}</span></td>
+                    <td class="Suspect_10C">${item.Suspect_10C ?? 0}<br><span class="SuspectRec_10C">${item.SuspectRec_10C ?? 0}</span></td>
+                    <td class="Suspect_5C">${item.Suspect_5C ?? 0}<br><span class="SuspectRec_5C">${item.SuspectRec_5C ?? 0}</span></td>
+                    <td class="Suspect_2C">${item.Suspect_2C ?? 0}<br><span class="SuspectRec_2C">${item.SuspectRec_2C ?? 0}</span></td>
+                    <td class="Suspect_1C">${item.Suspect_1C ?? 0}<br><span class="SuspectRec_1C">${item.SuspectRec_1C ?? 0}</span></td>
+                    <td class="hiddenColumn" id="SuspectRemarkshdn">${item.Remarks ?? ''}</td>
+                   <td>
+                       ${item.Action !== 'VIEW' ? `
+                           <a href="#" onclick="editSuspectedRow(this)" title="Edit">
+                               <img src='@Url.Content("~/images/edit.jpg")' alt="Edit" class="edit-btn" style="cursor:pointer; height: 15px; margin-left: 5px;" />
+                           </a>` : ''}
+
+                           <a href="#" onclick="viewSuspectRemarksPopup(this)" title="View Remarks">
+                               <i class="fa fa-eye iconbtn" style="color:black; margin-left:5px; cursor:pointer; font-size: 14px;"></i>
+                           </a>
+                   </td>
+
+
+                </tr>
+                `;
+
+                $suspectedRow.append(row);
+            });
+        }
+
+        function viewSuspectRemarksPopup(iconElement) {
+            const $row = $(iconElement).closest("tr");
+            activeRemarksRow = $row;
+
+            const currentRemarks = $row.find("#SuspectRemarkshdn").text().trim();
+            $("#SuspectRemarksModalInput").val(currentRemarks);
+            $("#ModelSuspected").removeClass("md-show");
+            $("#SuspectRemarksModal").modal("show");
+        }
+
+        function submitSuspectRemarks() {
+            if (!activeRemarksRow) return;
+
+            const newRemarks = $("#SuspectRemarksModalInput").val().trim().replace(/[^a-zA-Z0-9 ]/g, '');
+            activeRemarksRow.find("#SuspectRemarkshdn").text(newRemarks);
+
+            $("#SuspectRemarksModal").modal("hide");
+            $("#ModelSuspected").addClass("md-show");
+            activeRemarksRow = null;
+        }
+
+        function viewShortRemarksPopup(iconElement) {
+            const $row = $(iconElement).closest("tr");
+            activeRemarksRow = $row;
+
+            const currentRemarks = $row.find("#ShortRemarkshdn").text().trim();
+            $("#ShortRemarksModalInput").val(currentRemarks);
+            $("#modelshortage").removeClass("md-show");
+            $("#ShortRemarksModal").modal("show");
+        }
+
+        function submitShortRemarksModal() {
+            if (!activeRemarksRow) return;
+
+            const newRemarks = $("#ShortRemarksModalInput").val().trim().replace(/[^a-zA-Z0-9 ]/g, '');
+            activeRemarksRow.find("#ShortRemarkshdn").text(newRemarks);
+
+            $("#ShortRemarksModal").modal("hide");
+            $("#modelshortage").addClass("md-show");
+            activeRemarksRow = null;
+        }
+
+        function editSuspectedRow(element) {
+
+          $(".SuspectDetailRow").removeClass("selected");
+          const editedrow = $(element).closest("tr").addClass("selected");
+
+          const suspectID = editedrow.find("td:eq(0)").text().trim();
+          $("#SuspectIDInput").text(suspectID);
+
+          const burialvaultid = editedrow.find("td:eq(1)").text().trim();
+          $("#burialvaultidInput").text(burialvaultid);
+
+          const recoveryidSuspect = editedrow.find("td:eq(2)").text().trim();
+          $("#recoveryidSuspect").text(recoveryidSuspect);
+
+          const date = editedrow.find("td:eq(3)").text().trim();
+          $("#SuspectedDate").html('<span class="badge badge-danger">' + date + '</span>');
+
+          const SuspectAmount = editedrow.find("td.Suspect").contents().get(0).nodeValue.trim();
+          $("#SuspectAmount").text(SuspectAmount);
+          $("#Rec_PendingSuspected").text(SuspectAmount);
+
+          const denominations = [
+              "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+              "20C", "10C", "5C", "2C", "1C"
+          ];
+
+          if (!window.OriginalSuspectDenominations) window.OriginalSuspectDenominations = {};
+          if (!window.OriginalSuspectRecovered) window.OriginalSuspectRecovered = {};
+          if (!window.OriginalSuspectPending) window.OriginalSuspectPending = {};
+          if (!window.UpdatedSuspectRecovered) window.UpdatedSuspectRecovered = {};
+
+          if (!window.OriginalSuspectDenominations[burialvaultid]) {
+              window.OriginalSuspectDenominations[burialvaultid] = {};
+              denominations.forEach(denom => {
+                  const value = parseInt(editedrow.find(`.Suspect_${denom}`).contents().get(0).nodeValue.trim()) || 0;
+                  window.OriginalSuspectDenominations[burialvaultid][denom] = value;
+              });
+          }
+
+          if (!window.OriginalSuspectRecovered[burialvaultid]) {
+              window.OriginalSuspectRecovered[burialvaultid] = {};
+              denominations.forEach(denom => {
+                  const value = parseInt(editedrow.find(`.SuspectRec_${denom}`).text().trim()) || 0;
+                  window.OriginalSuspectRecovered[burialvaultid][denom] = value;
+              });
+          }
+
+          if (!window.OriginalSuspectPending[burialvaultid]) {
+              window.OriginalSuspectPending[burialvaultid] = parseFloat(SuspectAmount);
+          }
+
+          denominations.forEach(denom => {
+              const input = $(`#Suspectedinput_${denom}`);
+              const suspectValue = window.OriginalSuspectDenominations[burialvaultid][denom] || 0;
+
+              let recoveredValue = 0;
+              if (window.UpdatedSuspectRecovered[burialvaultid] &&
+                  window.UpdatedSuspectRecovered[burialvaultid][denom] !== undefined) {
+                  recoveredValue = window.UpdatedSuspectRecovered[burialvaultid][denom];
+              } else {
+                  recoveredValue = window.OriginalSuspectRecovered[burialvaultid][denom] || 0;
+              }
+
+              if (suspectValue > 0) {
+                  input.val(recoveredValue);
+                  input.prop("disabled", false);
+              } else {
+                  input.val(0);
+                  input.prop("disabled", true);
+              }
+          });
+
+            $("#SuspectRemarks").val(editedrow.find("#SuspectRemarkshdn").text().trim());
+        }
+
+        function AddSuspectedburial() {
+
+        var selectedRow = $(".SuspectDetailRow.selected");
+        if (selectedRow.length === 0) {
+            alert("Please select a row to edit.");
+            return;
+        }
+
+        const denomValues = {
+            "Suspectedinput_500N": 500,
+            "Suspectedinput_200N": 200,
+            "Suspectedinput_100N": 100,
+            "Suspectedinput_50N": 50,
+            "Suspectedinput_20N": 20,
+            "Suspectedinput_10N": 10,
+            "Suspectedinput_5N": 5,
+            "Suspectedinput_2N": 2,
+            "Suspectedinput_1N": 1,
+            "Suspectedinput_20C": 20,
+            "Suspectedinput_10C": 10,
+            "Suspectedinput_5C": 5,
+            "Suspectedinput_2C": 2,
+            "Suspectedinput_1C": 1
+        };
+
+        let burialvaultid = $("#burialvaultidInput").text().trim();
+        let originalDenoms = window.OriginalSuspectDenominations?.[burialvaultid];
+        const originalPending = parseFloat(window.OriginalSuspectPending?.[burialvaultid]);
+
+        if (!originalDenoms || isNaN(originalPending)) {
+            alert("Original values not found. Please reselect the row.");
+            return;
+        }
+
+        let SuspectTotal = 0;
+
+        const enteredDenoms = {};
+
+        for (const inputId in denomValues) {
+            const denomKey = inputId.replace("Suspectedinput_", "");
+            const input = $("#" + inputId);
+            const enteredValue = parseInt(input.val()) || 0;
+            const originalValue = originalDenoms[denomKey] || 0;
+
+            if (enteredValue > originalValue) {
+                alert(`You cannot enter more than the original value for ${denomKey}`);
+                return;
+            }
+
+
+            enteredDenoms[denomKey] = enteredValue;
+        }
+
+
+        for (const denomKey in enteredDenoms) {
+            const inputId = "Suspectedinput_" + denomKey;
+            SuspectTotal += enteredDenoms[denomKey] * denomValues[inputId];
+        }
+
+        if (SuspectTotal > originalPending) {
+            alert("You cannot enter a value greater than the Recovery Pending amount.");
+            return;
+        }
+
+            const remarks = $("#SuspectRemarks").val()?.trim() || "";
+
+
+        if (!remarks) {
+            alert("Please enter remarks before updating the row (Atleast 2 alphabet required)..");
+            return;
+        }
+
+
+        const updatedPending = SuspectTotal;
+        selectedRow.find(".recoveryamount_Suspect").text(updatedPending);
+        selectedRow.find("#SuspectRemarkshdn").text(remarks);
+        $("#SuspectRecoveredTotal").text(SuspectTotal);
+        $("#SuspectedRemaining").text(updatedPending);
+
+        const rowData = {
+            SuspectID: parseInt(selectedRow.find("td:eq(0)").text()) || null,
+            burialvaultid_recovered: parseInt(selectedRow.find("td:eq(1)").text()) || null,
+            recoveryidSuspect: parseInt(selectedRow.find("td:eq(2)").text()) || null,
+            recoveryamount_Suspect: updatedPending,
+            Suspect: SuspectTotal,
+            Date: selectedRow.find("td:eq(3)").text().trim(),
+            SuspectRemarks: remarks
+        };
+
+        for (const denomKey in enteredDenoms) {
+            const inputVal = enteredDenoms[denomKey];
+            selectedRow.find(`.SuspectRec_${denomKey}`).text(inputVal);
+            if (inputVal !== 0) {
+                rowData["SuspectRec_" + denomKey] = inputVal;
+            }
+        }
+
+            if (!window.EditedSuspectRow) {
+                window.EditedSuspectRow = [];
+            }
+
+            const existingIndex = EditedSuspectRow.findIndex(r =>  r.Date === rowData.Date);
+            if (existingIndex !== -1) {
+                EditedSuspectRow[existingIndex] = rowData;
+            } else {
+                EditedSuspectRow.push(rowData);
+            }
+
+
+
+
+        if (!window.UpdatedSuspectRecovered) window.UpdatedSuspectRecovered = {};
+        if (!window.UpdatedSuspectRecovered[burialvaultid]) {
+            window.UpdatedSuspectRecovered[burialvaultid] = {};
+        }
+
+        for (const denomKey in enteredDenoms) {
+            window.UpdatedSuspectRecovered[burialvaultid][denomKey] = enteredDenoms[denomKey];
+        }
+
+        updateRecoveredSuspectData();
+        alert("Row updated successfully!");
+
+
+        $("#BurialSuspecteddata input").val('');
+        $("#BurialSuspecteddata input").prop("disabled", false);
+        $(".Suspectedinput_total").text('');
+        $("#Rec_PendingSuspected").text('');
+        $("#SuspectedDate").html('');
+        $("#SuspectRemarks").val('');
+
+    }
+
+        function updateRecoveredSuspectData() {
+
+               if (!window.EditedSuspectRow || EditedSuspectRow.length === 0) {
+               return;
+               }
+
+           const denominations = [500, 200, 100, 50, 20, 10, 5, 2, 1, 20, 10, 5, 2, 1];
+           const ids = ["500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N", "20C", "10C", "5C", "2C", "1C"];
+           let totalCounts = Array(ids.length).fill(0);
+
+            EditedSuspectRow.forEach(rowData => {
+               for (let i = 0; i < ids.length; i++) {
+                   const propName = "SuspectRec_" + ids[i];
+                   const count = parseInt(rowData[propName]) || 0;
+                   totalCounts[i] += count;
+               }
+           });
+
+           let totalRecovered = 0;
+           for (let i = 0; i < ids.length; i++) {
+               totalRecovered += totalCounts[i] * denominations[i];
+           }
+
+           for (let i = 0; i < ids.length; i++) {
+               let selector = "#SuspectedRecovered_" + ids[i];
+               if ($(selector).length) {
+                   $(selector).text(totalCounts[i]).hide().fadeIn();
+               }
+           }
+
+           $("#SuspectedRecovered_Total").text(totalRecovered).hide().fadeIn();
+        }
+
+        function bindShortageTable(shortages) {
+
+            const $shortageRow = $('#Shortagerow');
+            $shortageRow.empty();
+
+            shortages.forEach(item => {
+                const row = `
+                   <tr class="shortageDetailRow">
+                   <td class="hiddenColumn" id="ShortageID">${item.ShortageID ?? ''}</td>
+                   <td class="hiddenColumn" id="burialvaultid">${item.VaultID ?? ''}</td>
+                   <td class="hiddenColumn" id="recoveryidShortage">${item.recoveryidShortage ?? ''}</td>
+                   <td class="dateCell">${item.VaultDate}</td>
+                   <td class="Type"> Shortage: <br> Recovered: </td>
+                   <td class="Shortage">${item.Amount ?? 0} <br> <span class="recoveryamount_shortage">${item.PendingAmount ?? 0}</span></td>
+                   <td class="Short_500N">${item.Short_500N ?? 0}<br><span class="ShortRec_500N">${item.ShortRec_500N ?? 0}</span></td>
+                   <td class="Short_200N">${item.Short_200N ?? 0}<br><span class="ShortRec_200N">${item.ShortRec_200N ?? 0}</span></td>
+                   <td class="Short_100N">${item.Short_100N ?? 0}<br><span class="ShortRec_100N">${item.ShortRec_100N ?? 0}</span></td>
+                   <td class="Short_50N">${item.Short_50N ?? 0}<br><span class="ShortRec_50N">${item.ShortRec_50N ?? 0}</span></td>
+                   <td class="Short_20N">${item.Short_20N ?? 0}<br><span class="ShortRec_20N">${item.ShortRec_20N ?? 0}</span></td>
+                   <td class="Short_10N">${item.Short_10N ?? 0}<br><span class="ShortRec_10N">${item.ShortRec_10N ?? 0}</span></td>
+                   <td class="Short_5N">${item.Short_5N ?? 0}<br><span class="ShortRec_5N">${item.ShortRec_5N ?? 0}</span></td>
+                   <td class="Short_2N">${item.Short_2N ?? 0}<br><span class="ShortRec_2N">${item.ShortRec_2N ?? 0}</span></td>
+                   <td class="Short_1N">${item.Short_1N ?? 0}<br><span class="ShortRec_1N">${item.ShortRec_1N ?? 0}</span></td>
+                   <td class="Short_20C">${item.Short_20C ?? 0}<br><span class="ShortRec_20C">${item.ShortRec_20C ?? 0}</span></td>
+                   <td class="Short_10C">${item.Short_10C ?? 0}<br><span class="ShortRec_10C">${item.ShortRec_10C ?? 0}</span></td>
+                   <td class="Short_5C">${item.Short_5C ?? 0}<br><span class="ShortRec_5C">${item.ShortRec_5C ?? 0}</span></td>
+                   <td class="Short_2C">${item.Short_2C ?? 0}<br><span class="ShortRec_2C">${item.ShortRec_2C ?? 0}</span></td>
+                   <td class="Short_1C">${item.Short_1C ?? 0}<br><span class="ShortRec_1C">${item.ShortRec_1C ?? 0}</span></td>
+                    <td class="hiddenColumn" id="ShortRemarkshdn">${item.Remarks ?? ''}</td>
+                   <td>
+                       ${item.Action !== 'VIEW' ? `
+                       <a href="#" onclick="editshortageRow(this)" title="Edit">
+                           <img src='@Url.Content("~/images/edit.jpg")' alt="Edit" class="edit-btn" style="cursor:pointer; height: 15px; margin-left: 5px;" />
+                       </a>` : ''}
+                        <a href="#" onclick="viewShortRemarksPopup(this)" title="View Remarks">
+                             <i class="fa fa-eye iconbtn" style="color:black; margin-left:5px; cursor:pointer; font-size: 14px;"></i>
+                         </a>
+                   </td>
+
+
+               </tr>
+               `   ;
+
+                $shortageRow.append(row);
+            });
+        }
+
+        function editshortageRow(element) {
+
+            $(".shortageDetailRow").removeClass("selected");
+
+            const editedrow = $(element).closest("tr").addClass("selected");
+
+            const ShortageID = editedrow.find("td:eq(0)").text().trim();
+            $("#ShortageIDInput").text(ShortageID);
+
+            const burialvaultid = editedrow.find("td:eq(1)").text().trim();
+            $("#burialvaultidInput").text(burialvaultid);
+
+            const recoveryidShortage = editedrow.find("td:eq(2)").text().trim();
+            $("#recoveryidShortage").text(recoveryidShortage);
+
+            const date = editedrow.find("td:eq(3)").text().trim();
+            $("#ShortageDate").html('<span class="badge badge-danger">' + date + '</span>');
+
+            const ShortageAmount = editedrow.find("td.Shortage").contents().get(0).nodeValue.trim();
+
+            $("#ShortageAmount").text(ShortageAmount);
+
+            $("#Rec_PendingShortage").text(ShortageAmount);
+
+            const denominations = [
+                "500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N",
+                "20C", "10C", "5C", "2C", "1C"
+            ];
+
+            if (!window.OriginalShortageDenominations) window.OriginalShortageDenominations = {};
+            if (!window.OriginalShortageRecovered) window.OriginalShortageRecovered = {};
+            if (!window.OriginalShortagePending) window.OriginalShortagePending = {};
+            if (!window.UpdatedShortageRecovered) window.UpdatedShortageRecovered = {};
+
+
+            if (!window.OriginalShortageDenominations[burialvaultid]) {
+                window.OriginalShortageDenominations[burialvaultid] = {};
+                denominations.forEach(denom => {
+                    const value = parseInt(editedrow.find(`.Short_${denom}`).contents().get(0).nodeValue.trim()) || 0;
+                    window.OriginalShortageDenominations[burialvaultid][denom] = value;
+                });
+            }
+
+            if (!window.OriginalShortageRecovered[burialvaultid]) {
+                window.OriginalShortageRecovered[burialvaultid] = {};
+                denominations.forEach(denom => {
+                    const value = parseInt(editedrow.find(`.ShortRec_${denom}`).text().trim()) || 0;
+                    window.OriginalShortageRecovered[burialvaultid][denom] = value;
+                });
+            }
+
+            if (!window.OriginalShortagePending[burialvaultid]) {
+                window.OriginalShortagePending[burialvaultid] = parseFloat(ShortageAmount);
+            }
+
+            denominations.forEach(denom => {
+                const input = $(`#Shortageinput_${denom}`);
+                const ShortageValue = window.OriginalShortageDenominations[burialvaultid][denom] || 0;
+
+                let recoveredValue = 0;
+                if (window.UpdatedShortageRecovered[burialvaultid] &&
+                    window.UpdatedShortageRecovered[burialvaultid][denom] !== undefined) {
+                    recoveredValue = window.UpdatedShortageRecovered[burialvaultid][denom];
+                } else {
+                    recoveredValue = window.OriginalShortageRecovered[burialvaultid][denom] || 0;
+                }
+
+
+                if (ShortageValue > 0) {
+                    input.val(recoveredValue);
+                    input.prop("disabled", false);
+                } else {
+                    input.val(0);
+                    input.prop("disabled", true);
+                }
+            });
+            $("#ShortageRemarks").val(editedrow.find("#ShortRemarkshdn").text().trim());
+
+        }
+
+        function AddShortageburial() {
+
+            const selectedRow = $(".shortageDetailRow.selected");
+            if (selectedRow.length === 0) {
+                alert("Please select a row to edit.");
+                return;
+            }
+
+            const denomValues = {
+                "Shortageinput_500N": 500,
+                "Shortageinput_200N": 200,
+                "Shortageinput_100N": 100,
+                "Shortageinput_50N": 50,
+                "Shortageinput_20N": 20,
+                "Shortageinput_10N": 10,
+                "Shortageinput_5N": 5,
+                "Shortageinput_2N": 2,
+                "Shortageinput_1N": 1,
+                "Shortageinput_20C": 20,
+                "Shortageinput_10C": 10,
+                "Shortageinput_5C": 5,
+                "Shortageinput_2C": 2,
+                "Shortageinput_1C": 1
+            };
+
+            const burialvaultid = $("#burialvaultidInput").text().trim();
+            const originalDenoms = window.OriginalShortageDenominations?.[burialvaultid];
+            const originalPending = parseFloat(window.OriginalShortagePending?.[burialvaultid]);
+
+            if (!originalDenoms || isNaN(originalPending)) {
+                alert("Original values not found. Please reselect the row.");
+                return;
+            }
+
+            let ShortageTotal = 0;
+
+            const enteredDenoms = {};
+
+            for (const inputId in denomValues) {
+                const denomKey = inputId.replace("Shortageinput_", "");
+                const input = $("#" + inputId);
+                const enteredValue = parseInt(input.val()) || 0;
+                const originalValue = originalDenoms[denomKey] || 0;
+
+                if (enteredValue > originalValue) {
+                    alert(`You cannot enter more than orinal value`);
+                    return;
+                }
+
+                enteredDenoms[denomKey] = enteredValue;
+            }
+
+
+            for (const denomKey in enteredDenoms) {
+                const inputId = "Shortageinput_" + denomKey;
+                ShortageTotal += enteredDenoms[denomKey] * denomValues[inputId];
+            }
+
+            if (ShortageTotal > originalPending) {
+                alert("You cannot enter a value greater than the Recovery Pending amount.");
+                return;
+            }
+
+            const remarks = $("#ShortageRemarks").val()?.trim() || "";
+
+            if (!remarks) {
+                alert("Please enter remarks before updating the row (Atleast 2 alphabet required).");
+                return;
+            }
+
+            const updatedPending = ShortageTotal;
+
+            selectedRow.find(".recoveryamount_shortage").text(updatedPending);
+            selectedRow.find("#ShortRemarkshdn").text(remarks);
+            $("#ShortageRecoveredTotal").text(ShortageTotal);
+            $("#ShortageRemaining").text(updatedPending);
+
+
+            const rowData = {
+                ShortageID: parseInt(selectedRow.find("td:eq(0)").text()) || null,
+                burialvaultid_recovered: parseInt(selectedRow.find("td:eq(1)").text()) || null,
+                recoveryidShortage: parseInt(selectedRow.find("td:eq(2)").text()) || null,
+                recoveryamount_shortage: updatedPending,
+                Shortage: ShortageTotal,
+                Date: selectedRow.find("td:eq(3)").text().trim(),
+                ShortageRemarks: remarks
+
+            };
+            for (const denomKey in enteredDenoms) {
+                const inputVal = enteredDenoms[denomKey];
+                selectedRow.find(`.ShortRec_${denomKey}`).text(inputVal);
+                if (inputVal !== 0) {
+                    rowData["ShortRec_" + denomKey] = inputVal;
+                }
+
+            }
+
+
+
+            if (!window.EditedShortageRow) {
+                window.EditedShortageRow = [];
+
+            }
+
+            const existingIndex = EditedShortageRow.findIndex(r => r.Date === rowData.Date);
+
+            if (existingIndex !== -1) {
+                EditedShortageRow[existingIndex] = rowData;
+            } else {
+                EditedShortageRow.push(rowData);
+            }
+
+            if (!window.UpdatedShortageRecovered) window.UpdatedShortageRecovered = {};
+            if (!window.UpdatedShortageRecovered[burialvaultid]) {
+                window.UpdatedShortageRecovered[burialvaultid] = {};
+            }
+
+            for (const denomKey in enteredDenoms) {
+                window.UpdatedShortageRecovered[burialvaultid][denomKey] = enteredDenoms[denomKey];
+
+            }
+
+            updateRecoveredShortageData();
+            alert("Row updated successfully!");
+
+
+            $("#BurialShortagedata input").val('');
+            $("#BurialShortagedata input").prop("disabled", false);
+            $(".Shortageinput_total").text('');
+            $("#Rec_PendingShortage").text('');
+            $("#ShortageDate").html('');
+            $("#ShortageRemarks").val('');
+
+        }
+
+        function updateRecoveredShortageData() {
+
+
+            if (!window.EditedShortageRow || EditedShortageRow.length === 0) {
+                return;
+            }
+
+            const denominations = [500, 200, 100, 50, 20, 10, 5, 2, 1, 20, 10, 5, 2, 1];
+            const ids = ["500N", "200N", "100N", "50N", "20N", "10N", "5N", "2N", "1N", "20C", "10C", "5C", "2C", "1C"];
+            let totalCounts = Array(ids.length).fill(0);
+
+            EditedShortageRow.forEach(rowData => {
+                for (let i = 0; i < ids.length; i++) {
+                    const propName = "ShortRec_" + ids[i];
+                    const count = parseInt(rowData[propName]) || 0;
+                    totalCounts[i] += count;
+                }
+            });
+
+            let totalRecovered = 0;
+            for (let i = 0; i < ids.length; i++) {
+                totalRecovered += totalCounts[i] * denominations[i];
+            }
+
+            for (let i = 0; i < ids.length; i++) {
+                let selector = "#ShortRecovered_" + ids[i];
+                if ($(selector).length) {
+                    $(selector).text(totalCounts[i]).hide().fadeIn();
+                }
+            }
+
+            $("#ShortRecovered_Total").text(totalRecovered).hide().fadeIn();
+        }
+
+        function SubmitVaultEntry() {
+
+
+           showLoadingScreen();
+            $("#InsertMainEntry").prop("disabled", true);
+           var branchDropdown = $('#ddlBranchburial');
+            var branch = $('#hdnBranch').val();
+            var billingcustomer = $('#hdnBillingCustomer').val();
+           var Remarks = $("#ChangePickupRemarks").val().trim();
+            var runDate = $('#hdnRunDate').val();
+           var burialvaultid_last = $('#burialvaultid_last').val() || "0";
+           var burialvaultid_Edit = $('#burialvaultid_Edit').val() || "0";
+           var action = branchDropdown.prop("disabled") ? "EDIT" : "ADD";
+           var finalData = { vaultData: {} };
+
+
+            let hasNegativeClosingBalance = false;
+            $("#Mainbodyvaultburial td").removeClass("negative-cell");
+
+            $("#Mainbodyvaultburial td[id^='ClBalVault_'], #Mainbodyvaultburial td[id^='ClBalamtVault_']").each(function () {
+                const value = parseFloat($(this).text().trim()) || 0;
+                if (value < 0) {
+                    $(this).addClass("negative-cell");
+                    hasNegativeClosingBalance = true;
+                    return false;
+                }
+            });
+
+            if (hasNegativeClosingBalance) {
+                hideLoadingScreen();
+                alert("Cannot save because of negative amount in Closing Balance (Amt or Pcs).");
+                $("#InsertMainEntry").prop("disabled", false);
+                return;
+            }
+
+
+            $("#Mainbodyvaultburial td").each(function () {
+                var id = $(this).attr("id");
+                if (id) {
+                    var input = $(this).find("input");
+                    var value = input.length ? input.val().trim() : $(this).text().trim();
+
+                    finalData.vaultData[id] = value || "0";
+                }
+            });
+
+
+            $("td[id^='OldPickup_']").each(function () {
+                const tdId = $(this).attr("id");
+                const input = $(this).find("input");
+                let rawVal = input.val();
+                const inputVal = (typeof rawVal === "string" ? rawVal.trim() : "") || "0";
+                const mappedKey = tdId.replace("OldPickup_", "OG_cashpickup_");
+                finalData.vaultData[mappedKey] = inputVal;
+            });
+
+            // Debug
+            console.log("Payload:", finalData.vaultData);
+
+
+
+            $("#Mainbodyvaultburial input[type='text']").each(function () {
+                var id = $(this).attr("id");
+                var value = $(this).val().trim();
+                if (id && !(id in finalData.vaultData)) {
+                    finalData.vaultData[id] = value || "0";
+                }
+            });
+
+            var Shortageudt = window.EditedShortageRow || [];
+            var Suspectudt =  window.EditedSuspectRow || [];
+
+
+           var requestData = {
+               billtocustomerid: billingcustomer,
+               branchid: branch,
+               vaultdate: runDate,
+               VaultData: finalData.vaultData,
+               burialvaultid_last: burialvaultid_last,
+               burialvaultid_Edit: burialvaultid_Edit,
+               action: action,
+               Shortage: Shortageudt,
+               Suspect: Suspectudt,
+               Remarks: Remarks
+           };
+
+
+            $.ajax({
+
+               url: '@Url.Action("InsertDataVault", "BurialVaultEntry")',
+               type: 'POST',
+               contentType: 'application/json',
+               data: JSON.stringify(requestData),
+               success: function (response) {
+                   hideLoadingScreen();
+                   if (response.success) {
+                       alert(response.message);
+
+                       $("#ModelBurial").removeClass("md-show");
+                       $("#ddlBranchburial").val('');
+                       $("#ddlBillingburial").val('');
+                       $("#txtRundate").val('');
+                       $("#tblChangePickupDeno").removeData("loaded");
+                   } else {
+                       alert("Error: " + response.message);
+                   }
+               },
+                error: function (xhr, status, error) {
+                    console.error("Error response:", xhr.responseText);
+                }
+
+           });
+
+
+
+           hideLoadingScreen();
+        }
+
+        function GetVaultEntryMailList() {
+
+            var branchid = $("#ddlBranchMain").val() || 0;
+            var ddlBillingcustomer = $("#ddlBillingcustomerMain").val();
+            var Fromdate = $("#Fromdatemain").val();
+            var Todate = $("#Todatemain").val();
+
+            function formatDate(dateString) {
+                if (!dateString) return "";
+                var date = new Date(dateString);
+                var day = ("0" + date.getDate()).slice(-2);
+                var month = ("0" + (date.getMonth() + 1)).slice(-2);
+                var year = date.getFullYear();
+                return `${day}/${month}/${year}`;
+            }
+
+            Fromdate = formatDate(Fromdate);
+            Todate = formatDate(Todate);
+
+            $.ajax({
+                url: '@Url.Action("VaultEntryMainListing", "BurialVaultEntry")',
+                type: 'POST',
+                data: {
+                    branchid: branchid,
+                    billtocustomerid: ddlBillingcustomer,
+                    Fromdate: Fromdate,
+                    Todate: Todate
+                },
+                success: function (response) {
+                    if (response.success) {
+                        var tbody = $("#Mainlistdata");
+                        tbody.empty();
+
+                        if (response.data && response.data.length > 0) {
+                            var editIconUrl = '@Url.Content("~/images/edit.jpg")';
+                            var cancelIconUrl = '@Url.Content("~/images/cancelbtn.jpg")';
+
+                            $.each(response.data, function (index, item) {
+                                var editDeleteIcons = "";
+                                if (item.isEditDeleteIconVisible === 1 && item.isDeleteIconAllowed === 1) {
+
+                                    editDeleteIcons = `
+                                                         <a href="#" class="edit-btn" id="Editdeposit" onclick="EditMainlistEntry(this)" title="Edit">
+                                                             <img class="iconbtn" style="height: 15px; margin-left: 5px;" src="${editIconUrl}" alt="Edit Icon" />
+                                                         </a>
+                                                        <a href="javascript:void(0);" id="Deletemaindeposit" onclick="DeleteVaultlistmainEntry(this)" title="Delete/Replace">
+                                                            <img class="iconbtn" style="height: 15px; margin-left: 5px;" src="${cancelIconUrl}" alt="Delete/Replace Icon" />
+                                                        </a>
+
+                                                     `;
+                                }
+
+                                var row = `<tr>
+                                    <td style="display: none;" data-burialvaultid="${item.burialvaultid}">${item.burialvaultid}</td>
+                                    <td data-branchid="${item.branchid}">${item.branchname}</td>
+                                    <td data-billtocustomerid="${item.billtocustomerid}">${item.billtocustomer}</td>
+                                    <td data-vaultdate="${new Date(parseInt(item.vaultdate.replace(/\D/g, ""))).toLocaleDateString("en-GB")}">
+                                        ${new Date(parseInt(item.vaultdate.replace(/\D/g, ""))).toLocaleDateString("en-GB")}
+                                    </td>
+                                    <td>${item.OpeningBalance}</td>
+                                    <td>${item.ClosingBalance}</td>
+                                    <td>
+                                        ${editDeleteIcons}
+                                        <a href="#" class="view-btn" id="Viewmaindeposit" onclick="ViewMainlistEntry(this)" title="View Details">
+                                            <i class="fa fa-eye iconbtn" style="font-size: 15px; color: black; margin-left:5px;"></i>
+                                        </a>
+                                    </td>
+                                </tr>`;
+
+                                tbody.append(row);
+                            });
+
+                            $("#Mainlistsearch").hide();
+                            $("body").removeClass("blur-bg");
+
+                        } else {
+                            alert("No data found.");
+                        }
+
+
+                    } else {
+                        alert("Error: " + response.message);
+                        $("#Mainlistsearch").hide();
+                        $("body").removeClass("blur-bg");
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.error("Error:", error);
+                }
+            });
+        }
+
+        function ViewMainlistEntry(element) {
+
+          showLoadingScreen();
+
+            $("#ChangePickupRemarks").prop("disabled", true);
+            $("#ChangePickupDeno_ADD").css("display", "none");
+
+            $("#ShortageRemarks").prop("disabled", true);
+            $("#ShortRemarksModalInput").prop("disabled", true);
+            $(".submitshortremarks").css("display", "none");
+
+            $("#SuspectRemarks").prop("disabled", true);
+            $("#SuspectRemarksModalInput").prop("disabled", true);
+            $(".submitsuspectremarks").css("display", "none");
+
+            $("#InsertMainEntry").css("display", "none");
+            $(".searchburialdata").css("display", "none");
+            $("#Adddshortagebtn").css("display", "none");
+            $("#Addsuspectbtn").css("display", "none");
+
+            $(".transferBranch, .viewBranch, .viewConversion , .modalSuspectDISC,.modalExcessDISC,.modalShortageDISC").show();
+            $("#ModelBurial").addClass("md-show");
+
+          $("#transferEntry, #B_Transferheader, #Submittransferentry").attr("style", "display: none !important;");
+          $("#B_ConversionInOut").attr("style", "display: none !important;");
+
+            var row = $(element).closest("tr");
+
+
+            var branchId = row.find("td[data-branchid]").data("branchid");
+            var billToCustomerId = row.find("td[data-billtocustomerid]").data("billtocustomerid");
+            var vaultDate = row.find("td[data-vaultdate]").data("vaultdate");
+            var burialvaultid = row.find("td[data-burialvaultid]").data("burialvaultid");
+
+            $('#hdnBranch').val(branchId);
+            $('#hdnBillingCustomer').val(billToCustomerId);
+            $('#hdnRunDate').val(vaultDate);
+
+            let branchName = $('#ddlBranchburial option[value="' + branchId + '"]').text();
+            let billingCustomerName = $('#ddlBillingburial option[value="' + billToCustomerId + '"]').text();
+
+            $('#hdnBranchName').val(branchName);
+            $('#hdnBillingCustomerName').val(billingCustomerName);
+
+
+          $.ajax({
+              type: "POST",
+              url: '@Url.Action("ViewBurialVaultDetail", "BurialVaultEntry")',
+              data: JSON.stringify({ branchId: branchId, billToCustomerId: billToCustomerId, vaultDate: vaultDate, burialvaultid: burialvaultid }),
+              contentType: "application/json; charset=utf-8",
+              dataType: "json",
+              success: function (response) {
+
+                  if (
+                      (!response.Griddata || response.Griddata.length === 0)
+                  ) {
+                      alert("No record found.");
+                      hideLoadingScreen();
+                      return;
+                  }
+
+                  ViewburialData(response.Griddata);
+                  GetBurialDescripencyDetail();
+                  hideLoadingScreen();
+              },
+              error: function (xhr, status, error) {
+                  console.error("Error:", xhr.responseText);
+                  alert("An error occurred while fetching data.");
+                  hideLoadingScreen();
+              }
+
+          });
+
+
+        }
+
+        function EditMainlistEntry(element) {
+
+             showLoadingScreen();
+
+             $("#InsertMainEntry").css("display", "block");
+             $(".searchburialdata").css("display", "none");
+            $("#ModelBurial").addClass("md-show");
+
+            $("#ShortageRemarks").prop("disabled", false);
+            $("#ShortRemarksModalInput").prop("disabled", false);
+            $(".submitshortremarks").css("display", "block");
+
+            $("#SuspectRemarks").prop("disabled", false);
+            $("#SuspectRemarksModalInput").prop("disabled", false);
+            $(".submitsuspectremarks").css("display", "block");
+
+             var row = $(element).closest("tr");
+
+             var branchId = row.find("td[data-branchid]").data("branchid");
+             var billToCustomerId = row.find("td[data-billtocustomerid]").data("billtocustomerid");
+             var vaultDate = row.find("td[data-vaultdate]").data("vaultdate");
+            var burialvaultid = row.find("td[data-burialvaultid]").data("burialvaultid");
+            $('#burialvaultid_Edit').val(burialvaultid);
+            $('#hdnBillingCustomer').val(billToCustomerId);
+            $('#hdnBranch').val(branchId);
+            $('#hdnRunDate').val(vaultDate);
+
+            let branchName = $('#ddlBranchburial option[value="' + branchId + '"]').text();
+            let billingCustomerName = $('#ddlBillingburial option[value="' + billToCustomerId + '"]').text();
+
+            $('#hdnBranchName').val(branchName);
+            $('#hdnBillingCustomerName').val(billingCustomerName);
+
+
+
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("ViewBurialVaultDetail", "BurialVaultEntry")',
+                 data: JSON.stringify({ branchId: branchId, billToCustomerId: billToCustomerId, vaultDate: vaultDate, burialvaultid: burialvaultid }),
+                 contentType: "application/json; charset=utf-8",
+                 dataType: "json",
+                 success: function (response) {
+
+                     if (
+                         (!response.Griddata || response.Griddata.length === 0)
+                     ) {
+                         alert("No record found.");
+                         hideLoadingScreen();
+                         return;
+                     }
+
+                     $('#burialvaultid_last').val(response.Griddata[0].burialvaultid_last);
+
+
+                     EditVaultmainData(response.Griddata);
+                     GetBurialDescripencyDetail();
+
+
+                     hideLoadingScreen();
+                 },
+                 error: function (xhr, status, error) {
+                     console.error("Error:", xhr.responseText);
+                     alert("An error occurred while fetching data.");
+                     hideLoadingScreen();
+                 }
+             });
+
+
+
+
+
+        }
+
+        function EditVaultmainData(data) {
+
+            Mode = "EDIT";
+
+            $("#ChangePickupRemarks").prop("disabled", false);
+            $("#ChangePickupDeno_ADD").css("display","block");
+
+           $("#Mainbodyvaultburial").show();
+           const entry = data[0];
+
+           if (!entry) {
+               return;
+           }
+
+            const updateText = (id, value) => {
+                if (typeof value === "number" && id.endsWith("01C")) {
+                    $("#" + id).text(value.toFixed(2));
+                } else {
+                    $("#" + id).text(value !== undefined ? value : 0);
+                }
+            };
+
+
+            const categories = [
+                "OpBal", "cashReceivedFromNonBurialVault", "CashPickup", "Overage", "Shortage", "Suspected",
+                "ShortRecovered", "SuspectedRecovered", , "TransferToBranch", "ClBalVault", "ClBalamtVault", "OldPickup", "Shortage_NONCCV", "Suspected_NONCCV"
+            ];
+
+            const denominations = [
+                "Total", "500N", "200N", "100N", "50N", "20N", "10N",
+                "5N", "2N", "1N", "20C", "10C", "5C", "2C", "1C","01C"
+            ];
+
+           categories.forEach(category =>
+               denominations.forEach(denomination =>
+                   updateText(`${category}_${denomination}`, entry[`${category}_${denomination}`])
+               )
+           );
+
+           if (entry.branchid) {
+               $("#ddlBranchburial").val(entry.branchid).prop("disabled", true);
+           }
+
+           if (entry.billtocustomerid) {
+               $("#ddlBillingburial").val(entry.billtocustomerid).prop("disabled", true);
+           }
+
+           let timestampMatch = entry.vaultdate.match(/\d+/);
+           let formattedDate = "";
+           if (timestampMatch) {
+               let timestamp = parseInt(timestampMatch[0], 10);
+               let dateObj = new Date(timestamp);
+
+               formattedDate = dateObj.getFullYear() + '-' +
+                   String(dateObj.getMonth() + 1).padStart(2, '0') + '-' +
+                   String(dateObj.getDate()).padStart(2, '0');
+
+               $("#txtRundate").val(formattedDate).prop("disabled", true);
+            }
+
+
+            $("#InsertMainEntry").css("display", "block");
+            $("#Adddshortagebtn").css("display", "block");
+            $("#Addsuspectbtn").css("display", "block");
+            document.querySelectorAll("input[id^='cashReceivedFromNonBurialVault_']").forEach(input => input.disabled = false);
+
+
+
+                      $.ajax({
+                          type: "POST",
+                          url: '@Url.Action("GetPendingShortageAndSuspect", "BurialVaultEntry")',
+                          data: JSON.stringify({ branch: entry.branchid, billingCustomer: entry.billtocustomerid, runDate: formattedDate, Action: 'EDIT' }),
+                          contentType: "application/json; charset=utf-8",
+                          dataType: "json"
+                      }).done(function (response) {
+                          if (response.Shortages && response.Shortages.length > 0) {
+                              bindShortageTable(response.Shortages);
+                          }
+
+                          if (response.Suspect && response.Suspect.length > 0) {
+                              bindSuspectTable(response.Suspect);
+                          }
+
+                          $("#InsertMainEntry").css("display", "block");
+                          $(".viewShortage, .ViewSuspected , .viewPickup , .modalSuspectDISC,.modalExcessDISC,.modalShortageDISC,.viewPickupDetails").show();
+
+                      }).fail(function (xhr) {
+                          console.error("Error:", xhr.responseText);
+                          alert("An error occurred while fetching shortage/suspect data.");
+                      }).always(function () {
+                          hideLoadingScreen();
+                      });
+
+
+        }
+
+        function ViewburialData(data) {
+
+            Mode = "VIEW";
+
+            $("#Mainbodyvaultburial").show();
+            const entry = data[0];
+
+            if (!entry) {
+                return;
+            }
+
+
+            const updateText = (id, value) => {
+                if (typeof value === "number" && id.endsWith("01C")) {
+                    $("#" + id).text(value.toFixed(2));
+                } else {
+                    $("#" + id).text(value !== undefined ? value : 0);
+                }
+            };
+
+            const categories = [
+                "OpBal", "cashReceivedFromNonBurialVault", "CashPickup", "Overage", "Shortage", "Suspected",
+                "ShortRecovered", "SuspectedRecovered", , "TransferToBranch", "ClBalVault", "ClBalamtVault", "Shortage_NONCCV", "Suspected_NONCCV"
+            ];
+
+            const denominations = [
+                "Total", "500N", "200N", "100N", "50N", "20N", "10N",
+                "5N", "2N", "1N", "20C", "10C", "5C", "2C", "1C", "01C"
+            ];
+
+            categories.forEach(category =>
+                denominations.forEach(denomination =>
+                    updateText(`${category}_${denomination}`, entry[`${category}_${denomination}`])
+                )
+            );
+
+
+
+           if (entry.branchid) {
+               $("#ddlBranchburial").val(entry.branchid).prop("disabled", true);
+           }
+
+           if (entry.billtocustomerid) {
+               $("#ddlBillingburial").val(entry.billtocustomerid).prop("disabled", true);
+           }
+
+            let timestampMatch = entry.vaultdate.match(/\d+/);
+            let formattedDate = "";
+            if (timestampMatch) {
+                let timestamp = parseInt(timestampMatch[0], 10);
+                let dateObj = new Date(timestamp);
+
+                formattedDate = dateObj.getFullYear() + '-' +
+                    String(dateObj.getMonth() + 1).padStart(2, '0') + '-' +
+                    String(dateObj.getDate()).padStart(2, '0');
+
+                $("#txtRundate").val(formattedDate).prop("disabled", true);
+            }
+
+            document.querySelectorAll("input[id^='cashReceivedFromNonBurialVault_']").forEach(input => input.disabled = true);
+
+             $.ajax({
+                 type: "POST",
+                 url: '@Url.Action("GetPendingShortageAndSuspect", "BurialVaultEntry")',
+                 data: JSON.stringify({ branch: entry.branchid, billingCustomer: entry.billtocustomerid, runDate: formattedDate, Action: 'EDIT' }),
+                 contentType: "application/json; charset=utf-8",
+                 dataType: "json"
+             }).done(function (response) {
+
+                 if (response.Shortages && response.Shortages.length > 0) {
+                     response.Shortages.forEach(item => {
+                         item.Action = 'VIEW';
+                     });
+                     bindShortageTable(response.Shortages);
+                 }
+
+                 if (response.Suspect && response.Suspect.length > 0) {
+                     response.Suspect.forEach(item => {
+                         item.Action = 'VIEW';
+                     });
+                     bindSuspectTable(response.Suspect);
+                 }
+
+
+                 $(".viewShortage, .ViewSuspected , .viewPickup , .modalSuspectDISC,.modalExcessDISC,.modalShortageDISC,.viewPickupDetails").show();
+
+             }).fail(function (xhr) {
+                 console.error("Error:", xhr.responseText);
+                 alert("An error occurred while fetching shortage/suspect data.");
+             }).always(function () {
+                 hideLoadingScreen();
+             });
+        }
+
+         var deleteVaultData = null;
+         
+         function DeleteVaultlistmainEntry(element) {
+         
+             var row = $(element).closest("tr");
+         
+             var burialvaultid     = row.find("td[data-burialvaultid]").data("burialvaultid");
+             var branchId          = row.find("td[data-branchid]").data("branchid");
+             var billToCustomerId  = row.find("td[data-billtocustomerid]").data("billtocustomerid");
+             var vaultDate         = row.find("td[data-vaultdate]").data("vaultdate");
+         
+             deleteVaultData = {
+                 burialvaultid: burialvaultid,
+                 branchId: branchId,
+                 billToCustomerId: billToCustomerId,
+                 vaultDate: vaultDate
+             };
+         
+             $("#deleteRemarks").val("");
+             $("#deleteVaultModal").modal("show");
+         }
+         
+         
+         $(document).on("click", "#btnConfirmDeleteVault", function () {
+             if (!deleteVaultData) {
+                 alert("No vault entry selected.");
+                 return;
+             }
+         
+             var remarks = $("#deleteRemarks").val().trim();
+             if (remarks === "") {
+                 alert("Please enter remarks.");
+                 return;
+             }
+         
+             showLoadingScreen();
+         
+             $.ajax({
+                 url: '@Url.Action("DeleteVaultlistmainEntry", "BurialVaultEntry")',
+                 type: 'POST',
+                 data: {
+                     id: deleteVaultData.burialvaultid,
+                     branchid: deleteVaultData.branchId,
+                     billToCustomerid: deleteVaultData.billToCustomerId,
+                     vaultDate: deleteVaultData.vaultDate,
+                     remarks: remarks 
+                 },
+                 success: function (response) {
+                     hideLoadingScreen();
+         
+                     if (response.success) {
+                         alert("Vault entry deleted successfully.");
+         
+                         $("#deleteVaultModal").modal("hide");
+         
+                         GetVaultEntryMailList();
+                     } else {
+                         alert("Error: " + response.message);
+                     }
+                 },
+                 error: function (xhr, status, error) {
+                     hideLoadingScreen();
+                     alert("An error occurred while deleting.");
+                 }
+             });
+         });
+
+
+        function calculateVault() {
+            let denominations = [
+                { deno: 500, type: 'N' },
+                { deno: 200, type: 'N' },
+                { deno: 100, type: 'N' },
+                { deno: 50, type: 'N' },
+                { deno: 20, type: 'N' },
+                { deno: 10, type: 'N' },
+                { deno: 5, type: 'N' },
+                { deno: 2, type: 'N' },
+                { deno: 1, type: 'N' },
+                { deno: 20, type: 'C' },
+                { deno: 10, type: 'C' },
+                { deno: 5, type: 'C' },
+                { deno: 2, type: 'C' },
+                { deno: 1, type: 'C' },
+                { deno: 0.01, type: 'C', id: '01' }
+            ];
+
+            let totalAmount = 0;
+            let totalPieces = 0;
+            let totaltransfertobranch = 0;
+
+            denominations.forEach(denom => {
+                const { deno, type, id } = denom;
+                const key = id ? id : deno;
+                const suffix = `${key}${type}`;
+                const isPaisa = suffix === '01C';
+
+                const getNumber = (id, isValue = false) => {
+                    const element = document.getElementById(id);
+                    if (!element) return 0;
+                    const raw = isValue ? element.value : element.innerText;
+                    return parseFloat(raw) || 0;
+                };
+
+                const opBal = getNumber(`OpBal_${suffix}`);
+                let cashReceived = getNumber(`cashReceivedFromNonBurialVault_${suffix}`, true);
+                const cashPickup = getNumber(`CashPickup_${suffix}`);
+                const overage = getNumber(`Overage_${suffix}`);
+                const shortage = getNumber(`Shortage_${suffix}`);
+                const suspected = getNumber(`Suspected_${suffix}`);
+                const shortRecovered = getNumber(`ShortRecovered_${suffix}`);
+                const suspectedRecovered = getNumber(`SuspectedRecovered_${suffix}`);
+                const shortage_NONCCV = getNumber(`Shortage_NONCCV_${suffix}`);
+                const suspected_NONCCV = getNumber(`Suspected_NONCCV_${suffix}`);
+
+                const openingtransfer = isOpBalUseNextVCB === 1 ? opBal : 0;
+
+                const transferToBranch =
+                    openingtransfer + cashReceived + cashPickup + overage + shortRecovered + suspectedRecovered
+                    - shortage - suspected - shortage_NONCCV - suspected_NONCCV;
+
+                const transferElem = document.getElementById(`TransferToBranch_${suffix}`);
+                if (transferElem) {
+                    transferElem.innerText = isPaisa
+                        ? transferToBranch.toFixed(2)
+                        : Math.round(transferToBranch);
+                }
+
+                const clBal = opBal + shortage + suspected - shortRecovered - suspectedRecovered;
+                const clBalElem = document.getElementById(`ClBalVault_${suffix}`);
+                if (clBalElem) clBalElem.innerText = clBal;
+
+                let clBalAmt, transferAmount;
+
+                if (id === '01') {
+                    clBalAmt = clBal;
+                    transferAmount = transferToBranch;
+                } else {
+                    clBalAmt = clBal * deno;
+                    transferAmount = transferToBranch * deno;
+                }
+
+                const clBalAmtElem = document.getElementById(`ClBalamtVault_${suffix}`);
+                if (clBalAmtElem) {
+                    clBalAmtElem.innerText = (id === '01')
+                        ? clBalAmt.toFixed(2)
+                        : Math.round(clBalAmt);
+                }
+
+                totalPieces += clBal;
+                totalAmount += clBalAmt;
+                totaltransfertobranch += transferAmount;
+
+
+            });
+
+            document.getElementById("ClBalVault_Total").innerText = totalPieces;
+            document.getElementById("ClBalamtVault_Total").innerText = totalAmount.toFixed(2);
+            document.getElementById("TransferToBranch_Total").innerText = totaltransfertobranch.toFixed(2);
+        }
+
+
+
+
+
+
+</script>
+
+
+
+</body>
+</html>

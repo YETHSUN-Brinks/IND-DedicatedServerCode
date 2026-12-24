@@ -1,0 +1,98 @@
+﻿@model ShipmentModel.Country
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        $("#viewtoggle").click(function () {
+            if ($(this).is(':checked')) {
+                $("#viewactive").html("Active");
+            }
+            else {
+                $("#viewactive").html("InActive");
+
+            }
+        })
+        $('#ddCountry').selectize();
+    });
+</script>
+<div class="row">
+    <div class="col-sm-12 form-group">
+        @*<button type="button" class="btn btn-primary"> Void</button>*@
+        @*<button type="button" class="btn btn-primary"> Save as Draft </button>*@
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Country :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            Canada
+            @*  @Html.EditorFor(model => model.WeightUnit, new { htmlAttributes = new { @class = "form-control" } })*@
+          
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">State Code :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            BC
+            @*@Html.EditorFor(model => model.Abbreviation, new { htmlAttributes = new { @class = "form-control" } })*@
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">State Name :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            British Columbia
+            @*@Html.EditorFor(model => model.Name, new { htmlAttributes = new { @class = "form-control" } })*@
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Status :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            <label class="switch">
+                <input type="checkbox" class="chktoggle" id="viewtoggle" disabled="disabled">
+                <span class="slider round"></span>
+                <label class="lblActive" id="viewactive">InActive</label>
+            </label>
+            @*@Html.CheckBoxFor(model => model.Active, new { @checked = true, @disabled = "disabled" })<label> Active</label>*@
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+

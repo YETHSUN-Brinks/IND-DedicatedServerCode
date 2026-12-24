@@ -1,0 +1,135 @@
+ERROR 2024-07-22 11:19:06 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:14:23 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:17:49 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:46:43 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:46:55 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:47:27 Error : The source contains no DataRows.
+ERROR 2024-07-22 12:55:36 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:03:47 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:10:28 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:10:49 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:19:57 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:32:33 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:35:31 Error : The source contains no DataRows.
+ERROR 2024-07-22 01:52:06 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 02:34:51 Error : Cannot continue the execution because the session is in the kill state.
+A severe error occurred on the current command.  The results, if any, should be discarded.
+ERROR 2024-07-22 02:40:52 Error : The source contains no DataRows.
+ERROR 2024-07-22 03:07:02 Error : The source contains no DataRows.
+ERROR 2024-07-22 03:12:50 Error : The source contains no DataRows.
+ERROR 2024-07-22 03:22:11 Error : The source contains no DataRows.
+ERROR 2024-07-22 03:32:00 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 03:43:29 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 03:43:59 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 03:45:07 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 03:45:14 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 03:50:08 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 04:48:53 Error : Object reference not set to an instance of an object.
+ERROR 2024-07-22 04:53:09 Error : The source contains no DataRows.
+ERROR 2024-07-22 04:54:20 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:01:23 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:01:28 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:02:10 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:11:03 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:17:13 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:17:48 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:29:56 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:29:56 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:36:57 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:36:57 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:00 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:01 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:09 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:13 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:18 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:37:24 Error : A transport-level error has occurred when receiving results from the server. (provider: TCP Provider, error: 0 - The semaphore timeout period has expired.)
+ERROR 2024-07-22 05:41:24 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:24 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:24 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:24 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:24 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:25 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:31 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:31 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:31 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:41:32 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-07-22 05:41:32 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-07-22 05:41:48 Error : Cannot open database "WMS_Multiple_Invoice" requested by the login. The login failed.
+Login failed for user 'sa'.
+ERROR 2024-07-22 05:44:32 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-07-22 05:48:58 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:49:37 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:53:23 Error : Procedure or function 'usp_GetInvoiceDetails' expects parameter '@shipmentid', which was not supplied.
+ERROR 2024-07-22 05:53:23 Error : Value cannot be null.
+Parameter name: source
+ERROR 2024-07-22 05:57:21 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:58:45 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:58:50 Error : The source contains no DataRows.
+ERROR 2024-07-22 05:59:32 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:00:21 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:00:21 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:00:40 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:00:54 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:04:18 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:07:27 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:07:39 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:07:39 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:08:04 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:13:04 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:13:28 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:13:29 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:14:01 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:14:35 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:14:49 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:15:45 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:16:07 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:16:24 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:16:45 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:17:10 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:17:30 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:18:11 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:27:58 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:28:17 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:28:29 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:29:13 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:33:55 Error : The source contains no DataRows.
+ERROR 2024-07-22 06:46:55 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:47:15 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:47:55 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:48:15 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:48:35 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:52:55 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 06:53:15 Error : Value cannot be null.
+Parameter name: value
+ERROR 2024-07-22 07:03:43 Error : The source contains no DataRows.
+ERROR 2024-07-22 07:13:47 Error : The source contains no DataRows.
+ERROR 2024-07-22 07:13:59 Error : The source contains no DataRows.
+ERROR 2024-07-22 07:14:11 Error : The source contains no DataRows.
+ERROR 2024-07-22 07:22:55 Error : The source contains no DataRows.
+ERROR 2024-07-22 07:36:21 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:00:41 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:00:49 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:12:57 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:17:41 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:17:42 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:18:01 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:38:23 Error : The source contains no DataRows.
+ERROR 2024-07-22 08:39:17 Error : The source contains no DataRows.

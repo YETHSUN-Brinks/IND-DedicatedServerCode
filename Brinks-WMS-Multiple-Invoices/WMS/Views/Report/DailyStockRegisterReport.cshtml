@@ -1,0 +1,541 @@
+﻿@model ShipmentModel.Delivery.DeliveryOutModel
+@{
+    ViewBag.Title = "DailyStockRegisterReport";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@using System.Web.Mvc.Html;
+@using ReportViewerForMvc;
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<script src="~/Scripts/angular-uuid2.min.js"></script>
+
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+
+    element {
+        height: 819px;
+        width: 100%;
+    }
+
+    hr {
+        border-top: 2px solid #191919;
+    }
+
+    a {
+        color: black;
+    }
+</style>
+<!DOCTYPE html>
+<html>
+<body>
+    <div>
+        <form>
+            <h4>Daily Stock Register Report</h4>
+            <div class="row">
+
+                <div class="row col-sm-12">
+                    <div class="col-sm-3 form-group" style="left:6%">
+                        <input type="radio" name="rdoReport" value="Domestic">
+                        <label style="margin-right: 20px;">Domestic</label>
+
+                        <input type="radio" name="rdoReport" value="Import">
+                        <label>Import</label>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12" id="domesticOptions">
+                    <div class="col-sm-3 form-group" style="left:6%">
+                        <input type="radio" name="rdoDomestic" value="Detail">
+                        <label style="margin-right: 20px;">Detail</label>
+
+                        <input type="radio" name="rdoDomestic" value="Summary">
+                        <label>Summary</label>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Branch Name<span id="Brachstar" style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlRMBranchName")
+                                    .OptionLabel("--Select Branch--")
+                                    .DataTextField("BranchName")
+                                    .DataValueField("BranchId")
+                                    .HtmlAttributes(new { style = "width:100%; min-width: 290px;" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("BranchListListDropDown", "Report");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                                )
+                            </div>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block;width: 200px;text-align:right"> Date <span style="color:red">*</span>:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DatePicker().Name("DailyReportDate").Format("dd-MM-yyyy").HtmlAttributes(new
+                        {
+                            @class = "form-control",
+                            style = "width: 80%;"
+                        })
+             )
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12" id="DomSummary">
+                    <div class="form-group">
+                        <div class="col-sm-2 form-group">
+                            <label style="display: inline-block; width: 200px;text-align:right">Customer:</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <div class="input-group">
+                                @(
+                           Html.Kendo().DropDownList()
+                           .Name("ddlCustomer")
+                           .OptionLabel("--Select Customer--")
+                           .DataTextField("Name")
+                           .DataValueField("Guid")
+                           .HtmlAttributes(new { style = "width: 290px;" })
+                           .Filter("contains")
+                           .DataSource(source =>
+                           {
+                               source.Read(read =>
+                               {
+                                   read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                               })
+                           .ServerFiltering(false);
+                           })
+               )
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div id="I1">
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 200px;text-align:right"> Shipper Name :</label>
+                            </div>
+                            <div class="col-sm-3 form-group">
+                                <div class="input-group">
+                                    @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlRMShipper")
+                                    .OptionLabel("--Select Shipper--")
+                                    .DataTextField("Name")
+                                    .DataValueField("Guid")
+                                    .HtmlAttributes(new { style = "width:100%; min-width: 290px;" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                                )
+                                </div>
+                            </div>
+                            <div class="col-sm-1 form-group">
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width: 200px;text-align:right"> Consignee Name :</label>
+                            </div>
+                            <div class="col-sm-3 form-group">
+                                <div class="input-group">
+                                    @(
+                                    Html.Kendo().DropDownList()
+                                    .Name("ddlRMConsignee")
+                                    .OptionLabel("--Select Consignee--")
+                                    .DataTextField("Name")
+                                    .DataValueField("Guid")
+                                    .HtmlAttributes(new { style = "width:100%; min-width: 290px;" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("BindCustomerGroupListDropDown", "CustomerGroup");
+                                        })
+                                    .ServerFiltering(false);
+                                    })
+                                )
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <div class="form-group">
+                        <div id="I2">
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block;width:200px;text-align:right"> MAWB#/BL No :</label>
+                            </div>
+                            <div class="col-sm-3 form-group" style="width:320px">
+                                <input id="txtMawbNo" type="text" class="form-control" />
+                            </div>
+                            <div class="col-sm-1 form-group">
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label style="display: inline-block; width: 270px; text-align:right;"> Commodity :</label>
+                            </div>
+                            <div class="col-sm-3 form-group" style="margin-left:4.5%">
+                                <div class="input-group">
+                                    @(
+                                            Html.Kendo().DropDownList()
+                                            .Name("ddlcommoditygrp")
+                                            .OptionLabel("--Select Commodity--")
+                                            .DataTextField("name")
+                                            .DataValueField("guid")
+                                            .HtmlAttributes(new { style = "width:100%; min-width: 290px;" })
+                                            .Filter("contains")
+                                            //.Events(e => e.Change("Cascadingdropdown"))
+                                            .DataSource(source =>
+                                            {
+                                                source.Read(read =>
+                                                {
+                                                    read.Action("GetNEWCommodityGroup", "Inventory");
+                                                })
+                                            .ServerFiltering(false);
+                                            })
+                                )
+                                </div>
+                            </div>
+                        </div>
+
+
+
+                        <div class="col-sm-4 form-group">
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @*<input type="submit" value="View Report" id="btnViewReport" class="btn btn-primary" onclick="location.href='@Url.Action("GetStudents", "CreateStudent11")'" />*@
+                            <button type="button" id="btnViewReport" class="btn btn-primary animateErrorIcon">
+                                View Report
+                            </button>
+                            <button type="button" id="btnViewReportDomesticDetail" class="btn btn-primary animateErrorIcon">
+                                View Report
+                            </button>
+                            <button type="button" id="btnViewReportDomesticSummary" class="btn btn-primary animateErrorIcon">
+                                View Report
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row col-sm-12">
+                    <hr noshade>
+                </div>
+                <div class="col-sm-12" id="SSRReoprt" style="display:none;">
+
+                </div>
+                <div class="row col-sm-12" id="BottomHeaderDiv" style="display:none;">
+                    <hr noshade>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+    function setHomeBranchIdAsDefault() {
+        debugger;
+        $.ajax({
+            url: '@Url.Action("GetHomeBranchOfUser", "Report")',
+            cache: false,
+            type: "POST",
+            dataType: "text",
+            success: function (data) {
+                debugger
+                var dropdownbranchlist = $("#ddlRMBranchName").data("kendoDropDownList");
+                dropdownbranchlist.value(data);
+            }
+        });
+    }
+    $(document).ready(function () {
+        $("#btnViewReportDomesticDetail").hide();
+        $("#btnViewReportDomesticSummary").hide();
+        $("#DomSummary").hide();
+
+        $("#domesticOptions").hide();
+
+        $("input[name='rdoReport'][value='Import']").prop("checked", true);
+
+        $("input[name='rdoReport']").change(function () {
+            if ($(this).val() === "Domestic") {
+                $("#I1, #I2, #btnViewReport").hide();
+                $("#btnViewReportDomesticDetail").show();
+
+                // Show domestic options
+                $("#domesticOptions").show();
+
+                // Set 'Detail' selected by default
+                $("input[name='rdoDomestic'][value='Detail']").prop("checked", true);
+                $("#DomSummary").show();
+                $("#Brachstar").hide();
+            } else if ($(this).val() === "Import") {
+                $("#I1, #I2, #btnViewReport").show();
+                $("#btnViewReportDomesticDetail").hide();
+                $("#Brachstar").show();
+                // Hide domestic options
+                $("#domesticOptions").hide();
+            }
+        });
+
+        $("input[name='rdoDomestic']").change(function () {
+            if ($(this).val() === "Detail") {
+                $("#btnViewReportDomesticSummary").hide();
+                $("#Brachstar").hide();
+                $("#btnViewReportDomesticDetail").show();
+                $("#DomSummary").show();
+            } else if ($(this).val() === "Summary") {
+                $("#btnViewReportDomesticSummary").show();
+                $("#btnViewReportDomesticDetail").hide();
+                $("#Brachstars").hide();
+                $("#DomSummary").show();
+            }
+        });
+
+
+        $("input[name='rdoReport']").change(function () {
+            if ($(this).val() === "Domestic") {
+                $("#I1").hide();
+                $("#I2").hide();
+                $("#btnViewReport").hide();
+                $("#btnViewReportDomesticDetail").show();
+            } else if ($(this).val() === "Import") {
+                $("#I1").show();
+                $("#I2").show();
+                $("#btnViewReport").show();
+                $("#btnViewReportDomestic").hide();
+            }
+        });
+
+        $("input[name='rdoReport']:checked").trigger("change");
+
+        setHomeBranchIdAsDefault();
+
+        function toJSDate(dateTime) {
+            if (dateTime != '') {
+                debugger;
+                var dateTime = dateTime.split(" ");//dateTime[0] = date, dateTime[1] = time
+                var date = dateTime[0].split("/");
+                //(year, month, day, hours, minutes, seconds, milliseconds)
+                return new Date(date[2], date[0], date[1] - 1);
+            }
+        }
+
+        $("#btnViewReport").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                $('#SSRReoprt').show();
+                var Commodity = $("#ddlcommoditygrp").data("kendoDropDownList").text();
+                var BranchId = $("#ddlRMBranchName").val();
+                var MawbNo = $("#txtMawbNo").val();
+                var ShipperId = $("#ddlRMShipper").val();
+                var ConsigneeId = $("#ddlRMConsignee").val();
+                var ReportDate = $("#DailyReportDate").val();
+
+                if (ReportDate == "") {
+                    document.getElementById("DailyReportDate").style.border = "1px solid red";
+                }
+                else {
+                    document.getElementById("DailyReportDate").style.border = "1px solid #cccccc";
+                }
+                if (BranchId == "") {
+                    document.getElementById("ddlRMBranchName").style.border = "1px solid red";
+                }
+                else {
+                    document.getElementById("ddlRMBranchName").style.border = "1px solid #cccccc";
+                }
+
+                if (Commodity == "") {
+                    document.getElementById("ddlcommoditygrp").style.border = "1px solid red";
+                }
+                else {
+                    document.getElementById("ddlcommoditygrp").style.border = "1px solid #cccccc";
+                }
+                if (BranchId == "" || ReportDate == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("DailyStockRegisterSSRSReport", "Report")',
+                        data: { BranchId: BranchId, MawbNo: MawbNo, ShipperId: ShipperId, ConsigneeId: ConsigneeId, ReportDate: ReportDate,Commodity: Commodity  },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+   beforeSend: function () { showPageLoadingSpinner() },
+                        success: function (data) {
+                            debugger
+                            $('#SSRReoprt').html(data);
+  setTimeout(function () {
+      var iframe = $("#SSRReoprt").find("iframe");
+
+      if (iframe.length > 0) {
+          iframe.on("load", function () {
+              hidePageLoadingSpinner(true);
+          });
+      } else {
+          // if no iframe, fallback
+          hidePageLoadingSpinner(true);
+      }
+  }, 300);
+                            $('#BottomHeaderDiv').show();
+                        },
+                        error: function (data) {
+   hidePageLoadingSpinner(true);
+                            debugger
+
+                        }
+                    });
+                }
+            }
+        });
+
+        $("#btnViewReportDomesticDetail").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                $('#SSRReoprt').show();
+                var Commodity = $("#ddlcommoditygrp").data("kendoDropDownList").text();
+                var BranchId = $("#ddlRMBranchName").val();
+                var ReportDate = $("#DailyReportDate").val();
+                var CustomerName = $("#ddlCustomer").val();
+
+                if (ReportDate == "") {
+                    document.getElementById("DailyReportDate").style.border = "1px solid red";
+                }
+                else {
+                    document.getElementById("DailyReportDate").style.border = "1px solid #cccccc";
+                }
+
+
+
+                if (ReportDate == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("DailyStockRegisterSSRSReportDomDetail", "Report")',
+                        data: { BranchId: BranchId, ReportDate: ReportDate, CustomerName: CustomerName },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+   beforeSend: function () { showPageLoadingSpinner() },
+                        success: function (data) {
+                            debugger
+                            $('#SSRReoprt').html(data);
+  setTimeout(function () {
+      var iframe = $("#SSRReoprt").find("iframe");
+
+      if (iframe.length > 0) {
+          iframe.on("load", function () {
+              hidePageLoadingSpinner(true);
+          });
+      } else {
+          // if no iframe, fallback
+          hidePageLoadingSpinner(true);
+      }
+  }, 300);
+                            $('#BottomHeaderDiv').show();
+                        },
+                        error: function (data) {
+   hidePageLoadingSpinner(true);
+                            debugger
+
+                        }
+                    });
+                }
+            }
+        });
+
+        $("#btnViewReportDomesticSummary").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                $('#SSRReoprt').show();
+                var Commodity = $("#ddlcommoditygrp").data("kendoDropDownList").text();
+                var BranchId = $("#ddlRMBranchName").val();
+                var CustomerName = $("#ddlCustomer").val();
+                var ReportDate = $("#DailyReportDate").val();
+
+                if (ReportDate == "") {
+                    document.getElementById("DailyReportDate").style.border = "1px solid red";
+                }
+                else {
+                    document.getElementById("DailyReportDate").style.border = "1px solid #cccccc";
+                }
+
+
+
+                if ( ReportDate == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select all the fileds marked with \" * \". </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: '@Url.Action("DailyStockRegisterSSRSReportDomSummary", "Report")',
+                        data: { BranchId: BranchId, ReportDate: ReportDate, CustomerName: CustomerName },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+   beforeSend: function () { showPageLoadingSpinner() },
+                        success: function (data) {
+                            debugger
+                            $('#SSRReoprt').html(data);
+  setTimeout(function () {
+      var iframe = $("#SSRReoprt").find("iframe");
+
+      if (iframe.length > 0) {
+          iframe.on("load", function () {
+              hidePageLoadingSpinner(true);
+          });
+      } else {
+          // if no iframe, fallback
+          hidePageLoadingSpinner(true);
+      }
+  }, 300);
+                            $('#BottomHeaderDiv').show();
+                        },
+                        error: function (data) {
+   hidePageLoadingSpinner(true);
+                            debugger
+
+                        }
+                    });
+                }
+            }
+        });
+    });
+</script>

@@ -1,0 +1,7 @@
+﻿@foreach (var item in ViewBag.BranchList)
+{
+    <div class="col-sm-3">
+        <input id="chkBranchList" name="chkBranchList" type="checkbox" value="@item.BranchId" />
+        <label style="display:inline">@item.BranchName</label>
+    </div>
+}

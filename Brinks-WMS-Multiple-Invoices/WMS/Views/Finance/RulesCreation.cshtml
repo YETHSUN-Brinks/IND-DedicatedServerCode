@@ -1,0 +1,796 @@
+﻿@model ShipmentModel.Finance.RuleDetails
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<script src="~/Scripts/processTracker/RevenueRules.js"></script>
+<style>
+    .col-sm-1 {
+        width: 11.333%;
+    }
+    .col-sm-3 {
+        width: 22%;
+    }
+    .input-group-addon {
+        background-color: #fff0;
+        border: 0px;
+    }
+    .form-control {
+        width: 100%;
+    }
+
+    .control-label {
+        width: 120%;
+    }
+</style>
+<script>
+    function onGrdRulesCreation_Edit(e) {
+        debugger;
+        $("#GrdRulesCreation .k-grid-update").removeClass("k-button k-button-icontext k-primary");
+        $("#GrdRulesCreation .k-grid-cancel").removeClass("k-button k-button-icontext");
+    }
+    function onGrdRulesCreation_dataBound() {
+        debugger;
+        var grid = $("#GrdRulesCreation").data("kendoGrid");
+        //for (var i = 0; i < grid.columns.length; i++) {
+        //    if (grid.columns[i].title == 'ACTION') {
+
+        //    }
+        //    else {
+        //        grid.autoFitColumn(i);
+        //    }
+        //}
+        $("#GrdRulesCreation .k-grid-edit").removeClass("k-button k-button-icontext").addClass("k-grid-edit");
+        $("#GrdRulesCreation .k-grid-delete").removeClass("k-button k-button-icontext").addClass("k-grid-delete");
+    }
+    function onGrdRulesCreation_Cancel() {
+        $("#GrdRulesCreation .k-grid-edit").removeClass("k-button k-button-icontext").addClass("k-grid-edit");
+        $("#GrdRulesCreation .k-grid-delete").removeClass("k-button k-button-icontext").addClass("k-grid-delete");
+        this.cancelChanges();
+    }
+    //function onGrdRulesCreation_Save(e) {
+    //}
+</script>
+<body>
+    <div class="top-content">
+        <div class="container">
+            <form role="form" action="" method="post" class="f1">
+                <div class="f1-steps">
+                    <div class="f1-progress">
+                        <div class="f1-progress-line" data-now-value="16.66" data-number-of-steps="3" style="width: 16.66%;"></div>
+                    </div>
+                    <div class="f1-step active" style="width:33.33%">
+                        <div class="f1-step-icon"><i class="fa fa-truck"></i></div>
+                        <p>Rule Scope</p>
+                    </div>
+                    <div class="f1-step" style="width:33.33%">
+                        <div class="f1-step-icon"><i class="fa fa-file"></i></div>
+                        <p>Conditions</p>
+                    </div>
+                    <div class="f1-step" style="width:33.33%">
+                        <div class="f1-step-icon"><i class="fa fa-cubes"></i></div>
+                        <p>Basis</p>
+                    </div>
+                    @*<div class="f1-step">
+                            <div class="f1-step-icon"><i class="fa fa-upload"></i></div>
+                            <p>Dependent</p>
+                        </div>*@
+                </div>
+                <section class="s5">
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Rule Type :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlRuleType")
+                        .OptionLabel("--Select Rule Type--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                            {
+                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                            })
+                            .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Base Rule :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtBaseRule" type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Dependent Type :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlDependentType")
+                        .OptionLabel("--Select Dependent Type--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                            {
+                                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                            })
+                                            .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Rule Level :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlRuleLevel")
+                        .OptionLabel("--Select Rule Level--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                            {
+                                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                            })
+                                            .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Invoice To/Cred :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlInvoiceTo")
+                        .OptionLabel("--Select Invoice To/Cred--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                            {
+                                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                            })
+                                            .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Origin Site :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlOriginSite")
+                        .OptionLabel("--Select Origin Site--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                            {
+                                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                            })
+                                            .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Rule Name :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtRuleName" type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Customer :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlCustomer")
+                        .OptionLabel("--Select Customer--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                        {
+                            read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                        })
+                                        .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Destination Site :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                        .Name("ddlDestinationSite")
+                        .OptionLabel("--Select Destination Site--")
+                        .DataTextField("statusname")
+                        .DataValueField("statusid")
+                        .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                                        {
+                            read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                        })
+                                        .ServerFiltering(false);
+                        })
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Category :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlCategory")
+                                .OptionLabel("--Select Category--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {
+                                        read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                    })
+                                .ServerFiltering(false);
+                                })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Invoice Branch :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlInvoiceBranch")
+                                .OptionLabel("--Select Invoice Branch--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                    source.Read(read =>
+                                    {           
+                                        read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                    })
+                                .ServerFiltering(false);
+                                })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Denoted In :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlDenotedIn")
+                                .OptionLabel("--Select Denoted In--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                source.Read(read =>
+                                {
+                                    read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                })
+                                .ServerFiltering(false);
+                                })
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Description :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtDescription" type="text" class="form-control">
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Effective Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DateTimePicker().Name("txtEffectiveDate").Format("dd-MM-yyyy HH:mm").HtmlAttributes(new { style = "width: 100%" }))
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Override Cat :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlOverrideCat")
+.OptionLabel("--Select Override Cat--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+            {
+                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+            })
+            .ServerFiltering(false);
+})
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Behavior :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlBehavior")
+.OptionLabel("--Select Behavior--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+            {
+                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+            })
+            .ServerFiltering(false);
+})
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Expire Date :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DateTimePicker().Name("txtExpireDate").Format("dd-MM-yyyy HH:mm").HtmlAttributes(new { style = "width: 100%" }))
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Override Rule # :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtOverrideRule" type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Transport :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlTransport")
+                            .OptionLabel("--Select Transport--")
+                            .DataTextField("statusname")
+                            .DataValueField("statusid")
+                            .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                            source.Read(read =>
+                            {
+                            read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                            })
+                            .ServerFiltering(false);
+                            })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Shipper Class :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlShipperClass")
+                            .OptionLabel("--Select Shipper Class--")
+                            .DataTextField("statusname")
+                            .DataValueField("statusid")
+                            .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                            source.Read(read =>
+                            {
+                            read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                            })
+                            .ServerFiltering(false);
+                            })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Override Desc :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtOverrideDesc" type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Tax Type :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                            .Name("ddlTaxType")
+                            .OptionLabel("--Select Tax Type--")
+                            .DataTextField("statusname")
+                            .DataValueField("statusid")
+                            .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                            .Filter("contains")
+                            .DataSource(source =>
+                            {
+                            source.Read(read =>
+                            {
+                            read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                            })
+                            .ServerFiltering(false);
+                            })
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Consignee Class :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlConsigneeClass")
+                                .OptionLabel("--Select Consignee Class--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                source.Read(read =>
+                                {
+                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                })
+                                .ServerFiltering(false);
+                                })
+                                )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Only if Applies :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="chkOnlyifApplies" type="checkbox" class="form-inline" />
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Service Type :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlServiceType")
+.OptionLabel("--Select Service Type--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+})
+        .ServerFiltering(false);
+})
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Revenue Nature :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlRevenueNature")
+.OptionLabel("--Select Revenue Nature--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+    {
+read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+})
+    .ServerFiltering(false);
+})
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Apply Basis By :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+                                .Name("ddlApplyBasisBy")
+                                .OptionLabel("--Select Apply Basis By--")
+                                .DataTextField("statusname")
+                                .DataValueField("statusid")
+                                .HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+                                .Filter("contains")
+                                .DataSource(source =>
+                                {
+                                source.Read(read =>
+                                {
+                                read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+                                })
+                                .ServerFiltering(false);
+                                })
+                                )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Tax Inccluded&nbsp; <br />in Min/Max :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="chkTaxInccluded" type="checkbox" class="form-inline" />
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Subject to&nbsp; <br />Max/Min of Base :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="chkSubjectto" type="checkbox" class="form-inline" />
+                        </div>
+                        <div class="col-sm-4 form-group">
+                            <div class="input-group">
+                                <span class="input-group-addon">
+                                    <label> Min :</label>
+                                </span>
+                                <input id="txtMin" style="width:100%" type="text" class="form-control">
+                                <span class="input-group-addon">
+                                    <label> Max :</label>
+                                </span>
+                                <input id="txtMax" style="width:100%" type="text" class="form-control">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Test Rule :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="chkTestRule" type="checkbox" class="form-inline" />
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> CH Bill To Site :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlCHBillToSite")
+.OptionLabel("--Select CH Bill To Site--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+        {
+read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+})
+        .ServerFiltering(false);
+})
+                            )
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Min Category :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            @(Html.Kendo().DropDownList()
+.Name("ddlMinCategory")
+.OptionLabel("--Select Min Category--")
+.DataTextField("statusname")
+.DataValueField("statusid")
+.HtmlAttributes(new { @class = "form-inline", @style = "border: 1px solid #cccccc; width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+    {
+read.Action("GetStatuslist", "Shipment", new { parentid = ShipmentModel.Enum.ParentStatus.Shipment });
+})
+    .ServerFiltering(false);
+})
+                            )
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Remark :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <input id="txtRemark" type="text" class="form-control">
+                        </div>
+                    </div>
+                    <div class="row col-sm-12">
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> Last Updated On :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label class=""> 01.01.2018 </label>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> At :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label class=""> 12.20.40 </label>
+                        </div>
+                        <div class="col-sm-1 form-group">
+                            <label class="control-label"> By :</label>
+                        </div>
+                        <div class="col-sm-3 form-group">
+                            <label class=""> Bhelsaik </label>                        
+                        </div>
+                    </div>
+                    <div class="f1-buttons">
+                        <button class="btn btn-next">Next</button>
+                    </div>
+                </section>
+                <section class="s5">
+                    <div class="col-sm-12">
+                        @(Html.Kendo().Grid<ShipmentModel.Finance.RuleDetails>()
+                                                    .Name("GrdRulesCreation")
+                                                    .Columns(columns =>
+                                                    {
+                                                        columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); command.Destroy().Text(" "); }).Title("ACTION").Width(80);
+                                                        columns.Bound(p => p.RULE_ID).Visible(false).Filterable(false);
+                                                        columns.Bound(p => p.No).Title("#");
+                                                        columns.ForeignKey(p => p.VARIABLE1, (System.Collections.IEnumerable)ViewBag.BarType, "Guid", "Code").Title("Variable 1");
+                                                        columns.ForeignKey(p => p.CONDITION, (System.Collections.IEnumerable)ViewBag.NetWeightType, "Guid", "Code").Title("Condition");
+                                                        columns.Bound(p => p.VARIABLE2).Title("Variable 2");
+                                                    })
+                                                    .ToolBar(c => c.Create().Text(" "))
+                                                    .Editable(editable => editable.Mode(GridEditMode.InLine))
+                                                    .Events(events =>
+                                                    {
+                                                        events.Edit("onGrdRulesCreation_Edit");
+                                                        events.DataBound("onGrdRulesCreation_dataBound");
+                                                        events.Cancel("onGrdRulesCreation_Cancel");
+                                                        // events.Save("onGrdRulesCreation_Save");
+                                                    })
+                                                    .Sortable()
+                                                    .Scrollable()
+                                                    .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                                                    .PersistSelection(true)
+                                                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                    .HtmlAttributes(new { style = "height:400px;" })
+                                                    .DataSource(dataSource => dataSource
+                                                    .Ajax()
+                                                    .PageSize(20)
+                                                    .ServerOperation(false)
+                                                    .Model(model =>
+                                                    {
+                                                        model.Id<Guid>(p => p.RULE_ID);
+                                                    })
+                                                    .Create(create => create.Action("MyPackinglist_Create", "Shipment"))
+                                                    .Read(read => read.Action("GrdRulesCreation_Read", "Finance"))
+                                                    .Update(update => update.Action("MyPackinglist_Create", "Shipment"))
+                                                    .Destroy(destroy => destroy.Action("MyPackinglist_Create", "Shipment"))
+                                                    )
+                                                    .ColumnMenu()
+                                                    .Resizable(resize => resize.Columns(true))
+                                                    .Reorderable(reorder => reorder.Columns(true))
+                        )
+                    </div>
+                    <div class="f1-buttons">
+                        <button class="btn btn-previous">Previous</button>
+                        <button class="btn btn-next">Next</button>
+                    </div>
+                </section>
+                <section class="s5">
+                    <div class="col-sm-12">
+                        @(Html.Kendo().Grid<ShipmentModel.Finance.RuleDetails>()
+                                                    .Name("grdBasis")
+                                                    .Columns(columns =>
+                                                    {
+                                                        columns.Bound(p => p.RULE_ID).Visible(false).Filterable(false);
+                                                        columns.Bound(p => p.DESCRIPTION).Title("DESCRIPTION").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                        //columns.Bound(p => p.BASIS).Title("BASIS").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                        columns.Bound(p => p.mawbno).Title("BASIS").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                        columns.Bound(p => p.RATE).Title("RATE");
+                                                        columns.Bound(p => p.INCLUDED_AMOUNT).Title("INCLUDED_AMOUNT");
+                                                        columns.Bound(p => p.BASE_AMOUINT).Title("BASE_AMOUINT");
+
+                                                    })
+                                                    .Events(
+                                                        events =>
+                                                        {
+                                                            events.Change("OngrdBasisRowSelect");
+                                                        }
+                                                    )
+                                                    .Sortable()
+                                                    .Scrollable()
+                                                    .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                                                    .PersistSelection(true)
+                                                    .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                    .HtmlAttributes(new { style = "height:400px;" })
+                                                    .DataSource(dataSource => dataSource
+                                                    .Ajax()
+                                                    .ServerOperation(false)
+                                                    .PageSize(10)
+                                                    .Read(read => read.Action("SearchShipmet_Status", "Shipment"))
+                                                    )
+                                                    .ColumnMenu()
+                                                    .Resizable(resize => resize.Columns(true))
+                                                    .Reorderable(reorder => reorder.Columns(true))
+                        )
+                    </div>
+                    <div class="f1-buttons">
+                        <button class="btn btn-previous">Previous</button>
+                    </div>
+                </section>
+                <div class="f1-buttons btnCommonButton">
+                    <button type="submit" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close</button>
+                    @{
+                        if (ViewContext.Controller.HasPermission("SAVE AS DRAFT"))
+                        {
+                            <button type="submit" id="btn_shipsavedraft" class="btn btn-primary">Save as Draft</button>
+                        } }
+                    @{
+                        if (ViewContext.Controller.HasPermission("SUBMIT REQUEST"))
+                        {
+                            <button type="submit" id="btn_shipsubmitreq" class="btn btn-primary">Submit Request</button>
+                        } }
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <button type="submit" id="btn_shipsubmitapproved" class="btn btn-primary" style="display:none;">Submit Approved</button>
+                        } }
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <button type="submit" id="btn_shipapproved" class="btn btn-primary" style="display:none;">Approved</button>
+                        } }
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+<script>
+    $('.f1 .btn-next').on('click', function () {
+        debugger
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var parent_fieldset = $(this).parents('.s5');
+            var next_step = true;
+            var current_active_step = $(this).parents('.f1').find('.f1-step.active');
+            var progress_line = $(this).parents('.f1').find('.f1-progress-line');
+            parent_fieldset.fadeOut(400, function () {
+                // change icons
+                current_active_step.removeClass('active').addClass('activated').next().addClass('active');
+                // progress bar
+                bar_progress(progress_line, 'right');
+                // show next step
+                $(this).next().fadeIn(100);
+                // scroll window to beginning of the form
+                scroll_to_class($('.f1'), 20);
+            });
+        }
+    });
+
+
+</script>

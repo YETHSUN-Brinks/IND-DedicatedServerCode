@@ -1,0 +1,247 @@
+﻿
+@{
+    Layout = null;
+}
+
+@*<script src="~/Scripts/jquery-1.10.2.min.js"></script>
+    <link href="~/Content/Custom.css" rel="stylesheet" />
+    <link href="~/Content/Selectize/css/selectize.css" rel="stylesheet" />
+    <link href="~/Content/jquery-ui.css" rel="stylesheet" />*@
+<script type="text/javascript">
+
+    function Myfunction() {
+        alert("welcome")
+    }
+
+
+
+    Grid_OnRowSelect = function (e) {
+       
+        // Shipper Details start
+
+        var shipperName = $("#txtRequester");
+        var hdnshipperGuid = $("#hdnshipperGuid");
+        var shipname = $("#txtreq");
+        var Shipper = $("#txtShipper");
+        var hdnShipper = $("#hdnShipper");
+        var data = this.dataItem(this.select());
+
+        shipperName.val(data.CustomerFullName);//IMP
+        shipname.val(data.CustomerFullName);//IMP
+        hdnshipperGuid.val(data.GUID);//IMP
+
+        Shipper.val(data.CustomerFullName);
+        hdnShipper.val(data.GUID);
+
+        // Shipper Details end
+
+        // Consignee Details start
+
+        debugger
+        var Is_FTWZ = false;
+        if ($("input[name='Is_FTWZ']:checked").val() == "true") {
+            Is_FTWZ = true;
+        }
+        if (Is_FTWZ == true) {
+            var Consignee = $("#txtconsignee_customer_id");
+            var hdnconsigneeGuid = $("#hdnconsignee");
+            var Consignee1 = $("#txtconsignee_customer_id1");
+            var hdnconsigneeGuid1 = $("#hdnconsignee1");
+
+            var deliveryuserId = $("#txtdeliveryuser");
+            var deliveryGuid = $("#hdndeliveryuser");
+            var data = this.dataItem(this.select());
+
+            var txtConsignee = $("#txtConsignee");
+            var hdnConsignee = $("#hdnConsignee");
+
+            Consignee.val(data.CustomerFullName);//IMP
+            hdnconsigneeGuid.val(data.GUID);//IMP
+            Consignee1.val(data.CustomerFullName);//IMP
+            hdnconsigneeGuid1.val(data.GUID);//IMP
+            deliveryuserId.val(data.CustomerFullName);//IMP
+            deliveryGuid.val(data.GUID);//IMP
+        }
+
+        // Consignee Details end
+
+
+        try {
+            $("#OpenShipper").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+        try {
+            $("#CreateWindow").data("kendoWindow").close();
+        }
+        catch (err) {
+        }
+    }
+
+    //function onchange(arg) {
+    // var grid = $("#ship").data("KendoGrid");
+    // var selectitem = grid.dataItem(grid.select());
+    // alert("Your Item is"+selectitem.ShipperName+"Ther");
+    //}
+    //function onChange(arg) {
+    // var selected = $.map(this.select(), function (item) {
+    // alert( $(item).text());
+    // });
+</script>
+
+<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Customer Name</div>
+
+        <div class="col-md-2 form-group">Customer Code</div>
+        <div class="col-md-2 from-group">
+            Country
+        </div>
+
+    </div>
+
+</div>
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtcustomer1" type="text" />
+            </div>
+        </div>
+
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                                                        .Name("ddlCustomerCode")
+                                                        .OptionLabel("--Select Customer Code--")
+                                                        .DataTextField("Customer_Group_Code")
+                                                        .DataValueField("Guid")
+                                                        //.HtmlAttributes(new { style = "width:40%" })
+                                                        .Filter("contains")
+
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetCustomerCodeList", "Shipment");
+
+                                                            })
+                                                     .ServerFiltering(false);
+
+                                                        })
+            )
+        </div>
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                                                        .Name("ddlCountry1")
+                                                        .OptionLabel("--Select Country--")
+                                                        .DataTextField("Name")
+                                                        .DataValueField("Guid")
+                                                        //.HtmlAttributes(new { style = "width:40%" })
+                                                        .Filter("contains")
+
+                                                        .DataSource(source =>
+                                                        {
+                                                            source.Read(read =>
+                                                            {
+                                                                read.Action("GetCountryList", "Shipment");
+
+                                                            })
+                                                     .ServerFiltering(false);
+
+                                                        })
+            )
+        </div>
+
+        <div class="col-md-1 from-group">
+            <button type="button" class="btn btn-primary" id="btnCustomersearch1">Search</button>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+                         .Name("ship1")
+                         .Columns(columns =>
+                         {
+                     // columns.Bound(p => p.ShipperID).Filterable(false).Width(80).HtmlAttributes(new {@onselect="Myfunction();"});
+                     columns.Bound(p => p.GUID).Visible(false).Width(80);
+                             columns.Bound(p => p.CustomerFullName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.CustomerCodeExternalReference).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.CustomerAddress).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.CitryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.sitecode).Width(200).Visible(false);
+                             columns.Bound(p => p.MasterCountryName).Width(150).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+
+                             columns.Bound(p => p.CustomerEmail).Width(200).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                             columns.Bound(p => p.TelephoneNo).Width(200);
+                         })
+                         .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+
+                         .Sortable()
+                         .Scrollable()
+                         // .Groupable()
+
+                         .Selectable(selectable => selectable
+                         .Mode(GridSelectionMode.Single))
+                         .PersistSelection(false)
+                         .Filterable(f => f.Mode(GridFilterMode.Row))
+                         .HtmlAttributes(new { style = "height:400px;" })
+                         .DataSource(dataSource => dataSource
+                         .Ajax()
+                         .PageSize(5)
+                         .ServerOperation(false)
+                         //.Read(read => read.Action("GetCousterMerList_Reader", "Shipment"))
+
+                         //.Model(model => model.Id(p => p.ShipperID))
+                         )
+                         .Events(events => events.Change("Grid_OnRowSelect"))
+/// .Events(events => events.Change("onchange"))
+.ColumnMenu()
+                         .Resizable(resize => resize.Columns(true))
+                         .Reorderable(reorder => reorder.Columns(true))
+        )
+    </div>
+</div>
+
+<script type="text/javascript">
+    $(document).ready(function () {
+    $("#btnCustomersearch1").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var customer = $("#txtcustomer1").val();
+                var Customer_Group_Guid = $("#ddlCustomerCode").val();
+                var country = $("#ddlCountry1").val();
+                debugger;
+                if (customer == "" && country == "" && Customer_Group_Guid == "" && country == "") {
+                    //alert('Please Select Country');
+                    alert('Please give at least one search input')
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("GetCustomerList", "Shipment")",
+                        type: "POST",
+                        data: { CustomerName: customer, CountryGuid: country, Customer_Group_Guid: Customer_Group_Guid },
+                        dataType: "json",
+                        success: function (response) {
+
+                            debugger
+                            var entityGrid = $("#ship1").data("kendoGrid");
+                            var data = JSON.parse(response);
+                            entityGrid.dataSource.data(data);
+
+                        },
+                        error: function (response) {
+                            alert('Error');
+                            debugger;
+                        },
+                    });
+                }
+            }
+        });
+    });
+</script>

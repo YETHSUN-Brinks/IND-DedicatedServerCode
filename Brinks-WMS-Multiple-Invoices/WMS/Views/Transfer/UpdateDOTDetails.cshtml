@@ -1,0 +1,108 @@
+﻿@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<style type="text/css">
+    .swal-wide {
+        width: 300px !important;
+        height: 200px !important;
+    }
+</style>
+<script type="text/javascript">
+    $('#btnUpdateDOTClose').click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            //$("#OPenDOTDetailsWindow").data("kendoWindow").close();
+            $("#UpdateDOTDetailsWindow").data("kendoWindow").close();
+        }
+    });
+    //$(".btnUpdateDOTClose").click(function () {
+    //    $("#DOTUpdateModal").modal('hide');
+    //});
+</script>
+<div class="row form-group">
+    <div class="col-sm-12 ">
+        <label class="control-label col-sm-3"> DOT No :</label>
+        <div class="col-sm-5">
+            <input id="txtDOTNo" type="text" class="form-control">
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12 ">
+        <label class="control-label col-sm-3"> Transportation Cost :</label>
+        <div class="col-sm-5">
+            <input id="txtTransportationCost" type="text" maxlength="10" class="form-control" />
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12 ">
+        <label class="control-label col-sm-3"> Liability Charges :</label>
+        <div class="col-sm-5">
+            <input id="txtLiabilityCharges" type="text" maxlength="10" class="form-control" />
+        </div>
+    </div>
+</div>
+<div class="row form-group">
+    <div class="col-sm-12 ">
+        <label class="control-label col-sm-2">DOC. Upload :</label>
+        <div class="col-sm-5">
+            <input type="file" id="fileDOCUpload" class="form-control" docType="" multiple>
+        </div>
+
+        @*<div class="col-sm-2 form-group" style="padding-left:22px;">
+                @{if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                    {
+
+                        <button type="button" id="btnDOCUpload" class="btn btn-primary">Upload</button>
+
+                    }}
+            </div>*@
+
+    </div>
+</div>
+<div class="row form-group" id="divupload4">
+    <div class="col-sm-12">
+        @(Html.Kendo().Grid<ShipmentModel.Delivery.DeliveryOutDocument>()
+                                                        .Name("DOTDocGrid")
+                                                        .Columns(columns =>
+                                                        {
+                                                            columns.Bound(p => p.document_type).Title("DOCUMENT TYPE");
+                                                            columns.Bound(p => p.filename).Title("FILENAME");
+                                                            columns.Bound(p => p.remarks).Title("REMARKS");
+                                                            columns.Bound("").ClientTemplate(
+                                                                            "<a href=''>Download</a>"
+                                                                        ).Title("Download");
+                                                        })
+                                                        .Scrollable()
+                                                        .PersistSelection(true)
+                                                        .HtmlAttributes(new { style = "height:150px; width:500px;" })
+                                                        .DataSource(dataSource => dataSource
+                                                        .Ajax()
+                                                        .Read(read => read.Action("DOTDocRead", "Transfer"))
+
+                                                    ))
+    </div>
+</div>
+
+<div class="row form-group">
+    <div class="col-sm-12">
+        <div class="col-sm-4 form-group">
+
+        </div>
+        <div class="col-sm-6 form-group">
+            <input type="hidden" id="hdndeliveryid" />
+            <button type="button" id="btnDOTSave" class="btn btn-primary">Save</button>
+            <button type="button" id="btnUpdateDOTClose" class="btn btn-primary btnUpdateDOTClose">Close</button>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#txtDOTNo").val('DOT NW/JUN23/0568');
+                            $("#txtTransportationCost").val('25000');
+                            $("#txtLiabilityCharges").val('1240');
+    });
+    
+</script>

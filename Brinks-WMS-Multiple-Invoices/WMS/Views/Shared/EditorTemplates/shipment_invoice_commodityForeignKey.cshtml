@@ -1,0 +1,13 @@
+﻿@model Guid?
+
+@(Html.Kendo().DropDownListFor(m => m)
+  .DataSource(source =>
+  {
+      source.Read(read =>
+      {
+          read.Action("GetNEWCascadCommodityGroup", "Shipment").Type(HttpVerbs.Post).Data("funcGetCommodityListOfShipmentInvoiceSection");
+      }).ServerFiltering(false);
+  })
+  .DataValueField("guid")
+  .DataTextField("description")
+)

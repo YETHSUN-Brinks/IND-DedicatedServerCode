@@ -1,0 +1,2716 @@
+﻿@model WMS.Models.DynamicdropdownDOM
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<script src="~/Scripts/processTracker/scriptsShipment.js"></script>
+<style>
+    .k-grid-delete {
+        text-align: center;
+    }
+
+    .swal-wideconfirm {
+        width: 500px !important;
+        height: 350px !important;
+    }
+
+    .swal-wideconfirmP {
+        width: 600px !important;
+        height: 350px !important;
+    }
+
+    .mandatory-error {
+        border: 1.5px solid #dc3545 !important;
+    }
+
+    .swal-wideconfirmP table {
+        width: 100%;
+    }
+
+    .mandatory-error-kendo {
+        border: 1.5px solid #dc3545 !important;
+        border-radius: 4px;
+    }
+
+    .k-dropdown.mandatory-error-kendo,
+    .k-picker.mandatory-error-kendo,
+    .k-numerictextbox.mandatory-error-kendo {
+        border-color: #dc3545 !important;
+    }
+
+    #grdmultipleinvoicelist .k-command-cell .k-button {
+        background-color: transparent;
+        border-color: transparent;
+        padding: 2px 3px;
+        min-width: 42%;
+        border: none;
+        box-shadow: none;
+    }
+</style>
+<input type="hidden" id="hdnsavedraftId" value="@ViewBag.StatusId" />
+<input type="hidden" id="hdnsavestatus" value="@ViewBag.Statusname" />
+<div id="MyCustomerCreation" style="display:none"></div>
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+
+
+            <form role="form" action="" method="post" class="f1">
+                <h3>Richemont Shipment Creation</h3>
+                <hr />
+                <div class="f1-steps">
+                    <div class="f1-progress">
+                        <div class="f1-progress-line" data-now-value="12.5" data-number-of-steps="3" style="width: 12.5%;"></div>
+                    </div>
+
+                    <div id="first" class="f1-step active"></div>
+                    <div id="first" class="f1-step active">
+                        <div class="f1-step-icon"><i class="fa fa-truck"></i></div>
+                        <p>Shipment Details</p>
+                    </div>
+
+
+                    <div class="f1-step" id="step3">
+                        <div class="f1-step-icon"><i class="fa fa-upload"></i></div>
+                        <p>Document Upload</p>
+                    </div>
+                </div>
+                <section class="s1" id="shipHeader">
+                    <h4 class="headertext">Pickup Information</h4>
+                    <input type="hidden" id="hdnshipstatus" />
+                    @Html.HiddenFor(c => c.shipmentid)
+                    @Html.HiddenFor(c => c.HAWBID)
+
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Origin Branch<span style="color:red">*</span>:</label>
+                            </div>
+
+                            <div class="col-sm-4 form-group">
+                                @(Html.Kendo().DropDownList().Name("ddloriginBranch")
+                                              .OptionLabel("--Select Branch--")
+                                              .DataTextField("branchname")
+                                              .DataValueField("branchid")
+                                              .HtmlAttributes(new { style = "width:100%" })
+                                              .Filter("contains")
+                                              .DataSource(source =>
+                                              {
+                                                  source.Read(read =>
+                                                  {
+                                                      read.Action("GetBranch", "Transfer");
+
+                                                  })
+                                              .ServerFiltering(false);
+                                              })
+                                    )
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Date of Request:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+
+                                @(Html.Kendo().DatePicker()
+                                .Name("Dateorreq")
+                                .Format("dd-MM-yyyy")
+                                .HtmlAttributes(new { style = "width: 100%", @id = "dateofreq", onkeydown = "return false;", ng_model = "shipment.executiondate" })
+                                    )
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Collection Date<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                @(Html.Kendo().DatePicker().Name("collectionDate").Format("dd-MM-yyyy")@*.Max(DateTime.Now)*@
+                                    .HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @ng_model = "shipment.executiondate" })
+                                    )
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Bill To Customer<span style="color:red">*</span>:</label>
+                            </div>
+
+                            <div class="col-sm-4 form-group">
+                                @(Html.Kendo().DropDownList()
+                                        .Name("ddlBillToCustomer")
+                                        .OptionLabel("-- Select Bill To Customer --")
+                                        .DataTextField("Customer_Group_Name")
+                                        .DataValueField("GUID")
+                                        .Filter("contains")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetRichemontBillingCustomers", "RichemontShipment");
+                                            })
+                                            .ServerFiltering(false);
+                                        })
+                                    )
+                            </div>
+                        </div>
+                    </div>
+
+
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Number Of Pallet/Boxes<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <input class="form-control" id="txtNoOFPackages" onpaste="return IsDigit(event,this.id)" type="number" min="1" onkeypress="return IsDigit(event,this.id)" />
+
+                            </div>
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <label class="control-label"> Pickup Docket No:</label>
+                        </div>
+                        <div class="col-sm-4 form-group">
+                            <input type="text" class="form-control" style="width:97%" id="valuedocketno" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label"> Route No:</label>
+                            </div>
+                            <div class="col-sm-4 form-group" id="ddlroute">
+                                @(
+                                     Html.Kendo().DropDownList()
+                                     .Name("ddlroutelist")
+                                     .OptionLabel("--Select Route--")
+                                     .DataTextField("routeno")
+                                     .DataValueField("routeid")
+                                     .Filter("contains")
+                                     .HtmlAttributes(new { style = "width:100%" })
+
+                                     .DataSource(source =>
+                                     {
+                                         source.Read(read =>
+                                         {
+                                             read.Action("GetRoutelist", "Shipment");
+                                         })
+                                         .ServerFiltering(true);
+                                     })
+                                     .AutoBind(false)
+                                 )
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Liability Cover By  <span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group" id="divLiability">
+                                <input type="radio" name="Liability" id="rdbbrinks" checked value="brinks"><b style="padding-left:5px;">Brinks</b>
+                                <input type="radio" name="Liability" id="rbbcilent" value="cilent"><b style="padding-left:5px;">Client</b>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label"> Invoice Type <span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group" id="divinvoice">
+
+                                <input type="radio" name="invoicetype" value="single" id="rdbsingle" checked> <label>Single Invoice</label>
+                                <input type="radio" name="invoicetype" value="multi" id="rdbmulti"> <label>Multi Invoice</label>
+                            </div>
+                            <div id="ddlinvoicedate">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label"> Invoice Date<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DatePicker().Name("invoicedate").Format("dd-MM-yyyy")@*.Max(DateTime.Now)*@
+                                    .HtmlAttributes(new { style = "width: 100%", onkeydown = "return false;", @ng_model = "shipment.invoicedate" })
+                                    )
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label"> Pickup Client<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <div class="input-group">
+                                    <input id="txtRequesterpickupclient" ng-model="Shipment.txtRequesterpickupclient" type="text" class="form-control">
+                                    <input type="hidden" id="hdnpickupclientGuid" ng-model="shipment.shipperpickupclient" />
+
+                                    <span class="input-group-btn">
+                                        <button id="btnpickupclientSearch" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>
+                                    @*@{
+                                        if (ViewContext.Controller.HasPermission("Add New Customer"))
+                                        {*@
+                                    <span>&nbsp;</span>
+                                    <span class="input-group-btn">
+                                        <button type="button" id="btnNewCustomer" class="btn btn-default">
+
+                                            <a class='my-tool-tip' data-toggle="tooltip" data-placement="left" title="Add New Customer">
+                                                <!-- The class CANNOT be tooltip... -->
+                                                <i class="glyphicon glyphicon-plus"></i>
+                                                @*<i class='glyphicon glyphicon-info-sign'></i>*@
+
+                                            </a>
+                                        </button>
+                                    </span>
+                                    @*}
+                                        }*@
+                                </div>
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Pickup Type  <span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group" id="divpickup">
+                                <input type="radio" name="pickuptype" id="rdbpickup" checked value="Pickup"><b style="padding-left:5px;">Pickup</b>
+                                <input type="radio" name="pickuptype" id="rdbnopickup" value="No Pickup"><b style="padding-left:5px;">No Pickup</b>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Pickup Address<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <input type="text" class="form-control" id="txtbilladdress" style="height:50px;width:97%;" />
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label"> Remarks:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                @Html.TextAreaFor(m => m.remarks, new { @class = "form-control", @ng_model = "shipment.remarks" })
+                            </div>
+
+                        </div>
+                    </div>
+                    @*<div class="row">
+                            <div id="divCurrency">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Currency</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlCurrency")
+                                        .OptionLabel("--Select Currency--")
+                                        .DataTextField("currencycode")
+                                        .DataValueField("currencycode")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetCurrency", "RichemontShipment");
+                                            })
+                                            .ServerFiltering(false);
+                                        })
+                                    )
+                                </div>
+                            </div>
+                        </div>*@
+
+                    <hr class="hrline" />
+                    <h4 class="headertext">Invoice Details</h4>
+                    <div id="singleinvoice">
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Invoice Number<span style="color:red">*</span> :</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input id="txtInvoiceNo" ng-model="shipment.invoiceno" type="text" class="form-control" />
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label"> Invoice Date<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DatePicker().Name("invoice_date").Format("dd-MM-yyyy").HtmlAttributes(new
+                                    { style = "width: 100%", @ng_model = "shipment.invoicedate" }))
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label"> Invoice Value<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input id="txtInvoiceValue" step="any" onpaste="return IsDigit(event,this.id)" type="number" min="1" onkeypress="return IsDigit(event,this.id)" class="form-control col-sm-2" style="width:50%;" />
+                                    <div class="col-sm-1"></div>
+                                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlshipmentCurrency")
+                                        .OptionLabel("--Select--")
+                                        .DataTextField("Code")
+                                        .DataValueField("Guid")
+                                        .HtmlAttributes(new { style = "width:40%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetCurrencyList", "Shipment");
+                                            })
+                                            .ServerFiltering(false);
+                                        }).Enable(false)
+
+                                    )
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Commodity Type<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group" id="divddlcommodityTypegrp">
+                                    @(Html.Kendo().DropDownList()
+                                    .Name("ddlcommodityTypegrp")
+                                    .DataTextField("description")
+                                    .DataValueField("guid")
+                                    .OptionLabel("--Select Commodity Type--")
+                                    .HtmlAttributes(new { style = "width:100%" })
+                                    .Filter("contains")
+                                    .DataSource(source =>
+                                    {
+                                        source.Read(read =>
+                                        {
+                                            read.Action("GetRichemontShipmentCommodityGroup", "RichemontShipment", new { commoditygroup_Guid = "" });
+                                        })
+                                        .ServerFiltering(false);
+                                    })
+                                )
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Net Weight :</label>
+                                    <label id="lblnetwt" hidden></label>&nbsp;<label id="lblnetwtUnit" hidden></label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input id="txtcommoditynetwt" step="any" onpaste="return IsDigit(event,this.id)" type="number" min="1" onkeypress="return IsDigit(event,this.id)" class="form-control col-sm-2" style="width:50%;" />
+                                    <div class="col-sm-1"></div>
+                                    @(Html.Kendo().DropDownList()
+                                         .Name("ddlCommodityNetunit")
+                                         .OptionLabel("--Select Unit--")
+                                         .DataTextField("Code")
+                                         .DataValueField("Guid")
+                                         .HtmlAttributes(new { style = "width:40%" })
+                                         .Filter("contains")
+                                         .DataSource(source =>
+                                         {
+                                             source.Read(read =>
+                                             {
+                                                 read.Action("GetUnitListDOM", "Shipment");
+                                             })
+                                             .ServerFiltering(false);
+                                         })
+                                    )
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">No.of pieces/bar<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input id="txtcommodityqty" onpaste="return IsDigit(event,this.id)" type="number" min="1" onkeypress="return IsDigit(event,this.id)" class="form-control" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row" id="divtype">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Brand :</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input id="txtbrand" type="text" class="form-control" />
+                                </div>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Type of Delivery<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group" id="divTypeofDeliverycontrol">
+                                    <label class="radio-inline">
+                                        <input type="radio" name="VaultIn" id="Dirdel" value="Direct"><b>Direct</b>
+                                    </label>
+                                    <label class="radio-inline">
+                                        <input type="radio" name="VaultIn" id="vaultin" value="Vault"><b>Vault-In</b>
+                                    </label>
+
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="divtype">
+                            <div class="col-sm-12">
+                                @*<div class="col-sm-2 form-group">
+                                        <label class="control-label">HSN Code :</label>
+                                    </div>
+                                    <div class="col-sm-4 form-group">
+                                        <input id="txtbrand" type="text" class="form-control" />
+                                    </div>*@
+                                <div id="divTypeofDelivery">
+                                    <div class="col-sm-2 form-group">
+                                        <label class="control-label">Sub Type Delivery<span style="color:red">*</span>:</label>
+                                    </div>
+                                    <div class="col-sm-4 form-group">
+                                        <label class="radio-inline">
+                                            <input type="radio" name="SubDeliveryType" id="withbranch" value="Direct"><b>Within City</b>
+                                        </label>
+                                        <label class="radio-inline">
+                                            <input type="radio" name="SubDeliveryType" id="outstation" value="Outstation"><b>Outstation</b>
+                                        </label>
+                                    </div>
+                                </div>
+                                @*<div id="divcustnametext">
+                                        <div class="col-sm-2 form-group">
+                                            <label class="control-label">Customer Name:</label>
+                                        </div>
+                                        <div class="col-sm-4 form-group">
+                                            <input id="custnametext" type="text" class="form-control" />
+                                        </div>
+                                    </div>*@
+                            </div>
+                        </div>
+
+
+                        <div class="row" id="divmodebranch">
+
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">In Transit Branch<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlBranchtransit")
+                                        .OptionLabel("--Select Branch--")
+                                        .DataTextField("branchname")
+                                        .DataValueField("branchid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetBranch_DOM", "Transfer");
+
+                                            })
+                                        .ServerFiltering(false);
+                                        })
+                                    )
+                                </div>
+                            </div>
+                        </div>
+                        <hr class="hrline" id="delline" />
+                        <div class="row">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label" id="headdel">Delivery Information</label>
+                            </div>
+
+                            <div class="col-sm-2 form-group" id="deliverydata">
+                                <label class="radio-inline">
+                                    <input type="radio" name="type" id="homedel" value="Direct"><b>Home</b>
+                                </label>
+                                <label class="radio-inline">
+                                    <input type="radio" name="type" id="custdel" value="Vault"><b>Customer</b>
+                                </label>
+                            </div>
+
+                            <div class="col-sm-6 form-group" id="samecustomer">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" id="chkSameAsCustomer">Same as Customer
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="row" id="directdel">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Customer Name<span style="color:red">*</span>:</label>
+                                </div>
+
+                                <div class="col-sm-2 form-group" id="divRequesterbilltocust">
+                                    <div class="input-group">
+                                        <input id="txtRequesterbilltocust1" ng-model="Shipment.txtRequesterbilltocust1" type="text" class="form-control">
+                                        <input type="hidden" id="hdndeliverycustomerGuid" ng-model="shipment.shipper_Bill_customer_id" />
+                                        <span class="input-group-btn">
+                                            <button id="btnbilltocustSearch1" class="btn btn-default" type="button">
+                                                <i class="glyphicon glyphicon-search"></i>
+                                            </button>
+                                        </span>
+                                        @*@{
+                                            if (ViewContext.Controller.HasPermission("Add New Customer"))
+                                            {*@
+                                        <span>&nbsp;</span>
+                                        <span class="input-group-btn">
+                                            <button type="button" id="btnShipmentCustomer" class="btn btn-default">
+
+                                                <a class='my-tool-tip' data-toggle="tooltip" data-placement="left" title="Add New Customer">
+                                                    <!-- The class CANNOT be tooltip... -->
+                                                    <i class="glyphicon glyphicon-plus"></i>
+                                                    @*<i class='glyphicon glyphicon-info-sign'></i>*@
+
+                                                </a>
+                                            </button>
+                                        </span>
+                                        @*}
+                                            }*@
+                                    </div>
+                                </div>
+
+                                <div class="col-sm-2 form-group" id="divcustname">
+                                    <input type="text" class="form-control" id="txtcustomername" placeholder="Customer Name" />
+                                    <input type="hidden" id="hdndeliverycustomerGuid" />
+                                </div>
+
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Consignee Name<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <input type="text" class="form-control" id="txtconsiname" />
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div id="branch">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Customer Address:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <textarea cols="3" id="txtcustomeradd" class="form-control"></textarea>
+                                </div>
+                            </div>
+                            <div id="vaultinb">
+
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Vault-In Branch<span style="color:red">*</span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlBranchtransitwVI")
+                                        .OptionLabel("--Select Branch--")
+                                        .DataTextField("branchname")
+                                        .DataValueField("branchid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetBranch_DOM", "Transfer");
+
+                                            })
+                                        .ServerFiltering(false);
+                                        })
+                                    )
+                                </div>
+
+                            </div>
+                            <div id="divbranchInv">
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label" id="brvault">Vault-In Branch<span style="color:red">*</span>:</label>
+                                    <label class="control-label" id="brdelivery">Delivery Branch<span style="color:red">*</span>:</label>
+                                </div>
+
+                                <div class="col-sm-4 form-group">
+                                    @(Html.Kendo().DropDownList()
+                                        .Name("ddlBranchInv")
+                                        .OptionLabel("--Select Branch--")
+                                        .DataTextField("branchname")
+                                        .DataValueField("branchid")
+                                        .HtmlAttributes(new { style = "width:100%" })
+                                        .Filter("contains")
+                                        .DataSource(source =>
+                                        {
+                                            source.Read(read =>
+                                            {
+                                                read.Action("GetBranch_DOM", "Transfer");
+
+                                            })
+                                        .ServerFiltering(false);
+                                        })
+                                    )
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="multiinvoice">
+                        <div class="col-sm-12 form-group" id="InvoiceUpload">
+                            <button type="button" class="btn btn-primary" id="btnImport">Import</button>
+                            <a href="@Url.Action("ShipExcelkDownload", "RichemontShipment")">Invoice Excel file</a>
+                        </div>
+                        @(Html.Kendo().Grid<ShipmentModel.ShipmentRichemontMultipleInvoiceviewmodel>()
+                            .Name("grdmultipleinvoicelist")
+                             .Columns(columns =>
+                             {
+                                 columns.Command(command =>
+                                 {
+                                     command.Custom(" ")
+                                         .Click("deleteSingleInvoice")
+                                         .IconClass("k-icon k-i-delete")
+                                         .HtmlAttributes(new { title = "Delete" });
+                                 }).Width(40);
+                                 columns.Bound(p => p.shipmentinvoiceid).Visible(false);
+                                 columns.Bound(p => p.shipmentInvocecommodityid).Visible(false);
+                                 columns.Bound(p => p.commoditytypied).Visible(false);
+                                 columns.Bound(p => p.invoiceno).Title("Invoice").Width(120);
+                                 columns.Bound(p => p.commodity).Title("Commodity").Width(200);
+                                 columns.Bound(p => p.Brand).Title("Brand").Width(100);
+                                 //columns.Bound(p => p.invoicedate).Format("{0:dd-MM-yyyy}").EditorTemplateName("GridDate").Title("Invoice Date").Width(100);
+                                 columns.Bound(p => p.invoicevalue).Title("").Title("Invoice Value").Width(120);
+                                 // columns.ForeignKey(p => p.InvoiceValue_Unit, (System.Collections.IEnumerable)ViewBag.Currency, "Guid", "Code").Title("Invoice Value Unit");
+                                 columns.Bound(p => p.invoicedate1).Visible(false);
+                                 //columns.ForeignKey(p => p.commoditytypied, (System.Collections.IEnumerable)ViewBag.SubCommodityType, "guid", "description").Title("Commodity Type").EditorTemplateName("shipment_invoice_commodityForeignKey").Width(150);
+                                 columns.Bound(p => p.noofqty).Title("").Title("Quantity").Width(120);
+                                 columns.Bound(p => p.netweight).Title("").Title("Weight").Width(120);
+                                 //columns.Bound(p => p.hsncode).Title("").Title("HSN Code").Width(120);
+                                 //columns.Bound(p => p.vehicleno).Title("").Title("Vehicle No.").Width(120);
+                                 columns.Bound(p => p.Typeofdelivery).Title("").Title("Type of Delivery").Width(120);
+                                 //columns.Bound(p => p.modeoftransport_domestic).Title("").Title("Mode of Transport").Width(120);
+                                 columns.Bound(p => p.delivery_customer_guid).Title("").Title("Customer Name").Visible(false);
+                                 columns.Bound(p => p.delivery_customer_name).Title("").Title("Consignee Name").Width(200);
+                                 columns.Bound(p => p.customername).Title("").Title("Customer Name").Width(200);
+                                 columns.Bound(p => p.delivery_Address).Title("").Title("Address").Width(320);
+                                 columns.Bound(p => p.VaultInBranch).Title("").Title("VaultIn Branch").Width(320);
+                                 columns.Bound(p => p.DeliveryBranch).Title("").Title("Delivery Branch").Width(320);
+                                 columns.Bound(p => p.DeliveryBranchId).Title("").Title("Delivery Branch").Visible(false);
+                                 columns.Bound(p => p.VaultInBranchId).Title("").Title("Vault Branch").Visible(false);
+                                 columns.Bound(p => p.MergeBoxNo).Title("").Title("Merge BoxNo").Visible(false);
+                                 //columns.Bound(p => p.delivery_customer_gstnno).Title("").Title("GST No.").Width(120);
+                                 //columns.ForeignKey(p => p.Delivery_Destination_VaultIn_Branchid, (System.Collections.IEnumerable)ViewBag.Branch, "branchid", "branchname").Title("Delivery Branch").Width(120);
+
+                                 //columns.ForeignKey(p => p.finnessid, (System.Collections.IEnumerable)ViewBag.Finness, "finnessid", "Finness").Title("Finness");
+                                 columns.Bound(p => p.action).Visible(false);
+                             })
+
+                            .ToolBar(c =>
+                            {
+                                //c.Create().Text(" ");
+                                c.Custom().Text("Delete Selected").HtmlAttributes(new { onclick = "deleteInvoices(event)", @class = "k-grid-delete" });
+                            })
+                            //.Editable(editable =>
+                            //{
+                            //    editable.Mode(GridEditMode.InLine);
+                            //    editable.DisplayDeleteConfirmation(false);
+                            //})
+                            .Events(events =>
+                            {
+                                // events.Edit("onMultipleInvoiceGridEdit");
+                                // events.DataBound("onMultipleInvoiceDataBound");
+                                // events.Cancel("onMultipleInvoiceCancel");
+                                // events.Save("onMultipleInvoiceSave");
+                            })
+                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100, 500, 1000 }))
+                            .Sortable()
+                            .Scrollable()
+                            .PersistSelection(true)
+                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                            .HtmlAttributes(new { style = "height:400px;" })
+                            .DataSource(dataSource => dataSource
+                                .Ajax()
+                                .PageSize(100)
+                                .ServerOperation(false)
+                                .Model(model =>
+                                {
+                                    model.Id<Guid>(p => p.shipmentinvoiceid);
+                                    // model.Field(p => p.CommodityWT_Unit).Editable(false);
+                                    // model.Field(p => p.CommodityWT_Unit).Editable(false);
+                                })
+                                //.Create(create => create.Action("MyMultipleInvoicelist_Create", "Shipment"))
+                                .Read(read => read.Action("MyMultipleInvoicelist_Read", "RichemontShipment"))
+                                .Update(update => update.Action("MyMultipleInvoicelist_Create", "RichemontShipment"))
+                            )
+                            .AutoBind(false)
+                            .ColumnMenu()
+                            .Resizable(resize => resize.Columns(true))
+                            .Reorderable(reorder => reorder.Columns(true))
+                        )
+
+
+                    </div>
+
+                    <div class="row" id="divhome">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Customer Name<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-3 form-group">
+                                <div class="input-group">
+                                    <input id="txtRequesterbilltocust2" ng-model="Shipment.txtRequesterbilltocust2" type="text" class="form-control">
+                                    <input type="hidden" id="hdnbilltocustGuid" ng-model="shipment.shipper_Bill_customer_id" />
+
+                                    <span class="input-group-btn">
+                                        <button id="btnbilltocustSearch2" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-sm-3 form-group">
+                                <input type="text" class="form-control" id="txtcustaddress" />
+                            </div>
+
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Customer Address<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-3 form-group">
+                                <textarea cols="3" id="txtcustomeradd" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row" id="divcustomer">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Customer Name<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <div class="input-group">
+                                    <input id="txtRequesterbilltocust3" ng-model="Shipment.txtRequesterbilltocust3" type="text" class="form-control">
+                                    <input type="hidden" id="hdnbilltocustGuid" ng-model="shipment.shipper_Bill_customer_id" />
+
+                                    <span class="input-group-btn">
+                                        <button id="btnbilltocustSearch3" class="btn btn-default" type="button">
+                                            <i class="glyphicon glyphicon-search"></i>
+                                        </button>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Customer Address<span style="color:red">*</span>:</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <textarea cols="3" id="txtcustomeradd" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <br />
+                    <div class="f1-buttons RO-buttons">
+                        <button type="button" id="btnnext_shipment" class="btn btn-primary">Next</button>
+                    </div>
+                </section>
+                <section class="s1" id="shipUpload" style="display:none;">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label"> Cilent Name :</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <label id="lblshipperName1"></label>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-1 form-group">
+                            </div>
+                            <div class="col-sm-6 form-group">
+                                <input type="radio" name="rdfile1" value="Individual" style="display:none" /><span style="display:none">Individuals</span>
+                                <input type="radio" name="rdfile1" value="Consolidated" checked /><span>Consolidate</span>
+                            </div>
+                            <div class="col-sm-5 form-group">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="rd1">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_0" style="display:none">MAWB</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">MAWB/BL No. <Span style="color:red">*</Span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="filesmwab" class="shipfile shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPMWAB">
+                                        <div class="progress-SHIPMWABlabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPMWAB"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_1" style="display:none">HAWB</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">HAWB :</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="fileshawb" class="shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPHWAB">
+                                        <div class="progress-SHIPHWABlabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPHWAB"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_2" style="display:none">PACKINGLIST</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Packing List <Span style="color:red">*</Span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="filepacking" class="shipfile shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPPACk">
+                                        <div class="progress-SHIPPACklabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPPACk"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_3" style="display:none">MISC</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Miscellaneous :</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="fileMiscellaneous" class="shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPMISC">
+                                        <div class="progress-SHIPMISClabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPMISC"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_4" style="display:none">INVOICE</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Invoice <Span style="color:red">*</Span>:</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="fileInvoice" class="shipfile shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPINVICE">
+                                        <div class="progress-SHIPINVICElabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPINVICE"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <span class="lblDocType_5" style="display:none">LIABILITY</span>
+                                <div class="col-sm-2 form-group">
+                                    <label class="control-label">Liability :</label>
+                                </div>
+                                <div class="col-sm-4 form-group">
+                                    <div class="demo-section k-content">
+                                        <input type="file" id="fileLiability" class="shipfileNew" style="height: 34px;" multiple>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6 form-group">
+                                    <div id="progressbar-SHIPLiable">
+                                        <div class="progress-SHIPLiablelabel">
+                                        </div>
+                                    </div>
+                                    <span style="color:red" id="lblSHIPLiable"></span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                    <div id="rd2">
+                        <div class="row">
+                            <span class="lblDocType_6" style="display:none">CONSOLIATED</span>
+
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">
+                                    Consolidate <span style="color:red">*</span>:
+                                </label>
+                            </div>
+
+                            <div class="col-sm-4 form-group">
+                                <input type="file" id="fileConsolidate"
+                                       class="Consolotedfile form-control"
+                                       multiple />
+                            </div>
+
+                            <div class="col-sm-6 form-group"></div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-2 form-group">
+                                <label class="control-label">Remarks :</label>
+                            </div>
+                            <div class="col-sm-4 form-group">
+                                <div class="demo-section k-content">
+                                    <textarea cols="3" id="txtfileremarks" class="form-control" style="height: 34px;"></textarea>
+                                </div>
+                            </div>
+                            <div class="col-sm-6 form-group">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            @{
+                                if (ViewContext.Controller.HasPermission("DOCUMENT UPLOAD"))
+                                {
+                                    <div class="col-sm-2">
+                                        <button class="btn btn-primary" id="btnsavefile">Upload</button>
+                                    </div>
+                                }
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="col-sm-6 form-group">
+                                @(Html.Kendo().Grid<ShipmentModel.ShipDetailModel.TblShipmentDocument>()
+                                  .Name("grd_shipdocument")
+                                  .Columns(columns =>
+                                  {
+                                      columns.Bound(p => p.filename).Width(50);
+                                      columns.Bound(p => p.document_type).Width(50);
+                                      columns.Bound(p => p.remarks).Width(100);
+                                      columns.Bound(p => p.path).Visible(false);
+                                      columns.Bound(p => p.savedFilename).Visible(false);
+                                      columns.Bound(p => p.filename).ClientTemplate("<a href='" + Url.Action("Ship_DcoDownload", "Shipment") +
+                                    "?filename=#=savedFilename#'>Download</a>"
+                                    ).Title("Action");
+                                  })
+                                  .AutoBind(false)
+                                  .DataSource(dataSource => dataSource
+                                      .Ajax()
+                                  )
+                                  .ColumnMenu()
+                                  .Resizable(resize => resize.Columns(true))
+                                  .Reorderable(reorder => reorder.Columns(true))
+                                )
+                            </div>
+                        </div>
+                    </div>
+                    <div class="f1-buttons RO-buttonsprevious">
+                        <button class="btn btn-previous">Previous</button>
+                    </div>
+                </section>
+                <br />
+                <div class="f1-buttons btnCommonButton">
+                    <button type="submit" id="btn_Close" class="btn btn-primary" data-dismiss="modal">Close</button>
+                    @*@{
+                        if (ViewContext.Controller.HasPermission("SAVE AS DRAFT"))
+                        {*@
+                    <button type="button" id="btn_shipsavedraft" class="btn btn-primary">Save as Draft</button>
+                    @*}
+                        }
+                        @{*@
+                    @*if (ViewContext.Controller.HasPermission("SUBMIT REQUEST"))
+                        {*@
+                    <button type="button" id="btn_shipsubmitreq" class="btn btn-primary">Submit Request</button>
+                    @*}
+                        }
+                        @{*@
+                    @*if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {*@
+                    <button type="button" id="btn_shipsubmitapproved" class="btn btn-primary" style="display:none;">Submit Approved</button>
+                    @*}
+                        }*@
+                    @{
+                        if (ViewContext.Controller.HasPermission("APPROVE"))
+                        {
+                            <button type="button" id="btn_shipapproved" class="btn btn-primary" style="display:none;">Approved</button>
+                        }
+                    }
+                </div>
+            </form>
+
+        </div>
+
+    </div>
+</div>
+<div id="InvoiceListExport" style="display:none">
+</div>
+@*<div id="CreateWindowbilltocust" style="display:none;">
+        @Html.Partial("BillingCustomerRichemont")
+    </div>*@
+<div id="CreateWindowpickupclient" style="display:none;">
+    @Html.Partial("BillingCustomerRichemont")
+</div>
+<div id="CreateWindowCustomer" style="display:none;">
+    @Html.Partial("CustomerDialogRichemont")
+</div>
+<script>
+    function getSelectedCustomerName() {
+        return $("#txtRequesterbilltocust1").val().trim() ||
+            $("#txtcustomername").val().trim();
+    }
+    $("#txtRequesterbilltocust1").on("change", function () {
+        if ($(this).val().trim()) {
+            $("#txtcustomername").val("").prop("readonly", true);
+        } else {
+            $("#txtcustomername").prop("readonly", false);
+        }
+    });
+    $("#txtRequesterbilltocust1, #txtcustomername").on("input change", function () {
+
+        if ($("#chkSameAsCustomer").is(":checked")) {
+
+            $("#txtconsiname").val(getSelectedCustomerName());
+        }
+    });
+
+    $("#chkSameAsCustomer").on("change", function () {
+
+        if ($(this).is(":checked")) {
+
+            var customerName = getSelectedCustomerName();
+
+            $("#txtconsiname")
+                .val(customerName)
+                .prop("readonly", true);
+
+        } else {
+            $("#txtconsiname")
+                .val("")
+                .prop("readonly", false);
+        }
+    });
+
+    $("#samecustomer").hide();
+
+    $("#Dirdel").on("click", function () {
+        $("#samecustomer").show();
+    });
+
+    $("#vaultin").on("click", function () {
+        $("#samecustomer").show();
+    });
+
+    $("input[name='VaultIn']").on("change", function () {
+
+        $("#chkSameAsCustomer").prop("checked", false);
+        $("#txtcustomeradd").val('');
+
+        $("#txtconsiname")
+            .val("")
+            .prop("readonly", false);
+
+        var ddlBranch = $("#ddlBranchInv").data("kendoDropDownList");
+        if (ddlBranch) {
+            ddlBranch.value("");
+            ddlBranch.text("");
+        }
+    });
+
+    $("#btn_Close").on("click", function (e) {
+
+        e.preventDefault();
+
+        var parentWindow = window.opener || window.parent;
+
+        if (parentWindow && parentWindow.$) {
+
+            var grid = parentWindow.$("#gridshipcreation").data("kendoGrid");
+
+            if (grid) {
+                grid.dataSource.read().then(function () {
+                    grid.refresh();
+                });
+            }
+        }
+
+        var win = window.parent.$("#ShipmentCreationRichemont").data("kendoWindow");
+        if (win) {
+            win.close();
+        }
+    });
+
+    $("#btnNewCustomer").click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            //myOpenCustomerCreationWindow.data("kendoWindow").center().open();
+
+            var DO_Guid = '';
+            var myCustomerCreationWindow = $("#MyCustomerCreation");
+            myCustomerCreationWindow.kendoWindow({
+                modal: true,
+                width: "60%",
+
+                height: "65%",
+                title: "Customer Creation",
+
+                content: {
+                 url: "@Url.Action("ShipmentCustomerCreation", "RichemontShipment")",
+                data: { deliveryorder_Guid: DO_Guid }
+            },
+                visible: false,
+            actions: [
+                "Close"
+            ]
+        });
+
+        selectedItem = null;
+        if (selectedItem === null) {
+            var myCustomerCreationWindow = $("#MyCustomerCreation");
+            myCustomerCreationWindow.data("kendoWindow").center().open();
+        }
+        }
+    });
+
+    $("#btnShipmentCustomer").click(function () {
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+
+                //myOpenCustomerCreationWindow.data("kendoWindow").center().open();
+
+                var DO_Guid = '';
+                var myCustomerCreationWindow = $("#MyCustomerCreation");
+                myCustomerCreationWindow.kendoWindow({
+                    modal: true,
+                    width: "60%",
+
+                    height: "65%",
+                    title: "Customer Creation",
+
+                    content: {
+                    url: "@Url.Action("ShipmentCustomerCreation", "RichemontShipment")",
+                    data: { deliveryorder_Guid: DO_Guid }
+                },
+                visible: false,
+                actions: [
+                    "Close"
+                ]
+            });
+
+            selectedItem = null;
+            if (selectedItem === null) {
+                var myCustomerCreationWindow = $("#MyCustomerCreation");
+                myCustomerCreationWindow.data("kendoWindow").center().open();
+            }
+        }
+    });
+
+    $(function () {
+
+        function toggleFileSection() {
+            var selected = $("input[name='rdfile1']:checked").val();
+
+            if (selected === "Consolidated") {
+                $("#rd2").show();
+                $("#rd1").hide();
+            } else {
+                $("#rd1").show();
+                $("#rd2").hide();
+            }
+        }
+
+        toggleFileSection();
+
+        $(document).on("change", "input[name='rdfile1']", function () {
+            toggleFileSection();
+        });
+
+    });
+
+    function markError(selector) {
+        $(selector).addClass("mandatory-error");
+    }
+
+    function clearError(selector) {
+        $(selector).removeClass("mandatory-error");
+    }
+
+    $("#fileConsolidate").on("change", function () {
+
+        var files = this.files;
+        if (!files || files.length === 0) return;
+
+        var grid = $("#grd_shipdocument").data("kendoGrid");
+        if (!grid) return;
+
+        var formData = new FormData();
+
+        for (var i = 0; i < files.length; i++) {
+            formData.append("files", files[i]);
+        }
+
+        formData.append("shipmentid_Guid", $("#shipmentid").val());
+        formData.append("remarks", $("#txtfileremarks").val() || "");
+        formData.append("individual_consolidate", "Consolidated");
+
+        var lstDocs = [];
+        for (var i = 0; i < files.length; i++) {
+            lstDocs.push({
+                lblDocType: $(".lblDocType_6").text()
+            });
+        }
+        formData.append("docTypes", JSON.stringify(lstDocs));
+
+        showLoader();
+
+        $.ajax({
+            url: "@Url.Action("Insert_Ship_document", "Shipment")",
+            type: "POST",
+            data: formData,
+            contentType: false,
+            processData: false,
+
+            success: function (response) {
+
+                hideLoader();
+
+                if (response.message === "Exception") {
+                    swal({
+                        title: "<small style='color:#000'>" + response.result + "</small>",
+                        html: true
+                    });
+                    return;
+                }
+
+                var grid = $("#grd_shipdocument").data("kendoGrid");
+
+                var gridData = typeof response === "string"
+                    ? JSON.parse(response)
+                    : response;
+
+                gridData.forEach(function (file) {
+
+                    grid.dataSource.add({
+                        filename: file.filename,
+                        savedFilename: file.savedFilename,
+                        document_type: file.document_type || "CONSOLIDATED",
+                        remarks: file.remarks || "",
+                        path: file.path || ""
+                    });
+                });
+
+                grid.refresh();
+
+                $("#fileConsolidate").val("");
+
+                checkMandatoryDocuments();
+
+                swal({
+                    title: "<small style='color:#000'>Files uploaded successfully</small>",
+                    html: true
+                });
+            },
+            error: function () {
+                hideLoader();
+                swal({
+                    title: "<small style='color:#000'>Error occured</small>",
+                    html: true
+                });
+            }
+        });
+    });
+
+    var currentAction = "";
+
+    $("#btn_shipsavedraft").on("click", function (e) {
+        e.preventDefault();
+        currentAction = "draft";
+    });
+
+    $("#btn_shipsubmitreq").on("click", function (e) {
+        e.preventDefault();
+        currentAction = "submit";
+    });
+
+    $("#btn_shipsubmitapproved").on("click", function (e) {
+        e.preventDefault();
+        currentAction = "approve";
+    });
+
+    var isSaveDraft = false;
+    var isNext = false;
+
+    $("#delline").hide();
+    $("#headdel").hide();
+    $("#divbranchInv").hide();
+    $("#directdel").hide();
+    $("#divclub").hide();
+    $("#divbranchInv").hide();
+    $("#branch").hide();
+    $("#brvault").hide();
+    $("#brdelivery").hide();
+    $("#vaultinb").hide();
+    $("#divmodebranch").hide();
+    $("#divhome").hide();
+    $("#divcustomer").hide();
+    $("#deliverydata").hide();
+    $("#divTypeofDelivery").hide();
+    $("#divcustname").hide();
+    $("#ddlshipmentCurrency").data('kendoDropDownList').value("81089fac-5d84-4e3f-904a-668341e40496");
+    $("#btn_shipsubmitreq").hide();
+
+    $('.f1').on('submit', function (e) {
+        e.preventDefault();
+        return false;
+    });
+    function showLoader() {
+        $("#ajaxLoaderDiv2").show();
+        $(".btn").prop("disabled", true);
+    }
+
+    function hideLoader() {
+        $("#ajaxLoaderDiv2").hide();
+        $(".btn").prop("disabled", false);
+    }
+
+    //$(document).on("click",
+    //    "#btn_shipsavedraft, #btnnext_shipment, #btn_shipsubmitreq, #btn_shipsubmitapproved, #btn_shipapproved",
+    //    function () {
+
+    //        var status = $('#hdnshipstatus').val();
+
+    //        if (status == "4" || status == "63" || status == "9" || status == "2") {
+    //            return;
+    //        }
+
+    //        showLoader();
+    //    });
+
+    function getInvoiceTVPUnified() {
+
+        if ($("#rdbmulti").is(":checked")) {
+
+            var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+            if (!grid) return [];
+
+            return grid.dataSource.view().toJSON().map(function (r) {
+                return {
+                    shipmentinvoiceid: r.shipmentinvoiceid,
+                    CommodityId: r.commoditytypied,
+                    shipmentInvocecommodityid: "00000000-0000-0000-0000-000000000000",
+                    InvoiceNo: r.invoiceno,
+                    InvoiceValue: r.invoicevalue,
+                    Commodity: r.commodity,
+                    NetWeight: r.netweight,
+                    noofqty: r.noofqty,
+                    MergeBoxNo: r.MergeBoxNo,
+                    Brand: r.Brand,
+                    Typeofdelivery: r.Typeofdelivery,
+                    ConsigneeName: r.delivery_customer_name,
+                    DeliveryCustomer: r.customername,
+                    DeliveryAddress: r.delivery_Address,
+                    VaultInBranch: r.VaultInBranch,
+                    DeliveryBranch: r.DeliveryBranch,
+                    VaultInBranchId: r.VaultInBranchId,
+                    DeliveryBranchId: r.DeliveryBranchId,
+                    action: r.action,
+                };
+            });
+        }
+
+        if ($("#rdbsingle").is(":checked")) {
+
+            var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+
+            if (grid && grid.dataSource.data().length > 0) {
+
+                return grid.dataSource.data().map(function (r) {
+                    return {
+                        shipmentinvoiceid: r.shipmentinvoiceid || "00000000-0000-0000-0000-000000000000",
+                        CommodityId: r.commoditytypied,
+                        shipmentInvocecommodityid: "00000000-0000-0000-0000-000000000000",
+                        InvoiceNo: r.invoiceno,
+                        InvoiceDate: r.invoicedate1,
+                        InvoiceValue: parseFloat(r.invoicevalue),
+                        Commodity: r.commodity,
+                        NetWeight: parseFloat(r.netweight),
+                        noofqty: parseInt(r.noofqty),
+                        Brand: r.Brand,
+                        Typeofdelivery: r.Typeofdelivery,
+                        DeliveryBranch: r.DeliveryBranch,
+                        VaultInBranch: r.VaultInBranch,
+                        DeliveryCustomer: r.delivery_customer_name,
+                        CustomerName: r.delivery_customer_name,
+                        DeliveryAddress: r.delivery_Address,
+                        VaultInBranchId: r.VaultInBranchId,
+                        DeliveryBranchId: r.DeliveryBranchId,
+                        action: r.action
+                    };
+                });
+            }
+
+            var commodityDropdown = $("#ddlcommodityTypegrp").data("kendoDropDownList");
+            var weightUnitDropdown = $("#ddlCommodityNetunit").data("kendoDropDownList");
+            var deliveryBranchDropdown = $("#ddlBranchInv").data("kendoDropDownList");
+            var vaultInBranchDropdown = $("#ddlBranchtransitwVI").data("kendoDropDownList");
+            var type = $("input[name='VaultIn']:checked").val() || "";
+
+            var deliveryBranchText = deliveryBranchDropdown?.text() || "";
+            var vaultInBranchText = vaultInBranchDropdown?.text() || "";
+
+            if (type.toLowerCase() === "vault") {
+                vaultInBranchText = deliveryBranchText;
+                deliveryBranchText = "";
+            }
+            else {
+                vaultInBranchText = "";
+            }
+
+            return [{
+                shipmentinvoiceid: "00000000-0000-0000-0000-000000000000",
+                shipmentInvocecommodityid: "00000000-0000-0000-0000-000000000000",
+
+                InvoiceNo: $("#txtInvoiceNo").val().trim(),
+                InvoiceDate: $("#invoice_date").val(),
+                InvoiceValue: parseFloat($("#txtInvoiceValue").val() || 0),
+
+                CommodityId: commodityDropdown?.value(),
+                Commodity: commodityDropdown?.text(),
+
+                NetWeight: parseFloat($("#txtcommoditynetwt").val() || 0),
+                NetWeightUnitId: weightUnitDropdown?.value(),
+                NetWeightUnit: weightUnitDropdown?.text(),
+
+                noofqty: parseInt($("#txtcommodityqty").val() || 0),
+                Brand: $("#txtbrand").val()?.trim(),
+
+                Typeofdelivery: type,
+
+                DeliveryBranchId: deliveryBranchDropdown?.value(),
+                DeliveryBranch: deliveryBranchText,
+
+                VaultInBranch: vaultInBranchText,
+
+                DeliveryCustomer: $("#txtRequesterbilltocust1").val()?.trim() || $("#txtcustomername").val()?.trim(),
+                ConsigneeName: $("#txtconsiname").val()?.trim(),
+                DeliveryAddress: $("#txtcustomeradd").val()?.trim()
+            }];
+        }
+
+        return [];
+    }
+
+    function checkMandatoryDocuments() {
+
+        var hasMAWB = $("#filesmwab")[0]?.files?.length > 0;
+        var hasInvoice = $("#fileInvoice")[0]?.files?.length > 0;
+        var hasPacking = $("#filepacking")[0]?.files?.length > 0;
+        var hasConsolidate = $("#fileConsolidate")[0]?.files?.length > 0;
+
+        var grid = $("#grd_shipdocument").data("kendoGrid");
+        if (!grid) return false;
+
+        var hasFiles = grid.dataSource.data().length > 0;
+
+        //if (hasFiles) {
+        //    $("#btn_shipsubmitreq").show();
+        //} else {
+        //    $("#btn_shipsubmitreq").hide();
+        //}
+
+        return hasFiles;
+    }
+
+    $(document).on("click", "#btnsavefile", function () {
+        setTimeout(function () {
+            checkMandatoryDocuments();
+        }, 500);
+    });
+
+    //$("#custdel, #homedel, #withbranch, #outstation").on("change", function () {
+    //    toggleCustomerNameField();
+    //});
+
+    //function toggleCustomerNameField() {
+
+    //    var isCustomerDelivery = $("#custdel").is(":checked");
+
+    //    if (isCustomerDelivery) {
+    //        $("#divcustnametext").show();
+    //    } else {
+    //        $("#divcustnametext").hide();
+    //        $("#custnametext").val("");
+    //    }
+    //}
+
+    var isValid = false;
+    $(document).ready(function () {
+        //toggleCustomerNameField();
+
+
+        // $("#singleinvoice").hide();
+        //$('.f1 #btnnext_shipment').on('click', function (e) {
+        //    e.preventDefault();
+        //    var checkSession = funCheckSession();
+        //    if (checkSession == 'false') {
+        //        $('#shipHeader').hide();
+        //        $('#shipUpload').show();
+        //        $('.f1-step').removeClass('active');
+        //        $('#step3').addClass('active');
+        //    }
+        //});
+        function formatDateDDMMYYYY(dateStr) {
+            if (!dateStr) return "";
+
+            var date = new Date(dateStr);
+            if (isNaN(date)) return "";
+
+            var day = String(date.getDate()).padStart(2, '0');
+            var month = String(date.getMonth() + 1).padStart(2, '0');
+            var year = date.getFullYear();
+
+            return `${day}-${month}-${year}`;
+        }
+        function buildShipmentPayload() {
+            var isNoPickup = $("#rdbnopickup").is(":checked");
+            var invoiceTable = getInvoiceTVPUnified();
+            if (!invoiceTable || invoiceTable.length === 0) return;
+            let invoiceDate;
+
+            if (isNoPickup) {
+                invoiceDate = formatDateDDMMYYYY(new Date());
+            } else {
+                invoiceDate = $('#invoicedate').val() || $('#invoice_date').val();
+            }
+            return {
+                Shipmentid_Guid: $('#shipmentid').val() || '00000000-0000-0000-0000-000000000000',
+                branchid: $('#ddloriginBranch').data('kendoDropDownList')?.value(),
+                InvoiceDate: invoiceDate,
+                DateOfReq: $('#Dateorreq').val() || $('#dateofreq').val(),
+                Pickup_Address: $('#txtbilladdress').val(),
+                pickupdate: $('#collectionDate').val(),
+                status: $('#hdnshipstatus').val(),
+                addedby: $('#hdnUserId').val(),
+                invoicetype: $("input[name='invoicetype']:checked").val(),
+                liablitycoverdby: $("input[name='Liability']:checked").val(),
+                pickupby: $("input[name='pickuptype']:checked").val(),
+                routeno_pickup: $('#ddlroutelist').data('kendoDropDownList')?.text(),
+                noOfPallets: $('#txtNoOFPackages').val(),
+                pickupdocketno: $('#valuedocketno').val(),
+                BillToCustomer_Guid: $("#ddlBillToCustomer")
+                    .data("kendoDropDownList")
+                    ?.value(),
+                shipper_customer_guid: $('#hdnpickupclientGuid').val() || '00000000-0000-0000-0000-000000000000',
+                InvoiceTable: invoiceTable
+            };
+        }
+        $('#btn_shipsubmitreq').on('click', function (e) {
+            e.preventDefault();
+
+            if (isFinalStatus()) {
+                hideLoader();
+                moveToUploadStep();
+                $('#btn_shipsubmitapproved').show();
+                return;
+            }
+
+            if (!validateMandatoryFields()) return;
+
+            if (!checkMandatoryDocuments()) {
+                showMessage(
+                    "validation",
+                    "Missing Documents",
+                    "Please upload at least one document."
+                );
+                return;
+            }
+
+            if (funCheckSession() !== 'false') return;
+
+            $('#hdnshipstatus').val(3);
+
+            var payload = buildShipmentPayload();
+            if (!payload) return;
+
+            saveRichemontShipment(payload);
+            $('#btn_shipsubmitapproved').show();
+        });
+        function saveRichemontShipment(payload) {
+            $.ajax({
+                url: '@Url.Action("SaveRichemontShipment", "RichemontShipment")',
+                type: 'POST',
+                data: JSON.stringify(payload),
+                contentType: 'application/json',
+                success: function (res) {
+
+                    hideLoader();
+                    if (!res) {
+                        showMessage("error", "Server Error", "No response received from server.");
+                        return;
+                    }
+
+                    if (res.retStatus === 'Success') {
+
+                        if (res.shipmentGuid && res.shipmentGuid !== "00000000-0000-0000-0000-000000000000") {
+                            $('#shipmentid').val(res.shipmentGuid);
+                        }
+
+                        var parentWindow = window.opener || window.parent;
+
+                        if (parentWindow && parentWindow.$) {
+                            var grid = parentWindow.$("#gridshipcreation").data("kendoGrid");
+                            if (grid) {
+                                grid.dataSource.read();
+                            }
+                        }
+
+                        if (!isNext) {
+
+                            showMessage("success", "Success", res.retMessage || "Shipment saved successfully.");
+
+                            var win = $("#customstatuswindow").data("kendoWindow");
+                            if (win) {
+                                win.close();
+                            }
+
+                            if (window.opener) {
+                                window.close();
+                            }
+                        }
+
+                        if (currentAction === "draft") {
+                            $("#btn_shipsavedraft")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+
+                            $("#btn_shipsubmitreq").show();
+                        }
+
+                        else if (currentAction === "submit") {
+                            $("#btn_shipsavedraft")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+                            $("#btn_shipsubmitreq")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+
+                            $("#btn_shipapproved").show();
+                        }
+
+                        else if (currentAction === "approve") {
+                            $("#btn_shipsavedraft")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+                            $("#btn_shipsubmitreq")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+                            $("#btn_shipsubmitapproved")
+                                .prop("disabled", true)
+                                .addClass("btn-disabled");
+                        }
+
+                        currentAction = "";
+
+                        $('#shipHeader').hide();
+                        $('#shipUpload').show();
+
+                        $('.f1-step').removeClass('active');
+                        $('#step3').addClass('active');
+
+                        //if (currentAction !== "draft") {
+
+                        //    $('#shipHeader').hide();
+                        //    $('#shipUpload').show();
+
+                        //    $('.f1-step').removeClass('active');
+                        //    $('#step3').addClass('active');
+                        //}
+
+                        //currentAction = "";
+
+                    } else {
+                        hideLoader();
+                        currentAction = "";
+                        showMessage("warning", "Operation Failed", res.retMessage || "Unable to process request.");
+                    }
+                },
+                error: function (xhr) {
+                    let msg = 'Save failed.';
+                    currentAction = "";
+                    if (xhr.responseJSON?.retMessage) {
+                        msg = xhr.responseJSON.retMessage;
+                    } else if (xhr.responseText) {
+                        msg = xhr.responseText;
+                    }
+
+                    showMessage(
+                        "error",
+                        "System Error",
+                        "An unexpected error occurred. Please try again."
+                    );
+                }
+            });
+        }
+        $('#btn_shipsubmitapproved').on('click', function (e) {
+            e.preventDefault();
+
+            if (isFinalStatus()) {
+                hideLoader();
+                moveToUploadStep();
+                showMessage("Success","Shipment Approved")
+                return;
+            }
+
+            if (!checkMandatoryDocuments()) {
+                hideLoader();
+                showMessage(
+                    "validation",
+                    "Missing Documents",
+                    "Please upload at least one document."
+                );
+                return;
+            }
+
+            if (funCheckSession() !== 'false') return;
+
+            $('#hdnshipstatus').val(4);
+
+            var payload = buildShipmentPayload();
+            console.log("Payload", payload);
+            if (!payload) return;
+            debugger;
+            saveRichemontShipment(payload);
+        });
+        var isMovedToUploadStep = false;
+
+        $('.f1 #btnnext_shipment, .f1 #btn_shipsavedraft').on('click', function (e) {
+            e.preventDefault();
+
+            if (isFinalStatus()) {
+
+                if (this.id === 'btnnext_shipment') {
+                    moveToUploadStep();
+                    if (shipmentDocumentsCache.length > 0) {
+                        bindShipmentDocuments(shipmentDocumentsCache);
+                    }
+                    $("#btn_shipsavedraft")
+                        .prop("disabled", false)
+                        .removeClass("btn-disabled");
+                    $("#btn_shipsubmitreq")
+                        .prop("disabled", false)
+                        .removeClass("btn-disabled");
+                    return;
+                }
+            }
+
+            isSaveDraft = (this.id === 'btn_shipsavedraft');
+            isNext = (this.id === 'btnnext_shipment');
+
+            if (shipmentDocumentsCache.length > 0) {
+                bindShipmentDocuments(shipmentDocumentsCache);
+            }
+
+            let isValidForm = validateMandatoryFields();
+
+            if (isNext) {
+                isMovedToUploadStep = true;
+            }
+
+            if (isSaveDraft && isMovedToUploadStep) {
+
+                //var hasDocuments = checkMandatoryDocuments();
+
+                //if (!hasDocuments) {
+                //    showMessage(
+                //        "validation",
+                //        "Missing Documents",
+                //        "Please upload at least one document."
+                //    );
+                //    return false;
+                //}
+            }
+
+            if (!isValidForm) {
+                hideLoader();
+                return false;
+            }
+
+            if (funCheckSession() !== 'false') {
+                return false;
+            }
+
+            if (isFinalStatus()) {
+                hideLoader();
+                return false;
+            }
+
+            var payload = buildShipmentPayload();
+
+            if (!payload) {
+                showMessage("warning", "Incomplete Data", "Invoice details are missing.");
+                return false;
+            }
+            saveRichemontShipment(payload);
+        });
+
+        $("input[name='invoicetype']").change(function () {
+
+            if ($("#rdbsingle").is(":checked")) {
+                $("#singleinvoice").show();
+                $("#ddlinvoicedate").hide();
+
+                var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+                if (!grid || grid.dataSource.data().length === 0) {
+                    $("#multiinvoice").hide();
+                }
+
+            } else {
+                $("#singleinvoice").hide();
+                $("#ddlinvoicedate").show();
+                $("#multiinvoice").show();
+            }
+        });
+        $(document).ready(function () {
+            $("input[name='invoicetype']:checked").trigger("change");
+        });
+
+        window.adjustRequesterWidth = function () {
+            if ($("#divcustname").is(":visible")) {
+                console.log("#divcustname is visible → setting col-sm-2");
+                $("#divRequesterbilltocust").removeClass("col-sm-4").addClass("col-sm-2");
+            } else {
+                console.log("#divcustname is hidden → setting col-sm-4");
+                $("#divRequesterbilltocust").removeClass("col-sm-2").addClass("col-sm-4");
+            }
+        };
+    });
+    $('input[name=rdfile1]').change(function () {
+        var selval = $('input[name=rdfile1]:checked').val();
+        if (selval == 'Individual') {
+            $("#rd1").show();
+            $('#rd2').hide();
+        }
+        else {
+            $("#rd1").hide();
+            $('#rd2').show();
+        }
+    });
+    $("#vaultin").on('click', function () {
+        $("#delline").show();
+        $("#headdel").show();
+
+        $("#divbranchInv").hide();
+        $("#directdel").show();
+        $("#divclub").show();
+        $("#divbranchInv").show();
+        $("#branch").show();
+        $("#brdelivery").hide();
+        $("#brvault").show();
+        $("#vaultinb").hide();
+        $("#divhome").hide();
+        $("#divcustomer").hide();
+        $("#deliverydata").hide();
+        $("#divTypeofDelivery").hide();
+        $("#divcustname").hide();
+        setTimeout(adjustRequesterWidth, 50);
+        $("#txtRequesterbilltocust1")
+            .val("")
+            .prop("readonly", false);
+
+        $("#txtRequesterbilltocust1").prop("disabled", false);
+        $("#ddlBranchInv").data("kendoDropDownList").enable(true);
+
+    });
+    $("#Dirdel").on('click', function () {
+        $("#delline").show();
+        $("#headdel").show();
+        $("#deliverydata").show();
+        $("#divbranchInv").hide();
+        $("#directdel").show();
+        $("#divclub").show();
+        $("#divbranchInv").show();
+        $("#branch").show();
+        $("#brvault").hide();
+        $("#brdelivery").show();
+        $("#vaultinb").hide();
+        $("#divhome").hide();
+        $("#divcustomer").hide();
+        $("#divTypeofDelivery").show();
+        $("#divcustname").hide();
+        setTimeout(adjustRequesterWidth, 50);
+        $("#txtRequesterbilltocust1")
+            .val("")
+            .prop("readonly", false);
+
+        $("#txtRequesterbilltocust1").prop("disabled", false);
+        $("#ddlBranchInv").data("kendoDropDownList").enable(true);
+    });
+    $("#homedel").on('click', function () {
+        $("#delline").show();
+        $("#headdel").show();
+        $("#deliverydata").show();
+        $("#divbranchInv").hide();
+        $("#directdel").show();
+        $("#divclub").show();
+        $("#divbranchInv").show();
+        $("#branch").show();
+        $("#brvault").hide();
+        $("#brdelivery").show();
+        $("#vaultinb").hide();
+        $("#divhome").hide();
+        $("#divcustomer").hide();
+        $("#divTypeofDelivery").show();
+        $("#divcustname").show();
+        setTimeout(adjustRequesterWidth, 50);
+        $("#txtRequesterbilltocust1")
+            .val("")
+            .prop("readonly", true);
+
+        $("#txtRequesterbilltocust1").prop("disabled", true);
+        $("#ddlBranchInv").data("kendoDropDownList").enable(true);
+
+    });
+    $("#custdel").on('click', function () {
+        $("#delline").show();
+        $("#headdel").show();
+        $("#deliverydata").show();
+        $("#divbranchInv").hide();
+        $("#directdel").show();
+        $("#divclub").show();
+        $("#divbranchInv").show();
+        $("#branch").show();
+        $("#brvault").hide();
+        $("#brdelivery").show();
+        $("#vaultinb").hide();
+        $("#divhome").hide();
+        $("#divcustomer").hide();
+        $("#divTypeofDelivery").show();
+        $("#divcustname").hide();
+        setTimeout(adjustRequesterWidth, 50);
+        $("#txtRequesterbilltocust1")
+            .prop("readonly", false);
+
+        $("#txtRequesterbilltocust1").prop("disabled", false);
+        $("#ddlBranchInv").data("kendoDropDownList").enable(true);
+
+    });
+    $("#withbranch").on('click', function () {
+        $("#ddlBranchInv").data("kendoDropDownList").enable(false);
+    });
+    $("#outstation").on('click', function () {
+        $("#ddlBranchInv").data("kendoDropDownList").enable(true);
+    });
+    $("#rdbmultimode").on('click', function () {
+        $("#divmodebranch").show();
+    });
+    $("#rdbair").on('click', function () {
+        $("#divmodebranch").hide();
+    });
+    $("#rdbroad").on('click', function () {
+        $("#divmodebranch").hide();
+    });
+    var rdbsingleRadioButton = document.getElementById('rdbsingle');
+        var InvoiceListExport = $("#InvoiceListExport");
+        $("#btnImport").off("click").on("click", function () {
+
+            var checkSession = funCheckSession();
+            if (checkSession !== 'false') return;
+
+            $("#InvoiceListExport").load(
+                '@Url.Action("packingListInvoiceUpload", "RichemontShipment")',
+                function () {
+
+                    var win = $("#InvoiceListExport").data("kendoWindow");
+
+                    if (win) {
+                        win.center().open();
+                    }
+
+                    // Optional safety refresh
+                    setTimeout(function () {
+                        $(window).trigger("resize");
+                    }, 200);
+                }
+            );
+        });
+        InvoiceListExport.kendoWindow({
+            modal: true,
+            width: "1200px",
+            height: "500px",
+            title: "Invoice List",
+            visible: false,
+            actions: ["Close"],
+            deactivate: function () {
+
+                var upload = $("#filesInvoiceUpload").data("kendoUpload");
+                if (upload) {
+                    upload.removeAllFiles();
+                }
+
+                $("#btnExcelInvoiceUpload").hide();
+                var mainGrid = $("#grdmultipleinvoicelist").data("kendoGrid");
+                if (mainGrid) {
+                    mainGrid.dataSource.read();
+                }
+            }
+        });
+
+
+
+    var myBilltocustCreateWindow = $("#CreateWindowbilltocust");
+    $("#btnbilltocustSearch").click(function () {
+
+        var myBilltocustCreateWindow = $("#CreateWindowbilltocust");
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            myBilltocustCreateWindow.data("kendoWindow").center().open();
+
+        }
+    });
+    $("#txtRequesterbilltocust").click(function () {
+        var myBilltocustCreateWindow = $("#CreateWindowbilltocust");
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            myBilltocustCreateWindow.data("kendoWindow").center().open();
+        }
+    });
+    var pickupclientCreateWindow = $("#CreateWindowpickupclient");
+    $("#btnpickupclientSearch").click(function () {
+
+        var pickupclientCreateWindow = $("#CreateWindowpickupclient");
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            pickupclientCreateWindow.data("kendoWindow").center().open();
+
+        }
+    });
+    $("#txtRequesterpickupclient").click(function () {
+        var pickupclientCreateWindow = $("#CreateWindowpickupclient");
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            pickupclientCreateWindow.data("kendoWindow").refresh();
+            pickupclientCreateWindow.data("kendoWindow").center().open();
+        }
+    });
+    $("#btnpickupclientSearch, #txtRequesterpickupclient").off("click").on("click", function () {
+
+        if (funCheckSession() !== 'false') return;
+
+        var win = $("#CreateWindowpickupclient").data("kendoWindow");
+
+        $("#txtRequesterpickupclient").val("");
+        $("#txtbillcustomerC").val("");
+        $("#hdnpickupclientGuid").val("");
+        $("#txtCustomerDialogSearch").val("");
+
+        var grid = $("#CreateWindowpickupclient")
+            .find(".k-grid")
+            .data("kendoGrid");
+
+        if (grid) {
+
+            grid.dataSource.data([]);
+            grid.clearSelection();
+            grid.dataSource.filter([]);
+            grid.dataSource.sort([]);
+
+            grid.dataSource.page(1);
+            grid.dataSource.read();
+        }
+
+        win.refresh();
+
+        win.center().open();
+    });
+
+    $("#txtRequesterbilltocust1,#btnbilltocustSearch1").off("click").on("click", function () {
+
+        if (funCheckSession() !== 'false') return;
+
+        var win = $("#CreateWindowCustomer").data("kendoWindow");
+
+        $("#txtCustomerDialogSearch").val("");
+
+        var grid = $("#gridCustomerDialog").data("kendoGrid");
+
+        if (grid) {
+            grid.dataSource.data([]);
+            grid.clearSelection();
+            grid.dataSource.filter([]);
+            grid.dataSource.sort([]);
+            grid.refresh();
+        }
+        win.center().open();
+    });
+    $("#CreateWindowCustomer").kendoWindow({
+        width: "1200px",
+        title: "Customer",
+        visible: false,
+        modal: true,
+        actions: ["Close"]
+    });
+    $("#CreateWindowpickupclient").kendoWindow({
+        width: "1200px",
+        title: "Pickup Client",
+        visible: false,
+        modal: true,
+        actions: ["Close"]
+    });
+    function onInvoiceUploadClose() {
+        var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+        if (grid) {
+            grid.dataSource.read();
+        }
+    }
+    $(document).ready(function () {
+
+        var id = "@ViewBag.response";
+
+        if (!id || id === "") return;
+
+        showLoader();
+        loadRichemontShipment(id);
+    });
+
+    function isFinalStatus() {
+        var status = $('#hdnshipstatus').val();
+        return status == "4" || status == "63" || status == "9" || status == "8";
+    }
+
+    function moveToUploadStep() {
+        $('#shipHeader').hide();
+        $('#shipUpload').show();
+        $('.f1-step').removeClass('active');
+        $('#step3').addClass('active');
+    }
+
+    function loadRichemontShipment(id) {
+        $.ajax({
+            url: "@Url.Action("getShipmentRichemontDetailsDOM", "RichemontShipment")",
+            type: "POST",
+            data: { shipmentID: id },
+            dataType: "json",
+
+            success: function (response) {
+                if (!response || response.length === 0) {
+                    swal("Error loading shipment");
+                    return;
+                }
+
+                var headerArray = JSON.parse(response[0] || "[]");
+                if (!headerArray.length) return;
+
+                var header = headerArray[0];
+
+                $('#hdnshipstatus').val(header.statusid || "");
+
+                if (header.statusid === 4) {
+                    $("#btnnext_shipment").show();
+                    $("#btn_shipsavedraft").show();
+                    $("#btn_shipsubmitapproved").hide();
+                } else {
+                    $("#btnNext").show();
+                    $("#btn_shipsavedraft").show();
+                }
+
+                handleApprovedState(header.statusid);
+
+                $("#shipmentid").val(header.shipmentid);
+
+                $("#ddloriginBranch")
+                    .data("kendoDropDownList")
+                    ?.value(header.branchid);
+
+                if (header.pickupdate) {
+                    $("#collectionDate")
+                        .data("kendoDatePicker")
+                        ?.value(kendo.parseDate(header.pickupdate));
+                }
+
+                $("#dateofreq")
+                    .data("kendoDatePicker")
+                    ?.value(kendo.parseDate(header.dateofrequest));
+
+                $("#invoicedate").data("kendoDatePicker")
+                    .value(kendo.parseDate(header.invoicedate));
+
+                $("#invoice_date").data("kendoDatePicker")
+                    .value(kendo.parseDate(header.invoicedate));
+
+                $("#ddlBillToCustomer")
+                    .data("kendoDropDownList")
+                    ?.value(header.BillToCustomer_Guid);
+
+                $("#txtNoOFPackages").val(header.noofpackages);
+                $("#valuedocketno").val(header.docketno);
+                $("#txtbilladdress").val(header.pickupaddress);
+                $("#txtRequesterpickupclient").val(header.CustomerFullName);
+
+                $("input[name='invoicetype'][value='" + header.invoicetype + "']")
+                    .prop("checked", true)
+                    .trigger("change");
+
+                $("input[name='Liability'][value='" + header.liablitycoverdby + "']")
+                    .prop("checked", true);
+
+                $("input[name='pickuptype'][value='" + header.pickuptype + "']")
+                    .prop("checked", true);
+
+                $("#hdnpickupclientGuid").val(header.shipper_customer_Guid);
+
+                loadMultiInvoices(id);
+
+                var documentArray = JSON.parse(response[2] || "[]");
+
+                shipmentDocumentsCache = documentArray;
+
+                enforceDraftButtonRule();
+                hideLoader();
+            },
+            error: function () {
+                swal("Error loading shipment. Contact Admin.");
+            }
+        });
+    }
+    var shipmentDocumentsCache = [];
+    function bindShipmentDocuments(documents) {
+
+        var grid = $("#grd_shipdocument").data("kendoGrid");
+        if (!grid) return;
+
+        grid.dataSource.data([]);
+
+        if (!documents || documents.length === 0) return;
+
+        documents.forEach(function (file) {
+
+            grid.dataSource.add({
+                filename: file.filename,
+                savedFilename: file.filename,
+                document_type: file.document_type,
+                remarks: file.remarks,
+                path: file.path
+            });
+
+        });
+
+        grid.refresh();
+
+        checkMandatoryDocuments();
+    }
+
+    function showMessage(type, title, text) {
+
+        let iconType = "info";
+
+        if (type === "success") iconType = "success";
+        if (type === "error") iconType = "error";
+        if (type === "warning") iconType = "warning";
+        if (type === "validation") iconType = "warning";
+
+        swal({
+            title: title,
+            text: text,
+            icon: iconType
+        });
+    }
+
+    function parseDotNetDate(dotNetDate) {
+        if (!dotNetDate) return null;
+        return new Date(parseInt(dotNetDate.replace(/[^0-9]/g, '')));
+    }
+    function enforceDraftButtonRule() {
+        var statusId = parseInt($("#hdnsavedraftId").val() || 0);
+        //var statusname = $("#hdnsavestatus").val() || "";
+
+        if ([8, 9, 63].includes(statusId)) {
+            $("#btn_shipsavedraft").hide();
+        }
+    }
+    function loadMultiInvoices(id) {
+        $.ajax({
+            url: "@Url.Action("MyMultipleInvoiceGrid_ReadDOM", "RichemontShipment")",
+            type: "POST",
+            data: { shipmentID: id },
+            dataType: "json",
+
+            success: function (gridResponse) {
+
+                if (!gridResponse || !gridResponse.Data || gridResponse.Data.length === 0) {
+                    $("#multiinvoice").hide();
+                    isValid = false;
+                    return;
+                }
+
+                console.log("grid response", gridResponse.Data);
+
+                $("#multiinvoice").show();
+                isValid = true;
+
+                var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+                var formattedData = gridResponse.Data.map(function (item) {
+                    return {
+                        shipmentinvoiceid: item.shipmentinvoiceid,
+                        shipmentInvocecommodityid: item.shipmentInvocecommodityid,
+                        commoditytypied: item.commoditytypied,
+                        invoiceno: item.invoiceno,
+                        commodity: item.commodityQtyType,
+                        invoicevalue: item.invoicevalue,
+                        noofqty: item.noofqty,
+                        netweight: item.netweight,
+                        Brand: item.Brand || "",
+                        Typeofdelivery: item.Typeofdelivery,
+                        DeliveryBranch: item.DeliveryBranch || "",
+                        VaultInBranch: item.VaultInBranch || "",
+                        delivery_customer_name: item.delivery_customer_name || "",
+                        customername: item.customername || "",
+                        delivery_Address: item.delivery_Address || "",
+                        action: item.action
+                    };
+                });
+                console.log("formatted", formattedData);
+
+                grid.dataSource.data(formattedData);
+            },
+            error: function () {
+                swal("Error loading invoice list.");
+            }
+        });
+    }
+
+
+    $(document).ready(function () {
+
+        function toggleCurrency() {
+            if ($("#rdbsingle").is(":checked")) {
+                $("#divCurrency").show();
+                $("#ddlinvoicedate").hide();
+            } else {
+                $("#divCurrency").hide();
+                $("#ddlinvoicedate").show();
+                var ddl = $("#ddlCurrency").data("kendoDropDownList");
+                if (ddl) {
+                    ddl.value("");
+                }
+            }
+        }
+        toggleCurrency();
+
+        $("input[name='invoicetype']").change(function () {
+            toggleCurrency();
+        });
+    });
+
+    $(document).on("change input", "input, textarea, select", function () {
+        clearError(this);
+    });
+
+    $(document).on("change", ".k-dropdown, .k-picker, .k-numerictextbox", function () {
+        $(this).removeClass("mandatory-error-kendo");
+    });
+
+    function validateMandatoryFields() {
+
+        var pickupType = $("input[name='pickuptype']:checked").val();
+
+        let missing = [];
+
+        if (pickupType === "No Pickup") {
+
+            let missing = [];
+
+            $(".mandatory-error, .mandatory-error-kendo")
+                .removeClass("mandatory-error mandatory-error-kendo");
+
+            if (!$("#ddloriginBranch").data("kendoDropDownList")?.value())
+                missing.push("#ddloriginBranch");
+
+            if (!$("#dateofreq").val())
+                missing.push("#dateofreq");
+
+            if (!$("#collectionDate").val())
+                missing.push("#collectionDate");
+
+            if (!$("#ddlBillToCustomer").data("kendoDropDownList")?.value())
+                missing.push("#ddlBillToCustomer");
+
+            if (!$("#txtRequesterpickupclient").val()?.trim())
+                missing.push("#txtRequesterpickupclient");
+
+            if (!$("#txtbilladdress").val()?.trim())
+                missing.push("#txtbilladdress");
+
+            if (!$("#remarks").val()?.trim())
+                missing.push("#remarks");
+
+            if (missing.length > 0) {
+
+                showMessage(
+                    "validation",
+                    "Please fill required fields for No Pickup",
+                    ""
+                );
+
+                setTimeout(function () {
+                    missing.forEach(selector => markError(selector));
+                }, 300);
+
+                return false;
+            }
+
+            return true;
+        }
+
+        $(".mandatory-error, .mandatory-error-kendo").removeClass("mandatory-error mandatory-error-kendo");
+
+        if (!$("#ddloriginBranch").data("kendoDropDownList")?.value())
+            missing.push("#ddloriginBranch");
+
+        if (!$("#collectionDate").val())
+            missing.push("#collectionDate");
+
+        if (!$("#ddlBillToCustomer").data("kendoDropDownList")?.value())
+            missing.push("#ddlBillToCustomer");
+
+        if (!$("#txtNoOFPackages").val())
+            missing.push("#txtNoOFPackages");
+
+        var noOfPackages = parseInt($("#txtNoOFPackages").val());
+        if (!noOfPackages || noOfPackages <= 0) {
+            markError("#txtNoOFPackages");
+            showMessage("validation", "Validation Error", "Number of Pallet/Boxes must be greater than 0");
+            return false;
+        } else {
+            clearError("#txtNoOFPackages");
+        }
+
+        //if (!$("#valuedocketno").val()?.trim())
+        //    missing.push("#valuedocketno");
+
+        if (!$("input[name='invoicetype']:checked").length)
+            missing.push("input[name='invoicetype']");
+
+        if (!$("#txtRequesterpickupclient").val())
+            missing.push("#txtRequesterpickupclient");
+
+        if (!$("#txtbilladdress").val())
+            missing.push("#txtbilladdress");
+
+        if (!isValid && $("#rdbsingle").is(":checked")) {
+
+            if (!$("#txtInvoiceNo").val())
+                missing.push("#txtInvoiceNo");
+
+            if (!$("#invoice_date").val())
+                missing.push("#invoice_date");
+
+            var invoiceValue = parseFloat($("#txtInvoiceValue").val());
+
+            if (!invoiceValue && invoiceValue !== 0) {
+                missing.push("#txtInvoiceValue");
+            }
+            else if (invoiceValue <= 0) {
+                markError("#txtInvoiceValue");
+                showMessage("validation", "Validation Error", "Invoice value must be greater than 0");
+                return false;
+            }
+            else {
+                clearError("#txtInvoiceValue");
+            }
+
+            if (!$("#ddlcommodityTypegrp").data("kendoDropDownList")?.value())
+                missing.push("#ddlcommodityTypegrp");
+
+            if (!$("#txtcommodityqty").val())
+                missing.push("#txtcommodityqty");
+
+            if (!$("input[name='VaultIn']:checked").length)
+                missing.push("input[name='VaultIn']");
+
+            var pieces = parseInt($("#txtcommodityqty").val());
+            if (!pieces || pieces <= 0) {
+                markError("#txtcommodityqty");
+                showMessage("validation", "Validation Error", "No. of pieces/bar must be greater than 0");
+                return false;
+            } else {
+                clearError("#txtcommodityqty");
+            }
+        }
+
+        if ($("#rdbmulti").is(":checked")) {
+            var grid = $("#grdmultipleinvoicelist").data("kendoGrid");
+            if (!grid || grid.dataSource.data().length === 0)
+                missing.push("#grdmultipleinvoicelist");
+        }
+
+        if ($("#vaultin").is(":checked")) {
+            if (!$("#txtRequesterbilltocust1").val())
+                missing.push("#txtRequesterbilltocust1");
+
+            if (!$("#txtconsiname").val())
+                missing.push("#txtconsiname");
+
+            if (!$("#ddlBranchInv").data("kendoDropDownList")?.value()) {
+                missing.push("#ddlBranchInv");
+            }
+        }
+
+        if ($("#homedel").is(":checked")) {
+
+            var searchValue = ($("#txtRequesterbilltocust1").val() || "").trim();
+            var manualValue = ($("#txtcustomername").val() || "").trim();
+
+            if (!searchValue && !manualValue) {
+                missing.push("#txtRequesterbilltocust1");
+                missing.push("#txtcustomername");
+            }
+
+            if (!$("#txtconsiname").val().trim())
+                missing.push("#txtconsiname");
+
+            if (!$("#ddlBranchInv").data("kendoDropDownList")?.value()) {
+                missing.push("#ddlBranchInv");
+            }
+        }
+
+        if ($("#custdel").is(":checked")) {
+
+            if (!$("#txtRequesterbilltocust1").val().trim())
+                missing.push("#txtRequesterbilltocust1");
+
+            if (!$("#hdndeliverycustomerGuid").val())
+                missing.push("#txtRequesterbilltocust1");
+
+            if (!$("#txtconsiname").val().trim())
+                missing.push("#txtconsiname");
+
+            if (!$("#ddlBranchInv").data("kendoDropDownList")?.value()) {
+                missing.push("#ddlBranchInv");
+            }
+        }
+
+        if ($("#directdel").is(":visible")) {
+
+            var searchValue = ($("#txtRequesterbilltocust1").val() || "").trim();
+            var manualValue = ($("#txtcustomername").val() || "").trim();
+
+            if (!searchValue && !manualValue) {
+                missing.push("#txtRequesterbilltocust1");
+            }
+
+            if (!$("#txtconsiname").val())
+                missing.push("#txtconsiname");
+        }
+
+        if ($("#divbranchInv").is(":visible")) {
+
+            var subType = $("input[name='SubDeliveryType']:checked").val();
+
+            if (subType === "Outstation") {
+                if (!$("#ddlBranchInv").data("kendoDropDownList")?.value()) {
+                    missing.push("#ddlBranchInv");
+                }
+            }
+        }
+
+
+        if (missing.length > 0) {
+            console.log("Missing Fields", missing);
+            showMessage(
+                "validation",
+                "Please fill the * Required Fields",
+                ""
+            );
+
+            setTimeout(function () {
+                missing.forEach(selector => markError(selector));
+            }, 300);
+
+            return false;
+        }
+
+        return true;
+    }
+
+    function markError(selector) {
+
+        var el = $(selector);
+
+        if (el.data("kendoDropDownList")) {
+            el.data("kendoDropDownList").wrapper
+                .addClass("mandatory-error-kendo");
+            return;
+        }
+
+        if (el.data("kendoDatePicker")) {
+            el.data("kendoDatePicker").wrapper
+                .addClass("mandatory-error-kendo");
+            return;
+        }
+
+        if (el.data("kendoNumericTextBox")) {
+            el.data("kendoNumericTextBox").wrapper
+                .addClass("mandatory-error-kendo");
+            return;
+        }
+
+        el.addClass("mandatory-error");
+    }
+    function handleApprovedState(statusId) {
+
+        if (statusId == 4) {
+            //#btnnext_shipment,
+            $("#btn_shipsubmitreq, #btn_shipsubmitapproved, #btn_shipsavedraft")
+                .hide();
+        }
+    }
+
+    function clearError(selector) {
+
+        var el = $(selector);
+
+        if (el.data("kendoDropDownList")) {
+            el.data("kendoDropDownList").wrapper
+                .removeClass("mandatory-error-kendo");
+            return;
+        }
+
+        if (el.data("kendoDatePicker")) {
+            el.data("kendoDatePicker").wrapper
+                .removeClass("mandatory-error-kendo");
+            return;
+        }
+
+        if (el.data("kendoNumericTextBox")) {
+            el.data("kendoNumericTextBox").wrapper
+                .removeClass("mandatory-error-kendo");
+            return;
+        }
+
+        el.removeClass("mandatory-error");
+    }
+
+</script>

@@ -1,0 +1,142 @@
+﻿@{
+    ViewBag.Title = "GroupmasterView";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+
+<script>
+    $(document).ready(function () {
+        var tableCommodity = $("#tblDeliveryoutRequest").DataTable({
+            scrollY: 300,
+            "scrollX": true
+        });
+
+        $('#tblDeliveryoutRequest tbody').on('click', 'tr', function () {
+            if ($(this).hasClass('selected')) {
+                $(this).removeClass('selected');
+            }
+            else {
+                tableCommodity.$('tr.selected').removeClass('selected');
+                $(this).addClass('selected');
+            }
+
+            $('#btnRemoveLine').click(function () {
+                tableCommodity.row('.selected').remove().draw(false);
+            });
+        });
+    });
+</script>
+
+<div class="col-sm-12">
+    <!-- View Render -->
+
+    <h4>Group Access List</h4>
+    <hr />
+
+
+    <div class="row">
+        <div class="col-sm-12 form-group">
+            <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#myShipmentModal">
+                Create Group Access
+            </button>
+
+        </div>
+    </div>
+
+
+
+</div>
+<div class="row">
+    <div class="col-sm-12">
+        <table class="table table-bordered" id="tblDeliveryoutRequest" cellspacing="0" width="100%">
+            <thead>
+                <tr>
+
+                    <th>Group Name</th>
+                    <th>Added By</th>
+                    <th>Added On</th>
+                    <th>Modified By</th>
+                    <th>Modified On</th>
+                    <th>Action</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Admin</td>
+                    <td>ABC</td>
+                    <td>11/1/2016</td>
+                    <td>ABBC</td>
+                    <td>11/1/2017</td>
+                    <td>
+                        <span class="fa fa-edit"></span>
+                        <span class="fa fa-info"></span>
+                    </td>
+
+                </tr>
+                <tr>
+                    <td>Admin</td>
+                    <td>ABC</td>
+                    <td>11/1/2016</td>
+                    <td>ABBC</td>
+                    <td>11/1/2017</td>
+                    <td>
+                        <span class="fa fa-edit"></span>
+                        <span class="fa fa-info"></span>
+                    </td>
+
+                <tr>
+                    <td>Admin</td>
+                    <td>ABC</td>
+                    <td>11/1/2016</td>
+                    <td>ABBC</td>
+                    <td>11/1/2017</td>
+                    <td>
+                        <span class="fa fa-edit"></span>
+                        <span class="fa fa-info"></span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div style="height: 0px;"></div>
+    </div>
+<div id="myShipmentModal" class="modal fade" role="dialog">
+    <div class="modal-dialog">
+
+        <!-- Modal content-->
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                <h4 class="modal-title">Create Group Access</h4>
+            </div>
+            <div class="modal-body">
+                @Html.Action("CreateGroupAccessView", "GroupMaster")
+            </div>
+        </div>
+
+    </div>
+</div>
+@*
+
+    <div id="myOpenDetailModal" class="modal fade" role="dialog">
+        <div class="modal-dialog">
+
+            <!-- Modal content-->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" class="close" data-dismiss="modal">&times;</button>
+
+                    <h4 class="modal-title">View Details</h4>
+                </div>
+                <div class="modal-body">
+                    @Html.Action("ViewUserDetails", "User")
+                </div>
+            </div>
+
+        </div>
+    </div>*@

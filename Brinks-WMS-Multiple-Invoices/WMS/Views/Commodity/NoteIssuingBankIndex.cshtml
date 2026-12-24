@@ -1,0 +1,315 @@
+﻿
+@{
+    ViewBag.Title = "Note Issuing Bank Index";
+}
+
+
+<script type="text/javascript">
+
+        function showPageLoadingSpinner1() {
+            $('#ajaxLoaderDiv2').show();
+
+        }
+
+        function hidePageLoadingSpinner1(i) {
+            debugger;
+            if (i == true) {
+                setTimeout(function () {
+                    $('#ajaxLoaderDiv2').hide();
+                }, 1500);
+            }
+        }
+
+        function fnbtnNewNoteIssuingBank() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                showPageLoadingSpinner();
+
+                $.ajax({
+                    url: '@Url.Action("NoteIssuingBankCreation", "Commodity")',
+                    data: { id: null },
+                    cache: false,
+                    type: "post",
+                    dataType: "html",
+                    success: function (data) {
+                        debugger
+                        $('#myNoteIssuingBankModalMan .modal-body').html(data);
+                        $("#myNoteIssuingBankModalMan").modal('show');
+                        hidePageLoadingSpinner();
+                    }
+                });
+            }
+        }
+
+        function fnbtnOpenNoteIssuingBank() {
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var entityGrid = $("#gridNoteIssuingBank").data("kendoGrid");
+                var selectedItem = entityGrid.dataItem(entityGrid.select());
+                if (selectedItem != null) {
+                    var id = selectedItem.Guid;
+                    showPageLoadingSpinner();
+                    $.ajax({
+                        url: '@Url.Action("NoteIssuingBankCreation", "Commodity")',
+                        data: { id: id },
+                        cache: false,
+                        type: "POST",
+                        dataType: "html",
+                        success: function (data) {
+                            debugger
+                            $('#myNoteIssuingBankModalMan .modal-body').html(data);
+                            $("#myNoteIssuingBankModalMan").modal('show');
+                            hidePageLoadingSpinner();
+                        }
+                    });
+                }
+                else {
+                    swal({
+                        title: "<small style=\"color: #000000;\"> please select any one record </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                    // alert("please select record");
+                }
+            }
+        }
+
+
+        $(document).ready(function () {
+
+            $("#myNoteIssuingBankModalManClose").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+
+                    $('#gridNoteIssuingBank').data('kendoGrid').dataSource.read();
+                    $('#gridNoteIssuingBank').data('kendoGrid').refresh();
+                    $("#myNoteIssuingBankModalMan").modal('hide');
+
+
+                }
+            });
+
+
+            $("#btnNoteIssuingBanksearchDetail").click(function () {
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var Codesearch = $("#txtNIBCode").val();
+                    var Namesearch = $("#txtNIBName").val();
+                    var Currencysearch = $("#ddlCurrency1").val();
+
+                    var Details = {
+                        Code: Codesearch,
+                        Name: Namesearch,
+                        Currency_Guid: Currencysearch,
+                    }
+                    debugger;
+                    if (Codesearch == "" && Namesearch == "" && Currencysearch == "") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">  Please select any one of the above  </small>",
+                            //end
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    }
+                    else {
+                        showPageLoadingSpinner();
+                        $.ajax({
+                            url: "@Url.Action("SearchNoteIssuingBankSearchDetails", "Commodity")",
+                            type: "POST",
+                            data: { obj: Details },
+                            dataType: "json",
+                            success: function (response) {
+                                hidePageLoadingSpinner();
+                                debugger
+                                var entityGrid = $("#gridNoteIssuingBank").data("kendoGrid");
+                                entityGrid.dataSource.data(response.Data);
+                                //var data = JSON.parse(response);
+                                var dataList = [];
+                                //if (response.Data.length != 0) {
+                                //    for (var i = 0; i < response.Data.length; i++) {
+                                //        var d = response.Data[i];
+                                //        d.executiondate = new Date(response.Data[i].executiondate.match(/\d+/)[0] * 1);
+                                //        dataList.push(d);
+                                //    }
+                                //}
+                                //else {
+                                //    dataList.push(response.Data);
+                                //}
+                                //entityGrid.dataSource.data(dataList);
+
+                            },
+                            error: function (response) {
+                                hidePageLoadingSpinner();
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                debugger;
+                            },
+                        });
+                    }
+                }
+            });
+        });
+
+
+
+
+</script>
+
+
+<div>
+    <form>
+        <h4></h4>
+        @(Html.Kendo().PanelBar()
+                                                                                                                                    .Name("panelbar")
+                                                                                                                                    .TemplateId("panelbar-template")
+                                                                                                                                    .Items(panelbar =>
+                                                                                                                                    {
+                                                                                                                                        panelbar.Add().Text("Note Issuing Bank-Search Details")
+                                                                                                                                                    .Expanded(false)
+                                                                                                                                                    .Content(@<div>
+                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                            <br />
+                                                                                                                                                            <div class="form-group">
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Code :</label>
+                                                                                                                                                                </div>
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Name :</label>
+                                                                                                                                                                </div>
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <label style="display: inline-block;width: 180px;text-align:left"> Currency :</label>
+                                                                                                                                                                </div>
+                                                                                                                                                            </div>
+                                                                                                                                                        </div>
+
+
+                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                            <div class="form-group">
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <input id="txtNIBCode" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                    <input type="hidden" id="hdnCode" />
+                                                                                                                                                                </div>
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <input id="txtNIBName" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                    <input type="hidden" id="hdnCode" />
+                                                                                                                                                                </div>
+                                                                                                                                                                <div class="col-sm-4 form-group">
+
+                                                                                                                                                                    @(Html.Kendo().DropDownList()
+.Name("ddlCurrency1")
+.OptionLabel("--Select Currency--")
+.DataTextField("name")
+.DataValueField("guid")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+                                    source.Read(read =>
+                            {
+                                    read.Action("GetCurrencyList", "Commodity");
+
+                                })
+                            .ServerFiltering(false);
+                                })
+                                                                                                                                                                    )
+
+                                                                                                                                                                </div>
+                                                                                                                                                                @*<div class="col-sm-2 form-group">
+                                                                                                                                                                        <input id="txtNIBCurrency" type="text" style=" height :15px" class="form-control">
+                                                                                                                                                                        <input type="hidden" id="hdnGroup" />
+                                                                                                                                                                    </div>*@
+                                                                                                                                                            </div>
+                                                                                                                                                        </div>
+
+                                                                                                                                                        <div class="row col-sm-12">
+                                                                                                                                                            <div class="form-group">
+
+                                                                                                                                                                <div class="col-sm-2 form-group">
+                                                                                                                                                                    <button type="button" class="btn btn-primary" id="btnNoteIssuingBanksearchDetail">Search</button>
+                                                                                                                                                                </div>
+                                                                                                                                                            </div>
+                                                                                                                                                        </div>
+                                                                                                                                                    </div>
+                                                                                                                                                                                                                );
+                                                                                                                                        })
+        )
+
+        <div class="row">
+            <br />
+            <div class="col-sm-12 form-group">
+
+                <button type="button" id="btnNewNoteIssuingBank" onclick="return fnbtnNewNoteIssuingBank();" class="btn btn-primary" data-toggle="modal">
+                    Add to List
+                </button>
+
+                <button id="btnOpenNoteIssuingBank" type="button" class="btn btn-primary" onclick="return fnbtnOpenNoteIssuingBank();">
+                    Open Detail
+                </button>
+
+
+
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-12">
+                @(Html.Kendo().Grid<ShipmentModel.NoteIssuingBankViewModel>()
+                                                                                                                                                                .Name("gridNoteIssuingBank")
+                                                                                                                                                                .Columns(columns =>
+                                                                                                                                                                {
+                                                                                                                                                                    columns.Bound(p => p.Guid).Filterable(false).Width(80).Visible(false);
+                                                                                                                                                                    columns.Bound(p => p.Code).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                    columns.Bound(p => p.Name).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+                                                                                                                                                                    columns.Bound(p => p.Currency).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains))).Width(120);
+
+
+                                                                                                                                                                })
+                                                                                                                                            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                                                                                                                            .NoRecords()
+                                                                                                                                            .Sortable()
+                                                                                                                                            .Scrollable()
+                                                                                                                                            .Events(events =>
+                                                                                                                                            {
+                                                                                                                                            })
+                                                                                                                                            .Selectable(selectable => selectable
+                                                                                                                            .Mode(GridSelectionMode.Single))
+                                                                                                                            .PersistSelection(true)
+                                                                                                                            .Filterable(f => f.Mode(GridFilterMode.Row))
+                                                                                                                            .HtmlAttributes(new { style = "height:700px;" })
+                                                                                                                            .DataSource(dataSource => dataSource
+                                                                                                                            .Ajax()
+                                                                                                                            .ServerOperation(false)
+                                                                                                                            .PageSize(10)
+                                                                                                                            //.Read(read => read.Action("Shiptrack_Read", "Shipment"))
+                                                                                                                             .Read(read => read.Action("NoteIssuingBankBind", "Commodity"))
+                                                                                                                            // .Model(model => model.Id(p => p.shipmentid))
+                                                                                                                            )
+                                                                                                                            .ColumnMenu()
+                                                                                                                            .Resizable(resize => resize.Columns(true))
+                                                                                                                            .Reorderable(reorder => reorder.Columns(true))
+                )
+
+            </div>
+        </div>
+    </form>
+
+    <div id="myNoteIssuingBankModalMan" class="modal fade" role="dialog">
+        <div class="modal-dialog" style="width:auto">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <button type="button" id="myNoteIssuingBankModalManClose" class="close" data-dismiss="modal">&times;</button>
+                    <h4 class="modal-title">New Request</h4>
+                </div>
+                <div id="myNoteIssuingBankModalManBody" class="modal-body">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

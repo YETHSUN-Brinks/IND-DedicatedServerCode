@@ -1,0 +1,578 @@
+
+@{
+    Layout = null;
+}
+<head>
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var statusDo = parseInt($("#hdndostatus").val())
+            if (statusDo === 21 || statusDo === 22) {
+                $("#btnSubmitChild").hide();
+            }
+            else {
+                $("#btnSubmitChild").show();
+            }
+
+
+        });
+        var invoiceList = [];
+        var invoiceSelectedList = [];
+        var prvRefNo = new Array();
+        var selectedQtyForDO = 0;
+        var selectedWeightForDO = 0;
+        var OldselectedQtyForDO = 0;
+        var OldselectedWeightForDO = 0;
+        var DOInvoiceList = $("#invoiceReleaseOrder").data("kendoGrid");
+
+        function DOOnRowSelect(e) {
+
+            var gview = $("#grdReleaseDetailForRT").data("kendoGrid");
+            var selectedItem = gview.dataItem(gview.select());
+            $("#ddlVTAvilunit").data('kendoDropDownList').value(selectedItem.netweighttype);
+            $("#ddlVTAvilunit").data('kendoDropDownList').readonly();
+
+            var ShipmentType = selectedItem.ShipmentControllerCode;
+            if (ShipmentType == 'D') {
+                $("#transfer_qty").val('');
+                $("#transfer_weight").val('');
+                $("#transfer_qty").prop('readonly', true);
+                $("#transfer_weight").prop('readonly', true);
+                $("#transfer_qty").val(selectedItem.AvailableQty);
+                $("#transfer_weight").val(selectedItem.AvailableWeight);
+            }
+
+            if (ShipmentType == 'CC') {
+                $("#transfer_qty").val('');
+                $("#transfer_weight").val('');
+                $("#transfer_qty").prop('readonly', false);
+                $("#transfer_weight").prop('readonly', false);
+            }
+
+            if (ShipmentType == 'SC') {
+                $("#transfer_qty").val('');
+                $("#transfer_weight").val('');
+                $("#transfer_qty").prop('readonly', true);
+                $("#transfer_weight").prop('readonly', true);
+            }
+
+        }
+
+        function grdReleaseDetailForRT_CheckBoxCheck(e) {
+
+            debugger;
+            showPageLoadingSpinnerOnPopup();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var gview = $("#grdReleaseDetailForRT").data("kendoGrid");
+                var selectedItem = gview.dataItem(gview.select());
+                var entityGrid = $("#grdReleaseDetailForRT").data("kendoGrid");
+                var rows = entityGrid.select();
+                var selectedItem1;
+                var selectedRows = [];
+                rows.each(function (index, row) {
+                    selectedItem1 = entityGrid.dataItem(row);
+                    selectedRows.push(selectedItem1);
+                });
+                var t = 0;
+                if (selectedItem1 != null && selectedRows.length!=0) {
+                    //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data([]);
+                    //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data.length = 0;
+
+                    var ROList = "";
+
+                    for (t = 0; t < selectedRows.length; t++) {
+                        console.log('selectedRows[t]', selectedRows[t]);
+                        //if (selectedRows[t].USED_NONUSED != "USED") {
+                            if (ROList != "") {
+                                ROList = ROList + "," + selectedRows[t].ReleaseOrderId_Guid;
+                            } else {
+                                ROList = ROList + selectedRows[t].ReleaseOrderId_Guid;
+                            }
+                        //}
+
+                    }
+                    //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data([]);
+                    //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data.length = 0;
+                    console.log('selectedItem1', selectedItem1);
+                    $.ajax({
+                        url: "@Url.Action("ChildReleaseReadForRT", "Transfer")",
+                        type: "POST",
+                        data: JSON.stringify({ shipmentid_Guid: selectedItem1.shipmentid_Guid, releaseid_Guid: ROList, shipmentIdGuid_new: $("#RTshipment_Guid").val() }),
+                        dataType: "json",
+                        contentType: "application/json",
+                        async: false,
+                        beforeSend: function () {
+                            showPageLoadingSpinnerOnPopup();
+                            //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data([]);
+                            //$("#invoiceReleaseOrder").data('kendoGrid').dataSource.data.length = 0;
+                        },
+                        success: function (response) {
+                            debugger;
+                            console.log(response);
+                            var invoicelist = response;
+                            var DOInvoiceList = $("#invoiceReleaseOrder").data("kendoGrid");
+                            console.log(DOInvoiceList);
+                            //if (DOInvoiceList.dataSource.data().length >= 1) {
+                            //    var dataSource = $("#invoiceReleaseOrder").data("kendoGrid").dataSource;
+                            //    var filters = dataSource.filter();
+                            //    var allData = dataSource.data();
+                            //    var query = new kendo.data.Query(allData);
+                            //    var filteredData = query.filter(filters).data;
+                            //    var selectedinvoices = [];
+                            //    $.each(filteredData, function (index, item) {
+                            //        selectedinvoices.push(item);
+                            //    });
+                            //    for (var i = 0; i < invoicelist.length; i++) {
+                            //        console.log(invoicelist[i]);
+                            //        var isExists = selectedinvoices.filter(x => x.ro_guid == invoicelist[i].ro_guid);
+                            //        if (isExists.length == 0) {
+                            //            selectedinvoices.push(invoicelist[i]);
+                            //        }
+                            //    }
+                            //    alert(1);
+                            //    $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data(selectedinvoices);
+                            //    $("#invoiceReleaseOrder").data("kendoGrid").refresh();
+
+                            //}
+                            //else if (DOInvoiceList.dataSource.data().length == 0) {
+                            DOInvoiceList.dataSource.data(invoicelist);
+                                //alert(2);
+                            //}
+                            hidePageLoadingSpinnerOnPopup(true);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinnerOnPopup(true);
+                        }
+                    })
+                }
+                else {
+                    $("#invoiceReleaseOrder").data('kendoGrid').dataSource.data([]);
+                    var DOInvoiceList = $("#invoiceReleaseOrder").data("kendoGrid");
+                    DOInvoiceList.dataSource.data().length = 0;
+                }
+            }
+            hidePageLoadingSpinnerOnPopup(true);
+        }
+
+        function grdReleaseDetailForRT_dataBound(e) {
+            showPageLoadingSpinnerOnPopup();
+            var grid = this;
+            var rows = grid.items();
+            $(rows).each(function (e) {
+                var row = this;
+                var dataItem = grid.dataItem(row);
+                if (dataItem.CheckBoxValue) {
+                    showPageLoadingSpinnerOnPopup();
+                    setTimeout(function myfunction() {
+                        grid.select(row);
+
+                    }, 2000);
+                }
+            });
+            hidePageLoadingSpinnerOnPopup(true);
+        }
+
+        var uniqueInvoiceList = [];
+        var invoiceSelectedList = [];
+        var uniqueInvoiceDatawithproperties = [];
+        var uniqueInvoiceData = [];
+
+
+        function onSaveChild1(e) {
+
+      debugger
+            var qtyCnt = 0;
+            var wtCnt = 0;
+            var grid = $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data();
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger
+
+                if ((parseInt(e.model.shipment_available_qty)) < parseInt(e.model.selectedQtyForDO)) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> The Do Quantity cannot be greater than Available quantity!. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else if (parseFloat(parseFloat(e.model.shipment_available_weight).toFixed(4)) < parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4))) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> The Do Weight cannot be greater than Available Weight!. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else if (parseInt(e.model.selectedQtyForDO) == 0 && parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4)) > 0) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Enter DO Quantity </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                } else if (parseInt(e.model.selectedQtyForDO) > 0 && parseFloat(parseFloat(e.model.selectedWeightForDO).toFixed(4)) == 0.0000) {
+                    e.preventDefault();
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Enter DO Weight </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+                else {
+                    var actionname = "New";
+                    e.model.set("ROAction", actionname);
+                    var grid = this;
+                    console.log('grid',grid)
+                    grid.items().each(function () {
+                        var data = grid.dataItem(this);
+                        if (data.ChildFlag == parseInt(1)) {
+                            grid.select(this);
+                        }
+                    });
+
+                }
+            }
+        }
+
+        function onGridEdit1(e) {
+            $('a.k-button.k-button-icontext.k-grid-edit').css("display", "none");
+        }
+        function onChildCancel1(e) {
+            e.preventDefault();
+            this.cancelRow();
+        }
+
+        function ondataBoundChild1(e) {
+            var grid = this;
+            showPageLoadingSpinnerOnPopup();
+            grid.items().each(function () {
+                var data = grid.dataItem(this);
+                if (data.ChildFlag == parseInt(1)) {
+                    grid.select(this);
+                }
+                else if (data.ROAction == 'New') {
+                    grid.select(this);
+                }
+            });
+            hidePageLoadingSpinnerOnPopup(true);
+        }
+
+
+    </script>
+    <style>
+        .swal2-container {
+            z-index: 20000;
+        }
+
+        .sweet-alert {
+            z-index: 20000;
+        }
+    </style>
+</head>
+
+
+<div id='ajaxLoaderOnPopup' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+@Html.Hidden("AddEditModeInv")
+<div>
+    @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.ReleaseDetail_ReleaseTransfer>()
+                                            .Name("grdReleaseDetailForRT")
+                                            .Columns(columns =>
+                                            {
+                                                columns.Select().Width(80);
+                                                columns.Bound(p => p.CheckBoxValue).Visible(false);
+                                                columns.Bound(p => p.ReleaseOrderId_Guid).Width(50).Visible(false);
+                                                columns.Bound(p => p.roreferenceno).Width(180).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.releaseqty).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                                columns.Bound(p => p.releaseweight).Width(120);
+                                                columns.Bound(p => p.available_qty).Width(120);
+                                                columns.Bound(p => p.available_weight).Width(120);
+                                                columns.Bound(p => p.releaseorderdate).Width(120);
+                                                columns.Bound(p => p.shipmentid_Guid).Visible(false);
+                                                columns.Bound(p => p.finnessid).Visible(false);
+
+
+                                            })
+                                            //.Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                            .Sortable()
+                                            .Scrollable()
+                                            //.HtmlAttributes(new { style = "height:200px;" })
+                                            .DataSource(dataSource => dataSource
+                                            .Ajax()
+                                            .Model(model => model.Id(p => p.ReleaseOrderId_Guid))
+                                            .ServerOperation(false)
+                                            //.PageSize(5)
+
+                                            //.Read(read => read.Action("getReleaseReadForRT", "Transfer", new { shipmentid_Guid = ViewBag.ShipmentId }))
+                                            )
+                                                .Events(
+                                                    events =>
+                                                    {
+                                                        events.DataBound("grdReleaseDetailForRT_dataBound");
+                                                        events.Change("grdReleaseDetailForRT_CheckBoxCheck");
+                                                    }
+                                                )
+                                            .AutoBind(false)
+                                            .ColumnMenu()
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+
+)
+</div>
+<br />
+<div>
+    @(Html.Kendo().Grid<ShipmentModel.VaultTransfer.ReleaseInvoiceDetail_ReleaseTransfer>()
+    .Name("invoiceReleaseOrder")
+    .Columns(columns =>
+    {
+        columns.Bound(p => p.shipmentid).Width(50).Visible(false);
+        columns.Bound(p => p.hawbid_Guid).Width(50).Visible(false);
+        columns.Bound(p => p.ro_guid).Width(50).Visible(false);
+        columns.Bound(p => p.shipmentInvoceid).Width(50).Visible(false);
+        columns.Bound(p => p.shipmentInvocecommodityid).Width(50).Visible(false);
+        columns.Bound(p => p.referenceno).Width(120).Visible(true);
+        columns.Bound(p => p.IBInvoiceNumber).Width(120);
+        columns.Bound(p => p.invoiceno).Width(120);
+        columns.Bound(p => p.mawbno).Width(120);
+        columns.Bound(p => p.invoicedate).Width(120).Format("{0:dd-MM-yyyy}");
+        columns.Bound(p => p.CommodityName).Width(100);
+        columns.Bound(p => p.ROQTY).Width(100);
+        columns.Bound(p => p.ROWT).Width(100);
+        columns.Bound(p => p.shipment_available_qty).Width(100);
+        columns.Bound(p => p.shipment_available_weight).Width(100);
+        columns.Bound(p => p.selectedQtyForDO).Width(100);
+        columns.Bound(p => p.selectedWeightForDO).Width(100);
+        columns.Bound(p => p.finnessid).Visible(false);
+        columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(150);
+
+    })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .ServerOperation(false)
+    .Update(update => update.Action("EditingInline_Update", "Transfer"))
+    .Destroy(update => update.Action("EditingInline_Destroy", "Transfer"))
+    .Model(model =>
+    {
+        model.Id(p => p.ro_guid);
+        model.Field(p => p.referenceno).Editable(false);
+        model.Field(p => p.IBInvoiceNumber).Editable(false);
+        model.Field(p => p.invoiceno).Editable(false);
+        model.Field(p => p.shipment_available_weight).Editable(false);
+        model.Field(p => p.mawbno).Editable(false);
+        model.Field(p => p.invoicedate).Editable(false);
+        model.Field(p => p.ROWT).Editable(false);
+        model.Field(p => p.ROQTY).Editable(false);
+        model.Field(p => p.shipment_available_qty).Editable(false);
+        model.Field(p => p.CommodityName).Editable(false);
+        model.Field(P=> P.selectedQtyForDO).Editable(true).DefaultValue(0);
+        model.Field(P => P.selectedWeightForDO).Editable(true).DefaultValue(0);
+        model.Field(p => p.finnessid).Editable(false);
+
+    })
+    )
+    .Resizable(resize => resize.Columns(true))
+    .Events(events =>
+    {
+        events.Edit("onGridEdit1");
+        events.Cancel("onChildCancel1");
+        events.Save("onSaveChild1");
+        events.DataBound("ondataBoundChild1");
+
+    })
+    .Editable(editable => editable.Mode(GridEditMode.InCell))
+    .Editable(editable => editable.Mode(GridEditMode.InLine).ConfirmDelete("Are you sure want to Delete!").DisplayDeleteConfirmation("Successfully Done!"))
+    //.Pageable()
+    .Sortable()
+    .AutoBind(false)
+)
+
+</div>
+<button type="button" class="btn btn-primary" style="float:right; margin-right:6px;margin-top:7px" id="btnSubmitChild">Submit</button>
+<button type="submit" class="btn btn-primary btnVaultClose" id="btnCloseModal" style="float:right; margin-right:6px; margin-top:7px" data-dismiss="modal">Close</button>
+
+<script language="javascript">
+    $(document).ready(function () {
+        showPageLoadingSpinner1();
+        showPageLoadingSpinnerOnPopup();
+        var shipmentid = "@ViewBag.ShipmentId";
+            var shipmentid_new = "@ViewBag.ShipmentIdNew";
+            var AddEdit = "@ViewBag.AddEditMode";
+        $("#AddEditModeInv").val(AddEdit);
+        kendo.ui.progress($("#grdReleaseDetailForRT"), true);
+        kendo.ui.progress($("#invoiceReleaseOrder"), true);
+                $.ajax({
+                url: "@Url.Action("getReleaseReadForRT", "Transfer")",
+                type: "POST",
+                    data: { shipmentid_Guid: shipmentid, shipmentid_Guid_New: shipmentid_new, AddEdit: AddEdit },
+                dataType: "json",
+                    beforeSend: function () {
+                        showPageLoadingSpinner1();
+                        kendo.ui.progress($("#grdReleaseDetailForRT"), true);
+                        kendo.ui.progress($("#invoiceReleaseOrder"), true);
+                    },
+                success: function (response) {
+                    var temp1 = JSON.parse(response[0]);
+                    var ShipmentList = [];
+                    if (temp1.length != 0) {
+                        for (var i = 0; i < temp1.length; i++) {
+                            var d = temp1[i];
+                            if (temp1[i].USED_NONUSED == "USED")
+                                d.CheckBoxValue = true;
+                            else
+                                d.CheckBoxValue = false;
+                            ShipmentList.push(d);
+                        }
+                    }
+                    $("#grdReleaseDetailForRT").data("kendoGrid").dataSource.data(ShipmentList);
+                    if (AddEdit == "EDIT") {
+                        var temp2 = JSON.parse(response[1]);
+                        console.log(temp1, temp2);
+                        var InvoiceList = [];
+                        if (temp2.length != 0) {
+                            for (var i = 0; i < temp2.length; i++) {
+                                var d = temp2[i];
+                                //if (temp2[i].USED_NONUSED == "USED")
+                                //    d.CheckBoxValue = true;
+                                //else
+                                //    d.CheckBoxValue = false;
+                                //d.selectedQtyForDO = temp2[i].selectedQtyForDO == null ? 0 : temp2[i].selectedQtyForDO;
+                                //d.selectedWeightForDO = temp2[i].selectedWeightForDO == null ? 0 : temp2[i].selectedWeightForDO;
+                                InvoiceList.push(d);
+                            }
+                        }
+                        invoiceSelectedList = InvoiceList;
+                        $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data(InvoiceList);
+
+                    }
+                    else {
+                        $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data([]);
+                    }
+                    hidePageLoadingSpinner1(true);
+                    kendo.ui.progress($("#grdReleaseDetailForRT"), false);
+                    kendo.ui.progress($("#invoiceReleaseOrder"), false);
+                    }
+                });
+        kendo.ui.progress($("#grdReleaseDetailForRT"), false);
+        kendo.ui.progress($("#invoiceReleaseOrder"), false);
+        
+        });
+
+    function showPageLoadingSpinnerOnPopup() {
+        $('#ajaxLoaderOnPopup').show();
+    }
+    function hidePageLoadingSpinnerOnPopup(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderOnPopup').hide();
+            }, 1000);
+        }
+    }
+
+    $(".k-icon .k-i-close").click(function () {
+        debugger;
+        $("#InvoicePopupAction").val('Cancel');
+    });
+
+    $("#btnCloseModal").click(function () {
+        var checkSession = funCheckSession();
+        $("#InvoicePopupAction").val('Cancel');
+        if (checkSession == 'false') {
+            var qtyCnt = 0;
+            var wtCnt = 0;
+            var grid = $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data();
+            console.log("invoiceReleaseOrder",invoiceSelectedList);
+            //for (var x = 0; x < grid.length; x++) {
+            //    if ((grid[x].selectedQtyForDO != 0 || grid[x].selectedQtyForDO != "") || (grid[x].selectedWeightForDO != 0.0 || grid[x].selectedWeightForDO != "")) {
+            //        invoiceSelectedList.push(grid[x]);
+            //        qtyCnt = qtyCnt + parseInt(grid[x].selectedQtyForDO);
+            //        wtCnt = wtCnt + parseFloat(grid[x].selectedWeightForDO);
+
+            //    }
+            //}
+            for (var x = 0; x < invoiceSelectedList.length; x++) {
+                if ((invoiceSelectedList[x].selectedQtyForDO != 0 || invoiceSelectedList[x].selectedQtyForDO != "") || (invoiceSelectedList[x].selectedWeightForDO != 0.0 || invoiceSelectedList[x].selectedWeightForDO != "")) {
+                    qtyCnt = qtyCnt + parseInt(invoiceSelectedList[x].selectedQtyForDO);
+                    wtCnt = wtCnt + parseFloat(invoiceSelectedList[x].selectedWeightForDO);
+
+                }
+            }
+            console.log(qtyCnt, wtCnt);
+            if (qtyCnt == 0) {
+                if ($("#transfer_qty").val() == "")
+                    $("#transfer_qty").val('');
+            }
+            if (wtCnt == 0) {
+                if ($("#transfer_weight").val() == "")
+                    $("#transfer_weight").val('');
+            }
+            $("#myDOChildModal").data("kendoWindow").close();
+            try {
+                $("#ddlVTAvilunit").data('kendoDropDownList').text('KG');
+                $("#ddlVTAvilunit").data('kendoDropDownList').readonly();
+            } catch (exception) { }
+            $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data(invoiceSelectedList);
+        }
+
+    });
+
+    $("#btnSubmitChild").click(function () {
+        debugger
+        invoiceSelectedList = [];
+        $("#InvoicePopupAction").val('Submit');
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var qtyCnt = 0;
+            var wtCnt = 0;
+            var grid = $("#invoiceReleaseOrder").data("kendoGrid").dataSource.data()
+            for (var x = 0; x < grid.length;x++)
+            {
+                if ((grid[x].selectedQtyForDO != 0 || grid[x].selectedQtyForDO != "") || (grid[x].selectedWeightForDO != 0.0 || grid[x].selectedWeightForDO != ""))
+                {
+                    invoiceSelectedList.push(grid[x]);
+                    qtyCnt = qtyCnt + parseInt(grid[x].selectedQtyForDO);
+                    wtCnt = wtCnt + parseFloat(grid[x].selectedWeightForDO);
+
+                }
+            }
+            console.log(invoiceSelectedList)
+            $("#transfer_qty").val(qtyCnt);
+            $("#transfer_weight").val(wtCnt.toFixed(4));
+            $("#myDOChildModal").data("kendoWindow").close();
+            try {
+                $("#ddlVTAvilunit").data('kendoDropDownList').text('KG');
+                $("#ddlVTAvilunit").data('kendoDropDownList').readonly();
+            } catch (exception) { }
+        }
+    });
+
+    function fnCheckBoxTest() {
+        if (document.frmPost.chkTest[0].checked == true) {
+            document.getElementById('dvTest').style.display = "block";
+            document.getElementById('dvTest1').style.display = "block";
+            document.getElementById('dvTestData').style.display = "none";
+        }
+        else if (document.frmPost.chkTest[1].checked == true) {
+            document.getElementById('dvTest').style.display = "none";
+            document.getElementById('dvTest1').style.display = "block";
+            document.getElementById('dvTestData').style.display = "block";
+        }
+        else {
+            document.getElementById('dvTest').style.display = "none";
+            document.getElementById('dvTest1').style.display = "none";
+            document.getElementById('dvTestData').style.display = "none";
+        }
+        if (document.frmPost.chkTest[0].checked == true && document.frmPost.chkTest[1].checked == true) {
+            document.getElementById('dvTest').style.display = "block";
+            document.getElementById('dvTest1').style.display = "block";
+            document.getElementById('dvTestData').style.display = "block";
+        }
+    }
+
+</script>
+

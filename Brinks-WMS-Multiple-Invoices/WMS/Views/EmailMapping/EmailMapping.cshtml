@@ -1,0 +1,627 @@
+﻿@{
+    ViewBag.Title = "Email Mapping";
+    Layout = null;
+}
+
+<script type="text/javascript">
+    function showPageLoadingSpinner1() {
+        $('#ajaxLoaderDiv2').css("display", "");
+    }
+    function hidePageLoadingSpinner1(i) {
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv2').css("display", "none");
+            }, 1500);
+        }
+    }
+    function MoveEmailToSelect() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid1 = $("#grdEmailList").data("kendoGrid");
+            var grid2 = $("#grdEmailListSelected").data("kendoGrid");
+            var rows = grid1.select();
+            if (rows.length != 0) {
+                showPageLoadingSpinner1();
+                var CountNotSelectSendOption = 0;
+                var SelectedList = [];
+                rows.each(function (index, row) {
+                    var selectedItem = grid1.dataItem(row);
+                    SelectedList.push(selectedItem);
+
+                    if (selectedItem.EmailSendOption == '0') {
+                        CountNotSelectSendOption++;
+                    }
+                });
+                if (CountNotSelectSendOption == 0) {
+                    var SelectedemailList = JSON.stringify(SelectedList);
+                    var emailListLEFT = JSON.stringify(grid1.dataSource.data());
+                    var emailListRIGHT = JSON.stringify(grid2.dataSource.data());
+                    var formData = new FormData();
+                    formData.append("SelectedemailList", SelectedemailList);
+                    formData.append("emailListLEFT", emailListLEFT);
+                    formData.append("emailListRIGHT", emailListRIGHT);
+                    $.ajax({
+                        url: "@Url.Action("EmailMappingSelectMoveCheck", "EmailMapping")",
+                        type: "POST",
+                        dataType: "json",
+                        beforeSend: function () { showPageLoadingSpinner1(); },
+                        contentType: false,
+                        processData: false,
+                        data: formData,
+                        success: function (response) {
+                            if (response.message == "Exception") {
+                                swal({
+                                    title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                hidePageLoadingSpinner1(true);
+                                return false;
+                            }
+                            else {
+                                if (response != "") {
+                                    var a = JSON.parse(response[0]);
+                                    var b = JSON.parse(response[1]);
+                                    grid1.dataSource.data(a);
+                                    grid2.dataSource.data(b);
+                                    hidePageLoadingSpinner1(true);
+                                }
+                                else {
+                                    hidePageLoadingSpinner1(true);
+                                    swal({
+                                        title: "<small style=\"color: #000000;\">Email Id Already Exist</small>",
+                                        customClass: 'swal-wide',
+                                        html: true
+                                    });
+                                    return false;
+                                }
+                            }
+                            hidePageLoadingSpinner1(true);
+                        },
+                        error: function (response) {
+                            hidePageLoadingSpinner1(true);
+                            swal({
+                                title: "<small style=\"color: #000000;\"> Error occure. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        },
+                    });
+                }
+                else {
+                    hidePageLoadingSpinner1(true);
+                    swal({
+                        title: "<small style=\"color: #000000;\">please select Send option for selected emails</small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+            }
+            else {
+                hidePageLoadingSpinner1(true);
+                swal({
+                    title: "<small style=\"color: #000000;\">please select Email Id</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+
+    function MoveEmailToDeSelect() {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            var grid1 = $("#grdEmailList").data("kendoGrid");
+            var grid2 = $("#grdEmailListSelected").data("kendoGrid");
+            var rows = grid2.select();
+            if (rows.length != 0) {
+                showPageLoadingSpinner1();
+                var SelectedList = [];
+                rows.each(function (index, row) {
+                    var selectedItem = grid2.dataItem(row);
+                    SelectedList.push(selectedItem);
+                });
+                var SelectedemailList = JSON.stringify(SelectedList);
+                var emailListLEFT = JSON.stringify(grid1.dataSource.data());
+                var emailListRIGHT = JSON.stringify(grid2.dataSource.data());
+                var formData = new FormData();
+                formData.append("SelectedemailList", SelectedemailList);
+                formData.append("emailListLEFT", emailListLEFT);
+                formData.append("emailListRIGHT", emailListRIGHT);
+                $.ajax({
+                    url: "@Url.Action("EmailMappingDeSelectMoveCheck", "EmailMapping")",
+                    type: "POST",
+                    dataType: "json",
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    contentType: false,
+                    processData: false,
+                    data: formData,
+                    success: function (response) {
+                        hidePageLoadingSpinner1(true);
+                        if (response.message == "Exception") {
+                            swal({
+                                title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            hidePageLoadingSpinner1(true);
+                            return false;
+                        }
+                        else {
+                            if (response != "") {
+                                var a = JSON.parse(response[0]);
+                                var b = JSON.parse(response[1]);
+                                grid1.dataSource.data(a);
+                                grid2.dataSource.data(b);
+                                hidePageLoadingSpinner1(true);
+                            }
+                            else {
+                                hidePageLoadingSpinner1(true);
+                                swal({
+                                    title: "<small style=\"color: #000000;\">Email Id Already Exist</small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+                                });
+                                return false;
+                            }
+                        }
+                    },
+                    error: function (response) {
+                        hidePageLoadingSpinner1(true);
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Error occure. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                    },
+                });
+            }
+            else {
+                hidePageLoadingSpinner1(true);
+                swal({
+                    title: "<small style=\"color: #000000;\">please select Email Id</small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+            }
+        }
+    }
+    //on_EmailMappingNewGridSelect = function (e) {
+    //}
+    $('#btn_SaveEmailMappingData').click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            //showPageLoadingSpinner1(true);
+            var count = 0;
+            if ($("#ddlEmailType").val() == "") {
+                document.getElementById("ddlEmailType").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("ddlEmailType").style.border = "1px solid #cccccc";
+            }
+            if ($("#ddlEmailGroup").val() == "") {
+                document.getElementById("ddlEmailGroup").style.border = "1px solid red";
+                count = count + 1;
+            }
+            else {
+                document.getElementById("ddlEmailGroup").style.border = "1px solid #cccccc";
+            }
+            var grid1 = $("#grdEmailList").data("kendoGrid");
+            var grid2 = $("#grdEmailListSelected").data("kendoGrid");
+
+            var grid1data = grid1.dataSource.data();
+            var grid2data = grid2.dataSource.data();
+
+            if (count > 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Fill All * Required Field. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (grid2data.length == 0) {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select email. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+
+            var emailList = [];
+            $.each(grid2data, function (i, row) {
+                var emaildetails = {
+                    EmailId: row.EmailId,
+                    EmailSendOption: row.EmailSendOption
+                }
+                emailList.push(emaildetails);
+            });
+
+            var AllData = {
+                EmailTypeId: $("#ddlEmailType").val(),
+                EmailGroupId: $("#ddlEmailGroup").val(),
+                EmailMappingList: emailList,
+            }
+
+            var formData = new FormData();
+            var data = JSON.stringify(AllData);
+            formData.append("data", data);
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("SaveEmailMappingData", "EmailMapping")",
+                dataType: "json",
+                contentType: false, // Not to set any content header
+                processData: false, // Not to process data
+                data: formData,
+                beforeSend: function () { showPageLoadingSpinner1(); },
+                success: function (response) {
+                    debugger;
+                    if (response.message == "Exception") {
+                        swal({
+                            title: "<small style=\"color: #000000;\">" + response.result + " </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinner1(true);
+                        return false;
+                    }
+                    else {
+                        if (response == "0") {
+                            swal({
+                                title: "<small style=\"color: #000000;\">Data Save Successfully </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        }
+                        else {
+                            swal({
+                                title: "<small style=\"color: #000000;\">Contact To Admin </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                            hidePageLoadingSpinner1(true);
+                            return false;
+                        }
+                    }
+                    hidePageLoadingSpinner1(true);
+                },
+                error: function (response) {
+                    hidePageLoadingSpinner1(true);
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                    return false;
+                }
+            });
+        }
+    });
+
+    $('#btn_CloseEmailMapping').click(function () {
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+            $('#gridEmail').data('kendoGrid').dataSource.read();
+            $('#gridEmail').data('kendoGrid').refresh();
+            $("#myEmailModalMan").modal('hide');
+        }
+    });
+
+    //Opendetail
+    $(document).ready(function () {
+        var id = "@ViewBag.response";
+        if (id != "") {
+            setTimeout(function () {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("GetEmailTypeList", "EmailMapping")",
+                    dataType: "json",
+                    data: { EmailType: id },
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    success: function (response) {
+                        debugger;
+                        $("#ddlEmailType").data("kendoDropDownList").dataSource.data(response);
+
+                        $("#ddlEmailType").data("kendoDropDownList").value(id);
+                        $("#ddlEmailType").data("kendoDropDownList").enable(false);
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinner1(true);
+                        return false;
+                    },
+                })
+            }, 1000);
+        }
+        else {
+            setTimeout(function () {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("GetEmailTypeList", "EmailMapping")",
+                    dataType: "json",
+                    data: { EmailType: 0 },
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    success: function (response) {
+                        debugger;
+                        $("#ddlEmailType").data("kendoDropDownList").dataSource.data(response);
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinner1(true);
+                        return false;
+                    },
+                })
+            }, 1000);
+        }
+
+        on_EmailMappingGroupChange = function (e) {
+            debugger;
+            var EmailTypeId = $("#ddlEmailType").data("kendoDropDownList").value();
+            var EmailGroupId = $("#ddlEmailGroup").data("kendoDropDownList").value();
+            if (EmailTypeId == 0) {
+                $("#ddlEmailType").data("kendoDropDownList").value(0);
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please select Email Type value </small>",
+                    customClass: 'swal-wide',
+                    html: true
+                });
+                return false;
+            }
+            if (EmailGroupId != 0) {
+                $.ajax({
+                    type: "POST",
+                    url: "@Url.Action("GetEmailMappingNewEmailDetails", "EmailMapping")",
+                    dataType: "json",
+                    data: { EmailTypeId: EmailTypeId, EmailGroupId: EmailGroupId },
+                    beforeSend: function () { showPageLoadingSpinner1(); },
+                    success: function (response) {
+                        debugger;
+                        var grid1 = $("#grdEmailList").data("kendoGrid");
+                        var grid2 = $("#grdEmailListSelected").data("kendoGrid");
+                        var a = JSON.parse(response[0]);
+                        var b = JSON.parse(response[1]);
+                        grid1.dataSource.data(a);
+                        grid2.dataSource.data(b);
+                        hidePageLoadingSpinner1(true);
+                    },
+                    error: function (response) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Contact To Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+                        });
+                        hidePageLoadingSpinner1(true);
+                        return false;
+                    },
+                })
+                $("#ddlAllSendOption").data("kendoDropDownList").value(0);
+            }
+
+        }
+
+        on_EmailMappingTypeChange = function (e) {
+            var grid1 = $("#grdEmailList").data("kendoGrid");
+            var grid2 = $("#grdEmailListSelected").data("kendoGrid");
+            grid1.dataSource.data([]);
+            grid2.dataSource.data([]);
+            $("#ddlEmailGroup").data("kendoDropDownList").value(0);
+        }
+
+        on_AllSendOptionChange = function (e) {
+            debugger;
+            var grid1 = $("#grdEmailList").data("kendoGrid").dataSource.view();
+            $.each(grid1, function (i, row) {
+                row.EmailSendOption = $("#ddlAllSendOption").data("kendoDropDownList").value();
+            });
+            $('#grdEmailList').data('kendoGrid').refresh();
+        }
+    });
+
+</script>
+
+<div class="top-content">
+    <div class="container">
+        <div id='ajaxLoaderDiv2' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Email Type <span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+        .Name("ddlEmailType")
+        .DataTextField("automailertype")
+        .OptionLabel("--Select Email Type--")
+        .DataValueField("automailertypeid")
+        .HtmlAttributes(new { style = "width:100%" })
+        .Filter("contains")
+        .DataSource(source =>
+        {
+            source.Read(read =>
+            {
+                //read.Action("GetEmailTypeList", "EmailMapping", new { EmailType = 0});
+            })
+        .ServerFiltering(false);
+        })
+        .Events(ev => ev.Change("on_EmailMappingTypeChange"))
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Email Group<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+        .Name("ddlEmailGroup")
+        .DataTextField("automailergroup")
+        .OptionLabel("--Select Email Group--")
+        .DataValueField("automailergroupid")
+        .HtmlAttributes(new { style = "width:100%" })
+        .Filter("contains")
+        .DataSource(source =>
+        {
+            source.Read(read =>
+            {
+                read.Action("GetEmailGroupList", "EmailMapping");
+            })
+        .ServerFiltering(false);
+        })
+        .Events(ev => ev.Change("on_EmailMappingGroupChange"))
+                    )
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label"> Select All Send Option :</label>
+                </div>
+                <div class="col-sm-4 form-group">
+                    @(Html.Kendo().DropDownList()
+        .Name("ddlAllSendOption")
+        .DataTextField("automailerSentOption")
+        .OptionLabel("--Select Send Option--")
+        .DataValueField("automailerSentOptionId")
+        .HtmlAttributes(new { style = "width:100%" })
+        .Filter("contains")
+        .DataSource(source =>
+        {
+            source.Read(read =>
+            {
+                read.Action("GetEmailSendOptionList", "EmailMapping");
+            })
+        .ServerFiltering(false);
+        })
+        .Events(ev => ev.Change("on_AllSendOptionChange"))
+                    )
+                </div>
+                <div class="col-sm-6 form-group">
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-sm-6">
+                @(Html.Kendo().Grid<ShipmentModel.EmailMapping>()
+         .Name("grdEmailList")
+        .Columns(columns =>
+        {
+            columns.Select().Width(30);
+            columns.Bound(p => p.Email).Width(170);
+            columns.Bound(p => p.EmailId).Visible(false);
+            columns.Bound(p => p.Branch).Width(100);
+            columns.ForeignKey(p => p.EmailSendOption, (System.Collections.IEnumerable)ViewBag.EmailSendOption, "automailerSentOptionId", "automailerSentOption").Title("Email Send Option").Width(100);
+            columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); }).Width(100);
+        })
+
+        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100, 200 }))
+        .Filterable(f => f.Mode(GridFilterMode.Row))
+        .HtmlAttributes(new { style = "height:400px;" })
+        .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(5)
+        //.Read(read => read.Action("EmailMapping_Read", "EmailMapping"))
+        .Update(update => update.Action("EditingEmailMapping_Update", "EmailMapping"))
+        .Destroy(update => update.Action("EditingEmailMapping_Destroy", "EmailMapping"))
+        .ServerOperation(false)
+        .Model(model =>
+        {
+            model.Id(p => p.EmailId);
+            model.Field(p => p.EmailId).Editable(false);
+            model.Field(p => p.Email).Editable(false);
+            model.Field(p => p.Branch).Editable(false);
+        })
+        )
+        .Pageable()
+        .Sortable()
+        .Scrollable()
+        .ColumnMenu()
+        .Resizable(resize => resize.Columns(true))
+        .Reorderable(reorder => reorder.Columns(true))
+                //.Events(ev => ev.Change("on_EmailMappingNewGridSelect"))
+                )
+            </div>
+            <div class="col-sm-1" style="padding:8% 0 0 0;">
+                <center>
+                    <div class="row form-group">
+                        <button type="button" class="btn btn-primary EmailDownMoveButton" onclick="MoveEmailToSelect()">
+                            <span class="glyphicon glyphicon-arrow-right"></span>
+                        </button>
+                    </div>
+                    <div class="row form-group">
+                        <button type="button" class="btn btn-primary EmailUpMoveButton" onclick="MoveEmailToDeSelect()">
+                            <span class="glyphicon glyphicon-arrow-left"></span>
+                        </button>
+                    </div>
+                </center>
+            </div>
+            <div class="col-sm-5">
+                @(Html.Kendo().Grid<ShipmentModel.EmailMapping>()
+         .Name("grdEmailListSelected")
+        .Columns(columns =>
+        {
+            columns.Select().Width(35);
+            columns.Bound(p => p.Email).Width(165);
+            columns.Bound(p => p.EmailId).Visible(false);
+            columns.Bound(p => p.Branch).Width(150);
+            columns.ForeignKey(p => p.EmailSendOption, (System.Collections.IEnumerable)ViewBag.EmailSendOption, "automailerSentOptionId", "automailerSentOption").Title("Email Send Option").Width(150);
+
+        })
+
+        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100, 200 }))
+        .Sortable()
+        .Scrollable()
+        .Filterable(f => f.Mode(GridFilterMode.Row))
+        .HtmlAttributes(new { style = "height:400px;" })
+        .DataSource(dataSource => dataSource
+        .Ajax()
+        .PageSize(5)
+        .ServerOperation(false)
+        .Model(model =>
+        {
+            model.Id(p => p.EmailId);
+            model.Field(p => p.EmailId).Editable(false);
+            model.Field(p => p.Email).Editable(false);
+            model.Field(p => p.Branch).Editable(false);
+            model.Field(p => p.EmailSendOption).Editable(false);
+        })
+        )
+        .ColumnMenu()
+        .Resizable(resize => resize.Columns(true))
+        .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+        </div>
+
+        <div>
+            <label id="Guid" style="display:none;"></label>
+            <input type="hidden" id="hdnGuid" />
+        </div>
+        <div class="row" style="padding:1%;">
+
+        </div>
+        <div class="row">
+            <div class="col-sm-12 form-group">
+                @{
+                    if (ViewContext.Controller.HasPermission("SAVE AS DRAFT"))
+                    {
+                        <button type="Button" id="btn_SaveEmailMappingData" class="btn btn-primary">Save</button>
+                    }
+                }
+                <button type="Button" id="btn_CloseEmailMapping" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+            </div>
+        </div>
+    </div>
+</div>

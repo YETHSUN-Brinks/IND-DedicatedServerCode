@@ -1,0 +1,475 @@
+﻿@model ShipmentModel.InventorySearch
+@{
+    ViewBag.Title = "InventorySearch";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+@*<script src="~/Scripts/jquery-1.10.2.js"></script>*@
+<head>
+    <script type="text/javascript">
+        function customCommand() {
+            debugger;
+            var parentGrid = $("#gridInventoryDetails").data("kendoGrid");
+            parentGrid.saveAsExcel();
+        }
+
+    function gridInventoryDetails_dataBound(e) {
+        var gridSelect = $("#gridInventoryDetails").data("kendoGrid");
+        for (var i = 0; i < gridSelect.columns.length; i++) {
+            if (gridSelect.columns[i].field == 'mawbno' || gridSelect.columns[i].field == 'NetWeight' ||
+                gridSelect.columns[i].field == 'qty' || gridSelect.columns[i].field == 'Reserve_Qty' || gridSelect.columns[i].field == 'Reserve_Weight') {
+
+            }
+            else {
+                gridSelect.autoFitColumn(i);
+
+            }
+
+        }
+    }
+
+     function Cascadingdropdown() {
+        debugger;
+        var commoditygroup_Guid = $("#ddlcommoditygrp").val();
+        debugger;
+        $.ajax({
+        url: "@Url.Action("GetNEWCascadCommodityGroup", "Inventory")",
+        type: "POST",
+        data: { commoditygroup_Guid: commoditygroup_Guid },
+        dataType: "json",
+        success: function (response) {
+            debugger;
+        var comtype = [];
+        var data = response;
+        for (var i = 0; i < data.length; i++) {
+        var obj = { guid: data[i].guid, description: data[i].description };
+        comtype.push(obj);
+        }
+        var comid = $("#ddlcommodityTypegrp").data("kendoDropDownList");
+        comid.dataSource.data(comtype);
+        debugger;
+        },
+        error: function (response) {
+        debugger;
+        swal({
+        title: "<small style=\"color: #000000;\"> Error. </small>",
+        customClass: 'swal-wide',
+        html: true
+        });
+        debugger;
+        }
+        });
+    }
+    $(document).ready(function () {
+
+    });
+    </script>
+</head>
+<body>
+    <form>
+        <h6></h6>
+        <div class="row">
+            @(Html.Kendo().PanelBar()
+                                            .Name("panelbar")
+                                            .TemplateId("panelbar-template")
+                                            .Items(panelbar =>
+                                            {
+                                                panelbar.Add().Text("INVENTORY - Search Details")
+                                                .Expanded(false)
+                                                .Content(@<div>
+                                                    <div class="row col-sm-12">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Shipper Name :</label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Consignee Name :</label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Delivery To :</label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> MAWB#/BL No :</label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Branch Name :</label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row col-sm-12">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2 form-group">
+                                                                <input id="txtShipper" type="text" style=" height :15px" class="form-control">
+                                                                <input type="hidden" id="hdnShipper" />
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <input id="txtConsignee" type="text" style=" height :15px" class="form-control">
+                                                                <input type="hidden" id="hdnConsignee" />
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <input id="txtDeliveryTo" type="text" style=" height :15px" class="form-control">
+                                                                <input type="hidden" id="hdnDeliveryTo" />
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <input id="txtmwab" type="text" style=" height :15px" class="form-control">
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                @*<input id="txtBranch" type="text" style=" height :15px" class="form-control">
+                                                                    <input type="hidden" id="hdnBranch" />*@
+                                                                @(Html.Kendo().DropDownList()
+                                                                                                .Name("ddlBranch")
+                                                                                                .OptionLabel("--Select Branch--")
+                                                                                                .DataTextField("branchname")
+                                                                                                .DataValueField("branchid")
+                                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                                .Filter("contains")
+                                                                                                .DataSource(source =>
+                                                                                                {
+                                                                                                                source.Read(read =>
+                                                                                                    {
+                                                                                                                        read.Action("GetBranch", "Inventory");
+                                                                                                                    })
+                                                                                                .ServerFiltering(false);
+                                                                                                            })
+                                                                )
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row col-sm-12">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Commodity Group :</label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label style="display: inline-block;width: 180px;text-align:left"> Commodity :</label>
+                                                            </div>
+                                                            <div class="col-sm-1 form-group" style="width:10%">
+                                                                <label>Show Zero Onhand: </label>
+                                                            </div>
+                                                            <div class="col-sm-1 form-group">
+                                                                <input type="checkbox" id="chkZeroHand" />
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label>Trasaction Date From: </label>
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                <label>Trasaction Date To: </label>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row col-sm-12">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2 form-group">
+                                                                @(Html.Kendo().DropDownList()
+                                                                                                .Name("ddlcommoditygrp")
+                                                                                                .OptionLabel("--Select Commodity Group--")
+                                                                                                .DataTextField("name")
+                                                                                                .DataValueField("guid")
+                                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                                .Filter("contains")
+                                                                                                .Events(e => e.Change("Cascadingdropdown"))
+                                                                                                .DataSource(source =>
+                                                                                                {
+                                                                                                                source.Read(read =>
+                                                                                                    {
+                                                                                                                        read.Action("GetNEWCommodityGroup", "Inventory");
+                                                                                                                    })
+                                                                                                .ServerFiltering(false);
+                                                                                                            })
+                                                                )
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                @(Html.Kendo().DropDownList()
+                                                                                                .Name("ddlcommodityTypegrp")
+                                                                                                .OptionLabel("--Select Commodity--")
+                                                                                                .DataTextField("description")
+                                                                                                .DataValueField("guid")
+                                                                                                .HtmlAttributes(new { style = "width:100%" })
+                                                                                                .Filter("contains")
+                                                                                                .DataSource(source =>
+                                                                                                {
+                                                                                                                source.Read(read =>
+                                                                                                    {
+                                                                                                                    //read.Action("GetNEWCommodityGroup", "Shipment");
+                                                                                                                })
+                                                                                                .ServerFiltering(false);
+                                                                                                            })
+                                                                )
+                                                            </div>
+                                                            <div class="col-sm-1 form-group" style="width:10%">
+                                                                @*<label>Show In Transit: </label>*@
+                                                            </div>
+                                                            <div class="col-sm-1 form-group">
+                                                                @*<input type="checkbox" id="chkIntransit" />*@
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                @(Html.Kendo().DatePicker().Name("TransactionFromDate").Format("dd-MM-yyyy"))
+                                                            </div>
+                                                            <div class="col-sm-2 form-group">
+                                                                @(Html.Kendo().DatePicker().Name("TransactionToDate").Format("dd-MM-yyyy"))
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row col-sm-12">
+                                                        <div class="form-group">
+                                                            <div class="col-sm-2 form-group">
+                                                                <button type="button" class="btn btn-primary" id="btnSearch">Search</button>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                );
+                                            })
+            )
+        </div>
+        <br />
+        <div class="row">
+            <button type="button" class="btn btn-primary" id="btnClear">
+                Clear
+            </button>
+            <button type="button" id="btnExport" class="btn btn-primary">
+                Export
+            </button>
+            &nbsp; &nbsp; &nbsp;
+        </div>
+        <div class="row">
+            @(Html.Kendo().Grid<ShipmentModel.Inventry>()
+                                        .Name("gridInventoryDetails")
+                                        .Columns(columns =>
+                                        {
+                                            columns.Bound(p => p.shipmentid).Filterable(false).Visible(false);
+                                            columns.Bound(p => p.hawbid).Filterable(false).Visible(false);
+                                            columns.Bound(p => p.InHand_Qty).Width(120).Title("InHand Qty");
+                                            columns.Bound(p => p.InHand_Weight).Width(120).Title("InHand Weight");
+                                            columns.Bound(p => p.Reserve_Qty).Width(120).Title("Reserve Qty");
+                                            columns.Bound(p => p.Reserve_Weight).Width(120).Title("Reserve Weight");
+                                            columns.Bound(p => p.NetWeight).Width(120).Title("Net Weight");
+                                            columns.Bound(p => p.GrossWeight).Width(120).Title("Gross Weight");
+                                            columns.Bound(p => p.qty).Width(120).Title("Qty");
+                                            columns.Bound(p => p.mawbno).Width(180).Title("MAWBNO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.executiondate).Title("ExecutionDate").Format("{0:dd-MM-yyyy}").Width(120);
+                                            columns.Bound(p => p.ShipperName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.ConsigneeName).Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.branchname).Title("BranchName").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                            columns.Bound(p => p.commodity).Title("Commodity").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                           // columns.Bound(p => p.commoditytype).Title("Commodity Type").Width(120).Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                        })
+                                        .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+                                        .Sortable()
+                                        .Scrollable()
+                                        .Excel(ex => ex.AllPages(true))
+                                        //.Groupable()
+                                        //.ClientDetailTemplateId("templateinventry")
+                                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                                        .HtmlAttributes(new { style = "height:400px;" })
+
+                                        .DataSource(dataSource => dataSource
+                                        .Ajax()
+                                        .PageSize(20)
+                                        .Read(read => read.Action("GetInventorySearchData", "Inventory"))
+                                        .ServerOperation(false)
+                                            )
+                                            .Events(events => events.DataBound("gridInventoryDetails_dataBound"))
+                                            .Resizable(resize => resize.Columns(true))
+                                            .Reorderable(reorder => reorder.Columns(true))
+            )
+        </div>
+        <div id="OpenShipper" style="display:none;">
+            @Html.Partial("_ShipperDetails")
+        </div>
+        <div id="OpenConsignee" style="display:none;">
+            @Html.Partial("_ConsigneeDetails")
+        </div>
+        <div id="OwnerDeliveryConsignee" style="display:none;">
+            @Html.Partial("_ConsigneeDetailsNew")
+        </div>
+    </form>
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            var myCreateWindow = $("#OpenShipper");
+            $("#txtShipper").click(function () {
+                var checkSession = funCheckSession();
+                var myCreateWindow = $("#OpenShipper");
+                if (checkSession == 'false') {
+                    myCreateWindow.data("kendoWindow").center().open();
+                }
+
+            });
+            myCreateWindow.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Customer List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myOpenConsignee = $("#OpenConsignee");
+            $("#txtConsignee").click(function () {
+                var myOpenConsignee = $("#OpenConsignee");
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myOpenConsignee.data("kendoWindow").center().open();
+                }
+            });
+            myOpenConsignee.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+
+            var myOwnerDeliveryConsignee = $("#OwnerDeliveryConsignee");
+            $("#txtDeliveryTo").click(function () {
+                var myOwnerDeliveryConsignee = $("#OwnerDeliveryConsignee");
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myOwnerDeliveryConsignee.data("kendoWindow").center().open();
+                }
+            });
+            myOwnerDeliveryConsignee.kendoWindow({
+                modal: true,
+                width: "1200px",
+                title: "Consignee List",
+                visible: false,
+                actions: [
+                    "Close"
+                ],
+            });
+            debugger;
+            //  hidePageLoadingSpinner();
+        });
+    </script>
+
+    @*<script type="text/x-kendo-template" id="templateinventry">
+            @(Html.Kendo().Grid<ShipmentModel.Inventry>()
+                .Name("grid_#=ShipmentID#")
+                .Columns(columns =>
+                {
+
+                    columns.Bound(p => p.MAWB);
+                    columns.Bound(p => p.ExecutionDate);
+                    columns.Bound(p => p.Shipper);
+                    columns.Bound(p => p.Customer);
+                    columns.Bound(p => p.Site);
+                    columns.Bound(p => p.Commodity);
+                    columns.Bound(p => p.CommodityType);
+                    columns.Bound(p => p.Qty);
+                    columns.Bound(p => p.OnHand);
+                    columns.Bound(p => p.NetWt);
+                    columns.Bound(p => p.GrossWt);
+                    columns.Bound(p => p.Vault);
+                })
+
+                .Filterable(f => f.Mode(GridFilterMode.Row))
+                .HtmlAttributes(new { style = "height:400px;" })
+                .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(20)
+                .Read(read => read.Action("ChildInventry_Read", "Inventory", new { InventoryID = "#=ShipmentID#" }))
+                )
+                .Pageable()
+                .Sortable()
+                .ToClientTemplate()
+            )
+        </script>*@
+
+    <script>
+    function dataBound() {
+        this.expandRow(this.tbody.find("tr.k-master-row").first());
+    }
+        $(document).ready(function () {
+            $("#btnClear").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    $(':input').not(':button, :submit, :reset, :checkbox, :radio').val(null);
+                    $(':checkbox, :radio').prop('checked', false);                  
+                    $('#gridInventoryDetails').data('kendoGrid').dataSource.read();
+                    $('#gridInventoryDetails').data('kendoGrid').refresh();                  
+                    $('#ddlcommoditygrp').data('kendoDropDownList').value([]);
+                    $('#ddlcommodityTypegrp').data('kendoDropDownList').value([]);
+                    $("#ddlBranch").data("kendoDropDownList").value([]);
+                  
+                }
+            });
+            $("#btnExport").click(function () {
+                debugger;
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    var parentGrid = $("#gridInventoryDetails").data("kendoGrid");
+                    parentGrid.saveAsExcel();
+                }
+            });
+    $("#btnSearch").click(function () {
+        debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                debugger;
+                var Shippersearch = $("#hdnShipper").val();
+                var Consigneesearch = $("#hdnConsignee").val();
+                var DeliveryToSearch = $("#hdnDeliveryTo").val();
+                var Branchsearch = $("#ddlBranch").val();
+                var mawbsearch = $("#txtmwab").val();
+                var CommoditygrpSearch = $("#ddlcommoditygrp").val();
+                var CommodityTypegrpSerch = $("#ddlcommodityTypegrp").val();
+                //var IntransitSearch = $("#chkIntransit")[0].checked;
+                var ZeroHandSearch = $("#chkZeroHand")[0].checked;
+                var TransactionFromDate = $("#TransactionFromDate").val();
+                var TransactionToDate = $("#TransactionToDate").val();
+                var Details = {
+                    Mawbno: mawbsearch,
+                    ShipperGuid: Shippersearch,
+                    ConsigneeGuid: Consigneesearch,
+                    DeliveryToGuid: DeliveryToSearch,
+                    Branchid: Branchsearch,
+                    CommoditygrpId: CommoditygrpSearch,
+                    CommodityTypegrpId: CommodityTypegrpSerch,
+                    //Intransit: IntransitSearch,
+                    ZeroHand: ZeroHandSearch,
+                    TransactionFromDate: TransactionFromDate,
+                    TransactionToDate: TransactionToDate
+                }
+                debugger;
+                if ($("#TransactionFromDate").val() == "" || $("#TransactionToDate").val() == "") {
+                    swal({
+                        title: "<small style=\"color: #000000;\">  Please select From & To Date. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+                    });
+                }
+                else {
+                    $.ajax({
+                        url: "@Url.Action("GetInventorySearchData", "Inventory")",
+                        type: "POST",
+                        data: { obj: Details },
+                        dataType: "json",
+                        success: function (response) {
+                            debugger;
+                            var InventoryDetails = $("#gridInventoryDetails").data("kendoGrid");
+                            //var grdInventoryDetails = JSON.parse(response[0]);
+                            InventoryDetails.dataSource.data(response.Data);
+
+                        },
+                        error: function (response) {
+
+                            swal({
+                                title: "<small style=\"color: #000000;\">Inventory Search Error. </small>",
+                                customClass: 'swal-wide',
+                                html: true
+                            });
+                        },
+                    });
+                }
+            }
+        });
+    });
+
+    </script>
+    @*<table class="display table table-bordered" id="tblInventorySearch" cellspacing="0" width="100%"></table>*@
+</body>

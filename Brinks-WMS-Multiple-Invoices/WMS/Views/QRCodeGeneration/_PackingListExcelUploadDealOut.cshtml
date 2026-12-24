@@ -1,0 +1,341 @@
+﻿@{
+    Layout = null;
+}
+<br />
+<script type="text/javascript">
+
+    //function onSelect(e) {
+    //    var file = e.files[0];
+
+    //    if (file) {
+    //        var errors = [];  // Array to collect all errors
+
+    //        // Check file extension
+    //        var extension = file.extension.toLowerCase();
+    //        if (extension !== '.xlsx' && extension !== '.xls') {
+    //            errors.push("Please upload an Excel file (.xlsx or .xls)");
+    //        }
+    //        var isSilver = (commodity === "eb613e3c-1c90-4bba-8a11-0dbabf9104ea");
+    //        // Read the Excel file
+    //        var reader = new FileReader();
+    //        reader.onload = function (e) {
+    //            var data = new Uint8Array(e.target.result);
+    //            var workbook = XLSX.read(data, { type: 'array' });
+
+    //            // Check if Sheet1 exists
+    //            if (!workbook.SheetNames.includes('Sheet1')) {
+    //                errors.push("The Excel file must contain a sheet named 'Sheet1'");
+    //            } else {
+    //                var sheet = workbook.Sheets['Sheet1'];
+
+    //                // Check if BAR No column header exists
+    //                var headerCell = sheet['A1'];
+    //                if (!headerCell || headerCell.v.toLowerCase() !== 'bar no') {
+    //                    errors.push("First column must be 'BAR No'");
+    //                }
+
+    //                // Check for empty cells in BAR No column
+    //                var range = XLSX.utils.decode_range(sheet['!ref']);
+    //                for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+    //                    var cell = sheet[XLSX.utils.encode_cell({ c: 0, r: R })];
+    //                    if (!cell || cell.v === undefined || cell.v === null || cell.v === "") {
+    //                        errors.push(`Empty BAR No at row ${R + 1}`);
+    //                    }
+    //                }
+    //            }
+
+    //            // Display all errors or show upload button
+    //            if (errors.length > 0) {
+    //                alert("The following errors were found:\n\n" + errors.join("\n"));
+    //                /* $("#btnExcelDealOut").hide(); */
+    //            } else {
+    //                $("#btnExcelDealOut").show();
+    //            }
+    //        };
+    //        reader.readAsArrayBuffer(file.rawFile);
+    //    }
+    //}
+
+    function onSelect(e) {
+        var file = e.files[0];
+
+        if (file) {
+            var errors = [];
+
+
+            var extension = file.extension.toLowerCase();
+            if (extension !== '.xlsx' && extension !== '.xls') {
+                errors.push("Please upload an Excel file (.xlsx or .xls)");
+            }
+
+            var commodity = $("#ddlCommodity").val();
+            var isSilver = (commodity === "eb613e3c-1c90-4bba-8a11-0dbabf9104ea");
+
+            var reader = new FileReader();
+            reader.onload = function (e) {
+                var data = new Uint8Array(e.target.result);
+                var workbook = XLSX.read(data, { type: 'array' });
+
+                if (!workbook.SheetNames.includes('Sheet1')) {
+                    errors.push("The Excel file must contain a sheet named 'Sheet1'");
+                } else {
+
+                    var sheet = workbook.Sheets["Sheet1"];
+
+
+                    var requiredHeaders = ["Bar No"];
+
+                    if (isSilver) {
+                        requiredHeaders.push("Weight", "Brand Name");
+                    }
+
+
+                    requiredHeaders.forEach((header, index) => {
+                        var cell = sheet[XLSX.utils.encode_cell({ c: index, r: 0 })];
+                        if (!cell || String(cell.v).trim().toLowerCase() !== header.toLowerCase()) {
+                            errors.push(`Column ${index + 1} must be '${header}'`);
+                        }
+                    });
+
+
+                    var range = XLSX.utils.decode_range(sheet["!ref"]);
+                    for (var R = range.s.r + 1; R <= range.e.r; ++R) {
+                        var barCell = sheet[XLSX.utils.encode_cell({ c: 0, r: R })];
+                        if (!barCell || barCell.v === undefined || barCell.v === null || barCell.v === "") {
+                            errors.push(`Empty BAR No at row ${R + 1}`);
+                        }
+                    }
+                }
+
+
+                if (errors.length > 0) {
+                    alert("The following errors were found:\n\n" + errors.join("\n"));
+                    /* $("#btnExcelDealOut").hide(); */
+                } else {
+                    $("#btnExcelDealOut").show();
+                }
+            };
+
+            reader.readAsArrayBuffer(file.rawFile);
+        }
+    }
+
+
+</script>
+<style>
+    .zind {
+        z-index: 100000 !important;
+        width: 500px !important;
+    }
+</style>
+
+<div class="row">
+    @Html.Hidden("ErrorMsg", (string)(ViewBag.LblErrormsg))
+    @if (ViewBag.LblErrormsg != null)
+    {
+
+        <span class="alert alert-warning"> @ViewBag.LblErrormsg</span>
+    }
+    <div id='ajaxLoaderDiv3' style='display:none;width: 100%; height: 100%;background:rgba(0,0,0,0.3);  position: fixed; z-index: 5; opacity: 1; background-image: url(../Content/Images/ajax-loader.gif); background-repeat: no-repeat; background-position: top 140px center;left:0;top:0;margin-top:-20px;animation-duration:initial;animation-fill-mode:none;'></div>
+    <div class="col-sm-12">
+        <div class="col-sm-2 form-group">
+            <label class="control-label">Packing File :</label>
+        </div>
+        <div class="col-sm-4 form-group">
+            @(Html.Kendo().Upload()
+            .Name("FilePackingDealOut")
+            .HtmlAttributes(new { aria_label = "files" })
+            .Async(a => a
+            .AutoUpload(true)
+            )
+            .Events(events => events
+            .Select("onSelect")
+            )
+            .Multiple(false)
+            .Validation(validation => validation.AllowedExtensions(new string[] { ".xls", ".xlsx", ".csv" })
+            )
+            )
+        </div>
+        <button type="button" class="btn btn-primary" id="btnExcelDealOut" style="display:none;">Upload</button>
+    </div>
+</div>
+<br />
+<span id="TotalCount"></span>
+<br />
+<span id="NonProblematicCount"></span>
+<br />
+<span id="ProblematicCount"></span>
+<br />
+<br />
+
+<script type="text/javascript">
+    $(document).ready(function () {
+        $("#btnExcelDealOut").show();
+    });
+    function showPageLoadingSpinner2() {
+        $('#ajaxLoaderDiv3').css("display");
+    }
+
+    function hidePageLoadingSpinner2(i) {
+        debugger;
+        if (i == true) {
+            setTimeout(function () {
+                $('#ajaxLoaderDiv3').css("display", "none");
+            }, 1500);
+        }
+    }
+
+    $("#btnExcelDealOut").on('click', function () {
+        debugger;
+        var silverhide = $("#ddlCommodity").val();
+
+        var formData = new FormData();
+        formData.append("ETFShipmentId", $("#ddlSubCommodity").val());
+        var fileUpload = $("#FilePackingDealOut").data("kendoUpload");
+        var files = fileUpload.getFiles();
+        if (files.length > 0) {
+            formData.append("fileUpload1", files[0].rawFile);
+        } else {
+            alert("Please select a file to upload.");
+            return;
+        }
+
+        if (silverhide == "eb613e3c-1c90-4bba-8a11-0dbabf9104ea") {
+
+             $.ajax({
+     url: "@Url.Action("ImportExcelDealOutSilver", "QRCodeGeneration")",
+     type: 'POST',
+     dataType: "json",
+     processData: false,
+     contentType: false,
+     data: formData,
+     success: function (response) {
+         if (response.ReturnStatus === "Failed") {
+             alert(response.Retmessage);
+             return false;
+         }
+         else {
+             debugger;
+             console.log("Raw response:", response);
+
+             var gridData = [];
+             try {
+                 var parsedData = JSON.parse(response.Result);
+                 console.log("Parsed data:", parsedData);
+                 debugger
+                 // Ensure parsedData is an array
+                 if (Array.isArray(parsedData)) {
+                     gridData = parsedData;
+                 } else if (typeof parsedData === 'object') {
+                     gridData = [parsedData];
+                 } else {
+                     console.error("Unexpected data format");
+                     return;
+                 }
+             } catch (e) {
+                 console.log("Parsing error:", e);
+                 // If parsing fails, assume it's already an object or array
+                 gridData = Array.isArray(response.Result) ? response.Result : [response.Result];
+             }
+             debugger
+             console.log("Grid data:", gridData);
+
+             // Check if gridData is empty
+             if (gridData.length === 0) {
+                 console.error("No data to display");
+                 alert("No data available to display in the grid.");
+                 return;
+             }
+
+             var grdpackinglistExcel = $("#grdDealOutPckinglst").data("kendoGrid");
+             grdpackinglistExcel.dataSource.data(gridData);
+             grdpackinglistExcel.refresh();
+
+             alert("Packing List Uploaded Successfully...");
+             // Log the current data in the grid
+             // console.log("Grid current data:", grdpackinglistExcel.dataSource.data());
+         }
+     },
+     error: function (xhr, status, error) {
+         console.log("XHR:", xhr);
+         console.log("Status:", status);
+         console.log("Error:", error);
+         var errorMessage = "An error occurred while processing the file. ";
+         if (xhr.responseJSON && xhr.responseJSON.Error) {
+             errorMessage += "Details: " + xhr.responseJSON.Error;
+         }
+         alert(errorMessage);
+     }
+ });
+
+        }
+        else {
+            $.ajax({
+                url: "@Url.Action("ImportExcelDealOut", "QRCodeGeneration")",
+                type: 'POST',
+                dataType: "json",
+                processData: false,
+                contentType: false,
+                data: formData,
+                success: function (response) {
+                    if (response.ReturnStatus === "Failed") {
+                        alert(response.Retmessage);
+                        return false;
+                    }
+                    else {
+                        debugger;
+                        console.log("Raw response:", response);
+
+                        var gridData = [];
+                        try {
+                            var parsedData = JSON.parse(response.Result);
+                            console.log("Parsed data:", parsedData);
+                            debugger
+                            // Ensure parsedData is an array
+                            if (Array.isArray(parsedData)) {
+                                gridData = parsedData;
+                            } else if (typeof parsedData === 'object') {
+                                gridData = [parsedData];
+                            } else {
+                                console.error("Unexpected data format");
+                                return;
+                            }
+                        } catch (e) {
+                            console.log("Parsing error:", e);
+                            // If parsing fails, assume it's already an object or array
+                            gridData = Array.isArray(response.Result) ? response.Result : [response.Result];
+                        }
+                        debugger
+                        console.log("Grid data:", gridData);
+
+                        // Check if gridData is empty
+                        if (gridData.length === 0) {
+                            console.error("No data to display");
+                            alert("No data available to display in the grid.");
+                            return;
+                        }
+
+                        var grdpackinglistExcel = $("#grdDealOutPckinglst").data("kendoGrid");
+                        grdpackinglistExcel.dataSource.data(gridData);
+                        grdpackinglistExcel.refresh();
+
+                        alert("Packing List Uploaded Successfully...");
+                        // Log the current data in the grid
+                        // console.log("Grid current data:", grdpackinglistExcel.dataSource.data());
+                    }
+                },
+                error: function (xhr, status, error) {
+                    console.log("XHR:", xhr);
+                    console.log("Status:", status);
+                    console.log("Error:", error);
+                    var errorMessage = "An error occurred while processing the file. ";
+                    if (xhr.responseJSON && xhr.responseJSON.Error) {
+                        errorMessage += "Details: " + xhr.responseJSON.Error;
+                    }
+                    alert(errorMessage);
+                }
+            });
+        }
+    });
+
+</script>

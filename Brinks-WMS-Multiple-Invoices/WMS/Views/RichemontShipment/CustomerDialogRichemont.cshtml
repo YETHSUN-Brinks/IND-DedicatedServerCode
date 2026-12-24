@@ -1,0 +1,178 @@
+@{
+    Layout = null;
+}
+<script type="text/javascript">
+
+    function CustomerGrid_OnRowSelect(e) {
+
+        var grid = e.sender;
+        var selectedRow = grid.select();
+
+        if (!selectedRow || selectedRow.length === 0) return;
+
+        var data = grid.dataItem(selectedRow);
+
+        if (!data) return;
+
+        $("#txtRequesterbilltocust1").val(data.CustomerFullName || "");
+        //$("#custnametext").val(data.CustomerFullName || "");
+        $("#hdndeliverycustomerGuid").val(data.GUID || "");
+        $("#txtcustomeradd").val(data.CustomerAddress || "");
+
+        //if ($("#custdel").is(":checked")) {
+        //    $("#txtconsiname").val(data.CustomerFullName);
+        //} else {
+        //    $("#txtconsiname").val("");
+        //}
+        if ($("#chkSameAsCustomer").is(":checked")) {
+            $("#txtconsiname").val(data.CustomerFullName);
+        }
+        try {
+            $("#CreateWindowCustomer")
+                .data("kendoWindow")
+                ?.close();
+        }
+        catch (err) { }
+    }
+
+</script>
+<div class="row">
+    <div class="col-md-12 form-group">
+        <div class="col-md-2 form-group">Customer Name</div>
+        <div class="col-md-2 form-group">Country</div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-md-12 form-group">
+
+        <div class="col-md-2 form-group">
+            <div class="input-group">
+                <input id="txtCustomerDialogSearch" type="text" class="form-control" />
+            </div>
+        </div>
+
+        <div class="col-md-2 form-group">
+            @(Html.Kendo().DropDownList()
+                .Name("ddlCountryCustomerDialog")
+                .OptionLabel("IN-India")
+                .DataTextField("Name")
+                .DataValueField("Guid")
+                .Filter("contains")
+                .DataSource(source =>
+                {
+                    source.Read(read =>
+                    {
+                        read.Action("GetCountryList", "Shipment");
+                    })
+                    .ServerFiltering(false);
+                })
+            )
+        </div>
+
+        <div class="col-md-1 form-group">
+            <button type="button"
+                    class="btn btn-primary"
+                    id="btnCustomerDialogSearch">
+                Search
+            </button>
+        </div>
+
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-12">
+
+        @(Html.Kendo().Grid<ShipmentModel.Customer_ViewModel>()
+            .Name("gridCustomerDialog")
+            .Columns(columns =>
+            {
+                columns.Bound(p => p.GUID).Visible(false);
+                columns.Bound(p => p.CustomerFullName).Width(150)
+                    .Filterable(ftb => ftb.Cell(cell => cell.Operator("contains")));
+                columns.Bound(p => p.CustomerCodeExternalReference).Width(150)
+                    .Filterable(ftb => ftb.Cell(cell => cell.Operator("contains")));
+                columns.Bound(p => p.CustomerAddress).Width(200)
+                    .Filterable(ftb => ftb.Cell(cell => cell.Operator("contains")));
+                columns.Bound(p => p.MasterCountryName).Width(150)
+                    .Filterable(ftb => ftb.Cell(cell => cell.Operator("contains")));
+                columns.Bound(p => p.TelephoneNo).Width(150);
+                columns.Bound(p => p.CustomerEmail).Width(200);
+                columns.Bound(p => p.gstnumber).Width(150);
+            })
+            .Pageable(p => p.PageSizes(new List<object> { 5, 10, 20, 100 }))
+            .Sortable()
+            .Scrollable()
+            .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+            .PersistSelection(false)
+            .Filterable(f => f.Mode(GridFilterMode.Row))
+            .HtmlAttributes(new { style = "height:400px;" })
+            .DataSource(dataSource => dataSource
+                .Ajax()
+                .PageSize(5)
+                .ServerOperation(false)
+            )
+            .Events(events => events.Change("CustomerGrid_OnRowSelect"))
+            .ColumnMenu()
+            .Resizable(resize => resize.Columns(true))
+            .Reorderable(reorder => reorder.Columns(true))
+        )
+
+    </div>
+</div>
+<script type="text/javascript">
+
+    $(document).ready(function () {
+
+        var countryDropdown =
+            $("#ddlCountryCustomerDialog")
+                .data("kendoDropDownList");
+
+        if (countryDropdown) {
+            countryDropdown.value("INDIA");
+            countryDropdown.enable(false);
+        }
+
+        $("#btnCustomerDialogSearch").click(function () {
+
+            if (funCheckSession() !== 'false') return;
+
+            var customer =
+                $("#txtCustomerDialogSearch").val();
+
+            var country =
+                $("#ddlCountryCustomerDialog").val();
+
+            if (!customer && !country) {
+                alert("Please give at least one search input");
+                return;
+            }
+
+            $.ajax({
+                url: "@Url.Action("GetCustomerListDOM", "Shipment")",
+                type: "POST",
+                data: {
+                    CustomerName: customer,
+                    CountryGuid: country,
+                    Customer_Group_Guid: '00000000-0000-0000-0000-000000000000'
+                },
+                success: function (response) {
+
+                    var grid =
+                        $("#gridCustomerDialog")
+                            .data("kendoGrid");
+
+                    if (!grid) return;
+
+                    var data = JSON.parse(response);
+                    grid.dataSource.data(data);
+                },
+                error: function () {
+                    alert("Error loading customer list.");
+                }
+            });
+        });
+
+    });
+
+</script>

@@ -1,0 +1,367 @@
+﻿@model ShipmentModel.Shipment
+@{
+    ViewBag.Title = "Index";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = null;
+}
+
+<script>
+    $(document).ready(function () {
+        $(".chktoggle").click(function () {
+            if ($(this).is(':checked')) {
+                $(".lblActive").html("Active");
+            }
+            else {
+                $(".lblActive").html("InActive");
+
+            }
+        })
+
+        $('#ddCurrency').selectize();
+        $('#ddWeight').selectize();
+        $('#ddLanguage').selectize();
+    });
+</script>
+
+
+
+<div class="col-md-12">
+    <form class="form-horizontal ng-pristine ng-valid" autocomplete="off">
+        <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+        <br /><br />
+        <ul class="nav nav-tabs">
+
+            <li class="active"><a data-toggle="tab" href="#UserProfile1"><span class="fa fa-user-circle-o"></span> User Profile</a></li>
+            <li><a data-toggle="tab" href="#Personal1"><span class="fa fa-vcard-o"></span> Personal information</a></li>
+            <li><a data-toggle="tab" href="#Default1"><span class="fa fa-cog"></span> Default setting</a></li>
+
+        </ul>
+        <div class="form-group">
+            <div class="col-md-12">
+
+                <div class="tab-content">
+                    <div id="UserProfile1" class="tab-pane fade in active">
+                        <div class="margin-top-25"></div>
+
+                        <div class="form-group">
+                            <div class="float-right margin-bottom-5">
+                                @*<strong class="ng-binding">Status: Active</strong>*@
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Group :</label>
+
+                            <div class="col-md-4">
+                                <select id="ddlState" class="form-control  ng-isolate-scope ng-touched ng-dirty ng-valid-parse" ng-model="tblCountry.DefaultUOM_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                                    <option value="" class="ng-binding">-- --Please Select-- --</option>
+                                    <!-- ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="330000dd-dafe-48d6-3b7f-71775b807037" class="ng-binding ng-scope">Finance INV</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="10b19262-b6b3-49b2-ba75-46f73b6eb0ca" class="ng-binding ng-scope">Admin</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="0f0d08e1-5ad2-474a-8952-8d551e4d39f8" class="ng-binding ng-scope">Operationn</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="f88ea34d-7d77-4a00-02f6-b5bdc606ec93" class="ng-binding ng-scope">SystemAdmin</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+
+                                </select>
+                                </div>
+                                <label for="txtCountry" class="col-md-2 control-label required ng-binding">Country :</label>
+
+                                <div class="col-md-4">
+                                    <input type="text" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtCountry" ng-model="tblMasterUser.CountryUserName" aq-readonly="" autocomplete="off" readonly="readonly" value="Hong Kong">
+
+                                </div>
+
+                            </div>
+
+                        <div class="form-group">
+
+                            <label for="txtUserName" class="col-md-2 control-label required ng-binding">Username <span style="color:red">*</span></label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtUserName" ng-model="tblMasterUser.UserName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly" value="Brinks India Pvt Ltd">
+                            </div>
+
+                            <label for="txtCompany" class="col-md-2 control-label ng-binding">Company :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtCompany" ng-model="tblMasterUser.Company" aq-readonly="" autocomplete="off" readonly="readonly" value="Brinks">
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="txtEmail" class="col-md-2 control-label required ng-binding">Email <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid ng-isolate-scope aq-readonly ng-touched" id="txtEmail" ng-model="tblMasterUser.Email" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly" value="Brinksinc@gmail.com">
+                            </div>
+
+                            <label for="txtBrink" class="col-md-2 control-label  ng-binding">site <span style="color:Red">*</span></label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid ng-isolate-scope aq-readonly ng-touched" id="txtBrink" ng-model="tblMasterUser.SiteName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly" value="6510 - SYDNEY STIE">
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="txtPreVault" class="col-md-2 control-label required ng-binding">Vault<span style="color:red">*</span> :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="Mumbai" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtPreVault" ng-model="tblMasterUser.InterDepartmentName" aq-readonly="" autocomplete="off" readonly="readonly">
+                            </div>
+
+                            <label for="txtTimeZone" class="col-md-2 control-label ng-binding">Time zone :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" value="(UTC + 10:00) Canberra, Melbourne, Sydney" id="txtTimeZone" ng-model="tblMasterUser.DisplayName" aq-readonly="" autocomplete="off" readonly="readonly" value="Mumbai">
+
+                            </div>
+
+                        </div>
+
+
+                    </div>
+                    <div id="Personal1" class="tab-pane fade">
+                        <br /><br />
+                        <div class="form-group">
+
+                            <label for="txtTitle" class="col-md-2 control-label required ng-binding">Title <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="Mr" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">State :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtDateFormat" ng-model="tblMasterUser.FormatDate" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="txtFirstName" class="col-md-2 control-label required ng-binding">First name <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="Axisbna" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtFirstName" ng-model="tblMasterUser.FirstName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+                            </div>
+
+                            <label for="txtFirstName" class="col-md-2 control-label required ng-binding">City :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtFirstName" ng-model="tblMasterUser.FirstName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="txtMiddleName" class="col-md-2 control-label ng-binding">Middle name :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="Fitss" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtMiddleName" ng-model="tblMasterUser.MiddleName" aq-readonly="" autocomplete="off">
+                            </div>
+
+                            <label for="txtAdress" class="col-md-2 control-label ng-binding">Address :</label>
+
+                            <div class="col-md-4 ">
+                                <textarea class="form-control ng-pristine ng-untouched ng-valid aq-readonly" readonly="readonly" value="sdfsfsdfsfsdf" id="txtAdress" ng-model="tblMasterUser.Address" aq-readonly=""></textarea>
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtLastName" class="col-md-2 control-label required ng-binding">Last name <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="Drajkjka" readonly="readonly" class="form-control ng-pristine ng-valid ng-isolate-scope aq-readonly ng-touched" id="txtLastName" ng-model="tblMasterUser.LastName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+                            </div>
+
+
+                            <label for="txtPostalCode" class="col-md-2 control-label ng-binding">Postal code :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="z1213242" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtPostalCode" ng-model="tblMasterUser.PostCode" aq-readonly="" autocomplete="off">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+                            <label for="txtEmpId" class="col-md-2 control-label ng-binding">Employee ID :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="Abc1233" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtEmpId" ng-model="tblMasterUser.StaffID" aq-readonly="" autocomplete="off">
+                            </div>
+
+
+                            <label for="txtMobile" class="col-md-2 control-label ng-binding">Mobile number :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="9920991127" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtMobile" ng-model="tblMasterUser.Mobile" aq-readonly="" autocomplete="off">
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtSex" class="col-md-2 control-label required ng-binding">Sex <span style="color:red">*</span>:</label>
+
+                            <div class="col-sm-4">
+                                <!-- ngRepeat: Sex in Sex --><label ng-repeat="Sex in Sex" class="ng-scope">
+                                    <input type="radio" name="SexName" ng-model="tblMasterUser.Sex_Guid" ng-value="Sex.Guid" aq-required="" aq-required-message="Please indicate required field." ng-disabled="true" autocomplete="off" class="ng-pristine ng-untouched ng-valid ng-isolate-scope" value="d0fb1385-61e3-4afb-9231-936a75490b7e" disabled="disabled">
+                                    <label for="tblMasterUser.Sex_Guid" class="radioLabel ng-binding">Female</label>
+
+                                    &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                                </label><!-- end ngRepeat: Sex in Sex --><label ng-repeat="Sex in Sex" class="ng-scope">
+                                    <input type="radio" name="SexName" ng-model="tblMasterUser.Sex_Guid" ng-value="Sex.Guid" aq-required="" aq-required-message="Please indicate required field." ng-disabled="true" autocomplete="off" class="ng-pristine ng-untouched ng-valid ng-isolate-scope" value="f8e57f79-7e3c-4756-a063-92b4da0c8799" disabled="disabled">
+                                    <label for="tblMasterUser.Sex_Guid" class="radioLabel ng-binding">Male</label>
+                                </label><!-- end ngRepeat: Sex in Sex -->
+                            </div>
+
+
+
+                            <label for="txtTelephone" class="col-md-2 control-label ng-binding">Telephone number :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="02139122972" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtTelephone" ng-model="tblMasterUser.Telephone" aq-readonly="" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Day of birth :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="1/1/1990" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtDateFormat" ng-model="tblMasterUser.FormatDate" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtFaxNumber" class="col-md-2 control-label ng-binding">Fax number :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="Abc1234" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtFaxNumber" ng-model="tblMasterUser.Fax" aq-readonly="" autocomplete="off">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtCountry" class="col-md-2 control-label required ng-binding">Country <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtCountry" ng-model="tblMasterUser.CountryUserName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtIdpass" class="col-md-2 control-label ng-binding">ID/Passport number :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" readonly="readonly" value="Pass12333" class="form-control ng-pristine ng-untouched ng-valid aq-readonly" id="txtIdpass" ng-model="tblMasterUser.IdentificationNumber" aq-readonly="" autocomplete="off">
+                            </div>
+
+
+                        </div>
+
+                    </div>
+                    <div id="Default1" class="tab-pane fade">
+                        <div class="margin-top-25"></div>
+                        <br /><br />
+                        <div class="form-group">
+
+                            <label for="txtLanguage" class="col-md-2 control-label required ng-binding">Language <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="asdfada" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtLanguage" ng-model="tblMasterUser.LanaguageName" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly">
+
+                            </div>
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Date format <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="yyyy/MM/dd" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtDateFormat" ng-model="tblMasterUser.FormatDate" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtNumberFormat" class="col-md-2 control-label required ng-binding">Number format <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="#,###.00" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtNumberFormat" ng-model="tblMasterUser.FormatNumberCurrency" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly">
+
+                            </div>
+
+                            <label for="txtCurrency" class="col-md-2 control-label required ng-binding">Currency <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" value="AUD" class="form-control ng-pristine ng-untouched ng-valid ng-isolate-scope aq-readonly" id="txtCurrency" ng-model="tblMasterUser.MasterCurrencyAbbreviation" aq-required="" aq-required-message="Please indicate required field." aq-readonly="" autocomplete="off" readonly="readonly">
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+
+
+            </div>
+        </div>
+    </form>
+
+
+    <div class="row">
+        <div class="form-group">
+
+            <label for="txtUserName" class="col-md-2 control-label required ng-binding">Created User :</label>
+
+            <div class="col-md-4">
+                Hedin Bengal
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <label for="txtUserName" class="col-md-2 control-label required ng-binding">Created On :</label>
+
+            <div class="col-md-4">
+                22/1/2017
+            </div>
+        </div>
+    </div>
+    <br />
+    <div class="row">
+        <div class="form-group">
+
+            <label for="txtUserName" class="col-md-2 control-label required ng-binding">Modified User :</label>
+
+            <div class="col-md-4">
+                Hedin Bengal
+            </div>
+        </div>
+
+        <div class="form-group">
+
+            <label for="txtUserName" class="col-md-2 control-label required ng-binding">Modified On :</label>
+
+            <div class="col-md-4">
+                22/1/2017
+            </div>
+        </div>
+    </div>
+
+
+</div>

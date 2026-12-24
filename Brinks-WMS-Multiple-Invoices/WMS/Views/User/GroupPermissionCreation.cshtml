@@ -1,0 +1,450 @@
+﻿@model ShipmentModel.ViewModel.GroupPermissionViewModel
+
+@{
+    Layout = null;
+}
+
+<div class="container">
+    <div class="row">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Group Name<span style="color:red">*</span>:</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+.Name("ddlGroup1")
+.OptionLabel("--Select Group--")
+.DataTextField("GroupName")
+.DataValueField("GroupId")
+.HtmlAttributes(new { style = "width:100%" })
+.Filter("contains")
+.DataSource(source =>
+{
+source.Read(read =>
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    {
+                                                                                                                                                                                                                                                                                                                                                                                                                                                read.Action("GetGroupList", "User");
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                            })
+                                                                                                                                                                                                                                                                                                                                                                                                                                                    .ServerFiltering(false);
+})
+                    )
+                </div>
+
+                <div class="col-sm-2 form-group">
+                    <label class="control-label">Page Name:</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    @(Html.Kendo().DropDownList()
+                        .Name("ddlPage1")
+                        .OptionLabel("--Select Page--")
+                        .DataTextField("PageName")
+                        .DataValueField("PageId")
+                        .HtmlAttributes(new { style = "width:100%" })
+                        .Filter("contains")
+                        .DataSource(source =>
+                        {
+                            source.Read(read =>
+                    {
+                        read.Action("GetPageList", "User");
+
+                    })
+                    .ServerFiltering(false);
+                        })
+                    )
+                </div>
+                <div class="col-sm-2 form-group">
+                    <button type="Button" id="btn_SerchPage" onclick="fnbtnSearch()" class="btn btn-primary">Search</button>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="row" hidden="hidden" id="divBody">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-2 form-group">
+                        <label class="control-label form form-group">Permission's <span style="color:red">*</span>:</label>
+                    </div>
+                    @*<div class="col-sm-8 form-group" style="border-style: ridge;">
+                            @{
+                                <div class="row">
+                                    @foreach (var item in ViewBag.PermissionList)
+                                    {
+                                        <div class="col-sm-3">
+                                            <input id="chkPermissionAllList" name="chkPermissionAllList"
+                                                   type="checkbox"
+                                                   value="@item.PermissionId" />
+                                            <label style="display:inline">@item.AccessName</label>
+                                        </div>
+                                    }
+                                </div>
+
+                            }
+                        </div>
+                        <div class="col-sm-2 form-group">
+                            <button type="Button" id="btn_ApplyAll" class="btn btn-primary">Apply All</button>
+                        </div>*@
+                </div>
+            </div>
+            <div class="row" style="border-style: ridge;">
+                @foreach (var item in Model.pageList)
+                {
+                    <div class="col-sm-12">
+                        <div class="col-sm-4 form-group">
+                            <input id="chkPageList" name="chkPageList"
+                                   type="checkbox"
+                                   value="@item.PageId" />
+                            <label style="display:inline" id="lblPagename">@item.PageName</label>
+
+                        </div>
+                        <div class="col-sm-8 form-group">
+
+                            @{
+
+                                <div class="row" style="border-left: 1px solid #333;height: 88px;">
+                                    @foreach (var item1 in Model.permissionList)
+                                    {
+                                        <div>
+                                            @if (item.PageId == item1.PageId)
+                                            {
+                                                <div class="col-sm-3">
+                                                    <input id="chkPermissionList" name="chkPermissionList"
+                                                           type="checkbox"
+                                                           value="@item.PageId,@item1.PermissionId" />
+                                                    <label style="display:inline">@item1.AccessName</label>
+                                                </div>
+                                            }
+                                        </div>
+                                    }
+                                </div>
+
+                            }
+                        </div>
+                    </div>
+                    <hr style="margin-top: 103px; margin-bottom: 0px; border: 0; border-top: 1px solid #333;" />
+                }
+            </div>
+
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="col-sm-12 form-group" style="text-align: center;">
+                        <button type="Button" id="btn_SavePage" class="btn btn-primary">Save</button>
+
+                        <button type="Button" id="btn_PageClose" class="btn btn-primary" data-dismiss="modal">Close Winodw</button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript">
+
+    function fnbtnSearch() {
+       var checkSession = funCheckSession();
+       if (checkSession == 'false') {
+           var GroupID = $("#ddlGroup1").val();
+           var PageID = $("#ddlPage1").val();
+           if (GroupID != "") {
+               debugger;
+               $.ajax({
+                   url: '@Url.Action("GroupPermissionSearch", "User")',
+                   data: { PageID: PageID, GroupID: GroupID},
+                   cache: false,
+                   type: "post",
+                   async : false,
+                   dataType: "html",
+                   success: function (data) {
+                       debugger
+                       $('#myGroupPermissionModalMan .modal-body').html(data);
+                       $("#myGroupPermissionModalMan").modal('show');
+                       $('#divBody').show();
+                       $("#ddlGroup1").data('kendoDropDownList').value(GroupID);
+                       $("#ddlPage1").data('kendoDropDownList').value(PageID);
+                       debugger
+                        $.ajax({
+                            type: "POST",
+                            url: "@Url.Action("GroupPagePermissionID", "User")",
+                            data: { PageID1: PageID, GroupID1: GroupID},
+                            dataType: "json",
+                            success: function (response) {
+                                debugger
+                                var obj = response.PagePermissionIds;
+                                var obj1 = response.permissionpageList;
+                                debugger
+
+                                var permissionpagelist = [];
+
+                                for (var i = 0; i < obj1.length; i++) {
+                                    var permisson = obj1[i].PageId;
+                                    permissionpagelist.push(permisson);
+                                }
+
+                                //var result = obj.map(function (val) {
+                                //    return val;
+                                //}).join('+');
+                                //var array = result.split('+');
+                                $.each($("input[name='chkPermissionList']"), function () {
+                                    item = $(this);
+                                    if (jQuery.inArray(item.val(), obj) !== -1) {
+                                        item.prop('checked', true);
+                                    }
+
+                                });
+                                debugger
+                                var result1 = permissionpagelist.map(function (val) {
+                                    return val;
+                                }).join('+');
+                                var array1 = result1.split('+');
+                                debugger
+                                $.each($("input[name='chkPageList']"), function () {
+                                    itemVal = $(this).val();
+                                    if (jQuery.inArray(itemVal, array1) !== -1) {
+                                        $(this).prop('checked', true);
+                                    }
+                                    else {
+                                        $.each($("input[name='chkPermissionList']"), function () {
+                                            item = $(this);
+                                            if (item.val().indexOf(itemVal+',') !== -1) {
+                                                item.prop('disabled', true);
+                                            }
+                                        });
+                                    }
+
+                                });
+                                debugger
+                                //$.each($("input[name='chkPageList']"), function () {
+                                //    if ($(this).prop("checked") == false) {
+                                //        itemVal = $(this).val();
+                                //        debugger
+                                //        $.each($("input[name='chkPermissionList']"), function () {
+                                //            item = $(this);
+                                //            if (item.val().indexOf(itemVal) !== -1) {
+                                //                item.prop('disabled', true);
+                                //            }
+                                //        });
+                                //    }
+                                //    });
+
+                            },
+                            error: function (response) {
+
+                                swal({
+                                    title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                                    customClass: 'swal-wide',
+                                    html: true
+
+                                });
+                            },
+                                    });
+
+                               }
+                           });
+           }
+
+            else {
+                swal({
+                    title: "<small style=\"color: #000000;\"> Please Select Group. </small>",
+                    customClass: 'swal-wide',
+                    html: true
+
+                });
+                return false;
+            }
+        }
+    }
+
+    $("#btn_PageClose").click(function () {
+
+        var checkSession = funCheckSession();
+        if (checkSession == 'false') {
+
+            $('#gridGroupPermissionDetails').data('kendoGrid').dataSource.read();
+            $('#gridGroupPermissionDetails').data('kendoGrid').refresh();
+            $("#myGroupPermissionModalMan").modal('hide');
+        }
+    });
+
+    $("#btn_ApplyAll").click(function () {
+        debugger
+        $.each($("input[name='chkPermissionList']"), function () {
+            debugger
+            var array = $(this).val().split(',');
+            $(this).val(array[1]);
+            debugger
+            $.each($("input[name='chkPermissionAllList']:checked"), function () {
+
+                if ($(this).val() == $("input[name='chkPermissionList']").val()) {
+                item = $(this);
+                item.prop('checked', true);
+                }
+                else {
+                    item = $(this);
+                    item.prop('checked', false);
+                }
+
+
+            });
+
+
+        });
+
+        var GroupId = $("#ddlGroup1").val();
+        var ApplicationAccess = [];
+
+        //$.each($("input[name='chkPermissionList']:checked"), function () {
+        //    var array = $(this).val().split(',');
+        //    var details = {
+        //        PageID: array[0],
+        //        PermissionID: array[1],
+        //        GroupID: GroupId
+
+
+        //    }
+        //    ApplicationAccess.push(details);
+        //});
+    });
+
+    $("#btn_SavePage").click(function () {
+        debugger
+        var GroupId = $("#ddlGroup1").val();
+        var PageId = $("#ddlPage1").val();
+        var ApplicationAccess = [];
+
+        $.each($("input[name='chkPermissionList']:checked"), function () {
+            var array = $(this).val().split(',');
+            var details = {
+                PageID: PageId,//array[0],
+                PermissionID: array[1],
+                GroupID: GroupId
+            }
+            ApplicationAccess.push(details);
+        });
+
+        if (GroupId != "") {
+            $.ajax({
+                type: "POST",
+                url: "@Url.Action("InsertGroupPermission", "User")",
+                dataType: "json",
+                data: { PermissionIds: ApplicationAccess, PageID: PageId, GroupID: GroupId},
+                success: function (response) {
+                    debugger
+                    if (response.ReturnValue == 0) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Data Save Successfully. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else if (response.ReturnValue == -2) {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Duplicate Page Name Cannot Be Inserted. </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                    else {
+                        swal({
+                            title: "<small style=\"color: #000000;\"> Please Contact to Admin </small>",
+                            customClass: 'swal-wide',
+                            html: true
+
+                        });
+                    }
+                },
+                error: function (response) {
+
+                    swal({
+                        title: "<small style=\"color: #000000;\"> Error occur. </small>",
+                        customClass: 'swal-wide',
+                        html: true
+
+                    });
+                },
+            });
+        }
+        else {
+            swal({
+                title: "<small style=\"color: #000000;\"> Please Fill All The Mandatory Details. </small>",
+                customClass: 'swal-wide',
+                html: true
+
+            });
+            return false;
+        }
+    });
+
+    $("input[type=checkbox][name=chkPageList]").change(function () {
+        debugger
+        var itemVal = $(this).val();
+        if ($(this).prop("checked") == true) {
+            var obj = [];
+            obj.push(itemVal + ',' + '1');
+            debugger
+            $.each($("input[name='chkPermissionList']"), function () {
+                item = $(this);
+                if (jQuery.inArray(item.val(), obj) !== -1) {
+                    item.prop('checked', true);
+                    //item.prop('disabled', false);
+                }
+                if (item.val().indexOf(itemVal+',') !== -1) {
+                    debugger
+                    item.prop('disabled', false);
+                }
+            });
+        }
+        else {
+            var obj = [];
+            obj.push(itemVal + ',' + '1');
+            debugger
+            $.each($("input[name='chkPermissionList']"), function () {
+                item = $(this);
+                if (item.val().indexOf(itemVal + ',') !== -1) {
+                    debugger
+                    item.prop('checked', false);
+                    item.prop('disabled', true);
+                }
+            });
+        }
+    });
+
+    $("input[type=checkbox][name=chkPermissionList]").change(function () {
+        debugger
+        var itemVal = $(this).val();
+        if ($(this).prop("checked") == false) {
+            var array = $(this).val().split(',');
+            debugger
+            if (array[1]=="1") {
+                $.each($("input[name='chkPageList']"), function () {
+                    item = $(this);
+                    if (item.val().indexOf(array[0]) !== -1) {
+                        debugger
+                        item.prop('checked', false);
+                    }
+                });
+                $.each($("input[name='chkPermissionList']"), function () {
+                    item = $(this);
+                    if (item.val().indexOf(array[0]) !== -1) {
+                        debugger
+                        item.prop('checked', false);
+                        item.prop('disabled', true);
+                    }
+                });
+            }
+        }
+        //else {
+        //    var array = $(this).val().split(',');
+        //    debugger
+        //    $.each($("input[name='chkPageList']"), function () {
+        //        item = $(this);
+        //        if (item.val().indexOf(array[1]) !== -1) {
+        //            debugger
+        //            item.prop('checked', false);
+        //        }
+        //    });
+        //}
+    });
+</script>

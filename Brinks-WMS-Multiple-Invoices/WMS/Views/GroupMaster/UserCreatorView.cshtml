@@ -1,0 +1,167 @@
+﻿
+@{
+    ViewBag.Title = "UserCreator";
+    //Layout = "~/Views/Shared/_Layout.cshtml";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<link href="~/Content/jquery-ui.css" rel="stylesheet" />
+<link href="~/Content/Selectize/css/selectize.bootstrap3.css" rel="stylesheet" />
+<link href="~/Content/jquery.dataTables.min.css" rel="stylesheet" />
+<script src="~/Scripts/jquery-1.10.2.js"></script>
+<script src="~/Scripts/jquery-ui.js"></script>
+<script src="~/Scripts/jquery.dataTables.min.js"></script>
+<script src="~/Scripts/Selcectize/js/standalone/selectize.min.js"></script>
+<script>
+    $(document).ready(function () {
+
+        $('#ddlcountry').selectize();
+        $('#ddlState').selectize();
+        $('#ddlCity').selectize();
+    });
+</script>
+
+
+<div class="col-sm-12">
+    <!-- View Render -->
+
+    <h4>User Creator</h4>
+    <hr />
+
+
+  
+
+
+</div>
+<div class="col-md-12">
+    <form class="form-horizontal ng-pristine ng-valid" autocomplete="off">
+      
+        <br />
+        <div class="form-group">
+            <div class="col-md-12">
+                
+
+                <div class="tab-content">
+                  
+                    <div id="Personal" class="tab-pane fade active in">
+                        <div class="form-group">
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Group :</label>
+
+                            <div class="col-md-4">
+                                <select id="ddlState" class="form-control  ng-isolate-scope ng-touched ng-dirty ng-valid-parse" ng-model="tblCountry.DefaultUOM_Guid" aq-required="" aq-required-message="Please indicate required field.">
+                                    <option value="" class="ng-binding">-- --Please Select-- --</option>
+                                    <!-- ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="330000dd-dafe-48d6-3b7f-71775b807037" class="ng-binding ng-scope">Finance INV</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="10b19262-b6b3-49b2-ba75-46f73b6eb0ca" class="ng-binding ng-scope">Admin</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="0f0d08e1-5ad2-474a-8952-8d551e4d39f8" class="ng-binding ng-scope">Operationn</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+                                    <option ng-repeat="DefualtWeights in DefualtWeights" ng-selected="false" value="f88ea34d-7d77-4a00-02f6-b5bdc606ec93" class="ng-binding ng-scope">SystemAdmin</option><!-- end ngRepeat: DefualtWeights in DefualtWeights -->
+
+                                </select>
+
+                            </div>
+
+                            
+
+                       
+
+                        </div>
+
+
+
+                        <div class="form-group">
+
+                            <label for="txtTitle" class="col-md-2 control-label required ng-binding">First Name <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Last Name :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtTitle" class="col-md-2 control-label required ng-binding">Username <span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Password :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtTitle" class="col-md-2 control-label required ng-binding">Email Id<span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                            <label for="txtDateFormat" class="col-md-2 control-label required ng-binding">Mobile No :</label>
+
+                            <div class="col-md-4">
+                                <input type="text" class="form-control ng-pristine ng-valid aq-readonly ng-touched" id="txtTitle" ng-model="tblMasterUser.TitleName" aq-readonly="" autocomplete="off">
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label for="txtTitle" class="col-md-2 control-label required ng-binding">Status<span style="color:red">*</span>:</label>
+
+                            <div class="col-md-4">
+                                <label class="switch">
+                                    <input type="checkbox" class="chktoggle">
+                                    <span class="slider round"></span>
+                                    <label class="lblActive">InActive</label>
+                                </label>
+
+                            </div>
+
+                      
+
+                        </div>
+                        <br/>
+                        <br />
+                    
+                            <div class="col-sm-12 form-group" style="padding-left:140px">
+                                @*<button type="button" class="btn btn-primary"> Void</button>*@
+                                <button type="button" class="btn btn-primary"> Save </button>
+                                <button type="button" class="btn btn-primary" data-dismiss="modal">Close Window</button>
+                            </div>
+                     
+                     
+                    </div>
+                    
+                </div>
+
+
+
+            </div>
+        </div>
+        <br/><br /><br /><br />
+    </form>
+
+
+  
+</div>

@@ -1,0 +1,333 @@
+﻿@model ShipmentModel.Finance.BatchDetails
+@{
+    Layout = null;
+}
+<link href="~/Content/Custom.css" rel="stylesheet" />
+<head>
+    <style type="text/css">
+        .control-label {
+            word-wrap: initial;
+        }
+        .input-group-addon, .input-group-btn {
+            width: 0%;
+        }
+        .form-control {
+            width: 100%;
+        }
+        .control-label {
+            width: 110px;
+        }
+        .col-sm-3 {
+            width: 23%;
+        }
+        .col-sm-1 {
+            width: 10.333%;
+        }
+    </style>
+</head>
+<body>
+    <div class="top-content">
+        <div id="container">
+            <h4 class="headertext">Invoice Batch</h4>
+            <div class="row col-sm-12">
+                <div class="col-sm-3 form-group">
+                    <div class="input-group">
+                        <label> Inbound :</label>
+                        <input id="chkInbound" type="checkbox" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <div class="input-group">
+                        <label> Outbound :</label>
+                        <input id="chkOutbound" type="checkbox" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <div class="input-group">
+                        <label> Transit :</label>
+                        <input id="chkTransit" type="checkbox" disabled="disabled" />
+                    </div>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <div class="input-group">
+                        <label> Closed Only :</label>
+                        <input id="chkClosedOnly" type="checkbox" disabled="disabled" />
+                    </div>
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Bits Commodity Group :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtBitsCommodityGroup" readonly class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Batch Type :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtBatchType" readonly class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Batch Type :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtBatchType" readonly class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Delivery Site :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtDeliverySite" readonly class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Service Type :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtServiceType" readonly class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Delivery Date :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" id="txtDeliveryDate" readonly class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Pickup Site :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtPickupSite" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Show/Fm To :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtShowFmTo" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Related<br />Invoice # :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtRelated Invoice" class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Commodity Group :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtCommodityGroup" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Show Name :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtShowName" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Used Id :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtUsedId" class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> PickupDate :</label>
+                </div>
+                <div class="col-sm-3 form-group  input-group">
+                    <input type="text" readonly id="txtPickupDate1" style="width:45%;" class="form-control" /> ---
+                    <input type="text" readonly id="txtPickupDate2" style="width:45%;" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Category :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtCategory" class="form-control" />
+                </div>
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Shipper Ref # :</label>
+                </div>
+                <div class="col-sm-3 form-group">
+                    <input type="text" readonly id="txtShipperRef" class="form-control" />
+                </div>
+            </div>
+            <div class="row col-sm-12">
+                <div class="col-sm-1 form-group">
+                    <label class="control-label"> Comments :</label>
+                </div>
+                <div class="col-sm-10 form-group">
+                    <input type="text" readonly id="txtShipperRef" class="form-control" />
+                </div>
+            </div>
+            <hr class="hrline" />
+            <div class="col-sm-12" style="text-align:left">
+                @(Html.Kendo().Grid<ShipmentModel.Finance.BatchDetails>()
+                            .Name("GrdBatchEdit1")
+                            .Columns(columns =>
+                            {
+                                //  columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); command.Destroy().Text(" "); }).Title("ACTION").Width(80);
+                                columns.Bound(p => p.SHIPMENT_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.REVENUE_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.BATCH_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.MISSING_ACCT_NO).Title("MISSING ACCT NO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.SHIPMENT_NO).Title("SHIPMENT NO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.TYPE).Title("TYPE").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.HAWB_NO).Title("HAWB NO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.SHIPPER_NAME).Title("SHIPPER NAME").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.CONSIGNEE_NAME).Title("CONSIGNEE NAME").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.INBOUND).Title("INBOUND").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            })
+                            .ToolBar(toolbar =>
+                            {
+                                toolbar.Template(@<text>
+                                    <div class="refreshBatchEditContainer">
+                                        <a id="btnDelRevenue" class="k-pager-view k-link k-button" title="Delete Revenue"><span class="fa fa-close"></span></a>
+                                        <a id="btnGenerateInvoice" class="k-pager-view k-link k-button" style="font-family: initial;font-weight: bold;font-size: medium;" title="Generate Invoice">I</a>
+                                    </div>
+                                </text>);
+                        })
+                        .Sortable()
+                        .Scrollable()
+                        .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                        .PersistSelection(true)
+                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                        .HtmlAttributes(new { style = "height:300px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .PageSize(20)
+                        .ServerOperation(false)
+                        .Read(read => read.Action("GrdBatchEdit1_Read", "Finance"))
+                        )
+                        .ColumnMenu()
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+            <hr class="hrline" />
+            <div class="col-sm-12" style="text-align:left">
+                @(Html.Kendo().Grid<ShipmentModel.Finance.BatchDetails>()
+                            .Name("GrdBatchEdit2")
+                            .Columns(columns =>
+                            {
+                                //columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); command.Destroy().Text(" "); }).Title("ACTION").Width(80);
+                                columns.Bound(p => p.SHIPMENT_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.REVENUE_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.BATCH_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.INVOICE_TO).Title("INVOICE TO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.BRANCH).Title("BRANCH").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.ACCOUNT_NO).Title("ACCOUNT NO").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.REF_TYPE).Title("REF TYPE").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.DESCRIPTION).Title("DESCRIPTION").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.INVOICE_NO).Title("INVOICE NO").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.TRANSACTION_AMOUNT).Title("TRANSACTION AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            })
+                            .ToolBar(toolbar =>
+                            {
+                                toolbar.Template(@<text>
+                                    <div class="refreshBatchEditContainer">
+                                        <a id="btnEditRevenue" class="k-pager-view k-link k-button" title="Edit Revenue Details"><span class="fa fa-edit"></span></a>
+                                        <a id="btnDelRevenue" class="k-pager-view k-link k-button" title="Delete Revenue"><span class="fa fa-close"></span></a>
+                                    </div>
+                                </text>);
+                        })
+                        .Sortable()
+                        .Scrollable()
+                        .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                        .PersistSelection(true)
+                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                        .HtmlAttributes(new { style = "height:300px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .PageSize(20)
+                        .ServerOperation(false)
+                        .Read(read => read.Action("GrdBatchEdit2_Read", "Finance"))
+                        )
+                        .ColumnMenu()
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+            <hr class="hrline" />
+
+            <div class="col-sm-12" style="text-align:left">
+                @(Html.Kendo().Grid<ShipmentModel.Finance.BatchDetails>()
+                            .Name("GrdBatchEdit3")
+                            .Columns(columns =>
+                            {
+                                //columns.Command(command => { command.Edit().Text(" ").UpdateText(" ").CancelText(" "); command.Destroy().Text(" "); }).Title("ACTION").Width(80);
+                                columns.Bound(p => p.SHIPMENT_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.REVENUE_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.BATCH_ID).Visible(false).Filterable(false);
+                                columns.Bound(p => p.INVOICE_TO).Title("INVOICE TO").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.BRANCH).Title("BRANCH").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.ACCOUNT_NO).Title("ACCOUNT NO").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.REF_TYPE).Title("REF TYPE").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.DESCRIPTION).Title("DESCRIPTION").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                                columns.Bound(p => p.INVOICE_NO).Title("INVOICE NO").Format("{0:dd-MM-yyyy HH:mm:ss}");
+                                columns.Bound(p => p.TRANSACTION_AMOUNT).Title("TRANSACTION AMOUNT").Filterable(ftb => ftb.Cell(cell => cell.Operator("contains").SuggestionOperator(FilterType.Contains)));
+                            })
+                            .ToolBar(toolbar =>
+                            {
+                                toolbar.Template(@<text>
+                                    <div class="refreshBtnContainer">
+                                        <h4 class="headertext">Revenue not in Batch</h4>
+                                    </div>
+                                </text>);
+                        })
+                        .Sortable()
+                        .Scrollable()
+                        .Selectable(selectable => selectable.Mode(GridSelectionMode.Single))
+                        .PersistSelection(true)
+                        .Filterable(f => f.Mode(GridFilterMode.Row))
+                        .HtmlAttributes(new { style = "height:300px;" })
+                        .DataSource(dataSource => dataSource
+                        .Ajax()
+                        .PageSize(20)
+                        .ServerOperation(false)
+                        .Read(read => read.Action("GrdBatchEdit2_Read", "Finance"))
+                        )
+                        .ColumnMenu()
+                        .Resizable(resize => resize.Columns(true))
+                        .Reorderable(reorder => reorder.Columns(true))
+                )
+            </div>
+        </div>
+    </div>
+    <div id="GenInvWindow" style="display:none;">
+        @Html.Partial("_GenInvWindow")
+    </div>
+    <script type="text/javascript">
+    $(document).ready(function () {
+        var myGenInvWindow = $("#GenInvWindow");
+        $("#btnGenerateInvoice").click(function (){
+            debugger;
+            var checkSession = funCheckSession();
+            if (checkSession == 'false') {
+                var myGenInvWindow = $("#GenInvWindow");
+                var checkSession = funCheckSession();
+                if (checkSession == 'false') {
+                    myGenInvWindow.data("kendoWindow").center().open();
+                }
+            }
+        });
+        myGenInvWindow.kendoWindow({
+            modal: true,
+            height: "70%",
+            width: "70%",
+            title: "Generate Invoice",
+            visible: false,
+            actions: [
+                "Close"
+            ],
+        });
+
+    });
+
+
+    </script>
+</body>

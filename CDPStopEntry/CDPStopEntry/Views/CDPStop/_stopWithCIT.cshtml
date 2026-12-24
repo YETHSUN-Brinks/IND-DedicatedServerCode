@@ -1,0 +1,1732 @@
+﻿@*HO 29-06-2021	CIT61361*@
+<style>
+    .lazyImages {
+        text-align: center;
+    }
+
+        .lazyImages h5 {
+            color: #000 !important;
+        }
+
+        .lazyImages img {
+            max-width: 250px;
+            margin-bottom: 50px;
+        }
+
+    .nav-tabs .nav-link {
+        color: white !important;
+    }
+
+        .nav-tabs .nav-link.active {
+            color: white !important;
+        }
+
+   
+
+ 
+</style>
+
+
+<input type="hidden" id="hdnDrservicetypeid1" class="form-control" value="" />
+<input type="hidden" id="hdnDrservicetypeid2" class="form-control" value="" />
+<input type="hidden" id="hdnDrservicetypeid3" class="form-control" value="" />
+<input type="hidden" id="hdntxtDailyrunStopId" class="form-control" value="" />
+<input type="hidden" id="txtdailyrunid" class="form-control" value="" />
+<input type="hidden" id="txtdailyrunatmid" class="form-control" value="" />
+<input type="hidden" id="txtvehicletypeid" class="form-control" value="" />
+<input type="hidden" id="hdntxtCdpsealid" class="form-control" value="" />
+<input type="hidden" id="hdntxtcdpid" class="form-control" value="" />
+<input type="hidden" id="hdntxtbranchid" class="form-control" value="" />
+<input type="hidden" id="hdnPickUpDate" class="form-control" value="" />
+<input type="hidden" id="hdnAddEdit" class="form-control" value="" />
+<input type="hidden" id="hdntxtStopID" class="form-control" value="" />
+<input type="hidden" id="hdnactivity" class="form-control" value="" />
+<input type="hidden" id="hdnstopclientcodeid" class="form-control" value="" />
+<input type="hidden" id="hdnisFirstTime" class="form-control" value="Yes" />
+<input type="hidden" id="hdnPickupSaveType" class="form-control" value="Yes" />
+
+<input type="hidden" id="hdndepslip_isalphanumeric" class="form-control" value="" />
+<input type="hidden" id="hdnSealNO_isalphanumeric" class="form-control" value="0" />
+<input type="hidden" id="hdndepslip_minimum_legth" class="form-control" value="" />
+<input type="hidden" id="hdndepslip_maximum_legth" class="form-control" value="" />
+<input type="hidden" id="hdnscratchcard_isalphanumeric" class="form-control" value="" />
+<input type="hidden" id="hdnscratchcard_minimum_legth" class="form-control" value="" />
+<input type="hidden" id="hdnscratchcard_maximum_legth" class="form-control" value="" />
+ @*Added By Santhoshgandhi - 09072026*@
+<input type="hidden" id="hdnExtraField1_displayText" class="form-control" value="" />
+<input type="hidden" id="hdnExtraField1_minlength" class="form-control" value="" />
+<input type="hidden" id="hdnExtraField1_maxlength" class="form-control" value="" />
+<input type="hidden" id="hdnExtraField1_isAlphaNumeric" class="form-control" value="" />
+<input type="hidden" id="hdnisExtraField1mandatory" class="form-control" value="" />
+
+<input type="hidden" id="hdnStopType" class="form-control" value="" />
+<input type="hidden" id="hdnIsDfsVisible" class="form-control" value="" />
+<input type="hidden" id="IsCancelIconVisible" class="form-control" value="" />
+<input type="hidden" id="isBurialCustomerVCBCompleted" class="form-control" value="" />
+
+
+@*disabledField*@
+<nav>
+    <div class="nav nav-tabs nav-fill" id="nav-tab" role="tablist">
+        <a class="nav-item nav-link active" id="nav_PickUp" data-toggle="tab" href="#nav_One" role="tab" aria-controls="nav_One" aria-selected="true">Pick-Up</a>
+        <a class="nav-item nav-link " id="nav_NillPickUp" data-toggle="tab" href="#nav_Two" role="tab" aria-controls="nav_Two" aria-selected="false">Nill Pick-Up</a>
+        <a class="nav-item nav-link" id="nav_NoPickUp" data-toggle="tab" href="#nav_Three" role="tab" aria-controls="nav_Three" aria-selected="false">No Pick-Up</a>
+        <a class="nav-item nav-link" id="nav_CancelPickup" data-toggle="tab" href="#nav_Four" role="tab" aria-controls="nav_Four" aria-selected="false">Cancel Pick-Up</a>
+    </div>
+</nav>
+<div class="tab-content py-3 px-3 px-sm-0" id="nav-tabContent">
+    <div class="tabBody tab-pane fade active show" id="nav_One" role="tabpanel" aria-labelledby="nav_PickUp">
+        <div class="row headerPickup1">
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtArrivalDate1" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    @*<div class="input-group">
+                            <input type="text" id="txtArrivalTime1" name="timepicker-12-hr-clearable" class="inptField timepicker-12-hr-clearable headerField" autocomplete="off">
+                        </div>*@
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTime1" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime1(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtDepartureDate1" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    @*<div class="input-group timepickers">
+                            <input type="text" id="txtDepartureTime1" name="timepicker-12-hr-clearable" class="inptField timepicker-12-hr-clearable headerField" autocomplete="off">
+                        </div>*@
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTime1" onkeypress="return chkIsNumber(event)" onchange="DepartureTime1(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKM1" style="width:100px" class="inputKM inptField form-control headerField" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2 leftMargin">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceType1" name="select" class="form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmt1" class="inputLi inptField form-control headerField" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">Route</label>
+                    <input type="text" id="txtRouteNum1" class="inptField form-control" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Branch</label>
+                    <input type="text" id="txtBranchName1" class="inptField form-control" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Run Date</label>
+                    <input type="text" id="txtrundate1" class="inptField form-control" disabled="disabled" placeholder="Run Date" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-md-3 hdndisplayData" id="divDenomNamt">
+                <span class="spanRadio" style="margin:1.8em 0 0 -1em;display:flex">
+                    &nbsp;
+                    <label for="chkDenom">
+                        <input type="radio" id="chkDenom" value="Deno" name="chkDemoDeposit" /> By Denom
+                    </label>&nbsp;&nbsp;&nbsp;
+                    <label for="chkAmt">
+                        <input type="radio" id="chkAmt" value="Amt" name="chkDemoDeposit" /> By Amount
+                    </label>
+                </span>
+            </div>
+            <div class="col-md-2">
+                <div class="form-group" style="margin-left: -.61em;">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+
+        </div>
+        <hr />
+
+        <div id="ServiceTypeCIT">
+            <div class="row">
+                <div class="col-md-2" id="DepSlip1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Dep-Slip No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtDepSlip1" onkeypress="return isValidDep(event)" class="inptField depositeSlip form-control" placeholder="Dep-Slip No" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="ScratchCard1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Scratch Card  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtScratchCard1" class="inptField form-control ScratchCard" onkeypress="return isValidScratch(event)" placeholder="Scratch Card No." autocomplete="off" />
+                              
+                    </div>
+                </div>
+                <div class="col-md-2" id="ChallanNo1">
+                    <div class="form-group">
+                        <label id="lblExtraField1" for="BillingCustomer">Challan/Sr No.</label>
+                        <input type="text" id="txtChallanNo1" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Challan/Sr No." autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="UniqueCode1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Unique Code</label>
+                        <input type="text" id="txtUniqueCode1" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Unique Code" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="shiftno1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Shift No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtshiftno" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Shift No" autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="posno1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">POS No .<i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtposno"  class="inptField form-control" placeholder="POS No." autocomplete="off" />
+                    </div>
+                </div>
+              
+                <div class="col-md-2 hdndisplayData" id="TotalAmt1">
+                    <div class="form-group">
+                        <label for="BillingCustomer"><span id="citPickupAmountID">Pickup Amt.</span> <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtTotalAmt1" onkeypress="return isNumber(event)" class="inptField form-control" disabled="disabled" placeholder="Total" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-2" id="cashierno1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Cashier No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtcashierno" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Cashier No." autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="SealNo1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Seal No.  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <input type="text" id="txtSealNo1" class="inptField form-control checkSealNo" onkeypress="return isNumber(event)" placeholder="Seal No." autocomplete="off" />
+                    </div>
+                </div>
+                <div class="col-md-2" id="CurrencyPickup1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Currency <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <select id="ddlCurrencyPickup" name="select" class="form-control form-control-inverse">
+                            <option value="1">INR</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2" id="ClientCode1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Client Code  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                        <select id="ddlClientCode1" name="select" class="ddlField form-control form-control-inverse">
+                            <option value="0">--Select--</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-2" id="PickupRemark1">
+                    <div class="form-group">
+                        <label for="BillingCustomer">Remarks</label>
+                        <textarea id="txtPickupRemark" class="inptField form-control" name="w3review" rows="1" placeholder="Remarks" cols="10"></textarea>
+                    </div>
+                </div>
+                <div class="col-md-2">
+                    <div class="form-group disable">
+                        <br />
+                        <a class="button deposit btnDeposit" id="btnDenominationSlip"><span><i class="fa  fa-file-text"></i></span> Deno.&nbsp;Slip</a>
+                    </div>
+                </div>
+            </div>
+
+            <div id="table-scroll" class="cdpstop" style="margin:.61em 0 .61em">
+                <table class="tableData" style="border-top: 2px solid #fdfdfd !important;margin-left: -.5em;">
+                    <tr>
+                        <td style="width:60%"><h6>Notes</h6></td>
+                        <td><h6>Seal Amount (Note + Coin) : <span style="font-weight: 800;" id="txtNoteCoinSum">00</span> </h6></td>
+                    </tr>
+                </table>
+                <table class="table table-striped table-bordered tableBox" id="tableDenomView">
+                    <thead class="head">
+                        <tr>
+                            <th>Notes <i class="fa fa-inr"></i></th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip"> Phy.</th>
+                            <th>Difference</th>
+                            <th>Notes <i class="fa fa-inr"></i></th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip">Phy.</th>
+                            <th>Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDenom">
+                        <tr>
+                            <td><span class="badge badge-danger">2000 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0 </td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">500 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">200 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">100 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">50 OLD <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">50 New <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">20 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">10 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">5 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">2 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">1 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="10">Note Amount - <b id="tfootPickupTotalAmount">0 <i class="fa fa-inr"></i></b></td>
+                        </tr>
+                    </tfoot>
+                </table>
+                <h6>Coins</h6>
+                <table class="table table-striped table-bordered tableBox" id="tableDenomCoinView">
+                    <thead class="head">
+                        <tr>
+                            <th>Coin</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip"> Phy</th>
+                            <th>Difference</th>
+                            <th>Coin</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip">Phy</th>
+                            <th>Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDenomCoin">
+                        <tr>
+                            <td><span class="badge badge-danger">50 <i class="fa fa-inr"></i></span> </td>
+                            <td><b>00</b></td>
+                            <td>0 </td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">20 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">10 <i class="fa fa-inr"></i></span> </td>
+                            <td><b>00</b></td>
+                            <td>0 </td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">5 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">2 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td><span class="badge badge-danger">1 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger">0.01 <i class="fa fa-inr"></i></span></td>
+                            <td><b>0</b></td>
+                            <td>0</td>
+                            <td>0</td>
+                            <td>0</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="10">Coin Amount - <b id="tfootPickupTotalCoinAmount">0 <i class="fa fa-inr"></i></b></td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <div class="row">
+                <h3 class="vault-alert" style="display: none; margin-left: 15px; color: #ff0000; font-weight: 800;"></h3>
+                <table>
+                    <tbody>
+                        <tr class="disable">
+                            <td>&nbsp;&nbsp;<a class="button deposit disabledBtn" id="btnAddNewSealPickup" onclick="addNewPickupData('Seal');"><span><i class="fa  fa-file-text"></i></span> Add New Seal</a>&nbsp;&nbsp;&nbsp;</td>
+                            <td><a class="button deposit disabledBtn" id="btnSavePickupData"><span><i class="fa  fa-file-text"></i></span> Save</a>&nbsp;&nbsp;&nbsp;</td>
+                            <td><a class="button deposit disabledBtn" onclick="addNewPickupData('Deposite');" id="btnAddNewDepSlipPickup"><span><i class="fa fa-file-text"></i></span> Add New Dep-Slip No.</a></td>
+                            <td><a class="button deposit" onclick="viewDepositeSlips();" id="btnViewDepSlip"><span><i class="fa  fa-file-text"></i></span> View Images/Signature</a></td>
+                            @*<td><a class="button deposit" onclick="viewSignature();" id="btnViewDepSlip"><span><i class="fa  fa-file-text"></i></span> View Signature</a></td>*@
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        @*<div id="ServiceTypeChequePickUp">
+                <div class="row">
+                    <div class="col-md-2" id="ReqNo">
+                        <div class="form-group">
+                            <label for="RequestNo">Request No. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                            <input type="text" id="txtReqNo" class="inptField form-control" placeholder="Request No" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-2" id="ChequeTotAmt">
+                        <div class="form-group">
+                            <label for="ChequeTotAmtLbl">Cheque Total Amount</label>
+                            <input type="text" id="txtChequeTotAmt" class="inptField form-control" placeholder="Cheque Total Amount" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-2" id="Quantity">
+                        <div class="form-group">
+                            <label for="Quantitylbl">Quantity</label>
+                            <input type="text" id="txtQuantity" class="inptField form-control" placeholder="Quantity" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-2" id="CustomerName">
+                        <div class="form-group">
+                            <label for="CustomerNamelbl">Customer Name</label>
+                            <input type="text" id="txtCustomerName" class="inptField form-control" placeholder="Customer Name" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="form-group">
+                            <label for="Addresslbl">Address</label>
+                            <textarea id="txtaddress" name="txtaddress" class="form-control" rows="3"></textarea>
+                        </div>
+                    </div>
+                    <div class="col-md-1">
+                        <table>
+                            <tbody>
+                                <tr>
+                                    <td><a class="button disabledBtn" id="btnSaveChequePickupData"><span><i class="fa  fa-file-text"></i></span> Save</a>&nbsp;&nbsp;&nbsp;</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="lblShiftNo">Shift No</label>
+                            <input type="text" id="txtShiftNo" class="inptField form-control" placeholder="Shift No" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="lblPOSNo">POS No</label>
+                            <input type="text" id="txtPOSNo" class="inptField form-control" placeholder="POS No" autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="lblCashierNo">Cashier No</label>
+                            <input type="text" id="txtCashierNo" class="inptField form-control" placeholder="Cashier No" autocomplete="off" />
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-2">
+
+                    </div>
+                </div>
+            </div>*@
+
+        <div id="ServiceTypeATM">
+            @*<div class="row">
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="BillingCustomer">Bill To Customer</label>
+                            <select id="ddlBillToCustomer" name="select" class="ddlField form-control form-control-inverse" onchange="getCustomerList();">
+                                <option value="0">--Select--</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="Customer">Customer</label>
+                            <select id="ddlCustomerATM" name="select" class="ddlField form-control form-control-inverse" onchange="getFeederBranchList();">
+                                <option value="0">--Select--</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="form-group">
+                            <label for="FeederBranch">Feeder Branch</label>
+                            <select id="ddlFeederBranch" name="select" class="ddlField form-control form-control-inverse">
+                                <option value="0">--Select--</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <h6>You are Adding New Seal No</h6>
+                <div class="row mt-2">
+                    <div class="col-md-2" id="SealNo2">
+                        <div class="form-group">
+                            <label for="BillingCustomer2">Seal No.</label>
+                            <input type="text" id="txtSealNo2" class="inptField form-control checkSealNo" onkeypress="return isNumber(event)" placeholder="Seal No." autocomplete="off" />
+                        </div>
+                    </div>
+                    <div class="col-md-3" id="PickupRemark2">
+                        <div class="form-group">
+                            <label for="BillingCustomer2">Remarks</label>
+                            <textarea id="txtPickupRemark2" class="inptField form-control" name="w3review" rows="1" placeholder="Remarks" cols="10"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-8">
+                        <div id="table-scroll" class="cdpstop" style="margin:.61em 0 .61em">
+                            <table class="table table-striped table-bordered tableBox" id="tableDenomView2">
+                                <thead class="head">
+                                    <tr>
+                                        <th>Notes <i class="fa fa-inr"></i></th>
+                                        <th class="slip">Pickup (pices)</th>
+                                        <th class="slipAmt">Pickup (Amt)</th>
+                                        <th class="slip">Actual Pickup Count</th>
+                                        <th style="width: 20%;">Difference</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>2000 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)" type="text" class="form-control" id="ATM2000Notes" /></td>
+                                        <td><label for="ATM2000Amt" id="ATM2000Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM2000NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>1000 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)" type="text" class="form-control" id="ATM1000Notes" /></td>
+                                        <td><label for="ATM1000Amt" id="ATM1000Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM1000NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>500 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)"  type="text" class="form-control" id="ATM500Notes" /></td>
+                                        <td><label for="ATM500Amt" id="ATM500Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM500NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>200 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)"  type="text" class="form-control" id="ATM200Notes" /></td>
+                                        <td><label for="ATM200Amt" id="ATM200Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM200NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>100 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)"  type="text" class="form-control" id="ATM100Notes" /></td>
+                                        <td><label for="ATM100Amt" id="ATM100Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM100NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td>50 Rupees</td>
+                                        <td><input onkeypress="return isNumber(event)" onchange="DenomCalculationATM(this)"  type="text" class="form-control" id="ATM50Notes" /></td>
+                                        <td><label for="ATM50Amt" id="ATM50Amt">0</label></td>
+                                        <td><input onkeypress="return isNumber(event)" type="text" class="form-control" id="ATM50NotesAct" /></td>
+                                        <td>0</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="h5">Total Notes</td>
+                                        <td colspan="4"></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="h5">Total Notes Amt</td>
+                                        <td>
+                                            <input onkeypress="return isNumber(event)" type="text" class="form-control" id="totalNotesAmtATMPickup" disabled />
+                                        </td>
+                                        <td><label for="" id="lblATMTotalAmountACT"></label></td>
+                                        <td>
+                                            <input onkeypress="return isNumber(event)" type="text" class="form-control" id="totalNotesAmtATMact" disabled />
+                                        </td>
+                                        <td>0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <div class="row mt-2 my-0">
+                                <div class="col-md-2">
+                                    <h6>Total Notes: </h6> <label id="lblTotalNotesATM" class="heading-6" for="totalNotes"></label>
+                                </div>
+                                <div class="col-md-2">
+                                    <h6>Total Amount: </h6> <label id="lblTotalAmountATM" class="heading-6" for="totalAmt"></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <table>
+                        <tbody>
+                            <tr>
+                                <td><a class="button deposit" id="btnSaveAtmPickupData"><span><i class="fa  fa-file-text"></i></span> Save</a></td>
+                                <td><a class="button deposit disabledBtn" id="btnAddOtherBillCustomer" onclick="return alert("working");"><span><i class="fa  fa-file-text"></i></span> Add Other Bill Customer</a></td>
+                                <td><a class="button deposit disabledBtn" id="btnAddMoreSeal"><span><i class="fa  fa-file-text"></i></span> Add More Seal</a></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row mt-2">
+                    <div class="col-md-6">
+                        <div id="table-scroll" class="table-scroll" style="margin:.61em 0 .61em">
+                            <table id="main-table" class="main-table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="6">Deposit Slips Under this stops </th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:30px;" scope="col">&nbsp;</th>
+                                        <th style="width:30px;" scope="col">Seal No</th>
+                                        <th style="width:30px;" scope="col">PickUpAmount</th>
+                                        <th style="width:30px;" scope="col">Billing Customer</th>
+                                        <th style="width:30px;" scope="col">Service Customer</th>
+                                        <th style="width:30px;" scope="col">Feeder Branch</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDepositeSlipsUnderStopATM">
+                                    <tr> <td colspan="6" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div id="table-scroll" class="table-scroll" style="margin:.61em 0 .61em">
+                            <table id="main-table" class="main-table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="5">Completed Stops in Route</th>
+                                    </tr>
+                                    <tr>
+                                        <th style="width:30px;" scope="col">&nbsp;</th>
+                                        <th style="width:30px;" scope="col">STOP/ATM</th>
+                                        <th style="width:30px;" scope="col">Arrival Time</th>
+                                        <th style="width:30px;" scope="col">Departure Time</th>
+                                        <th style="width:30px;" scope="col">KM</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tbodyDepositeSlipsUnderStopATM">
+                                    <tr> <td colspan="6" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>*@
+        </div>
+    </div>
+    <div class="tabBody tab-pane fade" id="nav_Two" role="tabpanel" aria-labelledby="nav_NillPickUp">
+        <div class="row headerPickup2">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Arrival Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtArrivalDate2" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTime2" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime2(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Departure Date <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtDepartureDate2" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    @*<div class="input-group">
+                        <input type="text" id="txtDepartureTime2" name="timepicker-12-hr-clearable" class="timepicker-12-hr-clearable headerField" autocomplete="off">
+                    </div>*@
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTime2" onkeypress="return chkIsNumber(event)" onchange="DepartureTime2(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM. <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKM2" style="width:100px" class="inptField form-control headerField" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2 leftMargin">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceType2" name="select" class="ddlField form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmt2" class="inptField form-control headerField" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Route No</label>
+                    <input type="text" id="txtRouteNum2" class="inptField form-control disabledField" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Branch</label>
+                    <input type="text" id="txtBranchName2" class="inptField form-control disabledField" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Run Date</label>
+                    <input type="text" id="txtrundate2" class="inptField form-control disabledField" disabled="disabled" placeholder="Run Date" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+        </div>
+        <hr />
+
+        <div class="row">
+            <div class="col-sm-2" id="DepSlip2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Dep-Slip No.  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtDepSlip2" class="inptField form-control depositeSlip" onkeypress="return isValidDep(event)" placeholder="Dep-Slip No" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2" id="ScratchCard2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Scratch Card   <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtScratchCard2" onkeypress="return isValidScratch(event)" class="inptField form-control ScratchCard" placeholder="Scratch Card No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2" id="ChallanNo1">
+                <div class="form-group">
+                    <label for="BillingCustomer">Challan/Sr No.</label>
+                    <input type="text" id="txtChallanNo2" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Challan/Sr No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2" id="ChallanNo1">
+                <div class="form-group">
+                    <label for="BillingCustomer">Seal No.</label>
+                    <input type="text" id="txtSealNo2" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Seal No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2" id="UniqueCode1">
+                <div class="form-group">
+                    <label for="BillingCustomer">Unique Code</label>
+                    <input type="text" id="txtUniqueCode2" onkeypress="return isNumber(event)" class="inptField form-control" placeholder="Unique Code" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2" id="nilPickupReason">
+                <div class="form-group">
+                    <label for="CDPReason">Reason  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <select id="ddlReason1" name="select" class="ddlField form-control form-control-inverse">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2" id="clientCode2">
+                <div class="form-group">
+                    <label for="CDPReason">Client Code  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <select id="ddlClientCode2" name="select" class="ddlField form-control form-control-inverse">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-4" id="Remarks2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Remarks</label>
+                    <textarea id="txtNilRemarks2" class="inptField form-control" name="w3review" rows="1" placeholder="Remark" cols="10"></textarea>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="CDPReason">&nbsp;</label><br />
+                    @*<a class="button deposite"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a>*@
+                    <h3 id="VaultAlert" style="display: none; margin-left: 15px; color: #ff0000; font-weight: 800;"></h3>
+                    <a class="button deposit" id="btnSaveNilPickupData"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Shift No. </label>
+                    <input type="text" id="txtNilPickupShift" class="inptField form-control" placeholder="Shift No." />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">POS No.</label>
+                    <input type="text" id="txtNilPickupPOS" class="inptField form-control" placeholder="POS No." />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Cashier No.</label>
+                    <input type="text" id="txtNilPickupCashier" class="inptField form-control" placeholder="Cashier No." />
+                </div>
+            </div>
+            <div class="col-md-4" style="margin-top:1.5rem;">
+                <a class="button deposit" onclick="viewNillPickupSig();" id="btnViewNillPickupSig"><span><i class="fa  fa-file-text"></i></span> View Images/Signature</a>
+            </div>
+        </div>
+
+        <h3 class="vault-alert" style="display: none; color: #ff0000; font-weight: 800;"></h3>
+
+    </div>
+    <div class="tabBody tab-pane fade" id="nav_Three" role="tabpanel" aria-labelledby="nav_NoPickUp">
+        <div class="row headerPickup2">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Arrival Date  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtArrivalDate3" placeholder="Arrival Date" name="firstname" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    @*<div class="input-group">
+                            <input type="text" id="txtArrivalTime3" name="timepicker-12-hr-clearable" class="timepicker-12-hr-clearable headerField">
+                        </div>*@
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtArrivalTime3" onkeypress="return chkIsNumber(event)" onchange="ArrivalTime3(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Departure Date  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <div class="input-group">
+                        <input class="inptField datepicker form-control headerField" id="txtDepartureDate3" placeholder="Departure Date" type="text" autocomplete="off" />
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Time  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    @*<div class="input-group">
+                            <input type="text" id="txtDepartureTime3" name="timepicker-12-hr-clearable" class="timepicker-12-hr-clearable headerField">
+                        </div>*@
+                    <div class="input-group clockpicker" data-align="top" data-autoclose="true">
+                        <input type="text" id="txtDepartureTime3" onkeypress="return chkIsNumber(event)" onchange="DepartureTime3(this)" class="form-control inptField headerField headerTime" value="13:14" autocomplete="off">
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-1">
+                <div class="form-group">
+                    <label for="BillingCustomer">KM.  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <input type="text" id="txtStopKM3" style="width:100px" class="inptField form-control headerField" placeholder="KM." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2 leftMargin">
+                <div class="form-group">
+                    <label for="BillingCustomer">Liability Amt.</label>
+                    <input type="text" id="txtLiabilityAmt3" class="inptField form-control headerField" placeholder="Liability AMt." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2 hdndisplayData">
+                <div class="form-group">
+                    <label for="BillingCustomer">Total Amt.</label>
+                    <input type="text" id="txtTotalAmt3" class="inptField form-control headerField" placeholder="Total" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Route No</label>
+                    <input type="text" id="txtRouteNum3" class="inptField form-control disabledField" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Branch</label>
+                    <input type="text" id="txtBranchName3" class="inptField form-control disabledField" disabled="disabled" placeholder="Route No." autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="BillingCustomer">Run Date</label>
+                    <input type="text" id="txtrundate3" class="inptField form-control disabledField" disabled="disabled" placeholder="Run Date" autocomplete="off" />
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="BillingCustomer">&nbsp;</label><br />
+                    <a class="button btnblueDark viewHeader"><span><i class="fa  fa-file-text" style="margin-left: -.2em;"></i></span> View Header</a>
+                </div>
+            </div>
+        </div>
+
+        <hr />
+
+        <div class="row">
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="CDPReason">Reason  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <select id="ddlReason2" name="select" class="ddlField form-control form-control-inverse">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label>Service Type</label>
+                    <select id="ddlServiceType3" name="select" class="ddlField form-control form-control-inverse" disabled="disabled">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-sm-2">
+                <div class="form-group">
+                    <label for="CDPReason">Client Code  <i style="color: red; font-size: .5em" class="fa fa-star"></i></label>
+                    <select id="ddlClientCode3" name="select" class="ddlField form-control form-control-inverse">
+                        <option value="0">--Select--</option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="BillingCustomer">Remarks</label>
+                    <textarea id="txtNoPickupRemark" class="inptField form-control" name="w3review" rows="1" placeholder="Remark" cols="10"></textarea>
+                </div>
+            </div>
+            <div class="col-sm-3">
+                <div class="form-group">
+                    <label for="CDPReason">&nbsp;</label><br />
+
+                    <a class="button deposit" id="btnSaveNoPickupData"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a>
+                    <a class="button deposit" onclick="viewNoPickupSig();" id="btnViewNillPickupSig"><span><i class="fa  fa-file-text"></i></span> View Images/Signature</a>
+                </div>
+                <h3 class="vault-alert" style="display: none; margin-left: -275%; color: #ff0000; font-weight: 800;"></h3>
+            </div>
+           
+        </div>
+    </div>
+    <div class="tabBody tab-pane fade" id="nav_Four" role="tabpanel" aria-labelledby="nav_CancelPickup">
+        <div class="row">
+            <div id="table-scroll" class="table-scroll" style="padding:1em">
+                <table id="main-table" class="main-table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="6">You are cancelling Stop</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyInvoiceFinalize">
+                        <tr>
+                            <td>Branch</td>
+                            <td><input type="text" id="txtBranchName4" class="inptField form-control" disabled="disabled" placeholder="Branch" autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Run Date</td>
+                            <td><input type="text" id="txtrundate4" class="inptField form-control" disabled="disabled" placeholder="Run Date" autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Route No.</td>
+                            <td><input type="text" id="txtRouteNum4" class="inptField form-control" disabled="disabled" placeholder="Route No." autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Stop ID</td>
+                            <td><input type="text" id="txtStopID1" class="inptField form-control" disabled="disabled" placeholder="Stop ID" autocomplete="off" /></td>
+                        </tr>
+                        <tr>
+                            <td>Reason Of Cancel  <i style="color: red; font-size: .5em" class="fa fa-star"></i></td>
+                            <td>
+                                <select id="ddlReason3" name="select" class="ddlField form-control form-control-inverse">
+                                    <option value="0">--Select--</option>
+                                </select>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Remark</td>
+                            <td>
+                                <textarea id="txtCancelPickupRemark" name="txtCancelPickupRemark" class="inptField form-control" rows="1" placeholder="Remark" cols="10"></textarea>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <h3 id="VaultAlert" style="display: none; margin-left: 15px; color: #ff0000; font-weight: 800;"></h3>
+                            </td>
+                            <td>&nbsp;</td>
+                            @*<td><a class="button deposite"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a></td>*@
+
+                            <td>
+                                <a class="button deposit disabledBtn" id="btnSaveCancelPickupData"><span><i class="fa  fa-database" style="margin-left: -.2em;"></i></span> Save</a>
+                                <span id="CancelAlerttext" style="color:red; font:bold;"> This pickup type is "Beat Pickup" and cannot be completed as "Cancel Pickup."</span>
+                            </td>
+
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3 class="vault-alert" style="display: none; color: #ff0000; font-weight: 800;"></h3>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-5" id="bottonDepositeSlipsUnderStop">
+            <div id="table-scroll" class="table-scroll" style="margin:0 .3em 0 .5em">
+                <table id="main-table" class="main-table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="6">Deposit Slips Under this stops </th>
+                        </tr>
+                        <tr>
+                            <th style="width:30px;" scope="col">&nbsp;</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">RowNumber</th>
+                            <th style="width:30px;" scope="col">DepSlipNo.</th>
+                            <th style="width:70px;" scope="col">ScratchNo</th>
+                            <th style="width:70px;" scope="col">SealNo</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">DetailPickupAmount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">cdpid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunstopid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">stopid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">cdpsealid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">Reason</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">header_sealno</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_2000</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_2000</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_2000</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_2000</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_2000</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_500</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_500</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_500</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_500</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_500</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_200</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_200</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_200</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_200</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_200</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_100</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_100</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_100</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_100</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_100</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_OLD_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_OLD_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_OLD_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_OLD_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_OLD_50</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_NEW_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_NEW_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_NEW_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_NEW_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_NEW_50</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_20</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_10</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_5</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_2</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_PCS_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DS_AMT_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_PCS_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_PHY_AMT_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_DIFF_PCS_1</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_50</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_50</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_20</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_20</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_10</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_10</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_5</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_5</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_2</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_1</th>
+                            @*------=------------------*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_PCS_001</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DS_AMT_001</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_PCS_001</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_PHY_AMT_001</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_DIFF_PCS_001</th>
+                            @*------=---------------104---*@
+                            <th class="hdndisplayData" style="width:0px;" scope="col">reasonid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">remarks</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">challannumber</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">uniquecode</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">requestno</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">quantitycheque</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">chequeaddress</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">chequecustname</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">StopClientCodeId</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">IsSaveButtonVisible</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">IsDfsVisible</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">posno</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">casherno</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">shiftno</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">activity</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">NOTE_AMT_TOTAL</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">COIN_AMT_TOTAL</th>
+                            <th style="width:0px;" scope="col">Amount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">ByDenoAmt</th>
+                            <th style="width:0px;" scope="col">EntryFrom</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDepositeSlipsUnderStop">
+                        <tr> <td colspan="6" valign="bottom" style="text-align: center">No Record Found</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="col-sm-7" id="CompStopRoute">
+            <div id="table-scroll" class="table-scroll" style="margin-right: 0;">
+                <table id="main-table" class="main-table table-bordered">
+                    <thead>
+                        <tr>
+                            <th colspan="5">Completed Stop in Route</th>
+                        </tr>
+                        <tr>
+
+                            <th style="width:30px;" scope="col">Stop/ATM/JOB &nbsp;</th>
+                            <th style="width:70px;" scope="col">Arrival&nbsp;Time</th>
+                            <th style="width:70px;" scope="col">Departure&nbsp;Time</th>
+                            <th style="width:10px;" scope="col">KM</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunatmid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">billtocustomer</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">closeseal</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">auditcount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">statusid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">rundate</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">dailyrunid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">upperlockid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">lowerlockid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">statusname</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmofficer1name</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">rsp1</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">rsp2</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">comodity</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">parcelvalue</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">comodityid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">servicetype</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">servicetypeid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">quantity</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">servicegroupid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">iscounted</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">stoptypeid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">swapamount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">repleamount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmamount</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">operators</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmofficer1id</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">vehicleid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">isamtrequired</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">isotccloserequired</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmofficer2id</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmsite</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">atmstatusid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">shipmenttypeid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">runtypeid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">flmcallid</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">DBCheque</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">StopAtm</th>
+                            <th class="hdndisplayData" style="width:0px;" scope="col">vehicletypeid</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyCompletedStopRoute">
+                        <tr> <td colspan="4" valign="bottom" style="text-align: center">No Record Found</td></tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<div class="lg-modal md-modal md-effect-1" id="ModelDenomination">
+    <div class="box md-content">
+        <div class="modelHeader">
+            <h5><span>Denomination Data</span></h5>
+            <a class="close btnModelClose"><i class="fa-close fa"></i></a>
+        </div>
+        <div class="box-body">
+            <div class="tableAssign cdpstop">
+                <h6>Notes</h6>
+                <table class="table table-striped table-bordered tableBox tblDenomination" id="tableNotes">
+                    <thead class="head">
+                        <tr>
+                            <th>Notes</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip"> Phy</th>
+                            <th>Difference</th>
+                            <th>Notes</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip">Phy</th>
+                            <th>Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblDenomination">
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note2000">2000</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span> </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span> </td>
+                            <td><span class="badge badge-danger"><b class="note2" id="Note500">500</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsNote form-control dSlip2" /></td>
+                            <td><span class="slipAmt2 tdNote">0</span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount2" /></td>
+                            <td><span class="pDiff2 tdNote">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note200">200</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span> </td>
+                            <td><span class="badge badge-danger"><b class="note2" id="Note2000">100</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsNote form-control dSlip2" /></td>
+                            <td><span class="slipAmt2 tdNote">0</span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount2" /></td>
+                            <td><span class="pDiff2 tdNote">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note50New">50</b> New <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span> </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span> </td>
+                            <td><span class="badge badge-danger"><b class="note2" id="Note50Old">50</b> OLD <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsNote form-control dSlip2" /></td>
+                            <td><span class="slipAmt2 tdNote">0</span>  </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount2" /></td>
+                            <td><span class="pDiff2 tdNote">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note20">20</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span> </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span> </td>
+                            <td><span class="badge badge-danger"><b class="note2" id="Note10">10</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsNote form-control dSlip2" /></td>
+                            <td><span class="slipAmt2 tdNote">0</span>  </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount2" /></td>
+                            <td><span class="pDiff2 tdNote">0</span></td>
+                            @*<td><input type="hidden" id="hdntxtDenoPhysicalRS20" class="form-control" value="" /></td>*@
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note5">5</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span> </td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span> </td>
+                            <td><span class="badge badge-danger"><b class="note2" id="Note2">2</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsNote form-control dSlip2" /></td>
+                            <td><span class="slipAmt2 tdNote">0</span></td>
+                            <td><input type="text" onkeypress="return isNumber(event)" class="clsNote form-control pCount2" /></td>
+                            <td><span class="pDiff2 tdNote">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note1" id="Note1">1</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsNote form-control dSlip1" /></td>
+                            <td><span class="slipAmt1 tdNote">0</span></td>
+                            <td><input type="text" id="txtTwoThousandCount" onkeypress="return isNumber(event)" class="clsNote form-control pCount1" /></td>
+                            <td><span class="pDiff1 tdNote">0</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <h6>Coins</h6>
+                <table class="table table-striped table-bordered tableBox tblDenomination" id="tableCoin">
+                    <thead class="head">
+                        <tr>
+                            <th>Coin</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip"> Phy</th>
+                            <th>Difference</th>
+                            <th>Coin</th>
+                            <th class="slip">DepSlip</th>
+                            <th class="slipAmt">SlipAmt.<i class="fa fa-inr"></i></th>
+                            <th class="slip">Phy</th>
+                            <th>Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tblDenominationCoin">
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note01" id="Coin50">50</b> <i class="fa fa-inr"></i> </span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsCoin form-control dSlip01" /></td>
+                            <td><span class="slipAmt01 tdCoin">0</span></td>
+                            <td><input type="text" id="txtfiftyCoin" onkeypress="return isNumber(event)" class="clsCoin form-control pCount01" /></td>
+                            <td><span class="pDiff01 tdCoin">0</span></td>
+                            <td><span class="badge badge-danger"><b class="note02" id="Coin20">20</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="txttwentyCoin" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsCoin form-control dSlip02" /></td>
+                            <td><span class="slipAmt02 tdCoin">0</span></td>
+                            <td><input type="text" id="txtFiveHundredCount" onkeypress="return isNumber(event)" class="clsCoin form-control pCount02" /></td>
+                            <td><span class="pDiff02 tdCoin">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note01" id="Coin10">10</b> <i class="fa fa-inr"></i> </span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsCoin form-control dSlip01" /></td>
+                            <td><span class="slipAmt01 tdCoin">0</span></td>
+                            <td><input type="text" id="txtTenCoin" onkeypress="return isNumber(event)" class="clsCoin form-control pCount01" /></td>
+                            <td><span class="pDiff01 tdCoin">0</span></td>
+                            <td><span class="badge badge-danger"><b class="note02" id="Coin5">5</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="txtFiveCoin" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsCoin form-control dSlip02" /></td>
+                            <td><span class="slipAmt02 tdCoin">0</span></td>
+                            <td><input type="text" id="txtFiveHundredCount" onkeypress="return isNumber(event)" class="clsCoin form-control pCount02" /></td>
+                            <td><span class="pDiff02 tdCoin">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note01" id="Coin2">2</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsCoin form-control dSlip01" /></td>
+                            <td><span class="slipAmt01 tdCoin">0</span> </td>
+                            <td><input type="text" id="txtTwoThousandCount" onkeypress="return isNumber(event)" class="clsCoin form-control pCount01" /></td>
+                            <td><span class="pDiff01 tdCoin">0</span></td>
+                            <td><span class="badge badge-danger"><b class="note02" id="Coin1">1</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="txtFiveHundred" onkeypress="return isNumber(event)" onchange="DenoSlipRS2(this)" class="clsCoin form-control dSlip02" /></td>
+                            <td><span class="slipAmt02 tdCoin">0</span></td>
+                            <td><input type="text" id="txtFiveHundredCount" onkeypress="return isNumber(event)" class="clsCoin form-control pCount02" /></td>
+                            <td><span class="pDiff02 tdCoin">0</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="badge badge-danger"><b class="note01" id="Note50New">0.01</b> <i class="fa fa-inr"></i></span></td>
+                            <td><input type="text" id="" onkeypress="return isNumber(event)" onchange="DenoSlipRS1(this)" class="clsCoin form-control dSlip01" /></td>
+                            <td><span class="slipAmt01 tdCoin">0</span> </td>
+                            <td><input type="text" id="txtTwoThousandCount" onkeypress="return isNumber(event)" class="clsCoin form-control pCount01" /></td>
+                            <td><span class="pDiff01 tdCoin">0</span> </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="box-footer">
+            <p class="hdndisplayData"><span class="badge badge-danger" id="txtTotalNotes1">00.00 <i class="fa fa-inr"></i></span> <span class="badge badge-danger" id="txtTotalNotes2">00.00 <i class="fa fa-inr"></i></span></p>
+            <p class="hdndisplayData"><span class="badge badge-danger" id="txtTotalCoin1">00.00 <i class="fa fa-inr"></i></span> <span class="badge badge-danger" id="txtTotalCoin2">00.00 <i class="fa fa-inr"></i></span></p>
+            <h6 class="HeadData">
+                Total Notes Amt. <span class="tdCoin badge badge-danger" id="txtTotalNotesAmt">00.00 <i class="fa fa-inr"></i></span> &nbsp;&nbsp;&nbsp;&nbsp;
+                Total Coins Amt. <span class="tdCoin badge badge-danger" id="txtTotalCoinAmt">00.00 <i class="fa fa-inr"></i></span>&nbsp;&nbsp;&nbsp;&nbsp;
+                Total Amt. <span class="tdCoin badge badge-danger" id="txtTotalDenoAmt">00.00 <i class="fa fa-inr"></i></span>
+                <a href="javascript:;" onclick="Denomination(this)" class="btn btn-danger btn-sm pull-right">OK</a>
+            </h6>
+        </div>
+    </div>
+</div>
+
+<div class="md-modal md-effect-1" id="depslipImage">
+    <div class="box md-content">
+        <div class="modelHeader">
+            <h5><span><b>View Images</b> &nbsp;</span></h5>
+            <a class="close btnModelClose" id="closeDepslipImage"><i class="fa-close fa"></i></a>
+        </div>
+        <div class="box-body row">
+            <div class="tableHeight tableResponsive">
+                <table class="tblOtpData table table-bordered table-striped table-sticky" id="tableOTPGallery">
+                    <thead>
+                        <tr>
+                            <th>SrNo.</th>
+                            <th class="hdndisplayData">photoid</th>
+                            <th class="hdndisplayData">dailyrunstopid</th>
+                            <th>capturedon</th>
+                            <th>depslipno</th>
+                            <th>sealno</th>
+                            <th>phototype</th>
+                            <th>Photo</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tbodyDepslipImage"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="sm-modal md-modal md-effect-1" id="modelImages">
+    <div class="box md-content">
+        <div class="modelHeader">
+            <h5><span><b>View Images</b> &nbsp;</span></h5>
+            <a class="close btnModelClose" id="closeModelImages"><i class="fa-close fa"></i></a>
+        </div>
+        <div class="box-body row">
+            <div class="col-sm-12 imgMiddle" id="depositeImage">
+            </div>
+        </div>
+    </div>
+</div>
+<div class="sm-modal md-modal md-effect-1" id="modelSignature">
+    <div class="box md-content">
+        <div class="modelHeader">
+            <h5><span><b>View Signature</b> &nbsp;</span></h5>
+            <a class="close btnModelClose" id="closeModelSign"><i class="fa-close fa"></i></a>
+        </div>
+        <div class="box-body row">
+            <div class="col-sm-12 imgMiddle" id="divSignature">
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="md-overlay"></div>
+
+
+<script type="text/javascript">
+
+
+    $(document).ready(function () {
+        ShowCurrentDate();
+
+        var maxLength = 25;
+        var regex = /^([0-9]|0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/;
+        var dtRegex = /^(0?[1-9]|[12][0-9]|3[01])[\/\-](0?[1-9]|1[012])[\/\-]\d{4}$/;
+        $('.numLength').on('keydown keyup change', function () {
+            var char = $(this).val();
+            var charLength = $(this).val().length;
+            if (charLength > maxLength) {
+                alert('Length is not valid, maximum ' + maxLength + ' allowed.');
+                $(this).val(char.substring(0, maxLength));
+            }
+        });
+        $('.inputKM').on('keydown keyup change', function () {
+            var maxLength = 6;
+            var char = $(this).val();
+            var charLength = $(this).val().length;
+            if (charLength > maxLength) {
+                alert('Length is not valid, maximum ' + maxLength + ' allowed.');
+                $(this).val(char.substring(0, maxLength));
+            }
+        });
+        $('.inputLi').on('keydown keyup change', function () {
+            var maxLength = 9;
+            var char = $(this).val();
+            var charLength = $(this).val().length;
+            if (charLength > maxLength) {
+                alert('Length is not valid, maximum ' + maxLength + ' allowed.');
+                $(this).val(char.substring(0, maxLength));
+            }
+        });
+        $(".datepicker").change(function () {
+            if (!dtRegex.test($(this).val())) {
+                swal("Error", "Please enter valid Date format like DD-MM-yyyy.", "error");
+                $(this).val('');
+            }
+        });
+        $(".headerTime").change(function () {
+            if (!regex.test($(this).val())) {
+                swal("Error", "Please enter valid time in 24 hour format.", "error");
+                $(this).val('');
+            }
+        });
+        $("#txtArrivalDate1").change(function () {
+            var startDate = document.getElementById("txtArrivalDate1").value;
+            var endDate = document.getElementById("txtDepartureDate1").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtArrivalDate1").value = "";
+                swal("Error", "Arrival date should be less or equal than Departure date", "error");
+                return false;
+            }
+        });
+        $("#txtDepartureDate1").change(function () {
+            var startDate = document.getElementById("txtArrivalDate1").value;
+            var endDate = document.getElementById("txtDepartureDate1").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtDepartureDate1").value = "";
+                swal("Error", "Departure date should be greater or equal than Arrival date", "error");
+                return false;
+            }
+        });
+        $("#txtArrivalDate2").change(function () {
+            var startDate = document.getElementById("txtArrivalDate2").value;
+            var endDate = document.getElementById("txtDepartureDate2").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtArrivalDate2").value = "";
+                swal("Error", "Arrival date should be less or equal than Departure date", "error");
+                return false;
+            }
+        });
+        $("#txtDepartureDate2").change(function () {
+            var startDate = document.getElementById("txtArrivalDate2").value;
+            var endDate = document.getElementById("txtDepartureDate2").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtDepartureDate2").value = "";
+                swal("Error", "Departure date should be greater or equal than Arrival date", "error");
+                return false;
+            }
+        });
+        $("#txtArrivalDate3").change(function () {
+            var startDate = document.getElementById("txtArrivalDate3").value;
+            var endDate = document.getElementById("txtDepartureDate3").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtArrivalDate3").value = "";
+                swal("Error", "Arrival date should be less or equal than Departure date", "error");
+                return false;
+            }
+        });
+        $("#txtDepartureDate3").change(function () {
+            var startDate = document.getElementById("txtArrivalDate3").value;
+            var endDate = document.getElementById("txtDepartureDate3").value;
+
+            if ((Date.parse(endDate) < Date.parse(startDate))) {
+                document.getElementById("txtDepartureDate3").value = "";
+                swal("Error", "Departure date should be greater or equal than Arrival date", "error");
+                return false;
+            }
+        });
+
+
+        //$('#txtScratchCard1').change(function () {
+        //    var value = $(this).val();
+        //    var final = value / 1;
+        //    if (final === 0) {
+        //        swal("Error", "Enter a valid Scratch Card No.", "error");
+        //        $(this).val('');
+        //    }
+        //    $(this).val(value.substring(0, 7));
+        //});
+
+        $(".depositeSlip").change(function () {
+            checkDepositeSlip(this.id);
+        });
+        $(".checkSealNo").change(function () {
+            checkSealNo(this.id);
+        });
+
+        $(".ScratchCard").change(function () {
+            checkScratchCard(this.id);
+        });
+
+        $(".ScratchCard").on("paste", function (e) {
+            e.preventDefault();
+            var pastedData = (e.originalEvent || e).clipboardData.getData('text');
+            var cleanData = pastedData.replace(/[^a-zA-Z0-9]/g, '');
+            var input = this;
+
+            insertAtCaret(input, cleanData);
+        });
+
+        function insertAtCaret(input, text) {
+            const start = input.selectionStart;
+            const end = input.selectionEnd;
+            const original = input.value;
+
+            input.value = original.substring(0, start) + text + original.substring(end);
+            input.selectionStart = input.selectionEnd = start + text.length;
+        }
+
+
+
+
+        $("a#btnSavePickupData").click(function () {
+            console.log("khan")
+            debugger;
+            SavePickupData();
+        });
+
+        $("a#btnSaveNilPickupData").click(function () {
+            SubmitNilPickupData();
+        });
+
+        $("a#btnSaveNoPickupData").click(function () {
+            SubmitNoPickupData();
+        });
+
+        $("a#btnSaveCancelPickupData").click(function () {
+            SubmitCancelPickupData();
+        });
+        //$("a#btnSaveAtmPickupData").click(function () {
+        //    SubmitATMpickupData();
+        //});
+        $("a#closeDepslipImage").click(function () {
+            $("#depslipImage").removeClass("md-show");
+        });
+        $("a#closeModelSign").click(function () {
+            $("#modelSignature").removeClass("md-show");
+        });
+        $("a#closeModelImages").click(function () {
+            $("#modelImages").removeClass("md-show");
+            $("#depslipImage").addClass("md-show");
+        });
+    });
+
+    function ShowCurrentDate() {
+        var dNow = new Date();
+        var dd = dNow.getDate();
+        var mm = dNow.getMonth() + 1;
+        var yyyy = dNow.getFullYear();
+        if (dd < 10) {
+            dd = '0' + dd;
+        }
+        if (mm < 10) {
+            mm = '0' + mm;
+        }
+        var today = dd + '-' + mm + '-' + yyyy;
+        $('#txtDateOfPickups').val(today);
+    }
+    function rotateSlip() {
+        var angle = ($('#imgrotates').data('angle') + 90) || 90;
+        $('#imgrotates').css({ 'transform': 'rotate(' + angle + 'deg)' });
+        $('#imgrotates').data('angle', angle);
+    }
+
+    $('.img5box').hover(
+        function () { $('.img5text').addClass('img5textHover') },
+        function () { $('.img5text').removeClass('img5textHover') }
+    )
+
+
+</script>
+
